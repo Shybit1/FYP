@@ -1,0 +1,119 @@
+{
+  "task": "PRD19 SITL runtime isolation gate hardening",
+  "result": "PASS_SOURCE_AND_SYNTHETIC_TESTS",
+  "scope": {
+    "live_sitl_started": false,
+    "mavlink_traffic": false,
+    "mission_runner_started": false,
+    "mission_operation_performed": false,
+    "physical_endpoint_contacted": false,
+    "staged_or_committed": false
+  },
+  "implementation": {
+    "route_files_read_from_sitl_process_namespace": [
+      "/proc/<pid>/net/route",
+      "/proc/<pid>/net/ipv6_route"
+    ],
+    "missing_or_malformed_route_evidence": "Rejected",
+    "route_allowlist": {
+      "ipv4": "Only lo route 127.0.0.0/8 with zero gateway, RTF_UP only, exact /8 mask, and metric 0.",
+      "ipv6": "Only ::1/128 on lo, unspecified source prefix, and zero next hop.",
+      "empty_route_tables": "Accepted when both files are readable and the IPv4 header is valid."
+    },
+    "route_entries_recorded_in_evidence": true,
+    "socket_tables_required": [
+        "tcp",
+        "tcp6",
+        "udp",
+        "udp6"
+    ],
+    "wildcard_policy": {
+      "ipv4_0.0.0.0": "Rejected",
+      "ipv6_::": "Rejected",
+      "namespace_wide_exception": false,
+      "loopback_bindings": "Accepted"
+    },
+    "existing_process_namespace_interface_checks_preserved": true,
+    "public_verifier_api_preserved": true,
+    "prd4_gate_remains_mandatory": true
+  },
+  "test_results": {
+    "build": {
+      "command": "cmake --build /home/shreevidya-n/fyp/CFR-Validator-main/build --target ardupilot_adapter_tests -j2",
+      "passed": true
+    },
+    "focused_isolation_tests": {
+      "command": "/home/shreevidya-n/fyp/CFR-Validator-main/build/tests/unit/ardupilot_adapter_tests --gtest_filter='ArduPilotAdapterTests.SitlNetworkSafety*'",
+      "passed": 12,
+      "failed": 0,
+      "cases": [
+        "SitlNetworkSafetyAcceptsLoopbackSocketsAndEmptyRouteTables",
+        "SitlNetworkSafetyAcceptsReviewedLoopbackRoutes",
+        "SitlNetworkSafetyRejectsDefaultRoutes",
+        "SitlNetworkSafetyRejectsExternalRoutes",
+        "SitlNetworkSafetyRejectsMalformedAndMissingRouteEvidence",
+        "SitlNetworkSafetyRejectsWildcardTcpAndUdpBindings",
+        "SitlNetworkSafetyRejectsMissingSocketEvidence",
+        "SitlNetworkSafetyRejectsExternalInterface",
+        "SitlNetworkSafetyRejectsNonLoopbackSocketBinding",
+        "SitlNetworkSafetyRequiresRunnerAndSitlToShareNamespace",
+        "SitlNetworkSafetyRejectsWrongProcessAndMissingIdentity",
+        "SitlNetworkSafetyRejectsIncompleteProcEvidence"
+      ],
+      "traffic": "Synthetic filesystem fixtures only; no sockets opened."
+    },
+    "isolation_ctest": {
+      "command": "GTEST_FILTER='ArduPilotAdapterTests.SitlNetworkSafety*' ctest --test-dir /home/shreevidya-n/fyp/CFR-Validator-main/build -R '^ArduPilotAdapterTests$' --output-on-failure",
+      "passed": true,
+      "test_count": 1,
+      "contained_google_tests": 12
+    },
+    "in_memory_ardupilot_adapter_regressions": {
+      "command": "/home/shreevidya-n/fyp/CFR-Validator-main/build/tests/unit/ardupilot_adapter_tests --gtest_filter='ArduPilotAdapterTests.ConnectAndDisconnectCycle:ArduPilotAdapterTests.InvalidTcsIsRejectedBeforeSubmission:ArduPilotAdapterTests.UnsupportedIntentIsRejected:ArduPilotAdapterTests.ContractValidationPrecedesDisconnectedState:ArduPilotAdapterTests.SemanticValidationPrecedesExpiryAndExpiredTcsIsPreconditionFailure:ArduPilotAdapterTests.UnsupportedIntentPrecedesUnavailableTelemetry:ArduPilotAdapterTests.ChangedConstraintsConflictForTheSameIdentity:ArduPilotAdapterTests.ExpiryBetweenPreparationAndExecutionRejectsWithoutSubmission:ArduPilotAdapterTests.PrepareAndExecuteFlowCreatesExecutionRecord:ArduPilotAdapterTests.AcknowledgementDoesNotImplyCompletion:ArduPilotAdapterTests.SubmissionAloneCannotBeMarkedCompleted:ArduPilotAdapterTests.CompletionAndCancellationFollowTheControllerContract:ArduPilotAdapterTests.SequenceIdIsScopedByCommandId:ArduPilotAdapterTests.RepeatedCommandWithNewSequenceUsesCompoundIdentity:ArduPilotAdapterTests.PreparedPayloadSnapshotRejectsCallerMutationAndExecutesSnapshot:ArduPilotAdapterTests.IdentityConflictsPrecedeTransientReadinessFailures:ArduPilotAdapterTests.OlderTimeCannotReviveExpiredPreparedTrajectory:ArduPilotAdapterTests.VehicleStateQueryCanRaceWithDisconnect:ArduPilotAdapterTests.ConcurrentPrepareAndExecuteRemainConsistent:ArduPilotAdapterTests.ConcurrentCancelAndCompletionEstablishOneTerminalOutcome:ArduPilotAdapterTests.DisconnectMarksActiveUnknownAndInvalidatesPreparedPlans:ArduPilotAdapterTests.TransportLossProjectsActiveStatusAsUnknown:ArduPilotAdapterTests.DisconnectPreservesEstablishedTerminalOutcome'",
+      "passed": 23,
+      "failed": 0,
+      "network_or_mavlink": false,
+      "note": "Selected in-memory adapter lifecycle tests; peer/socket telemetry and mission tests were deliberately excluded."
+    },
+    "layer4_ctest": {
+      "command": "ctest --test-dir /home/shreevidya-n/fyp/CFR-Validator-main/build -R '^Layer4AdapterTests$' --output-on-failure",
+      "passed": true,
+      "test_count": 1
+    },
+    "not_run": [
+      "Unfiltered ArduPilotAdapterTests CTest, because it includes local MAVLink/socket tests.",
+      "Live SITL validation, prohibited by PRD19."
+    ]
+  },
+  "files_changed_for_prd19": [
+    "CFR-Validator-main/include/cfr_validator/ardupilot/sitl_network_safety.hpp",
+    "CFR-Validator-main/src/ardupilot/sitl_network_safety.cpp",
+    "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp",
+    "demo/results/LAYER_4_PRD19_ISOLATION_HARDENING_REPORT.md",
+    "demo/results/LAYER_4_PRD19_ISOLATION_HARDENING_EVIDENCE.json"
+  ],
+  "git": {
+    "before": {
+      "status_entries": 834,
+      "staged_paths": 295,
+      "unstaged_paths": 96,
+      "untracked_files": 539,
+      "note": "Verifier sources, tests, and initially empty PRD19 report/evidence paths were already untracked before this task."
+    },
+    "after": {
+      "status_entries": 834,
+      "staged_paths": 295,
+      "unstaged_paths": 96,
+      "untracked_files": 539,
+      "git_diff_check": "PASS: exit 0 for unstaged tracked diff; all five task paths separately scanned with no trailing whitespace.",
+      "git_diff_cached_check": "Existing staged content: exit 2 with 212 diagnostic lines.",
+      "new_and_modified_artifact_whitespace": "PASS: none",
+      "staged_or_committed": false
+    }
+  },
+  "limitations": [
+    "No live SITL route/socket evidence collected.",
+    "Separate policy-routing rules and firewall configuration are outside this verifier's requested /proc route-table scope.",
+    "Route and socket observations are not an atomic snapshot."
+  ]
+}

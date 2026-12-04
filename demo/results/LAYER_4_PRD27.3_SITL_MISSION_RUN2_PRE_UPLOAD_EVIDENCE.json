@@ -1,0 +1,322 @@
+{
+  "cfr": {
+    "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+    "constraints": [],
+    "intent": "WAYPOINT_NAVIGATION",
+    "parameters": {
+      "target": {
+        "kind": "WAYPOINT",
+        "name": "ALPHA"
+      }
+    },
+    "schema_version": "1.0"
+  },
+  "contract": "prd25_pre_upload_evidence.v1",
+  "controller_mission": {
+    "command_semantics": "MAV_CMD_NAV_WAYPOINT",
+    "frame_semantics": "MAV_FRAME_GLOBAL_INT",
+    "items": [
+      {
+        "altitude_amsl_m": 100.1,
+        "autocontinue": 1,
+        "command": 16,
+        "current": 0,
+        "frame": 5,
+        "heading_deg_true_north": 0.0,
+        "latitude_deg": 37.0,
+        "longitude_deg": -122.0,
+        "mission_type": 0,
+        "sequence": 1
+      },
+      {
+        "altitude_amsl_m": 100.05,
+        "autocontinue": 1,
+        "command": 16,
+        "current": 0,
+        "frame": 5,
+        "heading_deg_true_north": 0.0,
+        "latitude_deg": 37.00005,
+        "longitude_deg": -121.99995,
+        "mission_type": 0,
+        "sequence": 2
+      },
+      {
+        "altitude_amsl_m": 100.0,
+        "autocontinue": 1,
+        "command": 16,
+        "current": 0,
+        "frame": 5,
+        "heading_deg_true_north": 0.0,
+        "latitude_deg": 37.0001,
+        "longitude_deg": -121.9999,
+        "mission_type": 0,
+        "sequence": 3
+      }
+    ],
+    "protocol": "MAVLink MISSION_ITEM_INT"
+  },
+  "layer2_validation": {
+    "aircraft_state_timestamp_ms": 1794033548585,
+    "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+    "constraint_results": [],
+    "original_cfr": {
+      "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+      "constraints": [],
+      "intent": "WAYPOINT_NAVIGATION",
+      "parameters": {
+        "target": {
+          "kind": "WAYPOINT",
+          "name": "ALPHA"
+        }
+      },
+      "schema_version": "1.0"
+    },
+    "predicted_trajectory": [
+      {
+        "airspeed": null,
+        "altitude_agl": null,
+        "altitude_amsl": 100.1,
+        "fuel_remaining_percent": null,
+        "ground_speed": 0.0,
+        "heading": 0.0,
+        "latitude": 37.0,
+        "longitude": -122.0,
+        "time_s": 0,
+        "vertical_velocity": 0.0
+      },
+      {
+        "airspeed": null,
+        "altitude_agl": null,
+        "altitude_amsl": 100.1,
+        "fuel_remaining_percent": null,
+        "ground_speed": 0.0,
+        "heading": 0.0,
+        "latitude": 37.0,
+        "longitude": -122.0,
+        "time_s": 1,
+        "vertical_velocity": 0.0
+      },
+      {
+        "airspeed": null,
+        "altitude_agl": null,
+        "altitude_amsl": 100.1,
+        "fuel_remaining_percent": null,
+        "ground_speed": 0.0,
+        "heading": 0.0,
+        "latitude": 37.0,
+        "longitude": -122.0,
+        "time_s": 2,
+        "vertical_velocity": 0.0
+      },
+      {
+        "airspeed": null,
+        "altitude_agl": null,
+        "altitude_amsl": 100.1,
+        "fuel_remaining_percent": null,
+        "ground_speed": 0.0,
+        "heading": 0.0,
+        "latitude": 37.0,
+        "longitude": -122.0,
+        "time_s": 3,
+        "vertical_velocity": 0.0
+      },
+      {
+        "airspeed": null,
+        "altitude_agl": null,
+        "altitude_amsl": 100.1,
+        "fuel_remaining_percent": null,
+        "ground_speed": 0.0,
+        "heading": 0.0,
+        "latitude": 37.0,
+        "longitude": -122.0,
+        "time_s": 4,
+        "vertical_velocity": 0.0
+      },
+      {
+        "airspeed": null,
+        "altitude_agl": null,
+        "altitude_amsl": 100.1,
+        "fuel_remaining_percent": null,
+        "ground_speed": 0.0,
+        "heading": 0.0,
+        "latitude": 37.0,
+        "longitude": -122.0,
+        "time_s": 5,
+        "vertical_velocity": 0.0
+      },
+      {
+        "airspeed": null,
+        "altitude_agl": null,
+        "altitude_amsl": 100.1,
+        "fuel_remaining_percent": null,
+        "ground_speed": 0.0,
+        "heading": 0.0,
+        "latitude": 37.0,
+        "longitude": -122.0,
+        "time_s": 6,
+        "vertical_velocity": 0.0
+      },
+      {
+        "airspeed": null,
+        "altitude_agl": null,
+        "altitude_amsl": 100.1,
+        "fuel_remaining_percent": null,
+        "ground_speed": 0.0,
+        "heading": 0.0,
+        "latitude": 37.0,
+        "longitude": -122.0,
+        "time_s": 7,
+        "vertical_velocity": 0.0
+      },
+      {
+        "airspeed": null,
+        "altitude_agl": null,
+        "altitude_amsl": 100.1,
+        "fuel_remaining_percent": null,
+        "ground_speed": 0.0,
+        "heading": 0.0,
+        "latitude": 37.0,
+        "longitude": -122.0,
+        "time_s": 8,
+        "vertical_velocity": 0.0
+      },
+      {
+        "airspeed": null,
+        "altitude_agl": null,
+        "altitude_amsl": 100.1,
+        "fuel_remaining_percent": null,
+        "ground_speed": 0.0,
+        "heading": 0.0,
+        "latitude": 37.0,
+        "longitude": -122.0,
+        "time_s": 9,
+        "vertical_velocity": 0.0
+      },
+      {
+        "airspeed": null,
+        "altitude_agl": null,
+        "altitude_amsl": 100.1,
+        "fuel_remaining_percent": null,
+        "ground_speed": 0.0,
+        "heading": 0.0,
+        "latitude": 37.0,
+        "longitude": -122.0,
+        "time_s": 10,
+        "vertical_velocity": 0.0
+      }
+    ],
+    "schema_version": "1.0",
+    "status": "VALIDATED",
+    "validated_cfr": {
+      "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+      "constraints": [],
+      "intent": "WAYPOINT_NAVIGATION",
+      "parameters": {
+        "target": {
+          "kind": "WAYPOINT",
+          "name": "ALPHA"
+        }
+      },
+      "schema_version": "1.0"
+    },
+    "vmp_created_at_ms": 1794033548862,
+    "vmp_expires_at_ms": 1794033578862,
+    "vmp_id": "vmp-1794033548862"
+  },
+  "layer3_mission": {
+    "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+    "constraints": [],
+    "intent": "WAYPOINT_NAVIGATION",
+    "mission_parameters": {
+      "target": {
+        "kind": "WAYPOINT",
+        "name": "ALPHA"
+      }
+    },
+    "resolved_targets": [
+      {
+        "geometry": {
+          "altitude": 100.0,
+          "altitude_reference_frame": "AMSL",
+          "latitude": 37.0001,
+          "longitude": -121.9999
+        },
+        "kind": "WAYPOINT",
+        "name": "ALPHA"
+      }
+    ],
+    "schema_version": "1.0",
+    "valid_until_ms": 1794033578862
+  },
+  "recorded_at_epoch_ms": 1794033548864,
+  "tcs": {
+    "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+    "constraints": [],
+    "contract_version": "2.0",
+    "generated_at_ms": 1794033548862,
+    "generation_status": "GENERATED",
+    "intent": "WAYPOINT_NAVIGATION",
+    "parameters": {
+      "target": {
+        "kind": "WAYPOINT",
+        "name": "ALPHA"
+      }
+    },
+    "points": [
+      {
+        "altitude": 100.1,
+        "altitude_reference_frame": "AMSL",
+        "heading": 0.0,
+        "position": {
+          "latitude": 37.0,
+          "longitude": -122.0
+        },
+        "time_from_start_s": 0,
+        "velocity": {
+          "down": 0.04999999999999716,
+          "east": 6.256784556408084,
+          "north": 7.800810663943414
+        }
+      },
+      {
+        "altitude": 100.05,
+        "altitude_reference_frame": "AMSL",
+        "heading": 0.0,
+        "position": {
+          "latitude": 37.00005,
+          "longitude": -121.99995
+        },
+        "time_from_start_s": 1,
+        "velocity": {
+          "down": 0.04999999999999716,
+          "east": 6.256784556408084,
+          "north": 7.800810663943414
+        }
+      },
+      {
+        "altitude": 100.0,
+        "altitude_reference_frame": "AMSL",
+        "heading": 0.0,
+        "position": {
+          "latitude": 37.0001,
+          "longitude": -121.9999
+        },
+        "time_from_start_s": 2,
+        "velocity": {
+          "down": 0.0,
+          "east": 0.0,
+          "north": 0.0
+        }
+      }
+    ],
+    "sequence_id": "tcs-cmd-1755a7da6d7e43b7ab7481264a1ec6c1-1794033548862",
+    "valid_until_ms": 1794033578862,
+    "velocity_frame": {
+      "identifier": "WGS84_LOCAL_NED_FIXED",
+      "origin": {
+        "latitude": 37.0,
+        "longitude": -122.0
+      }
+    }
+  }
+}

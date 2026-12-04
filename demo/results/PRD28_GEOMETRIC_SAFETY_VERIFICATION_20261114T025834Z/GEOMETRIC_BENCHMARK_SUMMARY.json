@@ -1,0 +1,88 @@
+{
+  "status": "MEASURED",
+  "clock": "std::chrono::steady_clock",
+  "unit": "nanoseconds per direct production geographic_safety::check workload",
+  "sample_count_per_workload": 50,
+  "workloads": {
+    "one_circle": {
+      "samples": 50,
+      "min_ns": 211,
+      "mean_ns": 373.64,
+      "median_ns": 215.0,
+      "p95_ns": 249,
+      "p99_ns": 7790,
+      "max_ns": 7790,
+      "stddev_ns": 1060.1146307829167
+    },
+    "many_circles": {
+      "samples": 50,
+      "min_ns": 17625,
+      "mean_ns": 17994.28,
+      "median_ns": 17763.0,
+      "p95_ns": 18099,
+      "p99_ns": 28363,
+      "max_ns": 28363,
+      "stddev_ns": 1486.0214539501103
+    },
+    "one_polygon_4": {
+      "samples": 50,
+      "min_ns": 814,
+      "mean_ns": 971.56,
+      "median_ns": 841.5,
+      "p95_ns": 1367,
+      "p99_ns": 4316,
+      "max_ns": 4316,
+      "stddev_ns": 510.59350407148736
+    },
+    "one_polygon_16": {
+      "samples": 50,
+      "min_ns": 3922,
+      "mean_ns": 4638.96,
+      "median_ns": 3960.0,
+      "p95_ns": 4461,
+      "p99_ns": 34394,
+      "max_ns": 34394,
+      "stddev_ns": 4264.195422163482
+    },
+    "one_polygon_64": {
+      "samples": 50,
+      "min_ns": 49535,
+      "mean_ns": 60910.5,
+      "median_ns": 52504.0,
+      "p95_ns": 80166,
+      "p99_ns": 81754,
+      "max_ns": 81754,
+      "stddev_ns": 12208.693078704207
+    },
+    "one_polygon_256": {
+      "samples": 50,
+      "min_ns": 733997,
+      "mean_ns": 1066211.36,
+      "median_ns": 1065707.0,
+      "p95_ns": 1153665,
+      "p99_ns": 2276039,
+      "max_ns": 2276039,
+      "stddev_ns": 194417.49333079674
+    },
+    "many_polygons": {
+      "samples": 50,
+      "min_ns": 474731,
+      "mean_ns": 669980.78,
+      "median_ns": 679692.5,
+      "p95_ns": 754416,
+      "p99_ns": 790369,
+      "max_ns": 790369,
+      "stddev_ns": 67693.66083801053
+    },
+    "many_trajectory_segments": {
+      "samples": 50,
+      "min_ns": 25093,
+      "mean_ns": 28159.36,
+      "median_ns": 27215.0,
+      "p95_ns": 34155,
+      "p99_ns": 43377,
+      "max_ns": 43377,
+      "stddev_ns": 3375.5366788704873
+    }
+  }
+}

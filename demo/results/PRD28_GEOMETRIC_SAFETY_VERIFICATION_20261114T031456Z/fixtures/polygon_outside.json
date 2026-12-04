@@ -1,0 +1,55 @@
+{
+  "cfr": {
+    "schema_version": "1.0",
+    "command_id": "prd28-geographic-safety",
+    "intent": "WAYPOINT_NAVIGATION",
+    "parameters": {
+      "target": {
+        "kind": "WAYPOINT",
+        "name": "ALPHA"
+      }
+    },
+    "constraints": []
+  },
+  "environment": {
+    "geographic_no_fly_zones": [
+      {
+        "name": "polygon-outside",
+        "shape": "POLYGON",
+        "coordinate_reference": "WGS84",
+        "min_altitude_amsl_m": 140.0,
+        "max_altitude_amsl_m": 160.0,
+        "margin_m": 0.0,
+        "vertices_lat_lon_deg": [
+          [
+            37.000089932036374,
+            -121.99990991431235
+          ],
+          [
+            37.000089932036374,
+            -121.99986487146853
+          ],
+          [
+            37.00012590485092,
+            -121.99986487146853
+          ],
+          [
+            37.00012590485092,
+            -121.99990991431235
+          ]
+        ]
+      }
+    ]
+  },
+  "targets": {
+    "named_targets": [
+      {
+        "name": "ALPHA",
+        "latitude_deg": 37.0,
+        "longitude_deg": -121.9997747857809,
+        "altitude_m": 150.0,
+        "altitude_reference": "AMSL"
+      }
+    ]
+  }
+}

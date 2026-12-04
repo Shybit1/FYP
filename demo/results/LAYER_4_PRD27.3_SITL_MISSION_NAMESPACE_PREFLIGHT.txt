@@ -1,0 +1,8 @@
+Namespace capability smoke check (separate transient namespace; not a SITL run):
+network namespace: net:[4026532767]
+interfaces: lo only (UP)
+IPv4 routes: none
+IPv6 routes: none
+UDP bind 127.0.0.1:14540: PASS
+
+The live transaction namespace was not established because the approved PRD24 verifier hash check failed. No SITL process or MAVLink transaction ran.

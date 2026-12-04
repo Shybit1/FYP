@@ -1,0 +1,6 @@
+CMake Error at src/CMakeLists.txt:79 (message):
+  ArduPilot MAVLink definitions and generator were not found; real transport
+  requires the bundled MAVLink XML and generator
+
+
+-- Configuring incomplete, errors occurred!

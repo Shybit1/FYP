@@ -1,0 +1,394 @@
+{
+  "prd": "PRD27.3",
+  "run": "RUN2_AFTER_VERIFIER_HASH_CORRECTION",
+  "temporary_run_directory": "/tmp/prd273-sitl-mission-run4.sFPtma",
+  "verdict": "NOT_READY",
+  "blocking_gate": "PROVENANCE_UNKNOWN_HOME_REFERENCE_AND_MAVLINK_TRANSACTION_IDENTITY",
+  "live_sitl_started": true,
+  "mission_upload_transactions": 1,
+  "distinct_readback_transactions": 1,
+  "flight_acceptance": "NOT_IN_SCOPE",
+  "safety": {
+    "mission_clear": false,
+    "arming": false,
+    "disarming": false,
+    "mode_change": false,
+    "mission_activation": false,
+    "flight": false,
+    "actuator_command": false,
+    "external_endpoint": false,
+    "only_loopback_mavlink": true,
+    "observed_command_long_ids": {
+      "511": "MAV_CMD_SET_MESSAGE_INTERVAL",
+      "410": "MAV_CMD_GET_HOME_POSITION"
+    },
+    "prohibited_control_commands_observed": []
+  },
+  "preflight": {
+    "prd24_verifier": {
+      "path": "/tmp/fyp-prd272-live-check",
+      "expected_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50b7f5a959",
+      "observed_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50b7f5a959",
+      "build_id": "4da90de1f312ef68115aa0e54892444ef1ef4482",
+      "identity_authenticated": true,
+      "historical_hash_records": [
+        "PRD27.2-R2",
+        "PRD27.2.3",
+        "PRD27.2.6",
+        "PRD27.2.7",
+        "PRD27.2.8"
+      ],
+      "transcription_correction_addendum": "LAYER_4_PRD27.3_VERIFIER_IDENTITY_ADDENDUM.md"
+    },
+    "sitl_binary": {
+      "path": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+      "expected_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "observed_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "passed": true
+    },
+    "gps_yaw_parameters": {
+      "path": "/home/shreevidya-n/ardupilot/Tools/autotest/default_params/copter-gps-for-yaw.parm",
+      "expected_sha256": "2f4b0be29b87e6d722b57eb11ea693838ac3c339f43d3d4a57116179fb8f35ff",
+      "observed_sha256": "2f4b0be29b87e6d722b57eb11ea693838ac3c339f43d3d4a57116179fb8f35ff",
+      "passed": true
+    },
+    "namespace": "net:[4026533322]",
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": [],
+    "usable_external_ipv6_routes": [],
+    "loopback_endpoint": "127.0.0.1:14540",
+    "namespace_preflight_verifier_passed": true,
+    "actual_sitl_verifier_before_traffic": true,
+    "actual_sitl_verifier_after_transactions": true,
+    "before_evidence_sha256": "57acd1c656e86d1bd2076949db6d9480858e3c4331bfe97259d2a0322ebd93f3",
+    "after_evidence_sha256": "57acd1c656e86d1bd2076949db6d9480858e3c4331bfe97259d2a0322ebd93f3"
+  },
+  "sitl_identity": {
+    "pid": 385889,
+    "process_name": "arducopter",
+    "executable": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+    "sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+    "network_namespace": "net:[4026533322]",
+    "same_namespace_as_runner": true,
+    "peer_endpoint": "127.0.0.1:14540",
+    "startup_confirmed_generic_and_gps_yaw_defaults": true
+  },
+  "telemetry": {
+    "probe_result": "PASS",
+    "readiness": "READY",
+    "stable_duration_ms": 5027,
+    "readiness_samples": 678,
+    "mission_operations_during_probe": false,
+    "flight_or_mode_command_during_probe": false,
+    "canonical_contract": "canonical_aircraft_state.v2",
+    "canonical_accepted_by_production_parser_and_layer2_validation": true,
+    "heading": {
+      "age_ms": 34,
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": 1794033548551,
+      "provenance": {
+        "field": "yaw",
+        "message": "GPS2_RAW",
+        "protocol": "MAVLink"
+      },
+      "reference": "TRUE_NORTH",
+      "source_id": "1:1",
+      "status": "AVAILABLE",
+      "unit": "deg",
+      "value": 0.0
+    },
+    "source_identity": {
+      "autopilot_id": 3,
+      "component_id": 1,
+      "source_host": "127.0.0.1",
+      "source_port": 58778,
+      "system_id": 1,
+      "vehicle_type": 2
+    },
+    "gps1_fix_valid_but_true_yaw_unavailable": true,
+    "gps2_fix_and_true_yaw_valid": true,
+    "gps2_selected_for_canonical_heading": true
+  },
+  "intended_mission": {
+    "source": "demo/results/LAYER_1_TO_4_PRD2_EVIDENCE.json#pipeline.layer1.cfr",
+    "source_sha256": "e9ba06e6798ff354c422c4ea0d311139679b3de9432b2e582067fb9ac2d8f2fa",
+    "intent": "WAYPOINT_NAVIGATION",
+    "target": {
+      "kind": "WAYPOINT",
+      "name": "ALPHA"
+    },
+    "historical_expired_tcs_reused": false,
+    "generated_tcs_contract_version": "2.0",
+    "generated_tcs_points": 3,
+    "valid_until_ms": 1794033578862,
+    "generated_at_ms": 1794033548862
+  },
+  "mission_upload": {
+    "runner_status": "UNKNOWN",
+    "outcome": "UNKNOWN",
+    "acknowledged": true,
+    "ack": {
+      "message": "MISSION_ACK",
+      "mission_type": 0,
+      "source_component": 1,
+      "source_system": 1,
+      "type": 0
+    },
+    "mission_type": 0,
+    "waypoint_item_count": 3,
+    "integrated_readback_count": 4,
+    "integrated_readback_verified": false,
+    "reason": "Waypoint items matched semantically, but the independent home-position reference is unavailable and MAVLink does not identify a response transaction; stored mission provenance is indeterminate"
+  },
+  "distinct_readback": {
+    "runner_status": "UNKNOWN",
+    "outcome": "UNKNOWN",
+    "completed": true,
+    "identity_verified": true,
+    "safety_gate_passed": true,
+    "expected_count": 4,
+    "stored_count": 4,
+    "all_tcs_waypoints_matched": true,
+    "matched_tcs_waypoint_count": 3,
+    "home_sequence_0_reference_status": "UNAVAILABLE",
+    "provenance": "UNKNOWN",
+    "provenance_reason": "Waypoint items matched semantically, but the independent home-position reference is unavailable and MAVLink does not identify a response transaction; stored mission provenance is indeterminate"
+  },
+  "comparison": {
+    "overall": "UNKNOWN",
+    "frame_normalization": "GLOBAL_INT to GLOBAL",
+    "altitude_tolerance_m": 0.01,
+    "param1_to_param3_tolerance": 0.001,
+    "heading_tolerance": 0.01,
+    "coordinates_and_discrete_fields": "exact",
+    "tcs_waypoints": [
+      {
+        "actual": {
+          "altitude_amsl_m": 100.0999984741211,
+          "autocontinue": 1,
+          "command": 16,
+          "current": 0,
+          "frame": 0,
+          "heading_deg_true_north": 0.0,
+          "latitude_deg": 37.0,
+          "longitude_deg": -122.0,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "sequence": 1
+        },
+        "expected": {
+          "altitude_amsl_m": 100.0999984741211,
+          "autocontinue": 1,
+          "command": 16,
+          "current": 0,
+          "frame": 5,
+          "heading_deg_true_north": 0.0,
+          "latitude_deg": 37.0,
+          "longitude_deg": -122.0,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "sequence": 1
+        },
+        "kind": "mission_item",
+        "matched": true,
+        "mismatch": null,
+        "normalizations": [
+          "GLOBAL_INT normalized to equivalent GLOBAL frame"
+        ],
+        "sequence": 1
+      },
+      {
+        "actual": {
+          "altitude_amsl_m": 100.04999542236328,
+          "autocontinue": 1,
+          "command": 16,
+          "current": 0,
+          "frame": 0,
+          "heading_deg_true_north": 0.0,
+          "latitude_deg": 37.00005,
+          "longitude_deg": -121.99995,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "sequence": 2
+        },
+        "expected": {
+          "altitude_amsl_m": 100.05000305175781,
+          "autocontinue": 1,
+          "command": 16,
+          "current": 0,
+          "frame": 5,
+          "heading_deg_true_north": 0.0,
+          "latitude_deg": 37.00005,
+          "longitude_deg": -121.99995,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "sequence": 2
+        },
+        "kind": "mission_item",
+        "matched": true,
+        "mismatch": null,
+        "normalizations": [
+          "GLOBAL_INT normalized to equivalent GLOBAL frame"
+        ],
+        "sequence": 2
+      },
+      {
+        "actual": {
+          "altitude_amsl_m": 100.0,
+          "autocontinue": 1,
+          "command": 16,
+          "current": 0,
+          "frame": 0,
+          "heading_deg_true_north": 0.0,
+          "latitude_deg": 37.0001,
+          "longitude_deg": -121.9999,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "sequence": 3
+        },
+        "expected": {
+          "altitude_amsl_m": 100.0,
+          "autocontinue": 1,
+          "command": 16,
+          "current": 0,
+          "frame": 5,
+          "heading_deg_true_north": 0.0,
+          "latitude_deg": 37.0001,
+          "longitude_deg": -121.9999,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "sequence": 3
+        },
+        "kind": "mission_item",
+        "matched": true,
+        "mismatch": null,
+        "normalizations": [
+          "GLOBAL_INT normalized to equivalent GLOBAL frame"
+        ],
+        "sequence": 3
+      }
+    ],
+    "home_item": {
+      "actual": {
+        "altitude_amsl_m": 100.08999633789062,
+        "autocontinue": 1,
+        "command": 16,
+        "current": 0,
+        "frame": 0,
+        "heading_deg_true_north": 0.0,
+        "latitude_deg": 37.0,
+        "longitude_deg": -122.0000022,
+        "mission_type": 0,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "sequence": 0
+      },
+      "expected": null,
+      "kind": "home_position",
+      "matched": null,
+      "mismatch": null,
+      "normalizations": [],
+      "reason": "ArduPilot sequence 0 is AHRS home; no independent home-position reference is available",
+      "reference_status": "UNAVAILABLE",
+      "sequence": 0
+    }
+  },
+  "raw_protocol": {
+    "pcap_packets": 1029,
+    "decoded_messages": 1029,
+    "decode_failures": 0,
+    "mission_message_counts": {
+      "MISSION_ACK": 1,
+      "MISSION_COUNT": 3,
+      "MISSION_REQUEST": 4,
+      "MISSION_REQUEST_INT": 8,
+      "MISSION_ITEM_INT": 12,
+      "MISSION_REQUEST_LIST": 2
+    },
+    "message_summary_file": "LAYER_4_PRD27.3_SITL_MISSION_RUN2_RAW_MAVLINK_DECODE_SUMMARY.json"
+  },
+  "regression": {
+    "ctest": {
+      "command": "ctest --test-dir /tmp/prd273-sitl-build.o2fQDn --output-on-failure -R '^(CanonicalCfrIntegrationTests|Layer4AdapterTests|ArduPilotAdapterTests)$'",
+      "passed": 3,
+      "failed": 0
+    },
+    "python": {
+      "command": "python3 -m pytest -q demo/tests/test_layer1_to_layer4.py demo/tests/test_pipeline.py",
+      "passed": 41,
+      "subtests_passed": 10,
+      "failed": 0
+    }
+  },
+  "shutdown": {
+    "sitl_stopped": true,
+    "remaining_arducopter_process": false,
+    "remaining_tcpdump_process": false
+  },
+  "worktree": {
+    "initial_status_entries": 1100,
+    "initial_status_sha256": "6f3cc6f506b477938375f9f3b6033816fa1f6f2b1a660f97baf354c4696bc204",
+    "status_unchanged_during_live_run_and_regressions": true,
+    "final_status_entries": 1129,
+    "final_status_snapshot": "/tmp/prd273-continuation-final-status.txt",
+    "final_status_sha256": "8a48f4e64f2e2139d3c840c63ea70a8320fb1a0f3864d1ba0b240d83f47edc5d",
+    "new_report_and_evidence_paths": 29,
+    "preexisting_paths_removed": 0,
+    "preexisting_status_entries_changed": 0,
+    "staged_or_committed": false,
+    "prior_blocked_attempt_files_unchanged": {
+      "LAYER_4_PRD27.3_SITL_MISSION_ACCEPTANCE_REPORT.md": {
+        "sha256": "efc3ac8642a77af71528508a1ed44c0ea3abf8a2c3096f1792efd96b5802d73b",
+        "size_bytes": 5424
+      },
+      "LAYER_4_PRD27.3_SITL_MISSION_EVIDENCE.json": {
+        "sha256": "b2653bfceaa66ccfaa1f28f022e18e33eed34f464090252172ed7638e4580b94",
+        "size_bytes": 4936
+      }
+    }
+  },
+  "evidence_files": [
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_ACCEPTANCE_REPORT.md",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_CANONICAL_STATE.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_COMPARISON.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_HASHES.txt",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_INITIAL_GIT_STATUS.txt",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_INTENDED_TCS.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_LAUNCH_COMMAND.txt",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_MISSION_INPUT_REFERENCE.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_NAMESPACE_PREFLIGHT.txt",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_PACKET_SUMMARY.txt",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_PRD24_AFTER.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_PRD24_BEFORE.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_PRD24_NAMESPACE_PREFLIGHT.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_PRE_UPLOAD_EVIDENCE.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_PRE_UPLOAD_VALIDATION.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_PROBE_SUMMARY.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_PROCESS_IDENTITY.txt",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_RAW_MAVLINK.jsonl",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_RAW_MAVLINK.pcap",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_RAW_MAVLINK_DECODE_SUMMARY.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_RAW_PROBE.jsonl",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_READBACK.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_READINESS_SAMPLES.jsonl",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_REGRESSION_RESULTS.txt",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_STARTUP.log",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_TELEMETRY_SOURCE_SUMMARY.json",
+    "LAYER_4_PRD27.3_SITL_MISSION_RUN2_UPLOAD.json"
+  ]
+}

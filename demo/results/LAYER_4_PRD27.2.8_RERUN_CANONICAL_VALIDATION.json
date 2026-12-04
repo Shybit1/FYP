@@ -1,0 +1,14 @@
+{
+  "heading_deg": 353.0,
+  "heading_provenance": {
+    "field": "yaw",
+    "message": "GPS2_RAW",
+    "protocol": "MAVLink"
+  },
+  "parser": "ACCEPTED",
+  "source_host": "127.0.0.1",
+  "source_port": 52200,
+  "state_timestamp_ms": 1794022513381,
+  "validation": "ACCEPTED",
+  "vehicle_type": 2
+}

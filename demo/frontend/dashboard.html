@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five-Layer Read-Only Dashboard</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <link rel="stylesheet" href="/navigation.css">
+</head>
+<body data-api-prefix="/api">
+  <main class="dashboard-shell">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">BALLISTIC MUSHROOM · OBSERVABILITY</p>
+        <h1>Five-Layer Read-Only Dashboard</h1>
+        <p class="subtitle">Offline run evidence and explicitly simulated telemetry. No command or mission interface.</p>
+      </div>
+      <nav class="app-nav" aria-label="Demo navigation">
+        <a href="/">Mission console</a>
+        <a href="/dashboard#telemetry-section">Telemetry evidence</a>
+        <a href="/dashboard#history-section">Run history and reports</a>
+      </nav>
+      <div class="mode-badges">
+        <strong>READ ONLY</strong>
+        <span id="telemetry-state" data-state="DISCONNECTED">LIVE SOURCE DISABLED</span>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="Run selection and export">
+      <label>Run
+        <select id="run-select" aria-label="Select offline run"></select>
+      </label>
+      <button id="refresh-button" type="button">Refresh evidence</button>
+      <button id="export-json" type="button">Export JSON</button>
+      <button id="export-markdown" type="button">Export Markdown</button>
+      <span id="run-status" role="status">Loading offline evidence…</span>
+    </section>
+
+    <section class="safety-banner" aria-label="Safety boundary">
+      <span>TRANSPORT: IN-MEMORY EVIDENCE</span>
+      <span>EXTERNAL TRANSPORT: DISABLED</span>
+      <span>PHYSICAL OUTPUT: NONE</span>
+      <span>FLIGHT CONTROL AUTHORITY: NONE</span>
+    </section>
+
+    <section id="overview-section">
+      <div class="section-title"><h2>System overview</h2><span id="run-result"></span></div>
+      <div class="run-metadata" aria-label="Selected mission run">
+        <div><span>RUN ID</span><strong id="run-id">—</strong></div>
+        <div><span>COMMAND</span><strong id="run-command">—</strong></div>
+        <div><span>SCENARIO SET</span><strong id="run-scenarios">—</strong></div>
+        <div><span>STARTED UTC</span><time id="run-started-at">—</time></div>
+      </div>
+      <div id="layer-cards" class="layer-grid"></div>
+    </section>
+
+    <section id="telemetry-section" class="columns">
+      <article class="panel">
+        <div class="section-title"><h2>Recorded telemetry snapshot</h2><span id="telemetry-provenance"></span></div>
+        <p class="note">Values below are the canonical evidence saved by the selected offline run; they are not current aircraft telemetry.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Signal</th><th>Value</th><th>Unit</th><th>Status</th><th>Observed</th><th>Source</th><th>Provenance</th></tr></thead>
+            <tbody id="telemetry-rows"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="panel">
+        <div class="section-title"><h2>Layer 5 advisory health</h2><span id="health-state"></span></div>
+        <p id="recovery-state"></p>
+        <p id="health-evidence-quality" class="note"></p>
+        <p id="health-fault-summary" class="note"></p>
+        <p id="health-recommendation" class="note"></p>
+        <p id="health-limitations" class="note"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Signal</th><th>Value</th><th>Status</th><th>Criticality</th><th>Required</th></tr></thead>
+            <tbody id="health-rows"></tbody>
+          </table>
+        </div>
+        <p class="advisory">LAYER 5 MODE: ADVISORY ONLY · ACTUATOR AUTHORITY: NONE · MISSION AUTHORITY: NONE · FLIGHT CONTROL AUTHORITY: NONE</p>
+        <details><summary>Faults and recovery evidence</summary><pre id="health-detail"></pre></details>
+      </article>
+    </section>
+
+    <section id="trajectory-section" class="panel">
+      <div class="section-title"><h2>Production Layer 3 trajectory</h2><span id="trajectory-status"></span></div>
+      <p id="trajectory-source-note" class="note"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sequence</th><th>Latitude</th><th>Longitude</th><th>Altitude</th><th>Reference</th><th>North / East / Down velocity</th><th>Heading</th><th>Time</th></tr></thead>
+          <tbody id="trajectory-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="timeline-section" class="panel">
+      <div class="section-title"><h2>Layer processing timeline</h2><span id="event-count"></span></div>
+      <ol id="timeline" class="timeline"></ol>
+    </section>
+
+    <section id="history-section" class="panel">
+      <div class="section-title"><h2>Event log</h2><span id="truncation-state"></span></div>
+      <div class="filters">
+        <label>Search <input id="filter-query" type="search" placeholder="Run, signal, reason…"></label>
+        <label>Layer
+          <select id="filter-layer">
+            <option value="">All</option><option value="1">Layer 1</option>
+            <option value="2">Layer 2</option><option value="3">Layer 3</option>
+            <option value="4">Layer 4</option><option value="5">Layer 5</option>
+          </select>
+        </label>
+        <label>Status <input id="filter-status" type="search" placeholder="PASS, ERROR…"></label>
+        <label>Since <input id="filter-since" type="datetime-local"></label>
+        <label>Until <input id="filter-until" type="datetime-local"></label>
+        <label class="checkbox"><input id="filter-errors" type="checkbox"> Errors / warnings only</label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Timestamp</th><th>Layer</th><th>Scenario</th><th>Status</th><th>Operation</th><th>Duration</th><th>Reason</th></tr></thead>
+          <tbody id="event-rows"></tbody>
+        </table>
+      </div>
+      <p id="history-notice" class="note"></p>
+    </section>
+
+    <section class="panel">
+      <div class="section-title"><h2>Scenario comparison</h2><span>Recorded outputs</span></div>
+      <div id="scenario-cards" class="scenario-grid"></div>
+    </section>
+
+    <section class="panel engineering">
+      <div class="section-title"><h2>Engineering details</h2><span>Actual output references</span></div>
+      <div id="engineering-details" class="detail-grid"></div>
+    </section>
+
+    <footer>Dashboard is read-only. The fake telemetry option is deterministic test data and must not be interpreted as a live connection.</footer>
+  </main>
+  <script src="/dashboard.js" defer></script>
+</body>
+</html>

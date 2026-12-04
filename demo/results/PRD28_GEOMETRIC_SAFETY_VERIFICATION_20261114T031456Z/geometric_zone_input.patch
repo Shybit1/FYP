@@ -1,0 +1,151 @@
+--- a/CFR-Validator-main/include/cfr_validator/types.hpp
++++ b/CFR-Validator-main/include/cfr_validator/types.hpp
+@@ -113,8 +113,21 @@
+     void validate() const;
+ };
+ 
++// Geographic restrictions use AMSL metres; AGL requires a terrain model and is
++// intentionally unsupported here. A zero-length altitude interval is valid.
++struct GeographicNoFlyZone {
++    std::string name;
++    enum class Shape { CIRCLE, POLYGON } shape = Shape::CIRCLE;
++    double center_latitude = 0.0, center_longitude = 0.0;
++    double radius_m = 0.0;
++    std::vector<std::pair<double, double>> vertices_lat_lon;
++    double min_altitude_amsl_m = 0.0, max_altitude_amsl_m = 0.0;
++    double margin_m = 0.0;
++};
++
+ struct EnvironmentModel {
+     std::vector<std::string> no_fly_zones;
++    std::vector<GeographicNoFlyZone> geographic_no_fly_zones;
+     bool allow_simulation = true;
+     bool has_geographic_context = false;
+     bool contains_no_fly_zone(const std::string& name) const;
+--- a/CFR-Validator-main/src/trajectory_generator.cpp
++++ b/CFR-Validator-main/src/trajectory_generator.cpp
+@@ -1,5 +1,6 @@
+ #include "cfr_validator/trajectory_generator.hpp"
+ #include "cfr_validator/validator.hpp"
++#include "cfr_validator/geographic_no_fly.hpp"
+ 
+ #include <algorithm>
+ #include <cmath>
+@@ -561,6 +562,20 @@
+             return GenerationFailure{command_id, "TARGET_RESOLUTION_FAILURE", "target_resolution", "Resolved target geometry is invalid"};
+         }
+     }
++    // Geographic safety is evaluated over entire segments, independently of
++    // named constraints. Legacy name-only restrictions cannot certify clearance.
++    if (environment_) {
++        for (const auto& zone : environment_->geographic_no_fly_zones) {
++            const auto result = geographic_safety::check(zone, points);
++            if (result != geographic_safety::Result::CLEAR) {
++                return failure(command_id, "TRAJECTORY_CONSTRAINT_VIOLATION", "geographic_validation",
++                    result == geographic_safety::Result::CONFLICT
++                        ? "Trajectory intersects geographic no-fly zone: " + zone.name
++                        : "Geographic no-fly clearance cannot be established: " + zone.name);
++            }
++        }
++    }
++
+     for (const auto& constraint : mission.constraints) {
+         if (constraint.kind == "NO_FLY_ZONE") {
+             if (!constraint.operand.is_object() ||
+--- a/CFR-Validator-main/include/cfr_validator/geographic_no_fly.hpp
++++ b/CFR-Validator-main/include/cfr_validator/geographic_no_fly.hpp
+@@ -0,0 +1,94 @@
++#pragma once
++#include "trajectory_generator.hpp"
++#include <algorithm>
++#include <cmath>
++#include <limits>
++
++namespace cfr_validator {
++namespace geographic_safety {
++// Conservative local tangent approximation; reject regions too large for it.
++inline bool valid_latlon(double lat, double lon) {
++    return std::isfinite(lat) && std::isfinite(lon) && std::abs(lat) <= 90 && std::abs(lon) <= 180;
++}
++inline double wrapped_delta(double a, double b) {
++    double d = std::remainder(a - b, 360.0);
++    return d;
++}
++struct XY { double x, y; };
++inline XY project(double lat, double lon, double origin_lat, double origin_lon) {
++    constexpr double r = 6371008.8;
++    constexpr double rad = 3.14159265358979323846 / 180.0;
++    return {r * wrapped_delta(lon, origin_lon) * rad * std::cos(origin_lat * rad),
++            r * (lat - origin_lat) * rad};
++}
++inline double dist2(XY a, XY b) { return (a.x-b.x)*(a.x-b.x)+(a.y-b.y)*(a.y-b.y); }
++inline double segment_distance2(XY p, XY a, XY b) {
++    const double dx=b.x-a.x, dy=b.y-a.y, den=dx*dx+dy*dy;
++    const double t=den==0 ? 0 : std::clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/den,0.0,1.0);
++    return dist2(p,{a.x+t*dx,a.y+t*dy});
++}
++inline double cross(XY a, XY b, XY c) {return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);}
++inline bool intersect(XY a, XY b, XY c, XY d) {
++    const double e=1e-7;
++    if (segment_distance2(a,c,d)<=e*e || segment_distance2(b,c,d)<=e*e ||
++        segment_distance2(c,a,b)<=e*e || segment_distance2(d,a,b)<=e*e) return true;
++    const double x=cross(a,b,c), y=cross(a,b,d), z=cross(c,d,a), w=cross(c,d,b);
++    return ((x>0 && y<0)||(x<0 && y>0)) && ((z>0 && w<0)||(z<0 && w>0));
++}
++inline bool inside(XY p,const std::vector<XY>& v) {
++    bool result=false;
++    for(size_t i=0,j=v.size()-1;i<v.size();j=i++) {
++        if(segment_distance2(p,v[j],v[i])<=1e-14) return true;
++        if((v[i].y>p.y)!=(v[j].y>p.y)) {
++            double x=v[i].x+(p.y-v[i].y)*(v[j].x-v[i].x)/(v[j].y-v[i].y);
++            if(p.x<x) result=!result;
++        }
++    }
++    return result;
++}
++// UNKNOWN means input geometry or altitude reference cannot be certified.
++enum class Result { CLEAR, CONFLICT, UNKNOWN };
++inline Result check(const GeographicNoFlyZone& zone,const std::vector<TrajectoryPointCommand>& points) {
++    if(points.empty() || !std::isfinite(zone.min_altitude_amsl_m) ||
++       !std::isfinite(zone.max_altitude_amsl_m) || zone.min_altitude_amsl_m>zone.max_altitude_amsl_m ||
++       !std::isfinite(zone.margin_m) || zone.margin_m<0) return Result::UNKNOWN;
++    double lat=zone.center_latitude,lon=zone.center_longitude;
++    if(zone.shape==GeographicNoFlyZone::Shape::CIRCLE) {
++        if(!valid_latlon(lat,lon)||!std::isfinite(zone.radius_m)||zone.radius_m<0) return Result::UNKNOWN;
++    } else {
++        if(zone.vertices_lat_lon.size()<3) return Result::UNKNOWN;
++        lat=zone.vertices_lat_lon.front().first;lon=zone.vertices_lat_lon.front().second;
++        for(const auto& v:zone.vertices_lat_lon) if(!valid_latlon(v.first,v.second)) return Result::UNKNOWN;
++    }
++    if(std::abs(lat)>85) return Result::UNKNOWN;
++    std::vector<XY> polygon;
++    if(zone.shape==GeographicNoFlyZone::Shape::POLYGON)
++        for(const auto& v:zone.vertices_lat_lon) polygon.push_back(project(v.first,v.second,lat,lon));
++    for(size_t i=0;i<points.size();++i) {
++        const auto& a=points[i];const auto& b=points[i?i-1:i];
++        if(a.altitude_reference!=AltitudeReferenceFrame::AMSL || b.altitude_reference!=AltitudeReferenceFrame::AMSL ||
++           !valid_latlon(a.position.latitude,a.position.longitude) || !valid_latlon(b.position.latitude,b.position.longitude) ||
++           !std::isfinite(a.altitude)||!std::isfinite(b.altitude)) return Result::UNKNOWN;
++        if(std::max(a.altitude,b.altitude)<zone.min_altitude_amsl_m-zone.margin_m ||
++           std::min(a.altitude,b.altitude)>zone.max_altitude_amsl_m+zone.margin_m) continue;
++        XY x=project(a.position.latitude,a.position.longitude,lat,lon);
++        XY y=project(b.position.latitude,b.position.longitude,lat,lon);
++        if(dist2(x,y)>100000.0*100000.0 || dist2(x,{0,0})>100000.0*100000.0 || dist2(y,{0,0})>100000.0*100000.0) return Result::UNKNOWN;
++        if(zone.shape==GeographicNoFlyZone::Shape::CIRCLE) {
++            const double r=zone.radius_m+zone.margin_m;
++            if(segment_distance2({0,0},x,y)<=r*r+1e-7) return Result::CONFLICT;
++        } else {
++            if(inside(x,polygon)||inside(y,polygon)) return Result::CONFLICT;
++            for(size_t j=0;j<polygon.size();++j) {
++                XY c=polygon[j],d=polygon[(j+1)%polygon.size()];
++                if(intersect(x,y,c,d) || segment_distance2(c,x,y)<=zone.margin_m*zone.margin_m+1e-7 ||
++                   segment_distance2(d,x,y)<=zone.margin_m*zone.margin_m+1e-7 ||
++                   segment_distance2(x,c,d)<=zone.margin_m*zone.margin_m+1e-7 ||
++                   segment_distance2(y,c,d)<=zone.margin_m*zone.margin_m+1e-7) return Result::CONFLICT;
++            }
++        }
++    }
++    return Result::CLEAR;
++}
++} // namespace geographic_safety
++} // namespace cfr_validator

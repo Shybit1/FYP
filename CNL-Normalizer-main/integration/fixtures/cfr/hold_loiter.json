@@ -1,0 +1,1 @@
+{"schema_version":"1.0","command_id":"fixture-loiter-001","intent":"HOLD_LOITER","parameters":{"mode":"LOITER","hold_position":true,"duration":{"value":30,"unit":"SECONDS"}},"constraints":[]}

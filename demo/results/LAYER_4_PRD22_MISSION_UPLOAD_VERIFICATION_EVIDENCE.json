@@ -1,0 +1,2212 @@
+{
+  "current_attempt": {
+    "approved_sitl_binary": {
+      "expected_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "matched": true,
+      "observed_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "path": "/tmp/fyp-prd15-sitl-build/sitl/bin/arducopter"
+    },
+    "attempt_number": 2,
+    "attempt_started_after_prd24_pass": true,
+    "authorization": "One bounded PRD22 ArduPilot SITL mission upload and read-back attempt; stop on failed precondition.",
+    "build_and_test_results": {
+      "PRD24_regression_results": "Previously reported PASS; not rerun during this attempt",
+      "mission_runner_test_suite": "NOT_RUN; runner was not invoked",
+      "passive_probe_target_build": "PASS",
+      "runtime_probe": "FAIL - required fresh telemetry unavailable"
+    },
+    "endpoint_identity": {
+      "autopilot_id": 3,
+      "base_mode": 89,
+      "complete_transport_and_state_precondition": false,
+      "component_id": 1,
+      "custom_mode": 0,
+      "heartbeat_observed": true,
+      "identity_from_raw_heartbeat": true,
+      "observed_sitl_udp_source": "127.0.0.1:34922",
+      "sitl_serial1_destination": "127.0.0.1:14541",
+      "system_id": 1,
+      "system_status": 1,
+      "vehicle_type": 2
+    },
+    "expected_mission": {
+      "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+      "intent": "WAYPOINT_NAVIGATION",
+      "live_generated_tcs_compared": false,
+      "point_count": 3,
+      "reason": "No usable fresh canonical planning state was produced by the passive telemetry probe.",
+      "source_evidence": "demo/results/LAYER_1_TO_4_PRD2_EVIDENCE.json",
+      "tcs_version": "2.0",
+      "wire_items_derived_from_prd2_tcs": [
+        {
+          "autocontinue": 1,
+          "command": 16,
+          "current": 0,
+          "frame": 5,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "param4": 0.0,
+          "seq": 0,
+          "x": 369999999,
+          "y": -1219999999,
+          "z": 100.08999633789062
+        },
+        {
+          "autocontinue": 1,
+          "command": 16,
+          "current": 0,
+          "frame": 5,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "param4": 0.0,
+          "seq": 1,
+          "x": 370000500,
+          "y": -1219999500,
+          "z": 100.04499816894531
+        },
+        {
+          "autocontinue": 1,
+          "command": 16,
+          "current": 0,
+          "frame": 5,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "param4": 0.0,
+          "seq": 2,
+          "x": 370001000,
+          "y": -1219999000,
+          "z": 100.0
+        }
+      ]
+    },
+    "final_outcome": "REJECTED",
+    "final_reason": "The passive telemetry probe observed heartbeat identity but could not obtain the required fresh position, altitude, heading, and mode fields. The attempt stopped before mission_runner invocation or mission transmission.",
+    "generated_at_utc": "2026-11-03T10:41:57.302726+00:00",
+    "isolation_evidence": {
+      "external_interfaces_routes_or_tcp_udp_sockets_observed": false,
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_addresses": [
+        "127.0.0.1/8 dev lo"
+      ],
+      "ipv4_routes": [
+        "local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1",
+        "local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1",
+        "broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1"
+      ],
+      "ipv6_addresses": [
+        "::1/128 dev lo"
+      ],
+      "ipv6_routes_iproute_show": [],
+      "ipv6_routes_table_all": [
+        "local ::1 dev lo table local proto kernel metric 0 pref medium"
+      ],
+      "passive_capture_socket": {
+        "helper_pid": 863698,
+        "helper_uid": 1000,
+        "inode": 4758852,
+        "interface": "lo",
+        "protocol": "AF_PACKET"
+      },
+      "proc_net_ipv6_route_decoded": [
+        {
+          "destination": "::",
+          "destination_prefix_length": 0,
+          "flag_interpretation": "RTF_REJECT | RTF_NONEXTHOP (PRD24 exact signature)",
+          "flags_hex": "0x00200200",
+          "gateway": "::",
+          "interface": "lo",
+          "metric": 4294967295,
+          "reference_count": 1,
+          "source": "::",
+          "source_prefix_length": 0,
+          "use_count": 0
+        },
+        {
+          "destination": "::1",
+          "destination_prefix_length": 128,
+          "flag_interpretation": "Loopback route flags; no external next hop",
+          "flags_hex": "0x80200001",
+          "gateway": "::",
+          "interface": "lo",
+          "metric": 0,
+          "reference_count": 2,
+          "source": "::",
+          "source_prefix_length": 0,
+          "use_count": 0
+        },
+        {
+          "destination": "::",
+          "destination_prefix_length": 0,
+          "flag_interpretation": "RTF_REJECT | RTF_NONEXTHOP (PRD24 exact signature)",
+          "flags_hex": "0x00200200",
+          "gateway": "::",
+          "interface": "lo",
+          "metric": 4294967295,
+          "reference_count": 1,
+          "source": "::",
+          "source_prefix_length": 0,
+          "use_count": 0
+        }
+      ],
+      "proc_net_ipv6_route_raw_lines": [
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+        "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+      ],
+      "tcp_udp_socket_during_sitl": {
+        "local": "127.0.0.1:34922",
+        "peer": "127.0.0.1:14541",
+        "pid": 865142,
+        "process": "arducopter",
+        "protocol": "UDP",
+        "state": "ESTAB"
+      },
+      "tcp_udp_sockets_after_sitl_stopped": [],
+      "tcp_udp_sockets_before_sitl": []
+    },
+    "limitations": [
+      "Fresh position, altitude, heading, and mode telemetry was unavailable to the passive probe; no canonical planning state was produced.",
+      "The mission runner isolation gate was confirmed in the compiled binary but not executed against this SITL process because the state precondition failed first.",
+      "No mission upload acknowledgement, read-back, or semantic comparison exists.",
+      "The passive tcpdump helper remains in the loopback-only namespace because signaling it returned EPERM; it has no TCP/UDP endpoint and captured only loopback traffic."
+    ],
+    "mission_readback": {
+      "actual_readback_items": null,
+      "performed": false,
+      "reason": "No mission upload was started."
+    },
+    "mission_upload": {
+      "attempted": false,
+      "mission_ack": "NOT_SENT; no upload was started",
+      "mission_count_sent": false,
+      "mission_items_sent": false
+    },
+    "packet_capture": {
+      "capture_started_before_sitl": true,
+      "first_packet_timestamp_epoch_s": 1793701482.929149,
+      "last_packet_timestamp_epoch_s": 1793701538.94928,
+      "link_type": "Ethernet",
+      "message_counts": {
+        "GPS_GLOBAL_ORIGIN": 1,
+        "HEARTBEAT": 61,
+        "HOME_POSITION": 1,
+        "TIMESYNC": 5
+      },
+      "mission_message_counts": {
+        "MISSION_ACK": 0,
+        "MISSION_COUNT": 0,
+        "MISSION_ITEM_INT": 0,
+        "MISSION_REQUEST": 0,
+        "MISSION_REQUEST_INT": 0,
+        "MISSION_REQUEST_LIST": 0
+      },
+      "outbound_datagrams_from_local_14541": 0,
+      "pcap_sha256": "50ee86d963817069e9c209d8c72c7d3587c664597da515c8b23025e84538ff76",
+      "pcap_size_bytes": 5470,
+      "raw_udp_datagrams": [
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 89,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 1,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd09000000010100000000000000020359010382c2",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701482.929149,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 89,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 1,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000010101000000000000000203590103924c",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701482.952745,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 89,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 1,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000020101000000000000000203590103b3d6",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701483.920667,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 89,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 1,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000030101000000000000000203590103a358",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701483.937998,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 89,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 1,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000040101000000000000000203590103e0ea",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701484.927787,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 89,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 1,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000050101000000000000000203590103f064",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701484.951207,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 89,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 1,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000060101000000000000000203590103d1fe",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701485.921624,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 89,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 1,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000070101000000000000000203590103c170",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701485.944987,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd09000008010100000000000000020351030326c2",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701486.940684,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000090101000000000000000203510303364c",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701487.940579,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900000a010100000000000000020351030317d6",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701488.942104,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900000b01010000000000000002035103030758",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701489.938266,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900000c010100000000000000020351030344ea",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701490.942984,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "tc1": 0,
+                "ts1": 10003497001
+              },
+              "message_id": 111,
+              "name": "TIMESYNC",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0d00000d01016f000000000000000000002940415402e9d9",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701491.916092,
+          "udp_payload_length": 25
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900000e010100000000000000020351030375fe",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701491.939385,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900000f01010000000000000002035103036570",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701492.943711,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900001001010000000000000002035103036a33",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701493.945451,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900001101010000000000000002035103037abd",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701494.942127,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900001201010000000000000002035103035b27",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701495.939387,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900001301010000000000000002035103034ba9",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701496.94256,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000140101000000000000000203510303081b",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701497.941301,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900001501010000000000000002035103031895",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701498.940574,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000160101000000000000000203510303390f",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701499.942502,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900001701010000000000000002035103032981",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701500.946309,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "tc1": 0,
+                "ts1": 20006161001
+              },
+              "message_id": 111,
+              "name": "TIMESYNC",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0d00001801016f0000000000000000000069ca75a8041c79",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701501.920688,
+          "udp_payload_length": 25
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000190101000000000000000203510303beed",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701501.943559,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900001a01010000000000000002035103039f77",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701502.945004,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "altitude": 100090,
+                "latitude": 370000000,
+                "longitude": -1220000000,
+                "time_usec": 21801276
+              },
+              "message_id": 49,
+              "name": "GPS_GLOBAL_ORIGIN",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd1000001b010131000080c00d16004748b7fa8601003ca94c017838",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701503.720652,
+          "udp_payload_length": 28
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "altitude": 100090,
+                "approach_x": 0.0,
+                "approach_y": 0.0,
+                "approach_z": 0.0,
+                "latitude": 370000000,
+                "longitude": -1220000000,
+                "q": [
+                  NaN,
+                  NaN,
+                  NaN,
+                  NaN
+                ],
+                "time_usec": 21801276,
+                "x": 0.0,
+                "y": 0.0,
+                "z": -0.0
+              },
+              "message_id": 242,
+              "name": "HOME_POSITION",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd3800001c0101f2000080c00d16004748b7fa8601000000000000000000000000800000c07f0000c07f0000c07f0000c07f0000000000000000000000003ca94c0177f3",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701503.720691,
+          "udp_payload_length": 68
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900001d0101000000000000000203510303dcc5",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701503.945629,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900001e0101000000000000000203510303fd5f",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701504.942096,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900001f0101000000000000000203510303edd1",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701505.94264,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000200101000000000000000203510303e3d9",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701506.9455,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000210101000000000000000203510303f357",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701507.942828,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000220101000000000000000203510303d2cd",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701508.945755,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000230101000000000000000203510303c243",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701509.942474,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd09000024010100000000000000020351030381f1",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701510.946115,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "tc1": 0,
+                "ts1": 30008825001
+              },
+              "message_id": 111,
+              "name": "TIMESYNC",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0d00002501016f00000000000000000000a954aafc064c66",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701511.928554,
+          "udp_payload_length": 25
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000260101000000000000000203510303b0e5",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701511.946052,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000270101000000000000000203510303a06b",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701512.943556,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900002801010000000000000002035103032789",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701513.942334,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900002901010000000000000002035103033707",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701514.943707,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900002a0101000000000000000203510303169d",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701515.947308,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900002b01010000000000000002035103030613",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701516.943184,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900002c010100000000000000020351030345a1",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701517.94533,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900002d0101000000000000000203510303552f",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701518.942854,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900002e010100000000000000020351030374b5",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701519.9472,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900002f0101000000000000000203510303643b",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701520.946971,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "tc1": 0,
+                "ts1": 40011489001
+              },
+              "message_id": 111,
+              "name": "TIMESYNC",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0d00003001016f00000000000000000000e9dede5009f584",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701521.933171,
+          "udp_payload_length": 25
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900003101010000000000000002035103037bf6",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701521.945365,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900003201010000000000000002035103035a6c",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701522.94496,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900003301010000000000000002035103034ae2",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701523.948695,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900003401010000000000000002035103030950",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701524.948375,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd09000035010100000000000000020351030319de",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701525.946613,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900003601010000000000000002035103033844",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701526.947623,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd09000037010100000000000000020351030328ca",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701527.949239,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000380101000000000000000203510303af28",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701528.945271,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000390101000000000000000203510303bfa6",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701529.945571,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900003a01010000000000000002035103039e3c",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701530.945388,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "tc1": 0,
+                "ts1": 50013320001
+              },
+              "message_id": 111,
+              "name": "TIMESYNC",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0d00003b01016f0000000000000000000041b306a50b0cc0",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701531.936756,
+          "udp_payload_length": 25
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900003c0101000000000000000203510303cd00",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701531.949059,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900003d0101000000000000000203510303dd8e",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701532.94909,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900003e0101000000000000000203510303fc14",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701533.94486,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd0900003f0101000000000000000203510303ec9a",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701534.948951,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000400101000000000000000203510303e004",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701535.946325,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000410101000000000000000203510303f08a",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701536.945696,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000420101000000000000000203510303d110",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701537.948739,
+          "udp_payload_length": 21
+        },
+        {
+          "decoded_messages": [
+            {
+              "component_id": 1,
+              "fields": {
+                "autopilot": 3,
+                "base_mode": 81,
+                "custom_mode": 0,
+                "mavlink_version": 3,
+                "system_status": 3,
+                "type": 2
+              },
+              "message_id": 0,
+              "name": "HEARTBEAT",
+              "system_id": 1
+            }
+          ],
+          "destination": "127.0.0.1:14541",
+          "raw_udp_payload_hex": "fd090000430101000000000000000203510303c19e",
+          "source": "127.0.0.1:34922",
+          "timestamp_epoch_s": 1793701538.94928,
+          "udp_payload_length": 21
+        }
+      ],
+      "udp_datagram_count": 68
+    },
+    "prd24_precondition": {
+      "decision": "PASS \u2014 Eligible for separate PRD22 retry authorization.",
+      "evidence_path": "demo/results/LAYER_4_PRD24_IPV6_ISOLATION_RESOLUTION_EVIDENCE.json",
+      "evidence_sha256": "6c8ff4f7a6da774b306f5909e084bdb9c4ce9940bd6271f52ca74c4313523ee1"
+    },
+    "repository_preservation": {
+      "baseline_status_counts_before_artifact_update": {
+        "staged": 295,
+        "unstaged": 96,
+        "untracked": 550
+      },
+      "current_attempt_modified_paths": [
+        "demo/results/LAYER_4_PRD22_MISSION_UPLOAD_VERIFICATION_REPORT.md",
+        "demo/results/LAYER_4_PRD22_MISSION_UPLOAD_VERIFICATION_EVIDENCE.json"
+      ],
+      "deliverables_trailing_whitespace": "NONE",
+      "existing_prd22_evidence_sha256_before_update": "a51cc9ab8c5c1d54149bbc4576df4d430c15c2589669166ba2ae88f99395ea79",
+      "existing_prd22_report_sha256_before_update": "7c28a0c6cdad36c809dc41ebe12eb9287dfc428f9819aa1bc7f93b331fc7e48f",
+      "final_prd22_path_status": {
+        "evidence": "untracked",
+        "report": "untracked"
+      },
+      "final_status_counts": {
+        "staged": 295,
+        "unstaged": 96,
+        "untracked": 550
+      },
+      "git_diff_check": "PASS (exit 0)",
+      "previous_attempt_evidence_embedded_below": true,
+      "previous_attempt_report_preserved_verbatim_below": true,
+      "reset_clean_or_stash_used": false,
+      "source_or_binary_in_workspace_modified": false,
+      "staged_or_committed": false
+    },
+    "runtime": {
+      "mavproxy_started": false,
+      "mission_runner_started": false,
+      "network_namespace": "net:[4026533703]",
+      "sitl_comm": "arducopter",
+      "sitl_command": [
+        "/tmp/fyp-prd15-sitl-build/sitl/bin/arducopter",
+        "--model",
+        "+",
+        "--speedup",
+        "1",
+        "--slave",
+        "0",
+        "--sim-address=127.0.0.1",
+        "-I0",
+        "--serial0=none:",
+        "--serial1=udpclient:127.0.0.1:14541",
+        "--serial2=none:",
+        "--home",
+        "37.0,-122.0,100,0"
+      ],
+      "sitl_executable": "/tmp/fyp-prd15-sitl-build/sitl/bin/arducopter",
+      "sitl_pid": 865142,
+      "sitl_started": true,
+      "sitl_stopped_after_preflight_failure": true,
+      "user_namespace": "user:[4026533702]",
+      "working_directory": "/tmp/fyp-prd22-retry-RliE3I"
+    },
+    "runtime_logs": {
+      "canonical_snapshot_file_bytes": 0,
+      "sitl_log_sha256": "f9ac4ef84457b34d87720500bcabe5992177eaff82805ba62d4f6661b5362a64",
+      "sitl_stdout_stderr_lines": [
+        "Setting SIM_SPEEDUP=1.000000",
+        "Suggested EK3_DRAG_BCOEF_* = 17.209, EK3_DRAG_MCOEF = 0.209",
+        "Home: 37.000000 -122.000000 alt=100.000000m hdg=0.000000",
+        "Starting sketch 'ArduCopter'",
+        "Starting SITL input",
+        "Using Irlock at port : 9005",
+        "Using \\clock topic for DDS timing: disabled",
+        "Skipping port (null)",
+        "Skipping port (null)",
+        "Loaded defaults from @ROMFS/default_params/copter.parm",
+        "Smoothing reset at 0.001",
+        "UDP connection 127.0.0.1:14541",
+        "Skipping port (null)",
+        "Loaded defaults from @ROMFS/default_params/copter.parm",
+        "validate_structures:539: Validating structures",
+        "Waiting for internal clock bits to be set (current=0x00)",
+        "Loaded defaults from @ROMFS/default_params/copter.parm",
+        "Loaded defaults from @ROMFS/default_params/copter.parm",
+        "Loaded defaults from @ROMFS/default_params/copter.parm",
+        "Loaded defaults from @ROMFS/default_params/copter.parm",
+        "Loaded defaults from @ROMFS/default_params/copter.parm",
+        "Loaded defaults from @ROMFS/default_params/copter.parm",
+        "Exitting"
+      ],
+      "telemetry_probe_log_sha256": "d92a7ea7d3a18d98c23048914bf6bb6bd0d23207158c994b1de6b849cc0a89f7",
+      "telemetry_probe_stderr": "SITL_READ_ONLY_PROBE_FAILED: Required position, altitude, heading, or mode telemetry is missing, stale, or unknown\n"
+    },
+    "safety_and_cleanup": {
+      "arming_or_disarming_command": false,
+      "capture_helper_scope": "same unprivileged user/network namespace; AF_PACKET receive capture on lo only",
+      "capture_helper_signal_attempts_returned": "EPERM",
+      "external_or_physical_endpoint_communication": false,
+      "guided_movement_or_actuator_command": false,
+      "mavproxy_started": false,
+      "mission_clear_or_modification": false,
+      "mission_execution": false,
+      "mission_runner_started": false,
+      "mode_change": false,
+      "passive_capture_helper_pid": 863698,
+      "passive_capture_helper_stopped": false,
+      "sitl_stopped": true,
+      "takeoff_or_landing": false,
+      "temporary_sitl_workdir_removed": true
+    },
+    "semantic_comparison": {
+      "performed": false,
+      "reason": "No read-back data exists.",
+      "result": "NOT_PERFORMED"
+    },
+    "telemetry_probe": {
+      "build_result": "SUCCEEDED",
+      "canonical_state_created": false,
+      "exit_code": 1,
+      "listen_endpoint": "127.0.0.1:14541",
+      "path": "/tmp/fyp-prd24-build/tests/integration/ardupilot_sitl_probe",
+      "probe_transmitted_mavlink_messages": false,
+      "stderr": "SITL_READ_ONLY_PROBE_FAILED: Required position, altitude, heading, or mode telemetry is missing, stale, or unknown",
+      "stdout_snapshot_bytes": 0
+    },
+    "updated_isolation_gate": {
+      "linked_verifier_symbol_observed": "cfr_validator::ardupilot::verify_sitl_network_isolation",
+      "live_gate_invocation": "NOT_RUN; canonical planning-state precondition failed before runner invocation",
+      "preconnect_and_pretransmission_rejection_paths_present": true,
+      "runner_path": "/tmp/fyp-prd24-build/mission_runner",
+      "runner_sha256": "f8388dbb67bb9d1a2365246e99e971162f9a83d1d4a4ca8076928b5ea6158c3d",
+      "runner_source_path": "demo/backend/mission_runner.cpp",
+      "runner_source_sha256": "511d14f3ac1fe6c9e54f7c35ebc30003e076efd1775aadadf44a70acd9c7500a",
+      "status": "PRESENT_IN_COMPILED_RUNNER"
+    }
+  },
+  "final_outcome": "REJECTED",
+  "final_reason": "The passive telemetry probe observed heartbeat identity but could not obtain the required fresh position, altitude, heading, and mode fields. The attempt stopped before mission_runner invocation or mission transmission.",
+  "latest_attempt_number": 2,
+  "previous_attempt": {
+    "approved_sitl_binary": {
+      "executed": false,
+      "expected_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "path": "/tmp/fyp-prd15-sitl-build/sitl/bin/arducopter",
+      "sha256_after": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "sha256_before": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e"
+    },
+    "created_at": "2026-11-03T07:00:10+05:30",
+    "execution_mode": "preflight_only_after_isolation_rejection",
+    "final_outcome": "REJECTED",
+    "final_reason": "The fresh unprivileged namespace had IPv6 /proc route entries rejected by the PRD19 allowlist; stopped before SITL startup or MAVLink traffic.",
+    "git": {
+      "after_prd22": {
+        "new_persistent_paths": [
+          "demo/results/LAYER_4_PRD22_MISSION_UPLOAD_VERIFICATION_REPORT.md",
+          "demo/results/LAYER_4_PRD22_MISSION_UPLOAD_VERIFICATION_EVIDENCE.json"
+        ],
+        "staged_or_committed_by_prd22": false,
+        "staged_paths": 295,
+        "tracked_diff_check": "PASS",
+        "unstaged_tracked_paths": 96,
+        "untracked_files": 548
+      },
+      "before_prd22": {
+        "staged_or_committed_by_prd22": false,
+        "staged_paths": 295,
+        "unstaged_tracked_paths": 96,
+        "untracked_files": 546
+      }
+    },
+    "isolation_preflight": {
+      "adapter_transport_connected": false,
+      "endpoint_identity_verified": false,
+      "heartbeat_received": false,
+      "isolation_gate_passed": false,
+      "mission_runner_started": false,
+      "planned_receiver_endpoint": "127.0.0.1:14541",
+      "planned_serial_configuration": "--serial0=none: --serial1=udpclient:127.0.0.1:14541 --serial2=none:",
+      "prd19_verifier_source_policy": {
+        "ipv6_allowlist": "Only ::1/128 (destination prefix 80) on lo with unspecified source and next hop",
+        "live_verifier_invoked_against_sitl": false,
+        "observed_proc_route_entries_accepted": false,
+        "preflight_result": "REJECTED",
+        "reason": "Two ::/0 /proc/net/ipv6_route entries are outside the explicit destination allowlist."
+      },
+      "runtime_namespace_probe": {
+        "command": "unshare --user --map-root-user --net --fork bash -c 'set -euo pipefail; ip link set lo up; echo \"interfaces:\"; ip -o link show; echo \"ipv4 routes:\"; ip -4 route show; echo \"ipv6 routes:\"; ip -6 route show; echo \"proc ipv4:\"; cat /proc/net/route; echo \"proc ipv6:\"; cat /proc/net/ipv6_route; echo \"sockets:\"; ss -H -tulapn'",
+        "external_interfaces_present": false,
+        "external_routes_observed": false,
+        "interfaces": [
+          "lo"
+        ],
+        "ipv4_route_view": [],
+        "ipv6_route_view": [],
+        "proc_ipv4_route_entries": [],
+        "proc_ipv6_route_entries": [
+          {
+            "classification": "unreviewed ::/0 proc route",
+            "destination": "00000000000000000000000000000000",
+            "flags": "00200200",
+            "interface": "lo",
+            "metric": "ffffffff",
+            "next_hop": "00000000000000000000000000000000",
+            "prefix": "00",
+            "ref_count": "00000001",
+            "source": "00000000000000000000000000000000",
+            "source_prefix": "00",
+            "use": "00000000"
+          },
+          {
+            "classification": "reviewed ::1/128 loopback route",
+            "destination": "00000000000000000000000000000001",
+            "flags": "80200001",
+            "interface": "lo",
+            "metric": "00000000",
+            "next_hop": "00000000000000000000000000000000",
+            "prefix": "80",
+            "ref_count": "00000002",
+            "source": "00000000000000000000000000000000",
+            "source_prefix": "00",
+            "use": "00000000"
+          },
+          {
+            "classification": "unreviewed ::/0 proc route",
+            "destination": "00000000000000000000000000000000",
+            "flags": "00200200",
+            "interface": "lo",
+            "metric": "ffffffff",
+            "next_hop": "00000000000000000000000000000000",
+            "prefix": "00",
+            "ref_count": "00000001",
+            "source": "00000000000000000000000000000000",
+            "source_prefix": "00",
+            "use": "00000000"
+          }
+        ],
+        "tcp_udp_socket_inventory": []
+      },
+      "sitl_peer_endpoint": null,
+      "sitl_started": false,
+      "unprivileged_user_network_namespace_creation": {
+        "command": "unshare --user --map-root-user --net true",
+        "exit_code": 0
+      }
+    },
+    "limitations": [
+      "The live PRD4 verifier was not invoked against SITL because the namespace preflight failed before SITL startup.",
+      "No heartbeat, upload acknowledgement, mission read-back, or semantic verification was obtained.",
+      "The PRD19 IPv6 route allowlist does not admit the two observed ::/0 entries in this fresh namespace; no route/configuration change was attempted."
+    ],
+    "protocol_events": {
+      "acknowledgement_result": null,
+      "acknowledgement_type": null,
+      "mission_ack_received": false,
+      "mission_count_sent": false,
+      "mission_items_sent": [],
+      "mission_request_int_sent": [],
+      "mission_request_list_sent": false,
+      "readback_item_count": null,
+      "readback_items": [],
+      "upload_completion_timestamp_ms": null,
+      "upload_start_timestamp_ms": null
+    },
+    "safety_and_cleanup": {
+      "eeprom_files_found_under_ardupilot_tree": [],
+      "flight_control_or_parameter_operation_performed": false,
+      "mavlink_packets_sent_to_sitl": false,
+      "mission_readback_performed": false,
+      "mission_runner_stopped": "not_started",
+      "mission_upload_performed": false,
+      "physical_endpoint_contacted": false,
+      "remaining_relevant_processes": [],
+      "repository_changes_preserved": true,
+      "sitl_stopped": "not_started",
+      "temporary_driver_binary_removed": true,
+      "temporary_driver_source_removed": true,
+      "temporary_namespace_exited": true
+    },
+    "semantic_comparison": {
+      "altitude_and_reference_match": null,
+      "autocontinue_flags_match": null,
+      "command_match": null,
+      "coordinate_match": null,
+      "current_flags_match": null,
+      "frame_semantics_match": null,
+      "item_count_match": null,
+      "mission_type_match": null,
+      "normalizations_applied": [],
+      "parameters_match": null,
+      "readback_complete": false,
+      "reason": "Stopped before SITL startup because the namespace route evidence could not pass the PRD19 allowlist.",
+      "result": "NOT_PERFORMED",
+      "sequence_match": null
+    },
+    "source_reference": {
+      "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+      "generated_at_ms": 1793442477202,
+      "historical_expected_item_count": 3,
+      "historical_readback_outcome": "VERIFIED",
+      "intended_mission_items": [
+        {
+          "altitude_m": 100.08999633789062,
+          "altitude_reference": "AMSL",
+          "autocontinue": 1,
+          "command": 16,
+          "command_name": "MAV_CMD_NAV_WAYPOINT",
+          "current": 0,
+          "frame": 5,
+          "frame_name": "MAV_FRAME_GLOBAL_INT",
+          "latitude_deg": 36.9999999,
+          "longitude_deg": -121.9999999,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "param4": 0.0,
+          "sequence": 0,
+          "x": 369999999,
+          "y": -1219999999
+        },
+        {
+          "altitude_m": 100.04499816894531,
+          "altitude_reference": "AMSL",
+          "autocontinue": 1,
+          "command": 16,
+          "command_name": "MAV_CMD_NAV_WAYPOINT",
+          "current": 0,
+          "frame": 5,
+          "frame_name": "MAV_FRAME_GLOBAL_INT",
+          "latitude_deg": 37.00005,
+          "longitude_deg": -121.99995,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "param4": 0.0,
+          "sequence": 1,
+          "x": 370000500,
+          "y": -1219999500
+        },
+        {
+          "altitude_m": 100.0,
+          "altitude_reference": "AMSL",
+          "autocontinue": 1,
+          "command": 16,
+          "command_name": "MAV_CMD_NAV_WAYPOINT",
+          "current": 0,
+          "frame": 5,
+          "frame_name": "MAV_FRAME_GLOBAL_INT",
+          "latitude_deg": 37.0001,
+          "longitude_deg": -121.9999,
+          "mission_type": 0,
+          "param1": 0.0,
+          "param2": 0.0,
+          "param3": 0.0,
+          "param4": 0.0,
+          "sequence": 2,
+          "x": 370001000,
+          "y": -1219999000
+        }
+      ],
+      "item_mapping_source": "CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:mission_item_for_point",
+      "path": "demo/results/LAYER_1_TO_4_PRD2_EVIDENCE.json",
+      "reference_validation": {
+        "all_parameters_and_flags_match_adapter_mapping": true,
+        "altitude_matches_after_float_conversion": true,
+        "command_ids_match": true,
+        "constraints_empty": true,
+        "source_points_match_historical_expected_items": true,
+        "wire_latitude_longitude_match": true
+      },
+      "sequence_id": "tcs-cmd-1755a7da6d7e43b7ab7481264a1ec6c1-1793442477202",
+      "stale_historical_tcs_metadata": {
+        "source_waypoint_points_changed": false,
+        "updated_in_memory_by_temporary_preflight_driver": true,
+        "uploaded": false
+      },
+      "tcs_contract_version": "2.0",
+      "tcs_intent": "WAYPOINT_NAVIGATION",
+      "tcs_source_points": [
+        {
+          "altitude_m": 100.09,
+          "altitude_reference": "AMSL",
+          "heading_deg_true_north": 0.0,
+          "latitude_deg": 36.9999999,
+          "longitude_deg": -121.9999999,
+          "sequence": 0,
+          "time_from_start_s": 0,
+          "velocity_mps_ned": {
+            "down": 0.045000000000001705,
+            "east": 6.249168399979433,
+            "north": 7.8069132381946265
+          }
+        },
+        {
+          "altitude_m": 100.045,
+          "altitude_reference": "AMSL",
+          "heading_deg_true_north": 0.0,
+          "latitude_deg": 37.000049950000005,
+          "longitude_deg": -121.99994995,
+          "sequence": 1,
+          "time_from_start_s": 1,
+          "velocity_mps_ned": {
+            "down": 0.045000000000001705,
+            "east": 6.249168399979433,
+            "north": 7.8069132381946265
+          }
+        },
+        {
+          "altitude_m": 100.0,
+          "altitude_reference": "AMSL",
+          "heading_deg_true_north": 0.0,
+          "latitude_deg": 37.0001,
+          "longitude_deg": -121.9999,
+          "sequence": 2,
+          "time_from_start_s": 2,
+          "velocity_mps_ned": {
+            "down": 0.0,
+            "east": 0.0,
+            "north": 0.0
+          }
+        }
+      ],
+      "valid_until_ms": 1793442507202
+    },
+    "task": "PRD22_ISOLATED_SITL_MISSION_UPLOAD_AND_READBACK_VERIFICATION",
+    "tests": {
+      "local_fake_peer_upload_readback": {
+        "command": "CFR-Validator-main/build/tests/unit/ardupilot_adapter_tests --gtest_filter='ArduPilotAdapterTests.LoopbackMissionUploadRequiresAckAndMatchingReadback:ArduPilotAdapterTests.ReadOnlyMissionVerificationMatchesExactStoredTcs:ArduPilotAdapterTests.ReadOnlyMissionVerificationAcceptsDocumentedArduPilotNormalization:ArduPilotAdapterTests.MissionUploadRejectsReadbackMismatch'",
+        "contacts_sitl": false,
+        "failed": 0,
+        "passed": 4
+      },
+      "prd4_prd19_isolation_fixtures": {
+        "command": "CFR-Validator-main/build/tests/unit/ardupilot_adapter_tests --gtest_filter='ArduPilotAdapterTests.SitlNetworkSafety*'",
+        "failed": 0,
+        "passed": 12,
+        "synthetic_fixtures_only": true
+      }
+    }
+  },
+  "task": "PRD22_ISOLATED_SITL_MISSION_UPLOAD_AND_READBACK_VERIFICATION"
+}

@@ -1,0 +1,26 @@
+{
+  "interfaces": [
+    "lo"
+  ],
+  "ipv4_routes": [],
+  "ipv6_routes": [
+    "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+    "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+    "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+  ],
+  "network_namespace": "net:[4026533706]",
+  "process_id": 357619,
+  "process_name": "arducopter",
+  "reason": "ArduCopter SITL shares the runner namespace, has only reviewed loopback routes and the exact kernel IPv6 reject-route pair, and has loopback-only non-wildcard IP socket bindings",
+  "runner_network_namespace": "net:[4026533706]",
+  "socket_bindings": [
+    {
+      "local_address": "127.0.0.1",
+      "local_port": 52200,
+      "protocol": "udp",
+      "state": "01",
+      "wildcard": false
+    }
+  ],
+  "verified": true
+}

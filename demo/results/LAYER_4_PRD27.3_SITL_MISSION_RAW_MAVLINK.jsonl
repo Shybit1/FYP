@@ -1,0 +1,1 @@
+{"record_type":"capture_status","status":"NOT_RUN","captured_mavlink_frames":0,"reason":"PRD24 verifier hash mismatch blocked SITL startup; this is a status record, not a MAVLink frame."}

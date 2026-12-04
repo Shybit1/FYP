@@ -1,0 +1,2 @@
+cwd=/tmp/prd278-authorized-rerun-20261107T0902
+argv=/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter --model quad --speedup 1 --defaults /home/shreevidya-n/ardupilot/Tools/autotest/default_params/copter-gps-for-yaw.parm --serial0=none: --serial1=udpclient:127.0.0.1:14540 --serial2=none:

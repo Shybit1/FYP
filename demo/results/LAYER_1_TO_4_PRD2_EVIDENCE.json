@@ -1,0 +1,1195 @@
+{
+  "canonical_state": {
+    "contract": "canonical_aircraft_state.v2",
+    "fields": {
+      "airspeed_mps": {
+        "age_ms": 150,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1793442476990,
+        "provenance": {
+          "field": "airspeed_mps",
+          "message": "VFR_HUD",
+          "protocol": "MAVLink"
+        },
+        "reference": "AIRSPEED",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "m/s",
+        "value": 0.025867348536849022
+      },
+      "altitude_agl_m": {
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": null,
+        "provenance": {
+          "field": "altitude_agl_m",
+          "message": "ALTITUDE",
+          "protocol": "MAVLink"
+        },
+        "reason": "SOURCE_FIELD_NOT_PUBLISHED",
+        "reference": "AGL",
+        "source_id": "1:1",
+        "status": "UNAVAILABLE",
+        "unit": "m",
+        "value": null
+      },
+      "altitude_amsl_m": {
+        "age_ms": 150,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1793442476990,
+        "provenance": {
+          "field": "altitude_amsl_m",
+          "message": "ALTITUDE",
+          "protocol": "MAVLink"
+        },
+        "reference": "AMSL",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "m",
+        "value": 100.09
+      },
+      "energy_state": {
+        "age_ms": 149,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1793442476991,
+        "provenance": {
+          "field": "energy_state",
+          "message": "SYS_STATUS",
+          "protocol": "MAVLink"
+        },
+        "reference": "BATTERY_ENERGY",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "ratio",
+        "value": 1.0
+      },
+      "fuel_remaining_percent": {
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": null,
+        "provenance": {
+          "field": "fuel_remaining_percent",
+          "message": "BATTERY_STATUS",
+          "protocol": "MAVLink"
+        },
+        "reason": "SOURCE_FIELD_NOT_PUBLISHED",
+        "reference": "FUEL",
+        "source_id": "1:1",
+        "status": "UNAVAILABLE",
+        "unit": "%",
+        "value": null
+      },
+      "heading_deg_true_north": {
+        "age_ms": 146,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1793442476994,
+        "provenance": {
+          "field": "yaw",
+          "message": "GPS2_RAW",
+          "protocol": "MAVLink"
+        },
+        "reference": "TRUE_NORTH",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "deg",
+        "value": 0.0
+      },
+      "latitude_deg": {
+        "age_ms": 150,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1793442476990,
+        "provenance": {
+          "field": "latitude_deg",
+          "message": "GLOBAL_POSITION_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "WGS84",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "deg",
+        "value": 36.9999999
+      },
+      "longitude_deg": {
+        "age_ms": 150,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1793442476990,
+        "provenance": {
+          "field": "longitude_deg",
+          "message": "GLOBAL_POSITION_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "WGS84",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "deg",
+        "value": -121.9999999
+      },
+      "pitch_deg": {
+        "age_ms": 150,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1793442476990,
+        "provenance": {
+          "field": "pitch_deg",
+          "message": "ATTITUDE",
+          "protocol": "MAVLink"
+        },
+        "reference": "BODY_ATTITUDE",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "deg",
+        "value": 0.06297650526205964
+      },
+      "roll_deg": {
+        "age_ms": 150,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1793442476990,
+        "provenance": {
+          "field": "roll_deg",
+          "message": "ATTITUDE",
+          "protocol": "MAVLink"
+        },
+        "reference": "BODY_ATTITUDE",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "deg",
+        "value": 0.07590688045411358
+      },
+      "velocity_down_mps": {
+        "age_ms": 150,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1793442476990,
+        "provenance": {
+          "field": "velocity_down_mps",
+          "message": "GLOBAL_POSITION_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "NED",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "m/s",
+        "value": 0.0
+      },
+      "velocity_east_mps": {
+        "age_ms": 150,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1793442476990,
+        "provenance": {
+          "field": "velocity_east_mps",
+          "message": "GLOBAL_POSITION_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "NED",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "m/s",
+        "value": 0.01
+      },
+      "velocity_north_mps": {
+        "age_ms": 150,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1793442476990,
+        "provenance": {
+          "field": "velocity_north_mps",
+          "message": "GLOBAL_POSITION_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "NED",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "m/s",
+        "value": -0.01
+      }
+    },
+    "planning_state": {
+      "contract": "planning_aircraft_state.v2",
+      "max_snapshot_skew_ms": 1000,
+      "requirements": [
+        "altitude_amsl_m",
+        "heading_deg_true_north",
+        "latitude_deg",
+        "longitude_deg",
+        "velocity_down_mps",
+        "velocity_east_mps",
+        "velocity_north_mps"
+      ],
+      "sampled_at_epoch_ms": 1793442476997,
+      "source": {
+        "autopilot_id": 3,
+        "component_id": 1,
+        "source_host": "127.0.0.1",
+        "source_port": 43025,
+        "system_id": 1,
+        "vehicle_type": 2
+      }
+    },
+    "upload_snapshot": {
+      "fields": {
+        "airspeed_mps": {
+          "received_at_epoch_ms": 1793442476990,
+          "reference": "AIRSPEED",
+          "source_id": "1:1",
+          "unit": "m/s",
+          "validity": "VALID",
+          "value": 0.025867348536849022
+        },
+        "altitude_amsl_m": {
+          "received_at_epoch_ms": 1793442476990,
+          "reference": "AMSL",
+          "source_id": "1:1",
+          "unit": "m",
+          "validity": "VALID",
+          "value": 100.09
+        },
+        "energy_state": {
+          "received_at_epoch_ms": 1793442476991,
+          "reference": "BATTERY_ENERGY",
+          "source_id": "1:1",
+          "unit": "ratio",
+          "validity": "VALID",
+          "value": 1.0
+        },
+        "heading_compass_deg": {
+          "received_at_epoch_ms": 1793442476990,
+          "reference": "COMPASS",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": 0.25
+        },
+        "heading_deg_true_north": {
+          "provenance": {
+            "field": "yaw",
+            "message": "GPS2_RAW",
+            "protocol": "MAVLink"
+          },
+          "received_at_epoch_ms": 1793442476994,
+          "reference": "TRUE_NORTH",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": 0.0
+        },
+        "latitude_deg": {
+          "received_at_epoch_ms": 1793442476990,
+          "reference": "WGS84",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": 36.9999999
+        },
+        "longitude_deg": {
+          "received_at_epoch_ms": 1793442476990,
+          "reference": "WGS84",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": -121.9999999
+        },
+        "pitch_deg": {
+          "received_at_epoch_ms": 1793442476990,
+          "reference": "BODY_ATTITUDE",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": 0.06297650526205964
+        },
+        "roll_deg": {
+          "received_at_epoch_ms": 1793442476990,
+          "reference": "BODY_ATTITUDE",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": 0.07590688045411358
+        },
+        "velocity_down_mps": {
+          "received_at_epoch_ms": 1793442476990,
+          "reference": "NED",
+          "source_id": "1:1",
+          "unit": "m/s",
+          "validity": "VALID",
+          "value": 0.0
+        },
+        "velocity_east_mps": {
+          "received_at_epoch_ms": 1793442476990,
+          "reference": "NED",
+          "source_id": "1:1",
+          "unit": "m/s",
+          "validity": "VALID",
+          "value": 0.01
+        },
+        "velocity_north_mps": {
+          "received_at_epoch_ms": 1793442476990,
+          "reference": "NED",
+          "source_id": "1:1",
+          "unit": "m/s",
+          "validity": "VALID",
+          "value": -0.01
+        }
+      },
+      "provider_status": "AVAILABLE_TELEMETRY",
+      "reason_code": null,
+      "sampled_at_epoch_ms": 1793442476997,
+      "source": {
+        "autopilot_id": 3,
+        "component_id": 1,
+        "source_host": "127.0.0.1",
+        "source_port": 43025,
+        "system_id": 1,
+        "vehicle_type": 2
+      },
+      "vehicle_state": {
+        "armed": false,
+        "armed_valid": true,
+        "mode": "STABILIZE",
+        "mode_valid": true
+      }
+    },
+    "verification_snapshot": {
+      "fields": {
+        "airspeed_mps": {
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "AIRSPEED",
+          "source_id": "1:1",
+          "unit": "m/s",
+          "validity": "VALID",
+          "value": 0.02603115700185299
+        },
+        "altitude_amsl_m": {
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "AMSL",
+          "source_id": "1:1",
+          "unit": "m",
+          "validity": "VALID",
+          "value": 100.09
+        },
+        "energy_state": {
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "BATTERY_ENERGY",
+          "source_id": "1:1",
+          "unit": "ratio",
+          "validity": "VALID",
+          "value": 1.0
+        },
+        "heading_compass_deg": {
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "COMPASS",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": 0.3
+        },
+        "heading_deg_true_north": {
+          "provenance": {
+            "field": "yaw",
+            "message": "GPS2_RAW",
+            "protocol": "MAVLink"
+          },
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "TRUE_NORTH",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": 0.0
+        },
+        "latitude_deg": {
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "WGS84",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": 36.9999999
+        },
+        "longitude_deg": {
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "WGS84",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": -121.9999999
+        },
+        "pitch_deg": {
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "BODY_ATTITUDE",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": 0.06230581270207612
+        },
+        "roll_deg": {
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "BODY_ATTITUDE",
+          "source_id": "1:1",
+          "unit": "deg",
+          "validity": "VALID",
+          "value": 0.07665746088098113
+        },
+        "velocity_down_mps": {
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "NED",
+          "source_id": "1:1",
+          "unit": "m/s",
+          "validity": "VALID",
+          "value": 0.0
+        },
+        "velocity_east_mps": {
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "NED",
+          "source_id": "1:1",
+          "unit": "m/s",
+          "validity": "VALID",
+          "value": 0.01
+        },
+        "velocity_north_mps": {
+          "received_at_epoch_ms": 1793442508996,
+          "reference": "NED",
+          "source_id": "1:1",
+          "unit": "m/s",
+          "validity": "VALID",
+          "value": -0.01
+        }
+      },
+      "provider_status": "AVAILABLE_TELEMETRY",
+      "reason_code": null,
+      "sampled_at_epoch_ms": 1793442509041,
+      "source": {
+        "autopilot_id": 3,
+        "component_id": 1,
+        "source_host": "127.0.0.1",
+        "source_port": 43025,
+        "system_id": 1,
+        "vehicle_type": 2
+      },
+      "vehicle_state": {
+        "armed": false,
+        "armed_valid": true,
+        "mode": "STABILIZE",
+        "mode_valid": true
+      }
+    }
+  },
+  "contract_freeze": {
+    "default_hold_duration_added": false,
+    "generic_layer4_interface_changed": false,
+    "maximum_horizon_seconds": 300,
+    "real_flight_dispatch_enabled": false,
+    "tcs_version": "2.0"
+  },
+  "endpoint_identity": {
+    "configured_endpoint": "127.0.0.1:43025",
+    "source": {
+      "autopilot_id": 3,
+      "component_id": 1,
+      "source_host": "127.0.0.1",
+      "source_port": 43025,
+      "system_id": 1,
+      "vehicle_type": 2
+    },
+    "verification": {
+      "completed_at_ms": 1793442510025,
+      "component_id": 1,
+      "endpoint": "127.0.0.1:43025",
+      "expected_item_count": 3,
+      "identity_verified": true,
+      "item_comparisons": [
+        {
+          "actual": {
+            "altitude_amsl_m": 100.08999633789062,
+            "autocontinue": 1,
+            "command": 16,
+            "current": 0,
+            "frame": 0,
+            "heading_deg_true_north": 0.0,
+            "latitude_deg": 37.0,
+            "longitude_deg": -122.0000022,
+            "mission_type": 0,
+            "param1": 0.0,
+            "param2": 0.0,
+            "param3": 0.0,
+            "sequence": 0
+          },
+          "expected": {
+            "altitude_amsl_m": 100.08999633789062,
+            "autocontinue": 1,
+            "command": 16,
+            "current": 0,
+            "frame": 5,
+            "heading_deg_true_north": 0.0,
+            "latitude_deg": 36.9999999,
+            "longitude_deg": -121.9999999,
+            "mission_type": 0,
+            "param1": 0.0,
+            "param2": 0.0,
+            "param3": 0.0,
+            "sequence": 0
+          },
+          "kind": "mission_item",
+          "matched": true,
+          "mismatch": null,
+          "normalizations": [
+            "GLOBAL_INT normalized to equivalent GLOBAL frame",
+            "sequence-zero home position differs within the documented 1 m tolerance"
+          ],
+          "sequence": 0
+        },
+        {
+          "actual": {
+            "altitude_amsl_m": 100.04000091552734,
+            "autocontinue": 1,
+            "command": 16,
+            "current": 0,
+            "frame": 0,
+            "heading_deg_true_north": 0.0,
+            "latitude_deg": 37.00005,
+            "longitude_deg": -121.99995,
+            "mission_type": 0,
+            "param1": 0.0,
+            "param2": 0.0,
+            "param3": 0.0,
+            "sequence": 1
+          },
+          "expected": {
+            "altitude_amsl_m": 100.04499816894531,
+            "autocontinue": 1,
+            "command": 16,
+            "current": 0,
+            "frame": 5,
+            "heading_deg_true_north": 0.0,
+            "latitude_deg": 37.00005,
+            "longitude_deg": -121.99995,
+            "mission_type": 0,
+            "param1": 0.0,
+            "param2": 0.0,
+            "param3": 0.0,
+            "sequence": 1
+          },
+          "kind": "mission_item",
+          "matched": true,
+          "mismatch": null,
+          "normalizations": [
+            "GLOBAL_INT normalized to equivalent GLOBAL frame"
+          ],
+          "sequence": 1
+        },
+        {
+          "actual": {
+            "altitude_amsl_m": 100.0,
+            "autocontinue": 1,
+            "command": 16,
+            "current": 0,
+            "frame": 0,
+            "heading_deg_true_north": 0.0,
+            "latitude_deg": 37.0001,
+            "longitude_deg": -121.9999,
+            "mission_type": 0,
+            "param1": 0.0,
+            "param2": 0.0,
+            "param3": 0.0,
+            "sequence": 2
+          },
+          "expected": {
+            "altitude_amsl_m": 100.0,
+            "autocontinue": 1,
+            "command": 16,
+            "current": 0,
+            "frame": 5,
+            "heading_deg_true_north": 0.0,
+            "latitude_deg": 37.0001,
+            "longitude_deg": -121.9999,
+            "mission_type": 0,
+            "param1": 0.0,
+            "param2": 0.0,
+            "param3": 0.0,
+            "sequence": 2
+          },
+          "kind": "mission_item",
+          "matched": true,
+          "mismatch": null,
+          "normalizations": [
+            "GLOBAL_INT normalized to equivalent GLOBAL frame"
+          ],
+          "sequence": 2
+        }
+      ],
+      "outcome": "VERIFIED",
+      "readback_completed": true,
+      "reason": "Stored mission count and every item match the original TCS",
+      "safety_gate_passed": true,
+      "started_at_ms": 1793442509192,
+      "stored_item_count": 3,
+      "system_id": 1,
+      "verification_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1:tcs-cmd-1755a7da6d7e43b7ab7481264a1ec6c1-1793442477202"
+    }
+  },
+  "evidence_contract": "layers_1_to_4_prd2_evidence.v1",
+  "generated_at_utc": "2026-10-31T10:31:49.153143+00:00",
+  "limitations": [
+    "Mission upload is exposed only through the ArduPilot-specific adapter method, not the generic Layer 4 interface.",
+    "The upload proves storage and read-back only; it does not prove execution or completion.",
+    "AGL and fuel telemetry were unavailable and were not required for this AMSL waypoint mission.",
+    "Direct pytest collection from the repository path encounters the hyphenated package-root import issue; the unchanged test file passed in a temporary package-safe layout.",
+    "The SITL TCP master listener was observed bound to 0.0.0.0:5760, although the MAVProxy master connection and adapter mission-upload target were loopback. Host network exposure of that simulator listener was not assessed."
+  ],
+  "not_run_or_not_claimed": [
+    "Generic IFlightControllerAdapter execution against SITL: deliberately unsupported by the live MAVLink transport.",
+    "SITL flight execution, arming, mode changes, mission start, actuator commands, or physical-aircraft communication.",
+    "Unrestricted repository test suites and unrelated frontend tests."
+  ],
+  "operation_authorization": "User explicitly approved exactly one fresh bounded loopback SITL upload; no execution approved or performed.",
+  "overall_result": "SITL_SPECIALIZED_UPLOAD_VERIFIED_GENERIC_EXECUTION_NOT_CLAIMED",
+  "pipeline": {
+    "layer1": {
+      "cfr": {
+        "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+        "constraints": [],
+        "intent": "WAYPOINT_NAVIGATION",
+        "parameters": {
+          "target": {
+            "kind": "WAYPOINT",
+            "name": "ALPHA"
+          }
+        },
+        "schema_version": "1.0"
+      },
+      "command": "GO TO WAYPOINT ALPHA",
+      "status": "BUILT"
+    },
+    "layer2": {
+      "status": "VALIDATED",
+      "vmp": {
+        "aircraft_state_timestamp_ms": 1793442476997,
+        "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+        "constraint_results": [],
+        "original_cfr": {
+          "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+          "constraints": [],
+          "intent": "WAYPOINT_NAVIGATION",
+          "parameters": {
+            "target": {
+              "kind": "WAYPOINT",
+              "name": "ALPHA"
+            }
+          },
+          "schema_version": "1.0"
+        },
+        "predicted_trajectory": [
+          {
+            "airspeed": 0.025867348536849022,
+            "altitude_agl": null,
+            "altitude_amsl": 100.09,
+            "fuel_remaining_percent": null,
+            "ground_speed": 0.01414213562373095,
+            "heading": 0.0,
+            "latitude": 36.9999999,
+            "longitude": -121.9999999,
+            "time_s": 0,
+            "vertical_velocity": 0.0
+          },
+          {
+            "airspeed": 0.025867348536849022,
+            "altitude_agl": null,
+            "altitude_amsl": 100.09,
+            "fuel_remaining_percent": null,
+            "ground_speed": 0.01414213562373095,
+            "heading": 0.0,
+            "latitude": 36.999999809999906,
+            "longitude": -121.99999978730769,
+            "time_s": 1,
+            "vertical_velocity": 0.0
+          },
+          {
+            "airspeed": 0.025867348536849022,
+            "altitude_agl": null,
+            "altitude_amsl": 100.09,
+            "fuel_remaining_percent": null,
+            "ground_speed": 0.01414213562373095,
+            "heading": 0.0,
+            "latitude": 36.99999971999982,
+            "longitude": -121.99999967461537,
+            "time_s": 2,
+            "vertical_velocity": 0.0
+          },
+          {
+            "airspeed": 0.025867348536849022,
+            "altitude_agl": null,
+            "altitude_amsl": 100.09,
+            "fuel_remaining_percent": null,
+            "ground_speed": 0.01414213562373095,
+            "heading": 0.0,
+            "latitude": 36.99999962999973,
+            "longitude": -121.99999956192305,
+            "time_s": 3,
+            "vertical_velocity": 0.0
+          },
+          {
+            "airspeed": 0.025867348536849022,
+            "altitude_agl": null,
+            "altitude_amsl": 100.09,
+            "fuel_remaining_percent": null,
+            "ground_speed": 0.01414213562373095,
+            "heading": 0.0,
+            "latitude": 36.99999953999964,
+            "longitude": -121.99999944923071,
+            "time_s": 4,
+            "vertical_velocity": 0.0
+          },
+          {
+            "airspeed": 0.025867348536849022,
+            "altitude_agl": null,
+            "altitude_amsl": 100.09,
+            "fuel_remaining_percent": null,
+            "ground_speed": 0.01414213562373095,
+            "heading": 0.0,
+            "latitude": 36.99999944999955,
+            "longitude": -121.9999993365384,
+            "time_s": 5,
+            "vertical_velocity": 0.0
+          },
+          {
+            "airspeed": 0.025867348536849022,
+            "altitude_agl": null,
+            "altitude_amsl": 100.09,
+            "fuel_remaining_percent": null,
+            "ground_speed": 0.01414213562373095,
+            "heading": 0.0,
+            "latitude": 36.99999935999946,
+            "longitude": -121.99999922384607,
+            "time_s": 6,
+            "vertical_velocity": 0.0
+          },
+          {
+            "airspeed": 0.025867348536849022,
+            "altitude_agl": null,
+            "altitude_amsl": 100.09,
+            "fuel_remaining_percent": null,
+            "ground_speed": 0.01414213562373095,
+            "heading": 0.0,
+            "latitude": 36.99999926999937,
+            "longitude": -121.99999911115376,
+            "time_s": 7,
+            "vertical_velocity": 0.0
+          },
+          {
+            "airspeed": 0.025867348536849022,
+            "altitude_agl": null,
+            "altitude_amsl": 100.09,
+            "fuel_remaining_percent": null,
+            "ground_speed": 0.01414213562373095,
+            "heading": 0.0,
+            "latitude": 36.99999917999928,
+            "longitude": -121.99999899846144,
+            "time_s": 8,
+            "vertical_velocity": 0.0
+          },
+          {
+            "airspeed": 0.025867348536849022,
+            "altitude_agl": null,
+            "altitude_amsl": 100.09,
+            "fuel_remaining_percent": null,
+            "ground_speed": 0.01414213562373095,
+            "heading": 0.0,
+            "latitude": 36.999999089999186,
+            "longitude": -121.99999888576912,
+            "time_s": 9,
+            "vertical_velocity": 0.0
+          },
+          {
+            "airspeed": 0.025867348536849022,
+            "altitude_agl": null,
+            "altitude_amsl": 100.09,
+            "fuel_remaining_percent": null,
+            "ground_speed": 0.01414213562373095,
+            "heading": 0.0,
+            "latitude": 36.9999989999991,
+            "longitude": -121.99999877307678,
+            "time_s": 10,
+            "vertical_velocity": 0.0
+          }
+        ],
+        "schema_version": "1.0",
+        "status": "VALIDATED",
+        "validated_cfr": {
+          "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+          "constraints": [],
+          "intent": "WAYPOINT_NAVIGATION",
+          "parameters": {
+            "target": {
+              "kind": "WAYPOINT",
+              "name": "ALPHA"
+            }
+          },
+          "schema_version": "1.0"
+        },
+        "vmp_created_at_ms": 1793442477202,
+        "vmp_expires_at_ms": 1793442507202,
+        "vmp_id": "vmp-1793442477202"
+      }
+    },
+    "layer3": {
+      "mission": {
+        "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+        "constraints": [],
+        "intent": "WAYPOINT_NAVIGATION",
+        "mission_parameters": {
+          "target": {
+            "kind": "WAYPOINT",
+            "name": "ALPHA"
+          }
+        },
+        "resolved_targets": [
+          {
+            "geometry": {
+              "altitude": 100.0,
+              "altitude_reference_frame": "AMSL",
+              "latitude": 37.0001,
+              "longitude": -121.9999
+            },
+            "kind": "WAYPOINT",
+            "name": "ALPHA"
+          }
+        ],
+        "schema_version": "1.0",
+        "valid_until_ms": 1793442507202
+      },
+      "status": "GENERATED",
+      "tcs": {
+        "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+        "constraints": [],
+        "contract_version": "2.0",
+        "generated_at_ms": 1793442477202,
+        "generation_status": "GENERATED",
+        "intent": "WAYPOINT_NAVIGATION",
+        "parameters": {
+          "target": {
+            "kind": "WAYPOINT",
+            "name": "ALPHA"
+          }
+        },
+        "points": [
+          {
+            "altitude": 100.09,
+            "altitude_reference_frame": "AMSL",
+            "heading": 0.0,
+            "position": {
+              "latitude": 36.9999999,
+              "longitude": -121.9999999
+            },
+            "time_from_start_s": 0,
+            "velocity": {
+              "down": 0.045000000000001705,
+              "east": 6.249168399979433,
+              "north": 7.8069132381946265
+            }
+          },
+          {
+            "altitude": 100.045,
+            "altitude_reference_frame": "AMSL",
+            "heading": 0.0,
+            "position": {
+              "latitude": 37.000049950000005,
+              "longitude": -121.99994995
+            },
+            "time_from_start_s": 1,
+            "velocity": {
+              "down": 0.045000000000001705,
+              "east": 6.249168399979433,
+              "north": 7.8069132381946265
+            }
+          },
+          {
+            "altitude": 100.0,
+            "altitude_reference_frame": "AMSL",
+            "heading": 0.0,
+            "position": {
+              "latitude": 37.0001,
+              "longitude": -121.9999
+            },
+            "time_from_start_s": 2,
+            "velocity": {
+              "down": 0.0,
+              "east": 0.0,
+              "north": 0.0
+            }
+          }
+        ],
+        "sequence_id": "tcs-cmd-1755a7da6d7e43b7ab7481264a1ec6c1-1793442477202",
+        "valid_until_ms": 1793442507202,
+        "velocity_frame": {
+          "identifier": "WGS84_LOCAL_NED_FIXED",
+          "origin": {
+            "latitude": 36.9999999,
+            "longitude": -121.9999999
+          }
+        }
+      }
+    },
+    "layer4": {
+      "flight_execution": {
+        "execution_id": null,
+        "reason": "Read-back verification does not execute the stored route",
+        "status": "NOT_STARTED",
+        "transitions": []
+      },
+      "generic_adapter_execute_used": false,
+      "generic_adapter_execution_status": "UNSUPPORTED_FOR_LIVE_MAVLINK",
+      "operation": "ArduPilot-specific loopback mission upload and read-back",
+      "readback_verification": {
+        "completed_at_ms": 1793442510025,
+        "component_id": 1,
+        "endpoint": "127.0.0.1:43025",
+        "expected_item_count": 3,
+        "identity_verified": true,
+        "item_comparisons": [
+          {
+            "actual": {
+              "altitude_amsl_m": 100.08999633789062,
+              "autocontinue": 1,
+              "command": 16,
+              "current": 0,
+              "frame": 0,
+              "heading_deg_true_north": 0.0,
+              "latitude_deg": 37.0,
+              "longitude_deg": -122.0000022,
+              "mission_type": 0,
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sequence": 0
+            },
+            "expected": {
+              "altitude_amsl_m": 100.08999633789062,
+              "autocontinue": 1,
+              "command": 16,
+              "current": 0,
+              "frame": 5,
+              "heading_deg_true_north": 0.0,
+              "latitude_deg": 36.9999999,
+              "longitude_deg": -121.9999999,
+              "mission_type": 0,
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sequence": 0
+            },
+            "kind": "mission_item",
+            "matched": true,
+            "mismatch": null,
+            "normalizations": [
+              "GLOBAL_INT normalized to equivalent GLOBAL frame",
+              "sequence-zero home position differs within the documented 1 m tolerance"
+            ],
+            "sequence": 0
+          },
+          {
+            "actual": {
+              "altitude_amsl_m": 100.04000091552734,
+              "autocontinue": 1,
+              "command": 16,
+              "current": 0,
+              "frame": 0,
+              "heading_deg_true_north": 0.0,
+              "latitude_deg": 37.00005,
+              "longitude_deg": -121.99995,
+              "mission_type": 0,
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sequence": 1
+            },
+            "expected": {
+              "altitude_amsl_m": 100.04499816894531,
+              "autocontinue": 1,
+              "command": 16,
+              "current": 0,
+              "frame": 5,
+              "heading_deg_true_north": 0.0,
+              "latitude_deg": 37.00005,
+              "longitude_deg": -121.99995,
+              "mission_type": 0,
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sequence": 1
+            },
+            "kind": "mission_item",
+            "matched": true,
+            "mismatch": null,
+            "normalizations": [
+              "GLOBAL_INT normalized to equivalent GLOBAL frame"
+            ],
+            "sequence": 1
+          },
+          {
+            "actual": {
+              "altitude_amsl_m": 100.0,
+              "autocontinue": 1,
+              "command": 16,
+              "current": 0,
+              "frame": 0,
+              "heading_deg_true_north": 0.0,
+              "latitude_deg": 37.0001,
+              "longitude_deg": -121.9999,
+              "mission_type": 0,
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sequence": 2
+            },
+            "expected": {
+              "altitude_amsl_m": 100.0,
+              "autocontinue": 1,
+              "command": 16,
+              "current": 0,
+              "frame": 5,
+              "heading_deg_true_north": 0.0,
+              "latitude_deg": 37.0001,
+              "longitude_deg": -121.9999,
+              "mission_type": 0,
+              "param1": 0.0,
+              "param2": 0.0,
+              "param3": 0.0,
+              "sequence": 2
+            },
+            "kind": "mission_item",
+            "matched": true,
+            "mismatch": null,
+            "normalizations": [
+              "GLOBAL_INT normalized to equivalent GLOBAL frame"
+            ],
+            "sequence": 2
+          }
+        ],
+        "outcome": "VERIFIED",
+        "readback_completed": true,
+        "reason": "Stored mission count and every item match the original TCS",
+        "safety_gate_passed": true,
+        "started_at_ms": 1793442509192,
+        "stored_item_count": 3,
+        "system_id": 1,
+        "verification_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1:tcs-cmd-1755a7da6d7e43b7ab7481264a1ec6c1-1793442477202"
+      },
+      "upload": {
+        "acknowledged_at_ms": 1793442478026,
+        "component_id": 1,
+        "endpoint": "127.0.0.1:43025",
+        "item_count": 3,
+        "lifecycle": [
+          {
+            "evidence": "MISSION_COUNT datagram delivered to the verified loopback peer",
+            "state": "SUBMITTED",
+            "timestamp_ms": 1793442478005
+          },
+          {
+            "evidence": "MAV_MISSION_ACCEPTED",
+            "state": "ACKNOWLEDGED",
+            "timestamp_ms": 1793442478026
+          },
+          {
+            "evidence": "Stored mission count and every item matched the intended TCS",
+            "state": "VERIFIED",
+            "timestamp_ms": 1793442478049
+          }
+        ],
+        "outcome": "VERIFIED",
+        "readback_verified": true,
+        "reason": "Mission upload acknowledged and every stored item matched read-back",
+        "safety_gate_passed": true,
+        "scope": "AMSL_WAYPOINT_ROUTE_STORAGE_ONLY",
+        "submitted_at_ms": 1793442478005,
+        "system_id": 1,
+        "upload_acknowledged": true,
+        "upload_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1:tcs-cmd-1755a7da6d7e43b7ab7481264a1ec6c1-1793442477202",
+        "vehicle_armed_at_submission": false,
+        "vehicle_armed_valid_at_submission": true,
+        "vehicle_mode": "STABILIZE",
+        "vehicle_mode_valid_at_submission": true,
+        "verified_at_ms": 1793442478049
+      },
+      "upload_lifecycle": [
+        {
+          "evidence": "Prior upload result records mission transfer initiation",
+          "state": "SUBMITTED",
+          "timestamp_ms": 1793442478005
+        },
+        {
+          "evidence": "Prior upload result records MAV_MISSION_ACCEPTED",
+          "state": "ACKNOWLEDGED",
+          "timestamp_ms": 1793442478026
+        },
+        {
+          "evidence": "Read-only mission count and item-by-item comparison matched",
+          "state": "VERIFIED",
+          "timestamp_ms": 1793442510025
+        }
+      ]
+    }
+  },
+  "repository_checks": {
+    "staged_git_diff_check": {
+      "changed_by_this_task": false,
+      "diagnostic_lines": 212,
+      "result": "FAILED_ON_PREEXISTING_STAGED_CONTENT"
+    },
+    "staged_or_committed_by_this_task": false,
+    "unstaged_git_diff_check": "PASSED"
+  },
+  "sitl": {
+    "armed_after_readback": false,
+    "armed_before_upload": false,
+    "autopilot_id": 3,
+    "component_id": 1,
+    "implementation": "ArduCopter SITL",
+    "isolated_state_directory": "/tmp/fyp-prd2-sitl.8VUbxy/sitl",
+    "master_tcp_listener_observed": "0.0.0.0:5760; local MAVProxy connected to tcp:127.0.0.1:5760",
+    "mission_execution_observed": false,
+    "mission_peer": "127.0.0.1:43025",
+    "mission_upload_target": "127.0.0.1:43025",
+    "mode_after_readback": "STABILIZE",
+    "mode_before_upload": "STABILIZE",
+    "readback_only_requests_after_upload": true,
+    "system_id": 1,
+    "telemetry_source_host": "127.0.0.1",
+    "upload_attempts": 1,
+    "vehicle_type": 2
+  },
+  "tests": [
+    {
+      "command": "cmake --build /tmp/fyp-sitl-integration-build --target cfr_validator_tests layer3_acceptance_tests cfr_integration_tests layer4_adapter_tests ardupilot_adapter_tests webots_adapter_tests mission_runner cfr_validate_cli -j2",
+      "result": "PASSED"
+    },
+    {
+      "command": "ctest --test-dir /tmp/fyp-sitl-integration-build --output-on-failure",
+      "failed": 0,
+      "passed": 6,
+      "result": "PASSED",
+      "suites": [
+        "CFRValidatorUnitTests",
+        "Layer3AcceptanceTests",
+        "CanonicalCfrIntegrationTests",
+        "Layer4AdapterTests",
+        "ArduPilotAdapterTests",
+        "webots_adapter_tests"
+      ]
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest demo.tests.test_layer1_to_layer4 -v",
+      "failed": 0,
+      "passed": 2,
+      "result": "PASSED",
+      "scope": "Software-only pipeline; generic Layer 4 lifecycle uses mock adapter"
+    },
+    {
+      "command": "PYTHONPATH=CNL-Normalizer-main PYTHONDONTWRITEBYTECODE=1 python3 -m unittest demo.tests.test_planning_state.PlanningStateTests -v",
+      "failed": 0,
+      "passed": 21,
+      "result": "PASSED"
+    },
+    {
+      "command": "pytest integration/test_l1_l2.py -q (temporary package-safe layout; unchanged test file)",
+      "failed": 0,
+      "passed": 16,
+      "result": "PASSED"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASSED"
+    }
+  ]
+}

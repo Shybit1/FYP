@@ -1,0 +1,168 @@
+{
+  "prd": "PRD27.3",
+  "investigation": "MAVLink mission transaction provenance",
+  "verdict": "TRANSACTION_PROVENANCE_UNRESOLVED",
+  "scope": {
+    "offline_source_inspection": true,
+    "loopback_fake_peer_tests_only": true,
+    "sitl_started": false,
+    "live_mavlink_traffic": false,
+    "mission_upload_or_readback": false,
+    "mission_clear_or_activation": false,
+    "arming_mode_change_flight_or_actuator_operation": false,
+    "historical_RUN2_results_modified": false
+  },
+  "transport_lifecycle": {
+    "socket": {
+      "connect_creates_new_ipv4_udp_socket": true,
+      "binds_configured_loopback_address_and_port": true,
+      "disconnect_joins_receiver_before_close": true,
+      "disconnect_clears_protocol_queue": true,
+      "connect_calls_disconnect_first": true
+    },
+    "parser": {
+      "message_and_status_state_local_to_receive_loop": true,
+      "reinitialized_after_reconnect": true,
+      "old_partial_frame_state_carried_forward": false
+    },
+    "operation_boundaries": {
+      "upload_and_verification_serialized_by_upload_mutex": true,
+      "protocol_queue_cleared_at_operation_start": true,
+      "collection_active_only_during_operation": true,
+      "message_receive_timestamp_checked_against_request_start": true,
+      "queue_capacity": 64,
+      "timeouts_configured": true,
+      "automatic_protocol_wait_retry": false,
+      "upload_id_consumed_before_protocol_exchange": true,
+      "new_caller_operation_after_timeout_possible": true
+    },
+    "correlation_checks": [
+      "pinned source system and component",
+      "pinned UDP source host and port",
+      "message ID",
+      "mission type",
+      "requested sequence where present",
+      "semantic item fields"
+    ],
+    "no_transaction_or_socket_generation_identifier": true
+  },
+  "protocol_conclusion": {
+    "mission_response_transaction_id_available": false,
+    "UDP_socket_recreation_proves_response_ownership": false,
+    "queue_drain_proves_response_ownership": false,
+    "MAVLink_packet_sequence_proves_mission_transaction": false,
+    "mission_ack_proves_item_storage_or_request_ownership": false,
+    "mission_count_proves_request_ownership": false,
+    "formally_bounded_response_lifetime_available": false,
+    "ambiguity": "A delayed same-peer response can be delivered after a new request and match its source, mission type, sequence, and complete item payload.",
+    "required_result_for_ambiguous_transaction": "UNKNOWN"
+  },
+  "new_adversarial_test": {
+    "name": "DelayedIdenticalResponseAcrossSocketRecreationRemainsUnknown",
+    "file": "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp",
+    "sequence": [
+      "Transaction A requests sequence 0; fake peer caches the exact expected item and withholds it.",
+      "A times out as UNKNOWN.",
+      "Fake peer's current stored home item changes.",
+      "Transport disconnects and reconnects, creating a new socket and receive/parser generation.",
+      "Transaction B requests sequence 0.",
+      "Peer sends the cached A response during B instead of the current stored item."
+    ],
+    "response_source_system": 1,
+    "response_source_component": 1,
+    "response_uses_pinned_peer_endpoint": true,
+    "response_mission_type": 0,
+    "response_sequence": 0,
+    "response_payload_matches_B_expected_item": true,
+    "response_payload_matches_current_fake_storage": false,
+    "B_semantic_item_comparison_matches": true,
+    "B_outcome": "UNKNOWN",
+    "reason_retains_provenance_indeterminate": true
+  },
+  "relevant_existing_fake_peer_tests": [
+    {
+      "name": "DelayedIdenticalResponseAfterTimeoutCannotVerifyCurrentMission",
+      "coverage": "Transaction A timeout followed by retry on same socket; same source/type/sequence/value delayed into B; remains UNKNOWN."
+    },
+    {
+      "name": "ReadOnlyMissionVerificationDiscardsQueuedPreRequestItems",
+      "coverage": "Stale queued response before a new request."
+    },
+    {
+      "name": "ReadOnlyMissionVerificationRejectsWrongTypeOrOutOfOrderItems",
+      "coverage": "Wrong mission type, out-of-order sequence, and duplicate previous response."
+    },
+    {
+      "name": "ReadOnlyMissionVerificationDropsWrongSourceIdentity",
+      "coverage": "Wrong source identity."
+    },
+    {
+      "name": "MissionUploadRejectsDuplicateAndOutOfRangeRequests",
+      "coverage": "Duplicate and unexpected/out-of-range upload requests."
+    },
+    {
+      "name": "ReadOnlyMissionVerificationRejectsUnexpectedCountType",
+      "coverage": "Unexpected mission type on count response."
+    }
+  ],
+  "tests": {
+    "build_directory": "/tmp/prd273-transaction-provenance-20261107",
+    "cmake_configuration": "PASS",
+    "focused_fake_peer_selection": {
+      "tests": [
+        "DelayedIdenticalResponseAfterTimeoutCannotVerifyCurrentMission",
+        "DelayedIdenticalResponseAcrossSocketRecreationRemainsUnknown",
+        "ReadOnlyMissionVerificationDiscardsQueuedPreRequestItems",
+        "ReadOnlyMissionVerificationRejectsWrongTypeOrOutOfOrderItems"
+      ],
+      "passed": 4,
+      "failed": 0
+    },
+    "ctest_regressions": {
+      "selection": [
+        "CanonicalCfrIntegrationTests",
+        "Layer4AdapterTests",
+        "ArduPilotAdapterTests"
+      ],
+      "passed": 3,
+      "failed": 0
+    },
+    "initial_new_test_attempt": {
+      "result": "FAILED",
+      "cause": "Test asserted internal x/y keys that are not present in the serialized comparison JSON.",
+      "correction": "Asserted serialized latitude_deg and longitude_deg keys instead.",
+      "rerun_result": "PASS"
+    }
+  },
+  "changes": {
+    "production_transport_modified": false,
+    "test_file_modified": "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp",
+    "test_added": "DelayedIdenticalResponseAcrossSocketRecreationRemainsUnknown",
+    "tcs_v2_0_modified": false,
+    "layer_3_contract_modified": false,
+    "layer_5_modified": false,
+    "prd24_verifier_modified": false,
+    "files_staged_or_committed": false
+  },
+  "worktree": {
+    "starting_status_entries": 1131,
+    "starting_status_sha256": "781eca266d0f3c8fcec317a0dc763899848f4ca0be707d1c1219581b266979ca",
+    "starting_status_snapshot": "/tmp/prd273-transaction-provenance-start-status.txt",
+    "final_status_entries": 1133,
+    "final_status_sha256": "23ba2b6c9699523403fb76c538be27ca5a9586e64b720e794a7b71132e31d5a5",
+    "final_status_snapshot": "/tmp/prd273-transaction-provenance-final-status.txt",
+    "comparison": "Removing the two new evidence paths from the final short status reproduces the initial 1,131 entries and SHA-256 exactly.",
+    "starting_staged_path_count": 295,
+    "final_staged_path_count": 295,
+    "starting_unstaged_tracked_path_count": 107,
+    "final_unstaged_tracked_path_count": 107,
+    "unstaged_git_diff_check": "PASS",
+    "staged_git_diff_check": "FAIL: 212 existing whitespace diagnostics in pre-existing staged files; no such files were modified or staged by this task.",
+    "task_file_trailing_whitespace_scan": "PASS",
+    "files_staged_or_committed_by_this_task": false,
+    "new_evidence_files": [
+      "demo/results/LAYER_4_PRD27.3_TRANSACTION_PROVENANCE_FINDINGS_20261107.md",
+      "demo/results/LAYER_4_PRD27.3_TRANSACTION_PROVENANCE_EVIDENCE_20261107.json"
+    ]
+  }
+}

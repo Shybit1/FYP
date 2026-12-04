@@ -1,0 +1,224 @@
+{
+  "schema": "interactive_five_layer_real_path_acceptance_report.v1",
+  "date": "2026-11-12",
+  "verdict": "INTERACTIVE_PATH_ACCEPTED_WITH_LIMITATIONS",
+  "execution_boundary": {
+    "offline_only": true,
+    "network_services_started": false,
+    "sockets_used": false,
+    "webots_sitl_mavlink_flight_or_mission_upload": false,
+    "runner_binary_modified": false
+  },
+  "source_execution_map": [
+    {
+      "step": "Frontend submission",
+      "file": "demo/frontend/app.js",
+      "functions": ["execute"],
+      "request": "command, adapter_mode, execution_id, and test-only scenario metadata"
+    },
+    {
+      "step": "In-memory request bridge",
+      "file": "demo/tests/interactive_memory_bridge.py",
+      "functions": ["MemoryHandler", "main"],
+      "request": "In-memory streams dispatch to the real backend Handler; no sockets"
+    },
+    {
+      "step": "Backend handler and Layer 1",
+      "file": "demo/backend/server.py",
+      "functions": ["Handler.do_POST", "execute_command", "build_cfr_from_command"],
+      "request": "Validated interactive request becomes production CFR"
+    },
+    {
+      "step": "Production Layer 2 through Layer 5 harness",
+      "file": "CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp",
+      "functions": ["main", "InMemoryArduPilotTransport", "run_quality_scenario", "assess_variant"],
+      "request": "Production validator, Layer 3 generation, ArduPilotAdapter, canonical handoff, and Layer 5 assessment"
+    },
+    {
+      "step": "Canonical-state producer",
+      "file": "CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp",
+      "functions": ["canonical_state_from_telemetry"],
+      "request": "TelemetrySnapshot to canonical_aircraft_state.v2 with field identity, quality, timestamps, freshness, and provenance"
+    },
+    {
+      "step": "Layer 5 consumer and response",
+      "file": "demo/backend/server.py",
+      "functions": ["_execute_in_memory_acceptance", "Handler._send"],
+      "request": "Harness result serialized with Layer 4 canonical document, actual advisory, run/scenario/correlation IDs, and non-interference evidence"
+    },
+    {
+      "step": "Frontend rendering",
+      "file": "demo/frontend/app.js",
+      "functions": ["renderStages", "renderLayer4", "renderLayer5"],
+      "request": "Actual backend result rendered in the frontend JavaScript DOM test environment"
+    }
+  ],
+  "transport_and_handoff": {
+    "layer4_adapter": "Production ArduPilotAdapter",
+    "layer4_transport": "Existing harness InMemoryArduPilotTransport",
+    "transport_confirmation": "in-memory fake; no sockets",
+    "canonical_contract": "canonical_aircraft_state.v2",
+    "planning_state_contract": "planning_aircraft_state.v2",
+    "healthy_fields_equal_at_layer5_boundary": true,
+    "source_identity_and_field_provenance_checked": true,
+    "interactive_handler_invoked": true,
+    "frontend_request_rendered": true,
+    "browser_http_session": false
+  },
+  "scenarios": [
+    {
+      "name": "healthy",
+      "result": "PASS",
+      "qualification": "Actual production Layer 1-4 canonical generation and Layer 5 consumption; serialized observed fields equal Layer 4 fields; rendered in frontend."
+    },
+    {
+      "name": "critical_missing_latitude_deg",
+      "result": "PASS_WITH_LIMITATION",
+      "qualification": "Layer 5 reports MISSING/CRITICAL and UI shows it. Harness modifies an in-memory copy of the canonical document after Layer 4 production."
+    },
+    {
+      "name": "critical_stale_latitude_deg",
+      "result": "PASS_WITH_LIMITATION",
+      "qualification": "Layer 5 reports STALE and UI shows it. Harness modifies an in-memory copy of the canonical document after Layer 4 production."
+    },
+    {
+      "name": "critical_invalid_latitude_deg",
+      "result": "PASS_WITH_LIMITATION",
+      "qualification": "Layer 5 rejects the canonical copy as INVALID_INPUT, recovery remains false, and UI renders the mismatch reason. Layer 4-origin invalidity is unverified."
+    },
+    {
+      "name": "non_interference",
+      "result": "PASS",
+      "qualification": "Enabled, disabled, and forced-error authoritative signatures match; disabled Layer 5 is NOT_ASSESSED; forced error is ERROR; no actuator/control output is reported."
+    }
+  ],
+  "tests": [
+    {
+      "command": "node --test demo/tests/test_frontend.js",
+      "exit_code": 0,
+      "passed": 10,
+      "failed": 0,
+      "notes": "Includes four interactive frontend-to-real-handler-to-production-harness scenarios."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s demo/tests -p 'test_interactive_console_observability.py' -v",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "command": "FIVE_LAYER_HARNESS=/tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s demo/tests -p 'test_five_layer_functional_integration.py' -v",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 1,
+      "notes": "Stopped at existing resolved-target shape assertion: has_geometry=true expected, geometry object emitted."
+    },
+    {
+      "command": "node --check demo/frontend/app.js && node --check demo/tests/test_frontend.js",
+      "exit_code": 0,
+      "passed": 2
+    },
+    {
+      "command": "Python ast.parse on demo/backend/server.py and demo/tests/interactive_memory_bridge.py",
+      "exit_code": 0,
+      "passed": 2
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "notes": "Unstaged diff whitespace check passed."
+    },
+    {
+      "command": "git diff --cached --check",
+      "exit_code": 2,
+      "notes": "90 staged trailing-whitespace findings in the pre-existing staged set; staged count unchanged from baseline."
+    }
+  ],
+  "layer3_discrepancy": {
+    "preexisting_at_task_start": true,
+    "evidence": [
+      "Existing harness and integration-test source hashes were captured at the task baseline and were not modified.",
+      "Baseline harness execution emitted resolved_targets[].geometry.",
+      "Existing test expects resolved_targets[].has_geometry == true."
+    ],
+    "production_contract_changed": false,
+    "full_existing_integration_test_completed": false
+  },
+  "worktree": {
+    "initial": {
+      "status_paths": 1227,
+      "staged_paths": 295,
+      "unstaged_tracked_entries": 108,
+      "untracked_paths": 932,
+      "staged_diff_summary": "295 files changed, 25659 insertions(+)",
+      "unstaged_diff_summary": "108 files changed, 16628 insertions(+), 573 deletions(-)"
+    },
+    "final": {
+      "status_paths": 1234,
+      "staged_paths": 295,
+      "unstaged_tracked_entries": 108,
+      "untracked_paths": 939,
+      "staged_or_committed_by_task": false
+    },
+    "paths_changed_by_task": [
+      "demo/backend/server.py",
+      "demo/frontend/app.js",
+      "demo/frontend/index.html",
+      "demo/tests/test_frontend.js",
+      "demo/tests/interactive_memory_bridge.py",
+      "demo/README.md",
+      "demo/results/INTERACTIVE_FIVE_LAYER_REAL_PATH_ACCEPTANCE_REPORT_20261112.md",
+      "demo/results/INTERACTIVE_FIVE_LAYER_REAL_PATH_ACCEPTANCE_REPORT_20261112.json"
+    ],
+    "test_generated_bytecode_preserved": [
+      "demo/backend/__pycache__/ardupilot_sitl.cpython-311.pyc",
+      "demo/backend/__pycache__/server.cpython-311.pyc",
+      "demo/backend/__pycache__/webots_diagnostic.cpython-311.pyc",
+      "webots/controllers/bridge/__pycache__/diagnostic_protocol.cpython-311.pyc"
+    ],
+    "missing_baseline_hash": [
+      "demo/README.md"
+    ],
+    "baseline_paths_disappeared": false
+  },
+  "protected_hashes": {
+    "demo/backend/mission_runner": {
+      "before": "1695901970cc1e86a62560140698c3af81ef0778f64b354e02b995c5211be4d5",
+      "after": "1695901970cc1e86a62560140698c3af81ef0778f64b354e02b995c5211be4d5"
+    },
+    "demo/backend/mission_runner.cpp": {
+      "before": "c4bb7bc5212559bc771074f008f1c17c51d54eef74b3b2f9d12449ae8a4008df",
+      "after": "c4bb7bc5212559bc771074f008f1c17c51d54eef74b3b2f9d12449ae8a4008df"
+    },
+    "demo/run_demo.sh": {
+      "before": "ac3a74721eb9d13fe1cc0e082e6305b1558260f9df22c7cf2255c253db387102",
+      "after": "ac3a74721eb9d13fe1cc0e082e6305b1558260f9df22c7cf2255c253db387102"
+    },
+    "CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp": {
+      "before": "16397dff418fa3768e87c0c0983cb9e41108a6ef4ca2b30c22d219ad7b6e1c13",
+      "after": "16397dff418fa3768e87c0c0983cb9e41108a6ef4ca2b30c22d219ad7b6e1c13"
+    },
+    "demo/tests/test_five_layer_functional_integration.py": {
+      "before": "fb3ce61f8f2f42f074363eee3ea83ce140f914f664020f24f6722a3177d88063",
+      "after": "fb3ce61f8f2f42f074363eee3ea83ce140f914f664020f24f6722a3177d88063"
+    },
+    "CFR-Validator-main/src/layer5/runtime_advisory.cpp": {
+      "before": "b601f7df11e6645975c5da0ee39cefe3052ae7f6adefa3d419eeb40d3613c5f5",
+      "after": "b601f7df11e6645975c5da0ee39cefe3052ae7f6adefa3d419eeb40d3613c5f5"
+    }
+  },
+  "resources": {
+    "available_memory_after_tests": "approximately 2.0 GiB",
+    "free_swap_after_tests": "approximately 5.9 GiB",
+    "free_disk_after_tests": "approximately 4.4 GiB",
+    "build_performed": false,
+    "build_reason": "Existing out-of-tree harness was present, unchanged, and executed successfully."
+  },
+  "limitations": [
+    "No graphical browser or HTTP-server session; actual frontend JavaScript and backend handler were connected through in-memory streams to obey the no-socket restriction.",
+    "Layer 4-origin missing, stale, and invalid critical evidence remains unverified because fault scenarios mutate only a post-producer Layer 5 assessment copy.",
+    "The existing geometry-shape assertion stops the broader integration test before later scenarios.",
+    "Live telemetry, Webots, SITL, MAVLink, mission-protocol, upload/read-back, and flight acceptance remain unverified.",
+    "Initial exact file hash was not captured for demo/README.md; its edit was additive."
+  ]
+}

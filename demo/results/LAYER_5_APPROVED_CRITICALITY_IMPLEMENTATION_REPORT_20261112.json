@@ -1,0 +1,132 @@
+{
+  "schema": "layer5_approved_criticality_implementation_report.v1",
+  "completion_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "system_acceptance": "NOT_VERIFIED",
+  "live_five_layer_acceptance": "UNVERIFIED",
+  "execution": "OFFLINE_ONLY",
+  "build_directory": "/tmp/l5-hardening-build-20261112",
+  "registry": {
+    "active_mappings": 14,
+    "approved_mappings": 14,
+    "pending_mappings": 0,
+    "caller_criticality_override": false,
+    "requiredness_separate_from_criticality": true,
+    "canonical_and_legacy_paths_share_registry": true,
+    "signals": [
+      {"signal_id": "latitude_deg", "required": true, "criticality": "CRITICAL", "mapping_approval": "APPROVED"},
+      {"signal_id": "longitude_deg", "required": true, "criticality": "CRITICAL", "mapping_approval": "APPROVED"},
+      {"signal_id": "altitude_amsl_m", "required": true, "criticality": "CRITICAL", "mapping_approval": "APPROVED"},
+      {"signal_id": "velocity_north_mps", "required": true, "criticality": "CRITICAL", "mapping_approval": "APPROVED"},
+      {"signal_id": "velocity_east_mps", "required": true, "criticality": "CRITICAL", "mapping_approval": "APPROVED"},
+      {"signal_id": "velocity_down_mps", "required": true, "criticality": "CRITICAL", "mapping_approval": "APPROVED"},
+      {"signal_id": "heading_deg_true_north", "required": true, "criticality": "CRITICAL", "mapping_approval": "APPROVED"},
+      {"signal_id": "heading_deg", "required": false, "criticality": "WARNING", "mapping_approval": "APPROVED"},
+      {"signal_id": "pitch_deg", "required": false, "criticality": "WARNING", "mapping_approval": "APPROVED"},
+      {"signal_id": "roll_deg", "required": false, "criticality": "WARNING", "mapping_approval": "APPROVED"},
+      {"signal_id": "altitude_agl_m", "required": false, "criticality": "WARNING", "mapping_approval": "APPROVED"},
+      {"signal_id": "airspeed_mps", "required": false, "criticality": "WARNING", "mapping_approval": "APPROVED"},
+      {"signal_id": "fuel_remaining_percent", "required": false, "criticality": "WARNING", "mapping_approval": "APPROVED"},
+      {"signal_id": "energy_state", "required": false, "criticality": "WARNING", "mapping_approval": "APPROVED"}
+    ]
+  },
+  "classification_semantics": {
+    "critical_missing": "MISSING status; CRITICAL SENSOR_MISSING fault; CRITICAL assessment",
+    "critical_unavailable": "UNAVAILABLE status preserved; cannot establish recovery",
+    "critical_stale": "STALE status; CRITICAL TELEMETRY_STALE fault; cannot establish recovery",
+    "critical_invalid": "INVALID status; CRITICAL SENSOR_INVALID fault; cannot establish recovery",
+    "warning_missing": "MISSING status and WARNING SENSOR_MISSING fault; DEGRADED assessment",
+    "warning_unavailable": "UNAVAILABLE status preserved and reported at warning level",
+    "warning_stale": "STALE status and WARNING TELEMETRY_STALE fault",
+    "warning_invalid": "INVALID status and WARNING SENSOR_INVALID fault",
+    "valid_fresh_warning": "Reported with OBSERVED status; does not imply additional health confidence",
+    "valid_fresh_required_evidence": "May contribute to NORMAL if all other required evidence is valid/current and no active warning or critical faults remain",
+    "empty_input": "Cannot produce NORMAL or establish recovery",
+    "recovery": "Recomputed from current evidence; prior recovery does not override new critical evidence"
+  },
+  "tests": {
+    "critical_signal_each_missing": "PASS",
+    "critical_signal_each_stale": "PASS",
+    "critical_signal_each_invalid": "PASS",
+    "critical_signal_each_unavailable": "PASS",
+    "optional_warning_missing_each": "PASS",
+    "optional_warning_stale_invalid_unavailable_and_valid_observed": "PASS",
+    "mixed_evidence": "PASS",
+    "empty_input": "PASS",
+    "fresh_evidence_recovery_and_history_transition": "PASS",
+    "previous_normal_overridden_by_new_critical_fault": "PASS"
+  },
+  "production_mission_runner": {
+    "software_mock_integration": "PASS",
+    "approved_registry_used_in_reporting": true,
+    "canonical_v2_identity_and_provenance_preserved": true,
+    "layer5_assessment_in_advisory_output": true,
+    "layer5_error_changes_primary_result": false,
+    "layer2_layer3_layer4_mock_decisions_unchanged": true,
+    "tcs_version": "2.0",
+    "live_layer4_telemetry_exercised": false,
+    "actuator_commands_or_flight_control_outputs_emitted": false
+  },
+  "advisory_boundary": {
+    "changes_aircraft_flight_behavior": false,
+    "issues_actuator_commands": false,
+    "rejects_or_terminates_mission": false,
+    "overrides_layer2_layer3_or_layer4": false,
+    "modifies_tcs_v2": false,
+    "changes_mission_validation_or_execution_decisions": false
+  },
+  "commands": [
+    {
+      "command": "cmake --build /tmp/l5-hardening-build-20261112 --target layer5_fault_recovery_tests layer5_aircraft_state_integration_tests cfr_validator_tests layer3_acceptance_tests layer4_adapter_tests mission_runner -j2",
+      "exit_code": 0,
+      "result": "All requested targets built successfully"
+    },
+    {
+      "command": "ctest --test-dir /tmp/l5-hardening-build-20261112 --output-on-failure -R '^(CFRValidatorUnitTests|Layer3AcceptanceTests|Layer4AdapterTests|Layer5FaultRecoveryTests|Layer5AircraftStateIntegrationTests)$'",
+      "exit_code": 0,
+      "result": "5/5 selected CTest targets passed"
+    },
+    {
+      "command": "Run selected GoogleTest executables: layer5_fault_recovery_tests, layer5_aircraft_state_integration_tests, cfr_validator_tests, layer3_acceptance_tests, layer4_adapter_tests",
+      "exit_code": 0,
+      "result": "143/143 C++ test cases passed (25 + 11 + 52 + 36 + 19)"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 /home/shreevidya-n/fyp/.venv/bin/python -m unittest demo.tests.test_layer1_to_layer4",
+      "exit_code": 0,
+      "result": "3/3 tests passed"
+    }
+  ],
+  "initial_regression_attempt": {
+    "result": "4 integration assertions failed because expectations reflected pre-approval unclassified behavior and 13-signal serialization",
+    "resolved": true,
+    "rerun": "5/5 selected CTest targets passed"
+  },
+  "worktree_preservation": {
+    "initial_snapshot": "/home/shreevidya-n/.copilot/session-state/94ae5e2b-d931-4fc2-aa53-42802256bed9/files/l5-prd03.initial-status",
+    "initial_status_entries": 1160,
+    "final_status_entries": 1163,
+    "original_status_paths_preserved": 1160,
+    "missing_original_paths": [],
+    "new_path": "demo/tests/__pycache__/test_layer1_to_layer4.cpython-311.pyc",
+    "new_path_generated_by_python_test": true,
+    "new_path_removed": false,
+    "content_preservation_conclusive": false,
+    "no_staging_or_commit": true,
+    "unstaged_git_diff_check": "CLEAN",
+    "preexisting_staged_whitespace_issue_count": 120,
+    "requested_reports_overwritten": false
+  },
+  "limitations": {
+    "D5": "No trustworthy measured actuator feedback source was established; commanded effort is not treated as measured feedback and allocation remains advisory/unavailable without suitable evidence.",
+    "D6": "Fault history remains bounded and in-process; durable persistence and crash recovery are not claimed.",
+    "live_acceptance": "No live Layer 4 telemetry or full five-layer acceptance was exercised."
+  },
+  "safety": {
+    "network_activity": false,
+    "sitl": false,
+    "mavlink_communication": false,
+    "mission_upload_or_readback": false,
+    "arming_flight_mode_change_or_actuator_activity": false
+  },
+  "latency_optimization": "DEFERRED"
+}

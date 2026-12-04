@@ -1,0 +1,65 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+
+WorldInfo {
+  title "Mavic 2 Pro Minimal"
+  basicTimeStep 8
+}
+Viewpoint {
+  orientation 0.03749082442843813 0.004544393004385149 0.9992866388458809 3.3826722179990045
+  position -88.82664595102423 -40.00260498396881 -0.25115133117435007
+  follow "Mavic 2 PRO"
+  followSmoothness 0.2
+}
+Background {
+  skyColor [
+    0.65 0.78 0.92
+  ]
+}
+DirectionalLight {
+  direction -0.4 -0.3 -1
+}
+Solid {
+  translation 0 0 -0.05
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.32 0.4 0.3
+        roughness 1
+      }
+      geometry Box {
+        size 40 40 0.1
+      }
+    }
+  ]
+  boundingObject Box {
+    size 40 40 0.1
+  }
+}
+Mavic2Pro {
+  hidden position_0_0 4.807965405451462e-09
+  hidden linearVelocity_0 -25.173391114738262 -7.50143981103215 -0.4173739858568902
+  hidden angularVelocity_0 2.105431182161453 0.4996829853866952 -6.93035784463646
+  hidden position_5_0 -0.008977026903814966
+  hidden linearVelocity_5 -25.662174607215146 -8.273030845944223 -0.6218928599694379
+  hidden angularVelocity_5 2.105431173238509 0.49968297971017717 -6.930357816442072
+  hidden rotation_6 0 -1 0 0.008977026903798884
+  hidden position_6_0 7.655806903026967e-05
+  hidden linearVelocity_6 -25.619086090551225 -8.281207307838564 -0.6093635648339382
+  hidden angularVelocity_6 2.1054311730881534 0.49968297942034634 -6.93035781695598
+  hidden rotation_7 0.9999999999999999 0 0 7.655807104499104e-05
+  hidden linearVelocity_7 -25.566250329716006 -8.317190135402724 -0.5958733252789393
+  hidden angularVelocity_7 2.105431173048759 0.4996829793838782 -6.930357816957634
+  translation -91.42734502770152 -40.51318168428857 -0.04469413270153687
+  rotation 0.37884821839958677 -0.37888469281156445 -0.8443461476009383 0.6266068630460943
+  controller "bridge"
+  supervisor TRUE
+  cameraSlot [
+    Camera {
+      width 400
+      height 240
+      near 0.2
+    }
+  ]
+}

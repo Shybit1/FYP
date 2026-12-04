@@ -1,0 +1,139 @@
+{
+  "task": "PRD18 read-only mission verification readiness implementation",
+  "result": "PASS",
+  "scope": {
+    "live_sitl_started": false,
+    "physical_endpoint_contacted": false,
+    "mission_upload_performed": false,
+    "mission_clear_performed": false,
+    "flight_control_message_added": false,
+    "mission_protocol_tests_used_local_fake_peer": true,
+    "staged_or_committed": false
+  },
+  "design": {
+    "dedicated_result": "ReadOnlyMissionReadiness",
+    "public_method": "MavlinkArduPilotTransport::get_read_only_mission_readiness",
+    "recorded_fields": [
+      "connected",
+      "heartbeat_received",
+      "heartbeat_fresh",
+      "observed_system_id",
+      "observed_component_id",
+      "expected_system_id",
+      "expected_component_id",
+      "observed_vehicle_type",
+      "expected_vehicle_type",
+      "identity_verified",
+      "endpoint_verified",
+      "mission_read_supported",
+      "endpoint",
+      "expected_endpoint",
+      "failure_reason"
+    ],
+    "ready_requires": [
+      "connected transport",
+      "validated heartbeat received",
+      "heartbeat fresh within configured timeout",
+      "expected system, component, and vehicle type",
+      "pinned source matches configured loopback mission endpoint",
+      "read-only mission capability"
+    ],
+    "identity_not_inferred_from_endpoint": true,
+    "mission_verifier_no_longer_requires_full_telemetry_freshness": true,
+    "still_required_by_mission_verifier": [
+      "positively disarmed state",
+      "known non-AUTO mode",
+      "loopback-bound local socket"
+    ],
+    "full_planning_control_telemetry_requirements_unchanged": true,
+    "prd4_isolation_still_mandatory": true,
+    "prd19_hardened_route_and_socket_policy_preserved": true,
+    "mission_protocol_transfer_and_comparison_logic_changed": false
+  },
+  "test_results": {
+    "build": {
+      "passed": true,
+      "commands": [
+        "cmake --build /home/shreevidya-n/fyp/CFR-Validator-main/build --target ardupilot_adapter_tests -j2",
+        "cmake --build /home/shreevidya-n/fyp/CFR-Validator-main/build --target ardupilot_adapter_tests mission_runner -j2"
+      ]
+    },
+    "readiness_and_readback": {
+      "command": "/home/shreevidya-n/fyp/CFR-Validator-main/build/tests/unit/ardupilot_adapter_tests --gtest_filter='ArduPilotAdapterTests.ReadOnlyMission*:ArduPilotAdapterTests.MissingPositionOrAltitudeFailsReadinessClosed:ArduPilotAdapterTests.MissingOrInvalidCanonicalTelemetryRemainsUnavailable'",
+      "passed": 13,
+      "failed": 0,
+      "cases": [
+        "ReadOnlyMissionReadinessAcceptsFreshHeartbeatWithoutStateTelemetry",
+        "ReadOnlyMissionReadinessRejectsMissingAndStaleHeartbeats",
+        "ReadOnlyMissionReadinessRejectsUnexpectedIdentityAndEndpoint",
+        "ReadOnlyMissionReadinessRejectsUnsupportedMissionReadCapability",
+        "ReadOnlyMissionVerificationDoesNotRequireCanonicalPositionTelemetry",
+        "ReadOnlyMissionVerificationMatchesExactStoredTcs",
+        "ReadOnlyMissionVerificationAcceptsDocumentedArduPilotNormalization",
+        "ReadOnlyMissionVerificationReportsCoordinateAltitudeAndHeadingMismatches",
+        "ReadOnlyMissionVerificationRejectsMissingOrAdditionalItems",
+        "ReadOnlyMissionVerificationReportsReadbackFailureAndUnknownTimeout",
+        "ReadOnlyMissionVerificationFailsClosedOnEndpointOrIdentityMismatch",
+        "MissingPositionOrAltitudeFailsReadinessClosed",
+        "MissingOrInvalidCanonicalTelemetryRemainsUnavailable"
+      ],
+      "fake_peer_traffic": "Local test harness only; read-only mission-list and mission-item protocol."
+    },
+    "prd19_isolation": {
+      "command": "GTEST_FILTER='ArduPilotAdapterTests.SitlNetworkSafety*' ctest --test-dir /home/shreevidya-n/fyp/CFR-Validator-main/build -R '^ArduPilotAdapterTests$' --output-on-failure",
+      "passed": true,
+      "contained_google_tests": 12,
+      "fixture_only": true
+    },
+    "layer4_adapter": {
+      "command": "ctest --test-dir /home/shreevidya-n/fyp/CFR-Validator-main/build -R '^Layer4AdapterTests$' --output-on-failure",
+      "passed": true,
+      "test_count": 1
+    },
+    "prd4_runner_preflight": {
+      "command": "PYTHONPATH=.. PYTHONDONTWRITEBYTECODE=1 python3 -m unittest demo.tests.test_pipeline.DemoPipelineTests.test_sitl_read_only_verification_requires_runtime_isolation_before_request -v",
+      "passed": true,
+      "test_count": 1,
+      "missing_sitl_pid": true,
+      "readback_outcome": "REJECTED",
+      "adapter_connect": "NOT_REACHED",
+      "mission_request_sent": false,
+      "runner_rebuilt_by_ensure_runner": true
+    },
+    "not_run": [
+      "Unfiltered ArduPilotAdapterTests CTest, because it includes mission-upload tests and other out-of-scope protocol traffic.",
+      "Live SITL verification, which requires separate authorization."
+    ]
+  },
+  "files_changed_for_prd18": [
+    "CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp",
+    "CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp",
+    "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp",
+    "demo/backend/mission_runner.cpp",
+    "demo/tests/test_pipeline.py",
+    "demo/results/LAYER_4_PRD18_READINESS_IMPLEMENTATION_REPORT.md",
+    "demo/results/LAYER_4_PRD18_READINESS_EVIDENCE.json"
+  ],
+  "git": {
+    "before_prd18": {
+      "status_entries": 834,
+      "staged_paths": 295,
+      "unstaged_paths": 96,
+      "untracked_files": 539
+    },
+    "after_prd18": {
+      "status_entries": 836,
+      "staged_paths": 295,
+      "unstaged_paths": 96,
+      "untracked_files": 541,
+      "git_diff_check": "PASS: exit 0 for unstaged tracked diff.",
+      "cached_diff_check": "Existing staged content: exit 2 with 212 diagnostic lines.",
+      "task_path_whitespace": "PASS: no trailing whitespace in PRD18 changed paths.",
+      "staged_or_committed": false
+    }
+  },
+  "limitations": [
+    "No live SITL or physical endpoint was contacted.",
+    "A separate authorization is required for live SITL read-back."
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "contract": "prd27.3_sitl_mission_comparison.v1",
+  "overall_outcome": "UNKNOWN",
+  "upload_acknowledged": true,
+  "upload_ack": {
+    "message": "MISSION_ACK",
+    "mission_type": 0,
+    "source_component": 1,
+    "source_system": 1,
+    "type": 0
+  },
+  "readback_completed": true,
+  "expected_stored_count": 4,
+  "actual_stored_count": 4,
+  "mission_type": 0,
+  "tcs_contract_version": "2.0",
+  "tcs_point_count": 3,
+  "tcs_waypoints_all_matched": true,
+  "tcs_waypoint_comparisons": [
+    {
+      "actual": {
+        "altitude_amsl_m": 100.0999984741211,
+        "autocontinue": 1,
+        "command": 16,
+        "current": 0,
+        "frame": 0,
+        "heading_deg_true_north": 0.0,
+        "latitude_deg": 37.0,
+        "longitude_deg": -122.0,
+        "mission_type": 0,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "sequence": 1
+      },
+      "expected": {
+        "altitude_amsl_m": 100.0999984741211,
+        "autocontinue": 1,
+        "command": 16,
+        "current": 0,
+        "frame": 5,
+        "heading_deg_true_north": 0.0,
+        "latitude_deg": 37.0,
+        "longitude_deg": -122.0,
+        "mission_type": 0,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "sequence": 1
+      },
+      "kind": "mission_item",
+      "matched": true,
+      "mismatch": null,
+      "normalizations": [
+        "GLOBAL_INT normalized to equivalent GLOBAL frame"
+      ],
+      "sequence": 1
+    },
+    {
+      "actual": {
+        "altitude_amsl_m": 100.04999542236328,
+        "autocontinue": 1,
+        "command": 16,
+        "current": 0,
+        "frame": 0,
+        "heading_deg_true_north": 0.0,
+        "latitude_deg": 37.00005,
+        "longitude_deg": -121.99995,
+        "mission_type": 0,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "sequence": 2
+      },
+      "expected": {
+        "altitude_amsl_m": 100.05000305175781,
+        "autocontinue": 1,
+        "command": 16,
+        "current": 0,
+        "frame": 5,
+        "heading_deg_true_north": 0.0,
+        "latitude_deg": 37.00005,
+        "longitude_deg": -121.99995,
+        "mission_type": 0,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "sequence": 2
+      },
+      "kind": "mission_item",
+      "matched": true,
+      "mismatch": null,
+      "normalizations": [
+        "GLOBAL_INT normalized to equivalent GLOBAL frame"
+      ],
+      "sequence": 2
+    },
+    {
+      "actual": {
+        "altitude_amsl_m": 100.0,
+        "autocontinue": 1,
+        "command": 16,
+        "current": 0,
+        "frame": 0,
+        "heading_deg_true_north": 0.0,
+        "latitude_deg": 37.0001,
+        "longitude_deg": -121.9999,
+        "mission_type": 0,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "sequence": 3
+      },
+      "expected": {
+        "altitude_amsl_m": 100.0,
+        "autocontinue": 1,
+        "command": 16,
+        "current": 0,
+        "frame": 5,
+        "heading_deg_true_north": 0.0,
+        "latitude_deg": 37.0001,
+        "longitude_deg": -121.9999,
+        "mission_type": 0,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "sequence": 3
+      },
+      "kind": "mission_item",
+      "matched": true,
+      "mismatch": null,
+      "normalizations": [
+        "GLOBAL_INT normalized to equivalent GLOBAL frame"
+      ],
+      "sequence": 3
+    }
+  ],
+  "ardupilot_home_sequence_0": {
+    "actual": {
+      "altitude_amsl_m": 100.08999633789062,
+      "autocontinue": 1,
+      "command": 16,
+      "current": 0,
+      "frame": 0,
+      "heading_deg_true_north": 0.0,
+      "latitude_deg": 37.0,
+      "longitude_deg": -122.0000022,
+      "mission_type": 0,
+      "param1": 0.0,
+      "param2": 0.0,
+      "param3": 0.0,
+      "sequence": 0
+    },
+    "expected": null,
+    "kind": "home_position",
+    "matched": null,
+    "mismatch": null,
+    "normalizations": [],
+    "reason": "ArduPilot sequence 0 is AHRS home; no independent home-position reference is available",
+    "reference_status": "UNAVAILABLE",
+    "sequence": 0
+  },
+  "comparison_rules": {
+    "coordinates": "Exact MAVLink integer x/y equality",
+    "altitude_m_tolerance": 0.01,
+    "param1_to_param3_tolerance": 0.001,
+    "heading_param4_tolerance": 0.01,
+    "current_autocontinue_mission_type": "Exact equality",
+    "frame_normalization": "GLOBAL_INT (5) to GLOBAL (0) accepted as documented equivalent",
+    "home_reference": "UNKNOWN; no independent home-position reference is available"
+  },
+  "provenance_outcome": "UNKNOWN",
+  "provenance_reason": "Waypoint items matched semantically, but the independent home-position reference is unavailable and MAVLink does not identify a response transaction; stored mission provenance is indeterminate"
+}

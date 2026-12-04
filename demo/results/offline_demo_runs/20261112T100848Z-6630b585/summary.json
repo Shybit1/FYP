@@ -1,0 +1,103 @@
+{
+  "schema": "offline_five_layer_demo_run.v1",
+  "run_id": "20261112T100848Z-6630b585",
+  "command": "GO TO WAYPOINT ALPHA",
+  "started_at_utc": "2026-11-12T10:08:48.501757+00:00",
+  "completed_at_utc": "2026-11-12T10:08:48.666554+00:00",
+  "result": "PASS",
+  "transport": "in_memory",
+  "external_transport_rejection": {
+    "requested_transport": "udp",
+    "result": "REJECTED_BEFORE_ADAPTER_CONSTRUCTION",
+    "exit_code": 1
+  },
+  "repeatability": {
+    "result": "PASS",
+    "stable_projection_equal": true,
+    "runs_compared": 2
+  },
+  "evidence_files": {
+    "summary": "summary.json",
+    "events": "layer_events.json",
+    "telemetry_snapshot": "telemetry_snapshot.json",
+    "health_assessment": "health_assessment.json",
+    "scenario_outputs": "scenario_outputs.json"
+  },
+  "observability": {
+    "schema": "five_layer_observability_events.v1",
+    "event_count": 17,
+    "truncated": false
+  },
+  "scenarios": [
+    {
+      "scenario": "normal_processing",
+      "result": "SUCCESS",
+      "layer1": "SUCCESS",
+      "layer2": "VALIDATED",
+      "layer3": "GENERATED",
+      "layer4": "COMPLETED",
+      "layer4_adapter": "ArduPilotAdapter",
+      "layer4_transport": "in-memory fake; no sockets",
+      "canonical_schema": "canonical_aircraft_state.v2",
+      "layer5": "ASSESSED",
+      "layer5_state": "DEGRADED",
+      "recovery_established": true,
+      "no_actuator_commands_or_flight_control_outputs": true
+    },
+    {
+      "scenario": "invalid_input",
+      "result": "EXPECTED_REJECTION",
+      "layer1": "SUCCESS",
+      "layer2": "REJECTED",
+      "layer2_reason_code": "CONSTRAINT_VIOLATION",
+      "layer3": "NOT_EXECUTED",
+      "layer4": "CANONICAL_READY_EXECUTION_NOT_SUBMITTED",
+      "layer5": "NOT_ASSESSED",
+      "no_actuator_commands_or_flight_control_outputs": true
+    },
+    {
+      "scenario": "degraded_telemetry",
+      "result": "SUCCESS",
+      "layer1": "SUCCESS",
+      "layer2": "VALIDATED",
+      "layer3": "GENERATED",
+      "layer4": "COMPLETED",
+      "layer4_adapter": "ArduPilotAdapter",
+      "layer4_transport": "in-memory fake; no sockets",
+      "canonical_schema": "canonical_aircraft_state.v2",
+      "layer5": "ASSESSED",
+      "layer5_state": "CRITICAL",
+      "recovery_established": false,
+      "no_actuator_commands_or_flight_control_outputs": true,
+      "degraded_signal": {
+        "signal_id": "latitude_deg",
+        "status": "MISSING",
+        "criticality": "CRITICAL"
+      }
+    },
+    {
+      "scenario": "layer5_non_interference",
+      "result": "SUCCESS",
+      "layer1": "SUCCESS",
+      "layer2": "VALIDATED",
+      "layer3": "GENERATED",
+      "layer4": "COMPLETED",
+      "layer4_adapter": "ArduPilotAdapter",
+      "layer4_transport": "in-memory fake; no sockets",
+      "canonical_schema": "canonical_aircraft_state.v2",
+      "layer5": "ASSESSED",
+      "layer5_state": "DEGRADED",
+      "recovery_established": true,
+      "no_actuator_commands_or_flight_control_outputs": true,
+      "authoritative_signatures_equal": true,
+      "enabled_disabled_forced_error_equal": true,
+      "forced_error_advisory_status": "ERROR"
+    }
+  ],
+  "evidence_limitations": [
+    "Layer 4 telemetry is deterministic in-memory test/demo input, not live aircraft or simulator telemetry.",
+    "Layer 4 execution submission terminates in an in-memory fake and produces no physical output.",
+    "The production canonical handoff omits optional heading_deg; the advisory can be DEGRADED while required evidence is healthy.",
+    "This offline run does not establish SITL acceptance or flight readiness."
+  ]
+}

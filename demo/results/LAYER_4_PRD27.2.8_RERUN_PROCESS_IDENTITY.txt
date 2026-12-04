@@ -1,0 +1,6 @@
+sitl_pid=357619
+sitl_executable=/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter
+sitl_sha256=53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e
+sitl_network_namespace=net:[4026533706]
+runner_network_namespace=net:[4026533706]
+observed_at=2026-11-07T09:04:38,335328607+05:30

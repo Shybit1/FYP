@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://canonical-aero.example/schemas/vmp-v1.json",
+  "title": "Canonical Aero VMP",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "vmp_id", "command_id", "intent", "status", "validated_cfr", "constraint_results"],
+  "properties": {
+    "schema_version": {"type": "string", "pattern": "^1\\.0$"},
+    "vmp_id": {"type": "string", "minLength": 1},
+    "command_id": {"type": "string", "minLength": 1},
+    "intent": {
+      "type": "string",
+      "enum": [
+        "ALTITUDE_CHANGE",
+        "WAYPOINT_NAVIGATION",
+        "FORMATION_CHANGE",
+        "HOLD_LOITER",
+        "ABORT_RTL"
+      ]
+    },
+    "status": {"type": "string", "enum": ["VALIDATED"]},
+    "validated_cfr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "command_id", "intent", "parameters", "constraints"],
+      "properties": {
+        "schema_version": {"type": "string", "pattern": "^1\\.0$"},
+        "command_id": {"type": "string", "minLength": 1},
+        "intent": {
+          "type": "string",
+          "enum": ["ALTITUDE_CHANGE", "WAYPOINT_NAVIGATION", "FORMATION_CHANGE", "HOLD_LOITER", "ABORT_RTL"]
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "direction": {"type": "string", "enum": ["UP", "DOWN"]},
+            "target_altitude": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["value", "unit", "reference_frame"],
+              "properties": {
+                "value": {"type": "number"},
+                "unit": {"type": "string", "enum": ["METERS", "FEET"]},
+                "reference_frame": {"type": "string", "enum": ["AGL", "AMSL"]}
+              }
+            },
+            "target": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "name"],
+              "properties": {
+                "kind": {"type": "string", "enum": ["WAYPOINT", "SECTOR", "ZONE", "POINT", "HOME", "BASE", "RALLY", "LANDING"]},
+                "name": {"type": "string", "minLength": 1}
+              }
+            },
+            "formation": {"type": "string", "minLength": 1},
+            "mode": {"type": "string", "enum": ["LOITER", "HOLD"]},
+            "hold_position": {"type": "boolean"},
+            "duration": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["value", "unit"],
+              "properties": {
+                "value": {"type": "number"},
+                "unit": {"type": "string", "enum": ["SECONDS", "MINUTES", "HOURS"]}
+              }
+            },
+            "action": {"type": "string", "enum": ["RTL"]}
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["constraint_id", "kind", "operator", "operand"],
+            "properties": {
+              "constraint_id": {"type": "string", "minLength": 1},
+              "kind": {"type": "string", "enum": ["MAX_SPEED", "MIN_SPEED", "MAX_ALTITUDE", "MIN_ALTITUDE", "NO_FLY_ZONE"]},
+              "operator": {"type": "string", "enum": ["LE", "GE", "EXCLUDES"]},
+              "operand": {"type": ["object", "array", "string", "number", "boolean"]}
+            }
+          }
+        }
+      }
+    },
+    "constraint_results": {
+      "type": "array",
+      "items": {"type": "object"}
+    }
+  }
+}

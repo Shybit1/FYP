@@ -1,0 +1,74 @@
+Test project /tmp/fyp-copybuild-gptGUL/build
+    Start 1: CFRValidatorUnitTests
+1/8 Test #1: CFRValidatorUnitTests .................   Passed    0.01 sec
+    Start 2: Layer3AcceptanceTests
+2/8 Test #2: Layer3AcceptanceTests .................   Passed    0.03 sec
+    Start 3: CanonicalCfrIntegrationTests
+3/8 Test #3: CanonicalCfrIntegrationTests ..........***Failed    0.26 sec
+Running main() from /tmp/fyp-copybuild-gptGUL/ardupilot/modules/gtest/googletest/src/gtest_main.cc
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from CanonicalCfrIntegration
+[ RUN      ] CanonicalCfrIntegration.FiveGoldenFixturesReachVmp
+/tmp/fyp-copybuild-gptGUL/CFR-Validator-main/tests/unit/test_cfr_integration.cpp:212: Failure
+Value of: stream.good()
+  Actual: false
+Expected: true
+unknown file: Failure
+C++ exception with description "[json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON" thrown in the test body.
+[  FAILED  ] CanonicalCfrIntegration.FiveGoldenFixturesReachVmp (0 ms)
+[ RUN      ] CanonicalCfrIntegration.UnknownFieldsAndInvalidCombinationsReject
+/tmp/fyp-copybuild-gptGUL/CFR-Validator-main/tests/unit/test_cfr_integration.cpp:212: Failure
+Value of: stream.good()
+  Actual: false
+Expected: true
+unknown file: Failure
+C++ exception with description "[json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON" thrown in the test body.
+[  FAILED  ] CanonicalCfrIntegration.UnknownFieldsAndInvalidCombinationsReject (0 ms)
+[ RUN      ] CanonicalCfrIntegration.CanonicalSerializationRoundTripPreservesSemantics
+/tmp/fyp-copybuild-gptGUL/CFR-Validator-main/tests/unit/test_cfr_integration.cpp:212: Failure
+Value of: stream.good()
+  Actual: false
+Expected: true
+unknown file: Failure
+C++ exception with description "[json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON" thrown in the test body.
+[  FAILED  ] CanonicalCfrIntegration.CanonicalSerializationRoundTripPreservesSemantics (0 ms)
+[ RUN      ] CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed
+/tmp/fyp-copybuild-gptGUL/CFR-Validator-main/tests/unit/test_cfr_integration.cpp:212: Failure
+Value of: stream.good()
+  Actual: false
+Expected: true
+unknown file: Failure
+C++ exception with description "[json.exception.parse_error.101] parse error at line 1, column 1: attempting to parse an empty input; check that your input string or stream contains the expected JSON" thrown in the test body.
+[  FAILED  ] CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed (256 ms)
+[----------] 4 tests from CanonicalCfrIntegration (256 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (256 ms total)
+[  PASSED  ] 0 tests.
+[  FAILED  ] 4 tests, listed below:
+[  FAILED  ] CanonicalCfrIntegration.FiveGoldenFixturesReachVmp
+[  FAILED  ] CanonicalCfrIntegration.UnknownFieldsAndInvalidCombinationsReject
+[  FAILED  ] CanonicalCfrIntegration.CanonicalSerializationRoundTripPreservesSemantics
+[  FAILED  ] CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed
+
+ 4 FAILED TESTS
+
+    Start 4: Layer4AdapterTests
+4/8 Test #4: Layer4AdapterTests ....................   Passed    0.01 sec
+    Start 5: ArduPilotAdapterTests
+5/8 Test #5: ArduPilotAdapterTests .................   Passed   21.18 sec
+    Start 6: webots_adapter_tests
+6/8 Test #6: webots_adapter_tests ..................   Passed    0.01 sec
+    Start 7: Layer5FaultRecoveryTests
+7/8 Test #7: Layer5FaultRecoveryTests ..............   Passed    0.02 sec
+    Start 8: Layer5AircraftStateIntegrationTests
+8/8 Test #8: Layer5AircraftStateIntegrationTests ...   Passed    0.02 sec
+
+88% tests passed, 1 tests failed out of 8
+
+Total Test time (real) =  21.54 sec
+
+The following tests FAILED:
+	  3 - CanonicalCfrIntegrationTests (Failed)
+Errors while running CTest

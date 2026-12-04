@@ -1,0 +1,74 @@
+{
+  "canonical_heading": {
+    "age_ms": 34,
+    "freshness_limit_ms": 3000,
+    "observed_at_epoch_ms": 1794033548551,
+    "provenance": {
+      "field": "yaw",
+      "message": "GPS2_RAW",
+      "protocol": "MAVLink"
+    },
+    "reference": "TRUE_NORTH",
+    "source_id": "1:1",
+    "status": "AVAILABLE",
+    "unit": "deg",
+    "value": 0.0
+  },
+  "gps1": {
+    "messages": 189,
+    "fix_valid_count": 146,
+    "true_yaw_valid_count": 0,
+    "latest_fix_type": 6,
+    "latest_yaw_raw": 0,
+    "latest_course_over_ground_cdeg": 0
+  },
+  "gps2": {
+    "messages": 189,
+    "fix_valid_count": 146,
+    "true_yaw_valid_count": 146,
+    "latest_fix_type": 6,
+    "latest_yaw_raw": 36000,
+    "latest_course_over_ground_cdeg": 0
+  },
+  "message_counts": {
+    "COMMAND_ACK": 18,
+    "COMMAND_LONG": 18,
+    "EKF_STATUS_REPORT": 184,
+    "GLOBAL_POSITION_INT": 189,
+    "GPS2_RAW": 189,
+    "GPS_GLOBAL_ORIGIN": 3,
+    "GPS_RAW_INT": 189,
+    "HEARTBEAT": 46,
+    "HOME_POSITION": 94,
+    "MISSION_ACK": 1,
+    "MISSION_COUNT": 3,
+    "MISSION_ITEM_INT": 12,
+    "MISSION_REQUEST": 4,
+    "MISSION_REQUEST_INT": 8,
+    "MISSION_REQUEST_LIST": 2,
+    "PARAM_VALUE": 41,
+    "STATUSTEXT": 24,
+    "TIMESYNC": 4
+  },
+  "command_long_ids": {
+    "410": 3,
+    "511": 15
+  },
+  "command_ack_results": {
+    "410:0": 2,
+    "410:4": 1,
+    "511:0": 15
+  },
+  "prohibited_control_commands_observed": [],
+  "mission_protocol_message_counts": {
+    "MISSION_ACK": 1,
+    "MISSION_COUNT": 3,
+    "MISSION_REQUEST": 4,
+    "MISSION_REQUEST_INT": 8,
+    "MISSION_ITEM_INT": 12,
+    "MISSION_REQUEST_LIST": 2
+  },
+  "raw_datagrams": 1029,
+  "decoded_messages": 1029,
+  "decode_failures": 0
+}

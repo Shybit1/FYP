@@ -1,0 +1,300 @@
+{
+  "document": "FIVE_LAYER_PROJECT_OWNER_DECISIONS_20261111",
+  "scope": "Project-owner policies approved for the initial Layer 5 implementation scope only. No production behavior changes or runtime integration authorized.",
+  "final_verdict": "OWNER_POLICIES_APPROVED_IMPLEMENTATION_NOT_AUTHORIZED",
+  "evidence_baseline": {
+    "source_of_truth": "Current repository source and contracts",
+    "findings": [
+      "Layer 5 is not linked or called by mission_runner.",
+      "HealthAssessment defaults to NORMAL and recovery_established=true; assess does not require nonempty input.",
+      "Sensor severity is caller-controlled through SignalObservation.critical; required and critical are distinct.",
+      "The existing stale AircraftState integration test observes DEGRADED while recovery_established remains true.",
+      "Canonical v2 identity/provenance envelope is not an argument to HealthInput::from_aircraft_state.",
+      "Canonical NOT_APPLICABLE is mapped to Layer 5 UNAVAILABLE.",
+      "Inspected ArduPilot adapter has no measured actuator-health/effectiveness acquisition path.",
+      "Fault history is process-local, append-only vector state with no persistence/retention contract."
+    ],
+    "references": [
+      "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp",
+      "CFR-Validator-main/src/layer5/fault_recovery.cpp",
+      "CFR-Validator-main/include/cfr_validator/ardupilot/canonical_state_handoff.hpp",
+      "CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp",
+      "CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp",
+      "demo/results/CANONICAL_AIRCRAFT_STATE_V2.md",
+      "CFR-Validator-main/schemas/tcs.schema.json",
+      "CFR-Validator-main/include/cfr_validator/trajectory_generator.hpp",
+      "CFR-Validator-main/CMakeLists.txt",
+      "CFR-Validator-main/src/CMakeLists.txt",
+      "demo/backend/mission_runner.cpp",
+      "CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp",
+      "CFR-Validator-main/tests/unit/test_layer5_aircraft_state_integration.cpp"
+    ],
+    "frozen_contracts": {
+      "tcs_version": "2.0",
+      "layer3_maximum_horizon_seconds": 300,
+      "layer3_to_layer4_contract_changed": false
+    },
+    "discrepancies_from_prior_design": [
+      "No material contradiction found. Clarified that canonical conversion sets required for recognized navigation fields but leaves critical at false; missing expected entries are separately warning-level.",
+      "Confirmed the existing stale-state integration test explicitly asserts recovery_established=true after a stale telemetry assessment.",
+      "Confirmed conversion collapses canonical NOT_APPLICABLE to Layer 5 UNAVAILABLE."
+    ]
+  },
+  "decisions": [
+    {
+      "decision_id": "D1",
+      "question": "Is Layer 5 strictly diagnostic/advisory, or may it participate in runtime safety decisions?",
+      "existing_behavior": "Standalone library not linked/called by mission_runner; simulation_only defaults true; ActuatorCommand is a simulated suggestion documented as never sent to a controller.",
+      "evidence_backed_implementation": "Layer 5 reports fault/status/recovery and simulated allocation suggestions but no production consumer exists. Layers 2, 3/TCS, and 4 are the production path.",
+      "evidence": [
+        "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp: ActuatorCommand, HealthAssessment",
+        "CFR-Validator-main/CMakeLists.txt: mission_runner target link list",
+        "CFR-Validator-main/src/CMakeLists.txt: cfr_layer5 target",
+        "demo/backend/mission_runner.cpp"
+      ],
+      "safety_implications": "Diagnostic use reports; advisory use may influence operators; runtime participation could inhibit/permit operations and requires explicit authority, input completeness, failure behavior and independent review. Existing Layers 2-4 gates retain authority. No actuator command authority is implied.",
+      "approved_policy": "ADVISORY_ONLY",
+      "approved_requirement": "Layer 5 may consume validated aircraft-health information, classify faults, assess recovery conditions, calculate scalar allocation recommendations, and report insufficient or unreliable evidence.",
+      "approved_authority_boundary": [
+        "Must not issue actuator commands or directly modify flight-control outputs.",
+        "Must not override Layer 2, Layer 3, or Layer 4 validation or bypass TCS v2.0.",
+        "Must not authorize mission execution, change flight modes, arm or activate the aircraft.",
+        "Must not convert an allocation recommendation into an executable control command.",
+        "Existing mission validation and execution responsibilities remain unchanged; a fault or recovery recommendation cannot independently authorize a mission or flight-control action."
+      ],
+      "approved_failure_behavior": "Empty, invalid, stale, or insufficient health information must not be presented as an unsubstantiated healthy assessment. Exact handling follows approved D3 and D4 policies plus their unresolved technical specifications; approval does not change current behavior.",
+      "acceptance_criteria": [
+        "Layer 5 cannot issue actuator commands.",
+        "Layer 5 cannot bypass existing mission validation.",
+        "Layer 5 cannot modify TCS v2.0.",
+        "Layer 5 recommendations remain distinguishable from executable commands.",
+        "Invalid or unavailable health information is not silently interpreted as healthy.",
+        "Tests prove Layer 5 outputs cannot independently authorize mission execution.",
+        "Existing Layer 2-4 contracts and safety gates remain unchanged."
+      ],
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D2",
+      "question": "Which component owns validated aircraft observation, and which component performs fault assessment?",
+      "existing_behavior": "Layer 4 collects observed telemetry and canonicalizes selected state with identity/freshness/provenance. Layer 5 classifies supplied observations and caller-supplied actuator assumptions; it acquires no telemetry itself.",
+      "evidence_backed_implementation": "Telemetry validity is not comprehensive aircraft health. Layer 5 classifications are inferences from supplied observations and caller-selected thresholds/criticality. The inspected adapter has no actuator-health acquisition. Direct assess does not require nonempty signal provenance.",
+      "evidence": [
+        "demo/results/CANONICAL_AIRCRAFT_STATE_V2.md",
+        "CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp",
+        "CFR-Validator-main/src/layer5/fault_recovery.cpp: HealthInput::from_aircraft_state and assess",
+        "CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp"
+      ],
+      "safety_implications": "Observed telemetry may miss latent faults; an inferred classification is not safety authorization. Unavailable or unknown health must not be interpreted as healthy.",
+      "approved_policy": "LAYER4_OBSERVATION_LAYER5_FAULT_ASSESSMENT",
+      "approved_responsibility_split": {
+        "layer4": [
+          "Acquire aircraft telemetry.",
+          "Validate telemetry.",
+          "Preserve timestamps, validity and source provenance.",
+          "Produce canonical aircraft-state information."
+        ],
+        "layer5": [
+          "Evaluate supplied health signals.",
+          "Identify and classify fault conditions.",
+          "Produce recovery assessments and allocation recommendations.",
+          "Report insufficient or unavailable evidence."
+        ],
+        "boundary": "Layer 5 must not silently rewrite canonical aircraft state or claim that an inferred health classification is directly measured telemetry."
+      },
+      "approved_requirement": "Layer 4 remains the authoritative producer of validated aircraft telemetry and canonical aircraft-state information. Layer 5 consumes that evidence for independent fault and recovery assessment. Directly observed telemetry remains distinguishable from inferred health. Layer 5 cannot rewrite canonical aircraft state. Unknown and unavailable evidence must not be silently interpreted as healthy.",
+      "approved_unknown_information_boundary": "Unavailable or unknown telemetry remains distinguishable from healthy observation; Layer 5 must not independently promote unknown health to healthy. Detailed empty, incomplete, stale and invalid handling is defined by D3.",
+      "acceptance_criteria": [
+        "Layer 4 remains the producer of canonical aircraft-state information.",
+        "Layer 5 health assessments retain identity as derived assessments.",
+        "Observed telemetry and inferred health are distinguishable.",
+        "Source identity and telemetry provenance are not silently discarded.",
+        "Unknown information cannot silently become healthy information.",
+        "Layer 5 cannot overwrite Layer 4 canonical state.",
+        "Existing Layer 2-4 contracts remain unchanged.",
+        "Tests verify separation between observed state and inferred fault assessment."
+      ],
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D3",
+      "question": "What must Layer 5 do when health information is empty, incomplete, invalid, stale, unavailable, or has unknown provenance?",
+      "existing_behavior": "HealthAssessment defaults to NORMAL and recovery_established=true. assess has no nonempty-input requirement, so empty HealthInput with no requests can return those defaults. Missing, unavailable, invalid, non-finite, stale/future and out-of-range values are classified; structural errors throw. Provenance is not required by assess.",
+      "evidence_backed_implementation": "Sensor faults do not alone clear recovery_established; it is cleared for infeasible requested objectives or active critical faults. Warning-level sensor degradation can coexist with recovery_established=true. Existing stale-state test asserts this.",
+      "evidence": [
+        "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp: HealthAssessment defaults",
+        "CFR-Validator-main/src/layer5/fault_recovery.cpp: assess input validation and status aggregation",
+        "CFR-Validator-main/tests/unit/test_layer5_aircraft_state_integration.cpp: stale state test",
+        "CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp: missing, stale, invalid tests"
+      ],
+      "safety_implications": "Empty/incomplete data can be success-shaped; sensor degradation may not inhibit recovery; unknown provenance is accepted. Current outputs are not runtime authorization.",
+      "approved_policy": "FAIL_SAFE_HEALTH_ASSESSMENT",
+      "approved_requirements": [
+        "Empty input must never produce a NORMAL health assessment.",
+        "Assess incomplete input only to the extent supported by available evidence and report missing required signals.",
+        "Stale input must not be treated as current healthy evidence.",
+        "Reject invalid evidence and record the reason.",
+        "Preserve distinctions between valid, unavailable, stale and invalid signals in mixed-quality input.",
+        "Previously established recovery must not automatically remain established when current evidence no longer supports it."
+      ],
+      "acceptance_criteria": [
+        "Empty input is not assessed as NORMAL.",
+        "Incomplete input reports missing required signals and does not infer unsupported evidence.",
+        "Stale input is not treated as current healthy evidence.",
+        "Invalid evidence is rejected and its reason is recorded.",
+        "Mixed-quality valid, unavailable, stale and invalid signal states remain distinguishable.",
+        "Recovery status is re-evaluated when current evidence no longer supports it."
+      ],
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D4",
+      "question": "Which signals are mandatory, and which fault conditions must be classified as critical rather than warnings?",
+      "existing_behavior": "SignalObservation.required and critical are independent. Missing expected and required unavailable signals are faulted. Sensor severity uses critical; canonical recognized navigation fields are marked required but critical remains default false. Legacy required fields also retain critical=false.",
+      "evidence_backed_implementation": "Required does not imply critical. Active critical faults clear recovery_established; warning sensor faults may leave it true. No approved mandatory-signal/criticality matrix was found.",
+      "evidence": [
+        "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp: SignalObservation",
+        "CFR-Validator-main/src/layer5/fault_recovery.cpp: from_aircraft_state and severity selection",
+        "CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp: MissingRequiredSensorIsReported, CriticalSensorFaultEscalatesOperatingState"
+      ],
+      "safety_implications": "Defaults may understate risk if a critical signal is not marked critical; making every required signal critical would invent policy. No mandatory list is asserted here.",
+      "approved_policy": "EXPLICIT_PER_SIGNAL_CRITICALITY",
+      "approved_requirements": [
+        "Every Layer 5 health signal has explicitly defined criticality.",
+        "Requiredness and criticality are separate properties.",
+        "Criticality must not silently default to warning.",
+        "Callers cannot arbitrarily override defined signal criticality.",
+        "Critical faults produce an appropriately degraded or fault assessment.",
+        "Warning-level faults remain distinguishable from critical faults.",
+        "Unclassified signals cannot silently be treated as healthy.",
+        "Signal definitions and criticality are covered by deterministic tests."
+      ],
+      "mapping_requires_owner_review": "The exact signal-to-criticality mapping remains unapproved and requires explicit project-owner review before implementation. This policy approval does not establish a signal mapping or mandatory-signal list.",
+      "acceptance_criteria": [
+        "Deterministic tests verify every owner-reviewed signal definition has explicit criticality.",
+        "Requiredness and criticality remain separate properties.",
+        "Criticality cannot silently default to warning or be arbitrarily overridden by callers.",
+        "Critical faults yield the owner-approved degraded or fault assessment.",
+        "Warning-level and critical faults remain distinguishable.",
+        "Unclassified signals are not treated as healthy.",
+        "Signal definitions and criticality are covered by repeatable deterministic tests."
+      ],
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D5",
+      "question": "What evidence establishes actuator availability and health, and may Layer 5 allocation results ever influence real control outputs?",
+      "existing_behavior": "ActuatorObservation receives caller-supplied availability, optional effectiveness, bounds, timestamp/freshness and provenance. Allocator uses available, fresh positive effectiveness and emits normalized simulated suggestions. Unavailable feedback is excluded.",
+      "evidence_backed_implementation": "Inspected ArduPilot adapter has no measured actuator position/output/health/effectiveness acquisition. Supplied effectiveness is an assumption, not measured feedback. ActuatorCommand comment states suggestions are never sent to a controller.",
+      "evidence": [
+        "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp: ActuatorObservation, ActuatorCommand, AllocationResult",
+        "CFR-Validator-main/src/layer5/fault_recovery.cpp: allocate and actuator assessment",
+        "CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp: UnavailableActuatorFeedbackIsNotInvented",
+        "CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp: TelemetrySnapshot"
+      ],
+      "safety_implications": "Requested/commanded effort is not measured actuator response. Allocation over assumptions is not a physical control result. Connecting it to actual outputs is a separate safety-critical change, not authorized.",
+      "approved_policy": "MEASURED_FEEDBACK_REQUIRED_ADVISORY_ALLOCATION",
+      "approved_requirements": [
+        "Commanded actuator effort alone cannot establish actuator health.",
+        "Verified healthy actuator status requires trustworthy measured feedback.",
+        "Unavailable feedback remains UNKNOWN or UNAVAILABLE.",
+        "Invalid or stale feedback cannot establish healthy actuator status.",
+        "Layer 5 may calculate and report scalar allocation recommendations.",
+        "Layer 5 must not issue actuator commands or directly modify flight-control outputs.",
+        "Allocation recommendations must communicate evidence limitations.",
+        "Deterministic tests cover commanded-only, measured, missing, stale and invalid feedback."
+      ],
+      "evidence_limitation": "No measured actuator feedback interface or acquisition path was identified in the inspected repository. This decision does not introduce an interface or claim that measured feedback exists.",
+      "acceptance_criteria": [
+        "Deterministic tests demonstrate commanded-only information cannot establish healthy actuator status.",
+        "Measured feedback can support healthy status only when approved trust criteria are met.",
+        "Missing feedback remains UNKNOWN or UNAVAILABLE.",
+        "Stale and invalid feedback do not establish healthy actuator status.",
+        "Scalar allocation recommendations communicate evidence limitations.",
+        "Layer 5 has no actuator-command or flight-control-output path."
+      ],
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D6",
+      "question": "What persistence, retention, provenance, and audit requirements apply to fault and recovery history?",
+      "existing_behavior": "RecoveryEvent history is a process-local vector appended during assessment, fault, state and allocation changes. It is exposed by const reference; no persistence, serialization, retention bound, startup recovery, or audit export exists in the inspected module.",
+      "evidence_backed_implementation": "History lives for the monitor instance and is lost on restart. Event type, timestamp and detail are stored, with no structured vehicle identity binding or persistence guarantee.",
+      "evidence": [
+        "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp: RecoveryEvent and FaultRecoveryMonitor::history",
+        "CFR-Validator-main/src/layer5/fault_recovery.cpp: history append sites",
+        "CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp: event history assertions"
+      ],
+      "safety_implications": "If history is required for incident reconstruction or audit, process-local storage is insufficient. Persistence without requirements risks incomplete or excessive retention.",
+      "approved_policy": "BOUNDED_AUDITABLE_FAULT_HISTORY",
+      "approved_requirements": [
+        "Record timestamped fault assessments.",
+        "Preserve fault classification and severity.",
+        "Preserve source evidence, signal validity and provenance where available.",
+        "Record recovery-state transitions.",
+        "Record allocation recommendations and their evidence limitations.",
+        "Maintain bounded history with an explicitly defined retention policy.",
+        "Report history loss, truncation and unavailable records explicitly.",
+        "Missing historical records must never be interpreted as proof of healthy operation.",
+        "Provide deterministic tests for persistence, retention, ordering and history loss."
+      ],
+      "owner_review_required": "Storage technology, capacity limits, retention duration, persistence and recovery semantics remain open for owner/technical review. No storage choice or retention period is established.",
+      "acceptance_criteria": [
+        "Deterministic tests verify timestamped fault assessments and preservation of classification and severity.",
+        "Available source evidence, signal validity and provenance are preserved.",
+        "Recovery-state transitions are recorded.",
+        "Allocation recommendations include evidence limitations.",
+        "History remains bounded under the owner-approved retention policy.",
+        "History loss, truncation and unavailable records are explicitly reported.",
+        "Missing historical records are never interpreted as proof of healthy operation.",
+        "Persistence, retention, ordering and history-loss behavior are covered by deterministic tests."
+      ],
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    }
+  ],
+  "dependencies_and_sequence": {
+    "dependencies": {
+      "D1": [],
+      "D2": ["D1"],
+      "D3": ["D1", "D2"],
+      "D4": ["D2", "D3"],
+      "D5": ["D1", "D2", "D4"],
+      "D6": ["D1", "D2"]
+    },
+    "sequence": [
+      "Design and review the Layer 4-to-Layer 5 data contract and evidence-preserving handoff (D1-D2).",
+      "Resolve the D4 signal registry and exact signal-to-criticality mapping; D4 approval does not choose this mapping.",
+      "Establish a trustworthy measured actuator-feedback interface and trust criteria (D5); none is identified in current source.",
+      "Resolve D6 storage, capacity, retention, persistence and recovery semantics.",
+      "Define deterministic tests and integrate the advisory-only side path without changing Layer 2-4 behavior or frozen contracts.",
+      "Obtain separate implementation authorization before any production code or test changes."
+    ]
+  },
+  "verification_scope": {
+    "production_code_changed": false,
+    "layer5_behavior_changed": false,
+    "tcs_or_layer3_or_layer4_contract_changed": false,
+    "sitl_or_arducopter_started": false,
+    "mavlink_or_mission_transaction_performed": false,
+    "flight_or_actuator_action_performed": false,
+    "files_staged_or_committed": false
+  }
+}

@@ -1,0 +1,16 @@
+Setting SIM_SPEEDUP=1.000000
+Suggested EK3_DRAG_BCOEF_* = 17.209, EK3_DRAG_MCOEF = 0.209
+Starting sketch 'ArduCopter'
+Starting SITL input
+Using Irlock at port : 9005
+Using \clock topic for DDS timing: disabled
+Skipping port (null)
+Skipping port (null)
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/shreevidya-n/ardupilot/Tools/autotest/default_params/copter-gps-for-yaw.parm
+Home: -35.363262 149.165237 alt=584.000000m hdg=353.000000
+Smoothing reset at 0.001
+UDP connection 127.0.0.1:14540
+Skipping port (null)
+validate_structures:539: Validating structures
+Waiting for internal clock bits to be set (current=0x00)
+Loaded defaults from @ROMFS/default_params/copter.parm,/home/shreevidya-n/ardupilot/Tools/autotest/default_params/copter-gps-for-yaw.parm

@@ -1,0 +1,9 @@
+{
+  "end_to_end_cases_passed": 12,
+  "end_to_end_cases_total": 12,
+  "invalid_geometry_rejected": true,
+  "invalid_input_cases_passed": 6,
+  "invalid_input_cases_total": 6,
+  "benchmark_exit_code": 0,
+  "status": "PASS"
+}

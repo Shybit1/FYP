@@ -1,0 +1,116 @@
+{
+  "schema": "fyp_demo_changeset.v1",
+  "original_archive_sha256": "807572edab97a1d79d9b7b5a01357df0debfb79156afda63f9781bb6d09f7e11",
+  "changed": [
+    {
+      "path": "CNL-Normalizer-main/normalizer/numbers.py",
+      "original_sha256": "90c1e0f2d995c25ec17da58f12dd1b84f8156bedba67d7ca72fd7c3ad2442969",
+      "new_sha256": "6de953767a0c858870c659453a7630379339cc95801bf62d0866ed10455d701b"
+    },
+    {
+      "path": "demo/README.md",
+      "original_sha256": "e7a818056f1a6917469c89014465b63c204c8f3d662c60c0e2c910320f7f70d1",
+      "new_sha256": "b5aba72e8a46da3177b028efa1eef43530eb0cb9db6567b1ac041fdc083053f1"
+    },
+    {
+      "path": "demo/frontend/app.js",
+      "original_sha256": "ff28e1375c29cc464e782e03d8ef41f5728cffc42d5ed2a66f3f69d3ca8b8fa5",
+      "new_sha256": "6387d9e07dfffad5437f3dff363bfe012593d7ae71c317e6756d3f740f50a464"
+    },
+    {
+      "path": "demo/run_demo.sh",
+      "original_sha256": "ac3a74721eb9d13fe1cc0e082e6305b1558260f9df22c7cf2255c253db387102",
+      "new_sha256": "c713875ab1c6d0adb79187ad5314d42bb28b71063dfe9ce3b9e7334318549510"
+    },
+    {
+      "path": "demo/run_offline_demo.sh",
+      "original_sha256": "13afa9f9f95ee0b896b3ec2404cb263f6a060013321ca147cfdb9e5d7d145933",
+      "new_sha256": "1f7a21857ca29fdea34222b378dc70ff0d2ca1971eae16bb8ed2237509b1e3a0"
+    },
+    {
+      "path": "demo/tests/test_verification_evidence.py",
+      "original_sha256": "5a3454181ea16091719429458ed0603047e21785293529c49536046b26f6445b",
+      "new_sha256": "2baf2b991fd69b8134483a040f1297fb98346e2c435d5f85ac58337e94ea66b8"
+    }
+  ],
+  "added": [
+    {
+      "path": "CNL-Normalizer-main/normalizer/_numeric_fallback.py",
+      "sha256": "9a37ac6fa89234e923e6820a383b77f397dd4c4e2069aa324054ea0bcd2183c6"
+    },
+    {
+      "path": "ENGINEERING_CLOSURE_MATRIX.json",
+      "sha256": "822d5a2db1d72b71f35e7d9cf399f79b906dad7d5e109c52d31527014c325b98"
+    },
+    {
+      "path": "PROJECT_CLOSURE_AND_DEMO.md",
+      "sha256": "6eae94da1ae455ddaf6a4804336706ebac90bae8ad025c15ea27ed4f162a51a6"
+    },
+    {
+      "path": "demo/README_GUIDE_DEMO.md",
+      "sha256": "12d0da5fb1185aa84938a92fc63bf199dfec484138768bd7ef6dfcb9508dd971"
+    },
+    {
+      "path": "demo/frontend/guide.css",
+      "sha256": "5bd685b193ae41d081289a1370b3dc28d2f2cd274d8eedf6defeb2d4128426a7"
+    },
+    {
+      "path": "demo/frontend/guide.html",
+      "sha256": "787c379e034d8d28ce8ecb42e47cc03f58131c10307085e337855f1cb7997a2e"
+    },
+    {
+      "path": "demo/frontend/guide.js",
+      "sha256": "7a093ad99c83eadfcd2fe20c4661faaaf7d80e410d8ad6909258f562972b7ba8"
+    },
+    {
+      "path": "demo/guide_demo.py",
+      "sha256": "1d9f999ea1f7f975d3893527f124561c7dd5cd1c238ab48a0180d7422e7b00d5"
+    },
+    {
+      "path": "demo/results/guide_acceptance/acceptance.json",
+      "sha256": "a93539680c407cbe4922c096c5931cc4555bb716a21589fb824e1c2a3a1fb025"
+    },
+    {
+      "path": "demo/results/guide_acceptance/acceptance.md",
+      "sha256": "8f9695358198482c94160113937e16fbd9e25e93b31da1952d6479e8f4bf63f2"
+    },
+    {
+      "path": "demo/results/guide_acceptance/guide_desktop.png",
+      "sha256": "f2b8fdb0bd4582be18a8328afae22ec88b1b42f7b282cb1a884cdcf6117e9017"
+    },
+    {
+      "path": "demo/results/guide_acceptance/guide_mobile.png",
+      "sha256": "055070e83624b5d29f82d27d8ea2adc3024e5626da86191f661b707f8d85f232"
+    },
+    {
+      "path": "demo/run_guide_acceptance.sh",
+      "sha256": "7cd6364b58a4e203cc0eff7fc5e60d9d41f1ba5db595817798c62df241dba122"
+    },
+    {
+      "path": "demo/run_guide_demo.sh",
+      "sha256": "6550b974f6fb5bbe4109e3cc751949a751ec577188988bcdc3231f538dc70f87"
+    },
+    {
+      "path": "demo/scripts/guide_acceptance.py",
+      "sha256": "794ad5502d3fa56ffaf9ba3f35918958a3983e72f3c46f25f772362a46404ce5"
+    },
+    {
+      "path": "demo/tests/guide_browser_qa.py",
+      "sha256": "bebcd16a96bc9764e6de68c365b145cf420ae30670477d4ed8938ea3224b846c"
+    },
+    {
+      "path": "demo/tests/test_guide_demo.py",
+      "sha256": "50147dd11ba1ff787e5dd9a7763d1ea1ae2dae93839f0610f3d4e52f6141b70a"
+    },
+    {
+      "path": "demo/tests/test_number_fallback.py",
+      "sha256": "2ec5bda57935a6573112c94581e64d5bc23c2c0e9f4fdd91d6ea0898fbd2949b"
+    }
+  ],
+  "omitted_caches": [
+    "__pycache__",
+    ".pytest_cache"
+  ],
+  "source_archive_files_missing_from_repacked": [],
+  "generated_at_utc": "2026-12-02T00:47:34.706024+00:00"
+}

@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: startup and refresh are inert until explicit form submission
+ok 1 - startup and refresh are inert until explicit form submission
+  ---
+  duration_ms: 273.072016
+  type: 'test'
+  ...
+# Subtest: unavailable or stale telemetry is never reported fresh and blocks execution
+ok 2 - unavailable or stale telemetry is never reported fresh and blocks execution
+  ---
+  duration_ms: 265.73231
+  type: 'test'
+  ...
+# Subtest: readiness indicators remain independent
+ok 3 - readiness indicators remain independent
+  ---
+  duration_ms: 132.677441
+  type: 'test'
+  ...
+# Subtest: unknown outcomes are not rendered or summarized as success
+ok 4 - unknown outcomes are not rendered or summarized as success
+  ---
+  duration_ms: 264.490816
+  type: 'test'
+  ...
+# Subtest: unavailable execution status terminates polling without success
+ok 5 - unavailable execution status terminates polling without success
+  ---
+  duration_ms: 152.67514
+  type: 'test'
+  ...
+# Subtest: polling retries an unknown execution ID while the command request is registering
+ok 6 - polling retries an unknown execution ID while the command request is registering
+  ---
+  duration_ms: 162.361979
+  type: 'test'
+  ...
+# Subtest: a non-JSON 404 still reports the unavailable execution record
+ok 7 - a non-JSON 404 still reports the unavailable execution record
+  ---
+  duration_ms: 152.792619
+  type: 'test'
+  ...
+# Subtest: a non-JSON 500 response becomes a visible terminal polling error
+ok 8 - a non-JSON 500 response becomes a visible terminal polling error
+  ---
+  duration_ms: 153.949401
+  type: 'test'
+  ...
+# Subtest: status server errors and network failures stop at an operator-visible terminal error
+ok 9 - status server errors and network failures stop at an operator-visible terminal error
+  ---
+  duration_ms: 311.177246
+  type: 'test'
+  ...
+# Subtest: a status response for another execution ID is rejected
+ok 10 - a status response for another execution ID is rejected
+  ---
+  duration_ms: 153.382046
+  type: 'test'
+  ...
+# Subtest: a status response with no execution ID is rejected
+ok 11 - a status response with no execution ID is rejected
+  ---
+  duration_ms: 153.594684
+  type: 'test'
+  ...
+# Subtest: a delayed response from an older submission cannot overwrite active status
+ok 12 - a delayed response from an older submission cannot overwrite active status
+  ---
+  duration_ms: 155.204767
+  type: 'test'
+  ...
+# Subtest: an older submission error cannot overwrite a newer execution error display
+ok 13 - an older submission error cannot overwrite a newer execution error display
+  ---
+  duration_ms: 154.333777
+  type: 'test'
+  ...
+# Subtest: a stalled status request is aborted at its request timeout
+ok 14 - a stalled status request is aborted at its request timeout
+  ---
+  duration_ms: 164.263331
+  type: 'test'
+  ...
+# Subtest: a stalled status body is covered by the same request timeout
+ok 15 - a stalled status body is covered by the same request timeout
+  ---
+  duration_ms: 163.019176
+  type: 'test'
+  ...
+# Subtest: the overall status polling deadline bounds stalled requests
+ok 16 - the overall status polling deadline bounds stalled requests
+  ---
+  duration_ms: 164.22166
+  type: 'test'
+  ...
+# Subtest: acknowledgment is not presented as completion or success
+ok 17 - acknowledgment is not presented as completion or success
+  ---
+  duration_ms: 152.83911
+  type: 'test'
+  ...
+# Subtest: status polling reaches its configured attempt bound
+ok 18 - status polling reaches its configured attempt bound
+  ---
+  duration_ms: 153.618192
+  type: 'test'
+  ...
+# Subtest: backend command errors remain visible to the operator
+ok 19 - backend command errors remain visible to the operator
+  ---
+  duration_ms: 263.778591
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3816.768775

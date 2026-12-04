@@ -1,0 +1,193 @@
+{
+  "document": "FIVE_LAYER_REQUIREMENTS_TRACEABILITY_AUDIT_20261112",
+  "scope": "Offline source-and-test traceability audit for approved initial-scope D1-D6 requirements. No implementation authorized.",
+  "verdict": "TRACEABILITY_COMPLETE_WITH_BLOCKERS",
+  "implementation_authorization": "NOT_GRANTED",
+  "system_acceptance": "NOT_ESTABLISHED",
+  "summary": {
+    "requirements_audited": 51,
+    "EXISTING": 4,
+    "PARTIALLY_IMPLEMENTED": 32,
+    "IMPLEMENTABLE": 2,
+    "BLOCKED": 13
+  },
+  "evidence_catalog": {
+    "H": {
+      "source": [
+        "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp: SignalObservation, ActuatorObservation, HealthInput, ActuatorCommand, AllocationResult, RecoveryEvent, HealthAssessment, FaultRecoveryMonitor",
+        "CFR-Validator-main/src/layer5/fault_recovery.cpp: HealthInput::from_aircraft_state, FaultRecoveryMonitor::assess, allocate, history append sites"
+      ],
+      "tests": [
+        "Layer5FaultRecovery.HealthyInputsRemainNormalAndAllocateDeterministically",
+        "Layer5FaultRecovery.MissingRequiredSensorIsReported",
+        "Layer5FaultRecovery.StaleTelemetryIsDetected",
+        "Layer5FaultRecovery.InvalidMeasurementIsDetected",
+        "Layer5FaultRecovery.OutOfRangeMeasurementIsDetected",
+        "Layer5FaultRecovery.CriticalSensorFaultEscalatesOperatingState",
+        "Layer5FaultRecovery.UnavailableActuatorFeedbackIsNotInvented",
+        "Layer5FaultRecovery.FaultsResolveAndTransitionsAreLogged"
+      ]
+    },
+    "I": {
+      "source": [
+        "CFR-Validator-main/tests/unit/test_layer5_aircraft_state_integration.cpp: make_validated_state and both Layer5AircraftStateIntegration tests"
+      ],
+      "tests": [
+        "Layer5AircraftStateIntegration.ConsumesValidatedAircraftStateWithoutLayer4Dependency",
+        "Layer5AircraftStateIntegration.DetectsStateThatAgesAfterLayer2Validation"
+      ]
+    },
+    "C": {
+      "source": [
+        "CFR-Validator-main/include/cfr_validator/ardupilot/canonical_state_handoff.hpp: CanonicalAircraftStateInput",
+        "CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp: canonical_state_from_telemetry, parse_canonical_state",
+        "demo/results/CANONICAL_AIRCRAFT_STATE_V2.md: v2 identity, field evidence, freshness and skew contract",
+        "CFR-Validator-main/include/cfr_validator/types.hpp: FieldAvailability and AircraftState field evidence"
+      ],
+      "tests": [
+        "Layer 5 AircraftState integration tests use direct AircraftState fixtures; they do not test the canonical envelope-to-Layer-5 handoff."
+      ]
+    },
+    "A": {
+      "source": [
+        "CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp: TelemetrySnapshot",
+        "CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp: telemetry acquisition"
+      ],
+      "tests": [
+        "No inspected test establishes independently measured actuator response/effectiveness acquisition."
+      ]
+    },
+    "R": {
+      "source": [
+        "CFR-Validator-main/CMakeLists.txt: mission_runner link list",
+        "CFR-Validator-main/src/CMakeLists.txt: standalone cfr_layer5 target",
+        "demo/backend/mission_runner.cpp: main, canonical-state read, validation/generation/Layer 4 paths"
+      ],
+      "tests": [
+        "No test currently asserts Layer 5 cannot alter runner status, validation gates, or dispatch."
+      ]
+    },
+    "F": {
+      "source": [
+        "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp: RecoveryEvent and FaultRecoveryMonitor::history",
+        "CFR-Validator-main/src/layer5/fault_recovery.cpp: fault, assessment, allocation and state-transition event append sites"
+      ],
+      "tests": [
+        "Layer5FaultRecovery.FaultsResolveAndTransitionsAreLogged",
+        "Layer5FaultRecovery.CompleteActuatorFailureIsReportedWithoutUsingFailedActuator"
+      ]
+    }
+  },
+  "prior_reports_cross_checked": [
+    "demo/results/LAYER_5_IMPLEMENTATION_REPORT.md",
+    "demo/results/FIVE_LAYER_INTEGRATION_READINESS_REPORT.md",
+    "demo/results/FIVE_LAYER_RUNTIME_INTEGRATION_CONTRACT_DESIGN_20261111.md",
+    "demo/results/FIVE_LAYER_RUNTIME_INTEGRATION_IMPLEMENTATION_PLAN_20261111.md",
+    "demo/results/FIVE_LAYER_IMPLEMENTATION_PLAN_READINESS_AUDIT_20261111.md"
+  ],
+  "requirements": [
+    {"id":"D1.1","requirement":"Layer 5 may consume validated aircraft-health information.","current":"HealthInput::from_aircraft_state validates AircraftState, but there is no production consumer or full canonical-envelope input.","evidence":["H","I","C","R"],"gap":"The current API omits the canonical source envelope and is not integrated.","prerequisites":"Layer 5-only immutable handoff design with identity, freshness and clock-domain binding.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Design and test a Layer 5 wrapper without changing Layer 4 contracts."},
+    {"id":"D1.2","requirement":"Layer 5 may classify faults.","current":"Typed fault categories, severity and deterministic assessment exist; current mapping is caller-controlled.","evidence":["H"],"gap":"Policy mapping/registry remains unresolved under D4.","prerequisites":"Approved signal registry and D4 mapping for runtime policy.","classification":"EXISTING","authorization":"NOT_AUTHORIZED","action":"Retain current unit behavior; bind production classification to approved registry after D4 detail review."},
+    {"id":"D1.3","requirement":"Layer 5 may assess recovery conditions.","current":"Assessment reports operating state, feasibility and recovery_established.","evidence":["H"],"gap":"Current recovery behavior conflicts with D3 when stale/warning evidence remains and recovery is still established.","prerequisites":"Apply approved D3 transition semantics.","classification":"EXISTING","authorization":"NOT_AUTHORIZED","action":"Preserve assessment capability and implement D3-compliant recovery transitions."},
+    {"id":"D1.4","requirement":"Layer 5 may calculate scalar allocation recommendations.","current":"AllocationResult has requested/achieved scalar effort plus per-actuator command-shaped suggestions.","evidence":["H"],"gap":"There is no scalar-only, non-executable recommendation type.","prerequisites":"Define output schema that excludes command vectors and labels evidence limits.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Add a separate advisory result contract; do not expose ActuatorCommand to production consumers."},
+    {"id":"D1.5","requirement":"Layer 5 may report insufficient or unreliable evidence.","current":"Health statuses, faults, unavailable_signals and unresolved_conditions report some evidence problems.","evidence":["H"],"gap":"No uniform typed report covers all missing/invalid/stale/provenance conditions.","prerequisites":"D3 status/error contract and complete handoff provenance.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Define explicit evidence-quality output and exercise mixed-quality inputs."},
+    {"id":"D1.6","requirement":"Layer 5 must never issue actuator commands.","current":"Only simulated command suggestions exist and comments say never sent to a controller; no production consumer exists.","evidence":["H","R"],"gap":"Command-shaped API is not structurally excluded from future integration; no negative integration test.","prerequisites":"Scalar-only boundary and runner non-interference tests.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Keep command-shaped allocator output isolated from production-facing Layer 5 API."},
+    {"id":"D1.7","requirement":"Layer 5 must never directly modify flight-control outputs.","current":"No Layer 5 link/call or control-output path exists.","evidence":["R","H"],"gap":"No explicit negative test for output immutability.","prerequisites":"Integration test harness.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Test unchanged Layer 2-4 outputs with Layer 5 absent, successful and faulted."},
+    {"id":"D1.8","requirement":"Layer 5 must not override Layers 2, 3 or 4.","current":"mission_runner does not link or call cfr_layer5.","evidence":["R"],"gap":"No integrated path test proves authority separation.","prerequisites":"Separate advisory side path and differential runner harness.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Assert Layer 2-4 results and dispatch are invariant to Layer 5 outcomes."},
+    {"id":"D1.9","requirement":"Layer 5 must not bypass existing validation gates.","current":"No Layer 5 production path exists; runner validates through existing stages.","evidence":["R"],"gap":"No adversarial/negative test at the future integration boundary.","prerequisites":"Precise runner call point and non-interference contract.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Test bypass attempts and error/unavailable cases do not reach dispatch."},
+    {"id":"D1.10","requirement":"Layer 5 must not modify TCS v2.0.","current":"TCS v2.0 remains produced in the Layer 3 path; Layer 5 is separate.","evidence":["R","H"],"gap":"No Layer 5 integration differential test; TCS boundary must remain frozen.","prerequisites":"Regression fixture comparing exact TCS output.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Assert TCS v2.0 bytes/semantics are unchanged by advisory processing."},
+    {"id":"D1.11","requirement":"Layer 5 must not authorize mission execution.","current":"No Layer 5 integration or authorization path exists.","evidence":["R"],"gap":"No test proving Layer 5 output cannot authorize execution.","prerequisites":"Distinct advisory result and runner gate tests.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Add negative tests that all Layer 5 states leave primary authorization unchanged."},
+    {"id":"D1.12","requirement":"Layer 5 must not arm or activate the aircraft.","current":"No Layer 5 adapter or actuator/control API is linked to the runner.","evidence":["R","H"],"gap":"No explicit build/interface prohibition test.","prerequisites":"No-control boundary review and static/build dependency assertion.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Verify no arm/activation API dependency or call is reachable from Layer 5."},
+    {"id":"D1.13","requirement":"Layer 5 must not change aircraft flight modes.","current":"No Layer 5 mode-control path exists.","evidence":["R","A"],"gap":"No explicit negative test or architectural dependency check.","prerequisites":"Maintain advisory-only dependency boundary.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Add a dependency/contract check excluding mode-control interfaces."},
+    {"id":"D1.14","requirement":"Layer 5 recommendations remain distinguishable from executable commands.","current":"simulation_only and typed AllocationResult/ActuatorCommand exist; current suggestions are command-shaped.","evidence":["H"],"gap":"The advisory interface is not scalar-only and relies partly on comments/flags.","prerequisites":"Versioned advisory output type/schema.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Use a distinct non-command schema and test it has no command fields."},
+    {"id":"D1.15","requirement":"Existing Layer 2-4 contracts and safety gates remain unchanged.","current":"No Layer 5 production integration; frozen contracts remain separate.","evidence":["R","C"],"gap":"No future integration regression test yet.","prerequisites":"Explicit frozen-contract regression assertions.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Record contract hashes/fixtures and rerun their established tests."},
+    {"id":"D2.1","requirement":"Layer 4 remains the authoritative producer of validated telemetry and canonical aircraft state.","current":"Canonical producer/parser and Layer 4 telemetry snapshot exist.","evidence":["C","A"],"gap":"No Layer 4-to-Layer 5 runtime call or end-to-end handoff test.","prerequisites":"Layer 5-only wrapper and integration boundary.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Preserve Layer 4 ownership and test the wrapper consumes only validated canonical input."},
+    {"id":"D2.2","requirement":"Layer 5 consumes that evidence for independent fault and recovery assessment.","current":"Layer 5 assesses caller-provided HealthInput and validated AircraftState conversions.","evidence":["H","I","R"],"gap":"No canonical v2 envelope integration and no runner call.","prerequisites":"Immutable envelope wrapper and approved signal mapping.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Integrate as read-only side path after canonical validation."},
+    {"id":"D2.3","requirement":"Directly observed telemetry remains distinguishable from inferred health.","current":"Input provenance and derived HealthStatus/Fault objects exist, but no explicit observed-versus-derived contract.","evidence":["H","C"],"gap":"Assessment does not consistently bind classification to complete source identity.","prerequisites":"Typed provenance and derived-assessment labels.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Specify and test separate observed evidence and Layer 5 inference fields."},
+    {"id":"D2.4","requirement":"Layer 5 cannot rewrite canonical aircraft state.","current":"Conversion accepts const AircraftState and produces a separate HealthInput; no runner link.","evidence":["H","I","R"],"gap":"No integrated mutation/non-interference test.","prerequisites":"Immutable input snapshot at runner boundary.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Test original canonical snapshot is unchanged after all Layer 5 outcomes."},
+    {"id":"D2.5","requirement":"Unknown and unavailable evidence must not be silently interpreted as healthy.","current":"Unavailable is represented; empty input can still return default NORMAL; canonical NOT_APPLICABLE collapses to UNAVAILABLE.","evidence":["H","C","I"],"gap":"Empty success-shaped result and lossy availability mapping remain.","prerequisites":"D3 empty-input outcome and explicit availability mapping.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Add empty, unknown, unavailable and NOT_APPLICABLE distinctions to deterministic tests."},
+    {"id":"D3.1","requirement":"Empty input must never produce a NORMAL health assessment.","current":"Empty HealthInput is accepted and default HealthAssessment can remain NORMAL/recovery established.","evidence":["H"],"gap":"Direct conflict; no empty-input test.","prerequisites":"Approved requirement is specific; select explicit insufficient-evidence result without adding thresholds.","classification":"IMPLEMENTABLE","authorization":"NOT_AUTHORIZED","action":"Implement a deterministic non-NORMAL empty-input result and regression test."},
+    {"id":"D3.2","requirement":"Assess incomplete input only to the extent supported by available evidence and report missing required signals.","current":"Missing expected IDs and unavailable required signals produce health/fault records.","evidence":["H"],"gap":"Required registry is caller-supplied; arbitrary absent required signals cannot be detected without it.","prerequisites":"Approved required-signal registry and D4 definitions.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Add registry-driven missing-signal reporting tests after signal set approval."},
+    {"id":"D3.3","requirement":"Stale input must not be treated as current healthy evidence.","current":"Age checks classify stale signals and degrade state.","evidence":["H","I"],"gap":"Stale warning data may coexist with recovery_established=true.","prerequisites":"D3 recovery semantics plus explicit clock-domain handoff.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Test stale evidence cannot support current healthy/recovery status."},
+    {"id":"D3.4","requirement":"Reject invalid evidence and record the reason.","current":"Invalid values produce SENSOR_INVALID faults; structural invalid input throws invalid_argument.","evidence":["H"],"gap":"No consistent typed rejection/result reason; current tests do not establish all invalid branches.","prerequisites":"Define invalid-evidence result boundary without weakening input validation.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Test both invalid observations and structural rejection with stable reason reporting."},
+    {"id":"D3.5","requirement":"Preserve distinctions between valid, unavailable, stale and invalid signals in mixed-quality input.","current":"HealthStatus can represent these conditions individually.","evidence":["H","C"],"gap":"No single mixed-quality test proves all four survive mapping and aggregation.","prerequisites":"Canonical availability mapping and per-signal result schema.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Add deterministic mixed-quality fixture and assert each per-signal status/provenance."},
+    {"id":"D3.6","requirement":"Previously established recovery must not automatically remain established when current evidence no longer supports it.","current":"Stale-state test explicitly observes recovery_established=true; warning sensor faults do not clear it.","evidence":["H","I"],"gap":"Existing behavior contradicts approved transition rule.","prerequisites":"Define evidence-supported recovery predicate using approved signal policy.","classification":"IMPLEMENTABLE","authorization":"NOT_AUTHORIZED","action":"Implement reassessment/withdrawal and test healthy-to-stale/unavailable/invalid transitions."},
+    {"id":"D4.1","requirement":"Every Layer 5 health signal has explicitly defined criticality.","current":"SignalObservation.critical defaults false; no central registry.","evidence":["H"],"gap":"No approved mapping or registry.","prerequisites":"Owner review and approval of exact per-signal mapping.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Obtain mapping approval before creating registry."},
+    {"id":"D4.2","requirement":"Requiredness and criticality are separate properties.","current":"SignalObservation has separate required and critical booleans.","evidence":["H"],"gap":"Current conversion/test behavior does not prove registry policy separation.","prerequisites":"Registry model and deterministic definition tests.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Retain separate fields and add table-driven tests."},
+    {"id":"D4.3","requirement":"Criticality must not silently default to warning.","current":"critical defaults false and severity falls back to WARNING.","evidence":["H"],"gap":"Default is success-shaped warning policy.","prerequisites":"Approved mapping and fail-explicit registry lookup.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Require explicit criticality for every registered signal."},
+    {"id":"D4.4","requirement":"Callers cannot arbitrarily override defined signal criticality.","current":"Caller sets SignalObservation.critical directly.","evidence":["H"],"gap":"No immutable central signal definition.","prerequisites":"Approved signal registry and API that resolves severity internally.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Move criticality authority from caller input to approved registry."},
+    {"id":"D4.5","requirement":"Critical faults produce an appropriately degraded or fault assessment.","current":"Caller-marked critical fault escalates state to CRITICAL and clears recovery.","evidence":["H"],"gap":"Correct runtime criticality depends on unresolved mapping and approved outcome semantics.","prerequisites":"D4 mapping review and deterministic expected-state table.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Retain escalation behavior and test each approved critical signal/fault."},
+    {"id":"D4.6","requirement":"Warning-level faults remain distinguishable from critical faults.","current":"Severity enum and status aggregation distinguish WARNING and CRITICAL.","evidence":["H"],"gap":"Only selected caller-assigned cases are covered, not the approved registry.","prerequisites":"Registry-driven tests.","classification":"EXISTING","authorization":"NOT_AUTHORIZED","action":"Keep severity distinct and extend tests to every registered definition."},
+    {"id":"D4.7","requirement":"Unclassified signals cannot silently be treated as healthy.","current":"A valid in-range ad hoc signal can be reported HEALTHY without registry membership.","evidence":["H"],"gap":"No known-signal registry or unknown-signal rejection.","prerequisites":"Approved signal inventory and registry behavior.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Reject or explicitly mark unclassified signals per approved registry semantics."},
+    {"id":"D4.8","requirement":"Signal definitions and criticality are covered by deterministic tests.","current":"Tests cover caller-controlled critical escalation but no complete signal registry.","evidence":["H"],"gap":"No approved mapping to drive complete deterministic table.","prerequisites":"D4 mapping and signal inventory approval.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Add exhaustive table-driven tests after mapping approval."},
+    {"id":"D5.1","requirement":"Commanded actuator effort alone cannot establish actuator health.","current":"No commanded-effort acquisition is used as feedback; caller supplies availability/effectiveness assumptions.","evidence":["H","A"],"gap":"No commanded-only regression case or acquisition provenance distinction.","prerequisites":"Define input evidence kinds and measured/commanded distinction.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Add commanded-only negative test once the evidence contract is designed."},
+    {"id":"D5.2","requirement":"Verified healthy actuator status requires trustworthy measured feedback.","current":"No measured actuator feedback acquisition path found in adapter.","evidence":["A","H"],"gap":"No measured evidence source, trust metadata or validation interface.","prerequisites":"Owner-approved telemetry source, provenance, validity/freshness and trust criteria.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Identify and separately approve a real measured-feedback interface; do not infer one."},
+    {"id":"D5.3","requirement":"Unavailable feedback remains UNKNOWN or UNAVAILABLE.","current":"UNAVAILABLE input yields UNAVAILABLE status; unavailable-actuator test checks it is not invented.","evidence":["H"],"gap":"No explicit UNKNOWN state; source truth depends on caller input.","prerequisites":"Preserve unavailable semantics in the new evidence contract.","classification":"EXISTING","authorization":"NOT_AUTHORIZED","action":"Keep no-inference behavior and test it at the handoff boundary."},
+    {"id":"D5.4","requirement":"Invalid or stale feedback cannot establish healthy actuator status.","current":"Stale actuator input is rejected from allocation; invalid effectiveness throws; not all branches have focused tests.","evidence":["H"],"gap":"No measured source and incomplete stale/invalid actuator tests.","prerequisites":"Feedback interface and approved validity/freshness criteria.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Test stale, invalid, future-dated and non-finite measured observations."},
+    {"id":"D5.5","requirement":"Layer 5 may calculate and report scalar allocation recommendations.","current":"Allocator reports requested/achieved scalar effort but also command-shaped suggestions.","evidence":["H"],"gap":"No scalar-only advisory result contract.","prerequisites":"Define recommendation units, bounds and evidence limitation fields.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Expose a separate scalar recommendation, not actuator commands."},
+    {"id":"D5.6","requirement":"Layer 5 must not issue actuator commands or directly modify flight-control outputs.","current":"Suggestions are documented simulation-only and no production output path exists.","evidence":["H","R"],"gap":"Public API is command-shaped and no integrated negative tests exist.","prerequisites":"Scalar-only output contract and dependency-boundary tests.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Prohibit command-shaped result from production adapter and assert no output mutation."},
+    {"id":"D5.7","requirement":"Allocation recommendations must communicate evidence limitations.","current":"Allocation explanation describes feasibility, not measured-evidence quality.","evidence":["H"],"gap":"No structured limitation/coverage fields.","prerequisites":"Scalar recommendation schema and evidence-quality vocabulary.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Attach explicit measured/unavailable/assumed evidence limits to every recommendation."},
+    {"id":"D5.8","requirement":"Deterministic tests cover commanded-only, measured, missing, stale and invalid feedback.","current":"Unavailable feedback is tested; no measured-feedback acquisition fixture exists.","evidence":["H","A"],"gap":"Measured and commanded provenance cannot be represented/tested end-to-end.","prerequisites":"Approved measured-feedback interface and trust criteria.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Build the test matrix only after the real interface is identified."},
+    {"id":"D6.1","requirement":"Record timestamped fault assessments.","current":"In-memory RecoveryEvent records timestamps and assessment events.","evidence":["F"],"gap":"No durable assessment record or identity-bound persistence.","prerequisites":"Approved D6 record schema and persistence semantics.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Extend to structured timestamped records after schema approval."},
+    {"id":"D6.2","requirement":"Preserve fault classification and severity.","current":"Fault struct has category/severity; event history stores detail strings.","evidence":["H","F"],"gap":"History is not structured to preserve classification/severity reliably.","prerequisites":"Versioned structured audit record.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Serialize typed fault fields and test reload fidelity."},
+    {"id":"D6.3","requirement":"Preserve source evidence, signal validity and provenance where available.","current":"SignalHealthStatus has validity/provenance, but RecoveryEvent does not retain those fields.","evidence":["H","F","C"],"gap":"No provenance-bound audit record; canonical envelope is already partially lost.","prerequisites":"D2 envelope wrapper and D6 audit schema.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Design record references to immutable canonical evidence and provenance."},
+    {"id":"D6.4","requirement":"Record recovery-state transitions.","current":"STATE_TRANSITION event is appended and transition test exists.","evidence":["F"],"gap":"Only in-memory/unbounded; no restart persistence.","prerequisites":"D6 persistence and retention policy.","classification":"PARTIALLY_IMPLEMENTED","authorization":"NOT_AUTHORIZED","action":"Persist transition records and test sequence/reload."},
+    {"id":"D6.5","requirement":"Record allocation recommendations and their evidence limitations.","current":"Allocation changes are event strings with command value; evidence limits are absent.","evidence":["H","F"],"gap":"No scalar recommendation or structured limitation record.","prerequisites":"D5 output contract plus D6 schema.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Record scalar recommendation and evidence-quality fields after D5/D6 design."},
+    {"id":"D6.6","requirement":"Maintain bounded history with an explicitly defined retention policy.","current":"history_ is an unbounded process-local vector.","evidence":["H","F"],"gap":"No bound or retention policy; owner choices unresolved.","prerequisites":"Owner decision on retention duration, capacity and storage.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Select no technology/retention until policy review; then implement bounded storage."},
+    {"id":"D6.7","requirement":"Report history loss, truncation or unavailable records explicitly.","current":"No loss/truncation/unavailable-history status exists.","evidence":["F"],"gap":"No explicit integrity/completeness status.","prerequisites":"D6 loss semantics and persistence design.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Define and test explicit history completeness/loss reporting."},
+    {"id":"D6.8","requirement":"Missing historical records must never be interpreted as proof of healthy operation.","current":"No history availability contract or healthy-inference behavior exists.","evidence":["H","F"],"gap":"Consumers cannot distinguish no faults from absent records.","prerequisites":"D6 record availability and degraded-history semantics.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Represent unavailable/incomplete history distinctly from a healthy assessment."},
+    {"id":"D6.9","requirement":"Provide deterministic tests for persistence, retention, ordering and history loss.","current":"Tests cover in-memory event transitions only.","evidence":["F"],"gap":"No persistence, retention, ordering/reload or loss tests.","prerequisites":"Approved storage, capacity, retention and recovery behavior.","classification":"BLOCKED","authorization":"NOT_AUTHORIZED","action":"Add deterministic storage adapter tests after D6 choices are approved."}
+  ],
+  "criticality_mapping": {
+    "status": "PROPOSED_NOT_APPROVED",
+    "owner_approval_required": true,
+    "mapping": [
+      {"signals":["latitude_deg","longitude_deg","altitude_amsl_m","velocity_north_mps","velocity_east_mps","velocity_down_mps","heading_deg_true_north"],"proposed_criticality":"CRITICAL","basis":"These are canonical v2 required navigation fields; this is a proposal, not approved criticality policy."},
+      {"signals":["pitch_deg","roll_deg","altitude_agl_m","airspeed_mps","fuel_remaining_percent","energy_state"],"proposed_criticality":"WARNING","basis":"These are optional/auxiliary evidence in the inspected canonical/L5 mapping; exact treatment requires owner review."},
+      {"signals":["actuator measured feedback/effectiveness"],"proposed_criticality":"UNASSIGNED","basis":"No measured acquisition interface exists; no actuator telemetry or mapping is invented."}
+    ],
+    "prohibition":"Do not implement this mapping until explicit owner review; no thresholds or validity rules are proposed here."
+  },
+  "actuator_feedback_audit": {
+    "commanded_effort": "Not independent actuator-health evidence.",
+    "requested_allocation": "Layer 5 simulated request/effort input, not measured response.",
+    "reported_output": "No verified actuator-output telemetry acquisition path found in inspected adapter.",
+    "independently_measured_response": "No source/interface found; actuator-health verification is BLOCKED.",
+    "prerequisites": ["Identify actual sensor/interface without inventing fields.", "Define source identity/provenance, validity, timestamp/freshness and trust criteria.", "Provide deterministic tests and separate architecture approval."]
+  },
+  "history_options_not_selected": [
+    {"option":"Rotated JSONL","tradeoffs":"Simple append/audit inspection; rotation, atomicity, corruption detection and concurrency need design."},
+    {"option":"SQLite","tradeoffs":"Transactional bounded records and indexed queries; schema migration, file integrity, locking and retention policy need design."},
+    {"option":"Bounded in-memory ring buffer","tradeoffs":"Simple predictable resource bound; does not satisfy persistence across restart and requires explicit loss reporting."}
+  ],
+  "test_baseline": {
+    "commands": [
+      {
+        "command":"cmake --build /tmp/five-layer-acceptance-20261111 --target layer5_fault_recovery_tests layer5_aircraft_state_integration_tests -j2",
+        "result":"PASS"
+      },
+      {
+        "command":"ctest --test-dir /tmp/five-layer-acceptance-20261111 -R '^Layer5(FaultRecovery|AircraftStateIntegration)Tests$' --output-on-failure",
+        "result":"PASS: 2/2 CTest targets"
+      }
+    ],
+    "historical_discrepancy":"Existing reports claim 8/8 CTest suites versus 9 ArduPilot adapter failures of 100. Not reconciled. This audit did not run socket-based ArduPilot adapter tests or any UDP/TCP, SITL, MAVLink, mission or flight activity."
+  },
+  "owner_decisions": {
+    "D1-D6_approval":"APPROVED",
+    "approval_scope":"Initial Layer 5 implementation only.",
+    "D4_exact_mapping":"PROPOSED_NOT_APPROVED",
+    "D5_measured_feedback_interface":"MISSING_BLOCKING_PREREQUISITE",
+    "D6_storage_and_retention":"UNRESOLVED",
+    "implementation_authorization":"NOT_GRANTED"
+  },
+  "safety_assessment": {
+    "advisory_only":true,
+    "no_actuator_commands":true,
+    "no_flight_control_output_modification":true,
+    "no_layer2_layer3_layer4_override_or_bypass":true,
+    "tcs_v2_0_and_layer2_4_contracts_unchanged":true,
+    "prd24_verifier_unchanged":true,
+    "system_acceptance":"NOT_ESTABLISHED"
+  }
+}

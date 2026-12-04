@@ -1,0 +1,1 @@
+/usr/bin/c++  -Wall -Wextra -Wpedantic -Wl,--dependency-file=CMakeFiles/cfr_validate_cli.dir/link.d CMakeFiles/cfr_validate_cli.dir/integration/cfr_validate_cli.cpp.o -o cfr_validate_cli  src/libcfr_validator_impl.a

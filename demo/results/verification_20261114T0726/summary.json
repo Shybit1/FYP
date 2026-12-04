@@ -1,0 +1,273 @@
+{
+  "schema": "fyp_execution_evidence.v1",
+  "generated_at_utc": "2026-11-14T02:12:13.214525+00:00",
+  "workspace": "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test",
+  "production_source_modified": false,
+  "build": {
+    "result": "PASS",
+    "details": "Fresh CMake build of the current source snapshot in /tmp/fyp-copybuild-gptGUL/build, with BUILD_TESTS=ON. Temporary dependency links supplied the installed ArduPilot MAVLink/GTest sources and current CNL fixture directory; no project production source was changed.",
+    "initial_configuration_blockers": [
+      "Direct workspace configuration with tests enabled could not find GTest.",
+      "Direct workspace configuration with tests disabled could not find the expected sibling ArduPilot MAVLink XML/generator."
+    ]
+  },
+  "tests": {
+    "native_ctest": {
+      "result": "PASS",
+      "passed": 8,
+      "total": 8,
+      "initial_out_of_tree_attempt": "7/8 test groups passed; CanonicalCfrIntegrationTests could not find CNL fixtures because the temporary source copy lacked the sibling CNL-Normalizer-main path. Rerun with that path linked passed 8/8."
+    },
+    "python_broad_suite": {
+      "result": "FAIL",
+      "passed": 304,
+      "failed": 27,
+      "errors": 3,
+      "subtests_passed": 16,
+      "warnings": 1,
+      "observed_blockers": [
+        "Checked-in demo/backend/mission_runner has mode 0600 and subprocess tests fail with PermissionError (EACCES).",
+        "The default /tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness is unavailable.",
+        "Some isolated CMake setup tests cannot find GTest."
+      ],
+      "note": "Failures are preserved as observed; no dashboard/UI repairs or production edits were attempted."
+    },
+    "normalizer_python_suite": {
+      "result": "PASS",
+      "passed": 232
+    },
+    "frontend_node_suite": {
+      "result": "PASS",
+      "passed": 19,
+      "failed": 0
+    },
+    "five_layer_python_integration": {
+      "result": "PASS",
+      "passed": 2,
+      "failed": 0,
+      "harness": "freshly built current-source harness"
+    },
+    "focused_layer3_constraint_and_no_fly": {
+      "result": "PASS",
+      "passed": 2,
+      "failed": 0
+    },
+    "focused_layer2_no_fly": {
+      "result": "PASS",
+      "passed": 1,
+      "failed": 0
+    },
+    "focused_velocity_frame": {
+      "result": "PASS",
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "trajectory_velocity": {
+    "result": "PASS",
+    "source": "offline production five-layer harness output",
+    "production_source_sha256": "68268b5e06cf8e5aa28ce8a858bba881eb883ef235e5db0be2cbc8d4a31a3ae7",
+    "formula": "WGS84 local-tangent EN displacement at start latitude divided by rounded route duration; down=(start_altitude-target_altitude)/duration",
+    "wgs84": {
+      "semi_major_axis_m": 6378137.0,
+      "eccentricity_squared": 0.00669437999014
+    },
+    "start_position": {
+      "latitude": 37.0,
+      "longitude": -122.0
+    },
+    "target_position": {
+      "latitude": 37.0001,
+      "longitude": -121.9999
+    },
+    "duration_s": 2,
+    "east_displacement_m": 8.90116717307081,
+    "north_displacement_m": 11.097764223656773,
+    "horizontal_distance_m": 14.22642428043075,
+    "configured_cruise_speed_mps": 10.0,
+    "expected_velocity_mps": {
+      "east": 4.450583586535405,
+      "north": 5.548882111828386,
+      "down": 72.0
+    },
+    "production_velocity_mps": {
+      "down": 72.0,
+      "east": 4.450583586535404,
+      "north": 5.5488821118283855
+    },
+    "absolute_error_mps": {
+      "east": 8.881784197001252e-16,
+      "north": 8.881784197001252e-16,
+      "down": 0.0
+    },
+    "horizontal_speed_mps": 7.113212140215374,
+    "three_dimensional_speed_mps": 72.350520294962,
+    "note": "The endpoint is stationary; the first point reflects displacement over the two-second rounded duration. No physical output was issued."
+  },
+  "constraint_and_no_fly": {
+    "result": "PASS",
+    "layer2": "NoFlyConflictFailsAndNeutralCasePasses passed.",
+    "layer3": "Generated MAX_SPEED violation and active no-fly conflict were rejected; neutral route passed.",
+    "offline_demo": "Infeasible input returned EXPECTED_REJECTION at L2; L3 was NOT_EXECUTED."
+  },
+  "offline_five_layer_demo": {
+    "schema": "offline_five_layer_demo_run.v1",
+    "run_id": "20261114T020942Z-f80b1fa2",
+    "command": "GO TO WAYPOINT ALPHA",
+    "started_at_utc": "2026-11-14T02:09:42.391920+00:00",
+    "completed_at_utc": "2026-11-14T02:09:42.524028+00:00",
+    "result": "PASS",
+    "transport": "in_memory",
+    "external_transport_rejection": {
+      "requested_transport": "udp",
+      "result": "REJECTED_BEFORE_ADAPTER_CONSTRUCTION",
+      "exit_code": 1
+    },
+    "repeatability": {
+      "result": "PASS",
+      "stable_projection_equal": true,
+      "runs_compared": 2
+    },
+    "evidence_files": {
+      "summary": "summary.json",
+      "events": "layer_events.json",
+      "telemetry_snapshot": "telemetry_snapshot.json",
+      "health_assessment": "health_assessment.json",
+      "scenario_outputs": "scenario_outputs.json"
+    },
+    "observability": {
+      "schema": "five_layer_observability_events.v1",
+      "event_count": 17,
+      "truncated": false
+    },
+    "scenarios": [
+      {
+        "scenario": "normal_processing",
+        "result": "SUCCESS",
+        "layer1": "SUCCESS",
+        "layer2": "VALIDATED",
+        "layer3": "GENERATED",
+        "layer4": "COMPLETED",
+        "layer4_adapter": "ArduPilotAdapter",
+        "layer4_transport": "in-memory fake; no sockets",
+        "canonical_schema": "canonical_aircraft_state.v2",
+        "layer5": "ASSESSED",
+        "layer5_state": "DEGRADED",
+        "recovery_established": true,
+        "no_actuator_commands_or_flight_control_outputs": true
+      },
+      {
+        "scenario": "invalid_input",
+        "result": "EXPECTED_REJECTION",
+        "layer1": "SUCCESS",
+        "layer2": "REJECTED",
+        "layer2_reason_code": "CONSTRAINT_VIOLATION",
+        "layer3": "NOT_EXECUTED",
+        "layer4": "CANONICAL_READY_EXECUTION_NOT_SUBMITTED",
+        "layer5": "NOT_ASSESSED",
+        "no_actuator_commands_or_flight_control_outputs": true
+      },
+      {
+        "scenario": "degraded_telemetry",
+        "result": "SUCCESS",
+        "layer1": "SUCCESS",
+        "layer2": "VALIDATED",
+        "layer3": "GENERATED",
+        "layer4": "COMPLETED",
+        "layer4_adapter": "ArduPilotAdapter",
+        "layer4_transport": "in-memory fake; no sockets",
+        "canonical_schema": "canonical_aircraft_state.v2",
+        "layer5": "ASSESSED",
+        "layer5_state": "CRITICAL",
+        "recovery_established": false,
+        "no_actuator_commands_or_flight_control_outputs": true,
+        "degraded_signal": {
+          "signal_id": "latitude_deg",
+          "status": "MISSING",
+          "criticality": "CRITICAL"
+        }
+      },
+      {
+        "scenario": "layer5_non_interference",
+        "result": "SUCCESS",
+        "layer1": "SUCCESS",
+        "layer2": "VALIDATED",
+        "layer3": "GENERATED",
+        "layer4": "COMPLETED",
+        "layer4_adapter": "ArduPilotAdapter",
+        "layer4_transport": "in-memory fake; no sockets",
+        "canonical_schema": "canonical_aircraft_state.v2",
+        "layer5": "ASSESSED",
+        "layer5_state": "DEGRADED",
+        "recovery_established": true,
+        "no_actuator_commands_or_flight_control_outputs": true,
+        "authoritative_signatures_equal": true,
+        "enabled_disabled_forced_error_equal": true,
+        "forced_error_advisory_status": "ERROR"
+      }
+    ],
+    "evidence_limitations": [
+      "Layer 4 telemetry is deterministic in-memory test/demo input, not live aircraft or simulator telemetry.",
+      "Layer 4 execution submission terminates in an in-memory fake and produces no physical output.",
+      "The production canonical handoff omits optional heading_deg; the advisory can be DEGRADED while required evidence is healthy.",
+      "This offline run does not establish SITL acceptance or flight readiness."
+    ]
+  },
+  "repeated_benchmark": {
+    "result": "PASS",
+    "mode": "production five-layer harness; in-memory transport only",
+    "scenario": "healthy",
+    "warmup_runs": 3,
+    "measured_runs": 30,
+    "all_measured_runs_successful": true,
+    "timing_scope": "subprocess wall time including startup and JSON I/O",
+    "latency_ms": {
+      "minimum": 9.250465,
+      "median": 10.100166,
+      "mean": 10.3086248,
+      "p95_nearest_rank": 11.493973,
+      "maximum": 14.403013
+    },
+    "samples_ms": [
+      9.85863,
+      14.403013,
+      10.778706,
+      9.799874,
+      10.60832,
+      10.748876,
+      9.550139,
+      10.833324,
+      10.010497,
+      9.29493,
+      10.075956,
+      9.798094,
+      10.327576,
+      10.588985,
+      9.561857,
+      9.606289,
+      10.531056,
+      9.617047,
+      11.493973,
+      11.185647,
+      9.640257,
+      10.159279,
+      9.77053,
+      9.934414,
+      10.124376,
+      9.250465,
+      10.824533,
+      10.637259,
+      9.351322,
+      10.89352
+    ],
+    "transport": "in_memory",
+    "network_or_actuator_outputs": false,
+    "harness_sha256": "580bb1a227f412a116d87bccbba09031a2102b5ba7fddbb5dde8fa085818600c"
+  },
+  "limitations": [
+    "Offline harness uses an explicit in-memory fake; no network, simulator, live telemetry, actuator, or flight-control outputs.",
+    "The measured waypoint trajectory has a 72 m/s downward component despite a configured 5 m/s descent-rate setting; this was recorded, not changed.",
+    "The broad Python suite remains partially failing for the environment/test-runner blockers listed above."
+  ],
+  "source_hashes_file": "source_hashes.sha256"
+}

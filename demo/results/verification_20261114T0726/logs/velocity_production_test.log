@@ -1,0 +1,12 @@
+Running main() from /tmp/fyp-copybuild-gptGUL/ardupilot/modules/gtest/googletest/src/gtest_main.cc
+Note: Google Test filter = Layer3Acceptance.FixedWgs84VelocityFrameIsAnchoredAtFirstPoint
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Layer3Acceptance
+[ RUN      ] Layer3Acceptance.FixedWgs84VelocityFrameIsAnchoredAtFirstPoint
+[       OK ] Layer3Acceptance.FixedWgs84VelocityFrameIsAnchoredAtFirstPoint (0 ms)
+[----------] 1 test from Layer3Acceptance (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.

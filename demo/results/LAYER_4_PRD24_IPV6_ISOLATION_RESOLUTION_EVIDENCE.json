@@ -1,0 +1,366 @@
+{
+  "task": "PRD24_IPV6_ISOLATION_VERIFICATION_RESOLUTION",
+  "created_at": "2026-11-03T15:23:23+05:30",
+  "final_decision": "PASS — Eligible for separate PRD22 retry authorization.",
+  "scope": {
+    "source_investigation": true,
+    "runtime_verifier_change": true,
+    "regression_tests_added": true,
+    "fresh_unprivileged_namespace_validation": true,
+    "sitl_started": false,
+    "mavproxy_started": false,
+    "mavlink_endpoint_connected": false,
+    "mavlink_packets_sent": false,
+    "mission_upload_or_readback": false,
+    "physical_flight_controller_contacted": false,
+    "external_network_endpoint_contacted": false
+  },
+  "original_blocker": {
+    "prd22_outcome": "REJECTED",
+    "reason": "PRD19 rejected two ::/0 rows in /proc/net/ipv6_route before SITL startup.",
+    "source_report": "demo/results/LAYER_4_PRD22_MISSION_UPLOAD_VERIFICATION_REPORT.md",
+    "source_evidence": "demo/results/LAYER_4_PRD22_MISSION_UPLOAD_VERIFICATION_EVIDENCE.json",
+    "prd23_report": "demo/results/LAYER_4_PRD23_IPV6_ROUTE_INVESTIGATION_REPORT.md",
+    "prd23_evidence": "demo/results/LAYER_4_PRD23_IPV6_ROUTE_INVESTIGATION_EVIDENCE.json"
+  },
+  "kernel_route_provenance": {
+    "kernel_release": "7.0.0-38-generic",
+    "iproute2_version": "iproute2-6.19.0",
+    "kernel_uapi_headers": {
+      "ipv6_route": "/usr/src/linux-headers-7.0.0-38-generic/include/uapi/linux/ipv6_route.h",
+      "route": "/usr/src/linux-headers-7.0.0-38-generic/include/uapi/linux/route.h"
+    },
+    "flag_constants": {
+      "RTF_NONEXTHOP": {
+        "hex": "0x00200000",
+        "meaning": "route with no nexthop"
+      },
+      "RTF_REJECT": {
+        "hex": "0x00000200",
+        "meaning": "reject route"
+      },
+      "RTF_LOCAL": {
+        "hex": "0x80000000"
+      },
+      "RTF_UP": {
+        "hex": "0x00000001",
+        "meaning": "route usable"
+      }
+    },
+    "active_kernel_symbols": [
+      "ip6_route_init_special_entries",
+      "ip6_null_entry_template",
+      "ip6_prohibit_entry_template",
+      "ip6_blk_hole_entry_template"
+    ],
+    "origin_finding": "The exact pair is created in pristine fresh network namespaces without route configuration; the kernel exposes special IPv6 FIB initialization and null/prohibit/blackhole templates, and both records have exact RTF_REJECT|RTF_NONEXTHOP flags. This establishes automatic kernel-initialized reject/sentinel route state rather than a usable external default route.",
+    "per_row_template_mapping": "Not established: /proc/net/ipv6_route omits table ID and fib6_type, and matching kernel source is not installed. The verifier exception uses only observed safety-relevant fields and exact cardinality, not a presumed template-to-row mapping.",
+    "automatic_and_stable": {
+      "fresh_namespaces_observed": 3,
+      "same_two_raw_rows_in_each": true,
+      "prior_observation_before_loopback_up": "Both rows existed before setting lo UP.",
+      "rows_added_by_loopback_initialization": "Only the ::1/128 local route; the ::/0 pair remained unchanged."
+    }
+  },
+  "observed_reject_route": {
+    "raw_line": "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+    "observed_occurrences": 2,
+    "decoded": {
+      "destination": "::",
+      "destination_prefix_hex": "00",
+      "destination_prefix_length": 0,
+      "source": "::",
+      "source_prefix_hex": "00",
+      "source_prefix_length": 0,
+      "next_hop": "::",
+      "metric_hex": "ffffffff",
+      "reference_count_hex": "00000001",
+      "use_count_hex": "00000000",
+      "flags_hex": "00200200",
+      "flags": [
+        "RTF_REJECT",
+        "RTF_NONEXTHOP"
+      ],
+      "interface": "lo",
+      "ifindex": 1
+    },
+    "meaning": "Reject/no-next-hop route; it cannot provide an external gateway or forward packets."
+  },
+  "other_observed_ipv6_route": {
+    "raw_line": "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+    "decoded": {
+      "destination": "::1",
+      "destination_prefix_hex": "80",
+      "destination_prefix_length": 128,
+      "source": "::",
+      "source_prefix_hex": "00",
+      "next_hop": "::",
+      "metric_hex": "00000000",
+      "reference_count_hex": "00000002",
+      "use_count_hex": "00000000",
+      "flags_hex": "80200001",
+      "flags": [
+        "RTF_LOCAL",
+        "RTF_NONEXTHOP",
+        "RTF_UP"
+      ],
+      "interface": "lo",
+      "ifindex": 1
+    }
+  },
+  "fresh_namespace_observations": [
+    {
+      "run": 1,
+      "command": "unshare --user --map-root-user --net --fork",
+      "net_namespace": "net:[4026533425]",
+      "interfaces": [
+        "lo"
+      ],
+      "ipv6_rules": [
+        "0: from all lookup local",
+        "32766: from all lookup main"
+      ],
+      "ipv4_rules": [
+        "0: from all lookup local",
+        "32766: from all lookup main",
+        "32767: from all lookup default"
+      ],
+      "ipv4_routes_all": [
+        "local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1",
+        "local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1",
+        "broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1"
+      ],
+      "ipv6_routes_all": [
+        "local ::1 dev lo table local proto kernel metric 0 pref medium"
+      ],
+      "proc_ipv6_route": [
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+        "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+      ],
+      "loopback_lookup": "local ::1 from :: dev lo table local proto kernel src ::1 metric 0 pref medium",
+      "external_lookup": "RTNETLINK answers: Network is unreachable",
+      "tcp_tcp6_udp_udp6_tables": "headers only",
+      "non_loopback_interface": false,
+      "external_route_observed": false
+    },
+    {
+      "run": 2,
+      "command": "unshare --user --map-root-user --net --fork",
+      "net_namespace": "net:[4026533477]",
+      "interfaces": [
+        "lo"
+      ],
+      "ipv6_rules": [
+        "0: from all lookup local",
+        "32766: from all lookup main"
+      ],
+      "ipv6_routes_all": [
+        "local ::1 dev lo table local proto kernel metric 0 pref medium"
+      ],
+      "proc_ipv6_route": [
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+        "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+      ],
+      "loopback_lookup": "local ::1 from :: dev lo table local proto kernel src ::1 metric 0 pref medium",
+      "external_lookup": "RTNETLINK answers: Network is unreachable",
+      "tcp_tcp6_udp_udp6_tables": "headers only",
+      "non_loopback_interface": false,
+      "external_route_observed": false
+    },
+    {
+      "run": 3,
+      "command": "unshare --user --map-root-user --net --fork",
+      "net_namespace": "net:[4026533425]",
+      "net_namespace_id_note": "The namespace ID was reused after the earlier namespace exited; this was a separate unshare invocation.",
+      "interfaces": [
+        "lo"
+      ],
+      "ipv6_rules": [
+        "0: from all lookup local",
+        "32766: from all lookup main"
+      ],
+      "ipv6_routes_all": [
+        "local ::1 dev lo table local proto kernel metric 0 pref medium"
+      ],
+      "proc_ipv6_route": [
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+        "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+      ],
+      "loopback_lookup": "local ::1 from :: dev lo table local proto kernel src ::1 metric 0 pref medium",
+      "external_lookup": "RTNETLINK answers: Network is unreachable",
+      "tcp_tcp6_udp_udp6_tables": "headers only",
+      "non_loopback_interface": false,
+      "external_route_observed": false
+    }
+  ],
+  "verifier_amendment": {
+    "file": "CFR-Validator-main/src/ardupilot/sitl_network_safety.cpp",
+    "exact_ipv6_exception_fields": {
+      "destination": "00000000000000000000000000000000",
+      "destination_prefix": "00",
+      "source": "00000000000000000000000000000000",
+      "source_prefix": "00",
+      "next_hop": "00000000000000000000000000000000",
+      "metric": "ffffffff",
+      "reference_count": "00000001",
+      "use_count": "00000000",
+      "flags": "00200200",
+      "interface": "lo"
+    },
+    "required_cardinality": 2,
+    "other_routes": "Only existing reviewed ::1/128 route or empty route tables are allowed.",
+    "single_pair_member": "Rejected",
+    "third_matching_member": "Rejected",
+    "mismatch_or_unexpected_route": "Rejected",
+    "unreadable_malformed_or_missing_evidence": "Rejected",
+    "ipv4_route_allowlist_changed": false,
+    "interface_namespace_socket_checks_changed": false,
+    "ipv4_header_parser_adjustment": {
+      "reason": "Actual kernel /proc/net/route header uses whitespace variation that did not match PRD19's literal tab string.",
+      "observed_header": "Iface\\tDestination\\tGateway \\tFlags\\tRefCnt\\tUse\\tMetric\\tMask\\t\\tMTU\\tWindow\\tIRTT",
+      "change": "Tokenize header and require the exact eleven field names in the same order.",
+      "route_semantics_weakened": false
+    }
+  },
+  "verifier_results": {
+    "initial_real_proc_attempt": {
+      "result": "Rejected before IPv6 parsing",
+      "reason": "Missing or malformed IPv4 route table header due to kernel header whitespace variation."
+    },
+    "fresh_namespace_after_header_parser_correction": {
+      "namespace": "net:[4026533484]",
+      "process_under_test": "Focused test executable with process comm temporarily set to arducopter; not an ArduCopter binary.",
+      "verified": true,
+      "interfaces": [
+        "lo"
+      ],
+      "ipv6_route_row_count": 3,
+      "ipv6_reject_pair_count": 2,
+      "tcp_tcp6_udp_udp6_socket_inventory": [],
+      "shared_network_namespace_identity": true,
+      "command": "unshare --user --map-root-user --net --fork; ip link set lo up; PRD24_REAL_NAMESPACE_CHECK=1 /tmp/fyp-prd24-build/tests/unit/ardupilot_adapter_tests --gtest_filter=ArduPilotAdapterTests.SitlNetworkSafetyValidatesFreshNamespaceProcEvidence",
+      "result": "1 passed"
+    }
+  },
+  "regression_tests": {
+    "source": "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp",
+    "added": [
+      "SitlNetworkSafetyAcceptsKernelIpv4RouteHeaderSpacing",
+      "SitlNetworkSafetyAcceptsOnlyTheExactKernelIpv6RejectRoutePair",
+      "SitlNetworkSafetyRejectsNearMissIpv6RejectDefaultRoutes",
+      "SitlNetworkSafetyRejectsUnreadableIpv6RouteEvidence",
+      "SitlNetworkSafetyValidatesFreshNamespaceProcEvidence"
+    ],
+    "adversarial_coverage": {
+      "exact_duplicate_reject_route_pair": "Accepted",
+      "single_matching_reject_route": "Rejected",
+      "unexpected_duplicate_count": "Rejected",
+      "normal_usable_ipv6_default": "Rejected",
+      "default_route_with_gateway": "Rejected",
+      "default_route_with_unexpected_flags": "Rejected",
+      "default_route_on_unexpected_interface": "Rejected",
+      "malformed_ipv6_route": "Rejected by existing test",
+      "missing_ipv6_route_file": "Rejected by existing test",
+      "unreadable_ipv6_route_file": "Rejected by new test",
+      "ipv4_external_route": "Rejected by existing test",
+      "unexpected_wildcard_socket": "Rejected by existing test",
+      "network_namespace_identity_mismatch": "Rejected by existing test"
+    }
+  },
+  "validation": {
+    "isolated_build_directory": "/tmp/fyp-prd24-build",
+    "build_commands": [
+      "cmake -S /home/shreevidya-n/fyp/CFR-Validator-main -B /tmp/fyp-prd24-build -DBUILD_TESTS=ON -DBUILD_INTEGRATION_TESTS=OFF -DCMAKE_BUILD_TYPE=Debug",
+      "cmake --build /tmp/fyp-prd24-build --target ardupilot_adapter_tests -j2",
+      "cmake --build /tmp/fyp-prd24-build --target layer4_adapter_tests mission_runner -j2"
+    ],
+    "focused_isolation_google_tests": {
+      "command": "/tmp/fyp-prd24-build/tests/unit/ardupilot_adapter_tests --gtest_filter='ArduPilotAdapterTests.SitlNetworkSafety*'",
+      "passed": 16,
+      "failed": 0,
+      "skipped": 1
+    },
+    "isolation_ctest": {
+      "command": "GTEST_FILTER='ArduPilotAdapterTests.SitlNetworkSafety*' ctest --test-dir /tmp/fyp-prd24-build -R '^ArduPilotAdapterTests$' --output-on-failure",
+      "passed": true,
+      "registered_ctest_cases": 1
+    },
+    "real_namespace_verifier_test": {
+      "passed": 1,
+      "failed": 0
+    },
+    "layer4_adapter_ctest": {
+      "command": "ctest --test-dir /tmp/fyp-prd24-build -R '^Layer4AdapterTests$' --output-on-failure",
+      "passed": true,
+      "registered_ctest_cases": 1,
+      "contains_unsupported_and_unknown_capability_rejection_tests": true
+    },
+    "mission_runner_preflight_python_tests": {
+      "invocation": "Focused unittest suite using /tmp/fyp-prd24-build/mission_runner; module RUNNER paths redirected to the isolated temporary binary.",
+      "passed": 2,
+      "failed": 0,
+      "tests": [
+        "test_sitl_upload_requires_runtime_verified_network_isolation_before_connect",
+        "test_sitl_read_only_verification_requires_runtime_isolation_before_request"
+      ],
+      "connection_or_mission_request": false,
+      "adapter_connect_reached": false
+    },
+    "other_python_suites": {
+      "status": "Not run",
+      "reason": "No other Python suite directly covers the changed runtime verifier; broader project suites are unrelated to this bounded change."
+    },
+    "compiler_diagnostics": {
+      "build_succeeded": true,
+      "warnings": "Existing generated MAVLink packed-member warnings and one existing signedness warning at test_ardupilot_adapter.cpp:575; no build errors."
+    },
+    "git_diff_check": "PASS",
+    "edited_file_trailing_whitespace_check": "PASS"
+  },
+  "repository_preservation": {
+    "baseline_before_prd24": {
+      "staged_paths": 295,
+      "unstaged_tracked_paths": 96,
+      "untracked_files": 550
+    },
+    "final_before_evidence_artifact": {
+      "staged_paths": 295,
+      "unstaged_tracked_paths": 96,
+      "untracked_files": 549
+    },
+    "after_evidence_artifact": {
+      "staged_paths": 295,
+      "unstaged_tracked_paths": 96,
+      "untracked_files": 550
+    },
+    "staged_or_committed": false,
+    "reset_clean_or_stash_used": false,
+    "existing_workspace_build_tree_used": false,
+    "existing_mission_runner_binary_overwritten": false,
+    "existing_mission_runner_binary_sha256_after": "b2e4253cfdc9c82b69d25d1565b0cc3b2387fb0e2569d6c886e5c1a4201eb47a",
+    "test_generated_python_cache_files_removed_individually": true,
+    "new_or_modified_paths_for_prd24": [
+      "CFR-Validator-main/src/ardupilot/sitl_network_safety.cpp",
+      "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp",
+      "demo/results/LAYER_4_PRD24_IPV6_ISOLATION_RESOLUTION_REPORT.md",
+      "demo/results/LAYER_4_PRD24_IPV6_ISOLATION_RESOLUTION_EVIDENCE.json"
+    ],
+    "preexisting_untracked_work": [
+      "CFR-Validator-main/src/ardupilot/sitl_network_safety.cpp",
+      "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp",
+      "demo/backend/mission_runner",
+      "demo/backend/mission_runner.cpp"
+    ],
+    "modified_outside_prd24_scope": false
+  },
+  "remaining_limitations": [
+    "The proc route format omits route-table ID and fib6_type, so it cannot identify which internal special template corresponds to each duplicate row.",
+    "The exact rule is validated against the observed kernel and repeated fresh namespaces; other kernel releases may expose different route signatures and will fail closed.",
+    "The standalone verifier does not independently inspect firewall policy; this test environment had only loopback, no external route/interface, disabled forwarding in prior PRD23 diagnostics, and no sockets.",
+    "PRD24 does not authorize or perform a PRD22 SITL mission verification retry."
+  ],
+  "final_recommendation": "PASS — Eligible for separate PRD22 retry authorization."
+}

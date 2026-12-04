@@ -1,0 +1,18 @@
+test_telemetry_endpoint_is_read_only_and_fails_closed_unconfigured (test_webots_diagnostic.DiagnosticEndpointTests.test_telemetry_endpoint_is_read_only_and_fails_closed_unconfigured) ... ok
+test_missing_and_invalid_configuration_fail_closed (test_webots_diagnostic.FramedTransportTests.test_missing_and_invalid_configuration_fail_closed) ... ok
+test_partial_reads_and_multiple_frames (test_webots_diagnostic.FramedTransportTests.test_partial_reads_and_multiple_frames) ... ok
+test_rejects_invalid_frames (test_webots_diagnostic.FramedTransportTests.test_rejects_invalid_frames) ... ok
+test_rejects_truncated_frame_on_eof (test_webots_diagnostic.FramedTransportTests.test_rejects_truncated_frame_on_eof) ... ok
+test_backend_and_field_reference_cannot_change_or_be_fabricated (test_webots_diagnostic.ProviderValidationTests.test_backend_and_field_reference_cannot_change_or_be_fabricated) ... ok
+test_disconnect_invalidates_cache_and_reconnect_establishes_new_session (test_webots_diagnostic.ProviderValidationTests.test_disconnect_invalidates_cache_and_reconnect_establishes_new_session) ... ok
+test_invalid_sample_does_not_refresh_receipt_freshness (test_webots_diagnostic.ProviderValidationTests.test_invalid_sample_does_not_refresh_receipt_freshness) ... ok
+test_mismatched_session_and_invalid_field_semantics_rejected (test_webots_diagnostic.ProviderValidationTests.test_mismatched_session_and_invalid_field_semantics_rejected) ... ok
+test_rejects_watermark_sequence_and_simulation_rewind (test_webots_diagnostic.ProviderValidationTests.test_rejects_watermark_sequence_and_simulation_rewind) ... ok
+test_repeated_simulation_time_does_not_refresh_receipt_freshness (test_webots_diagnostic.ProviderValidationTests.test_repeated_simulation_time_does_not_refresh_receipt_freshness) ... ok
+test_tcp_handshake_coalesced_messages_and_shutdown_invalidation (test_webots_diagnostic.ProviderValidationTests.test_tcp_handshake_coalesced_messages_and_shutdown_invalidation) ... ok
+test_watermark_validity_freshness_and_duplicate_rejection (test_webots_diagnostic.ProviderValidationTests.test_watermark_validity_freshness_and_duplicate_rejection) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.679s
+
+OK

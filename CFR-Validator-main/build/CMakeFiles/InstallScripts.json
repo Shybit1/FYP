@@ -1,0 +1,11 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/shreevidya-n/fyp/CFR-Validator-main/build/cmake_install.cmake",
+		"/home/shreevidya-n/fyp/CFR-Validator-main/build/googletest/cmake_install.cmake",
+		"/home/shreevidya-n/fyp/CFR-Validator-main/build/src/cmake_install.cmake",
+		"/home/shreevidya-n/fyp/CFR-Validator-main/build/tests/cmake_install.cmake",
+		"/home/shreevidya-n/fyp/CFR-Validator-main/build/tests/unit/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

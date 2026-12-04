@@ -1,0 +1,251 @@
+{
+  "prd": "PRD27.2.6",
+  "overall_result": "NOT_READY",
+  "acceptance_all_passed": false,
+  "verdict_reason": "The production UDP transport did not establish HOME_POSITION or healthy EKF flags within the required maximum 20-second observation.",
+  "scope": {
+    "production_transport_used": true,
+    "readiness_evaluator": "mission_telemetry_readiness",
+    "mission_upload_or_readback_called": false,
+    "flight_activity_authorized_or_performed": false
+  },
+  "implementation": {
+    "read_only_readiness_interface": "MavlinkArduPilotTransport::get_read_only_telemetry_readiness",
+    "existing_evaluator_reused": true,
+    "readiness_thresholds_weakened": false,
+    "interval_requests_sequential": true,
+    "interval_request_ack_validation": [
+      "MAV_CMD_SET_MESSAGE_INTERVAL command association with one pending request",
+      "Expected vehicle system/component identity",
+      "Pinned loopback UDP peer",
+      "Expected GCS target",
+      "ACK reception time at or after request send"
+    ],
+    "interval_request_ids": {
+      "EKF_STATUS_REPORT": 193,
+      "GPS_RAW_INT": 24,
+      "GLOBAL_POSITION_INT": 33,
+      "HOME_POSITION": 242
+    },
+    "interval_us": 200000,
+    "home_one_shot_request": {
+      "command": "MAV_CMD_REQUEST_MESSAGE",
+      "message_id": 242,
+      "ack_validated": true
+    },
+    "integration_cmake_target_preexisting": true
+  },
+  "changed_paths": [
+    "CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp",
+    "CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp",
+    "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp",
+    "CFR-Validator-main/tests/integration/ardupilot_sitl_probe.cpp",
+    "demo/results/LAYER_4_PRD27.2.6_PRODUCTION_UDP_TELEMETRY_INTEGRATION_REPORT.md",
+    "demo/results/LAYER_4_PRD27.2.6_EVIDENCE.json",
+    "demo/results/LAYER_4_PRD27.2.6_RAW_MAVLINK.jsonl"
+  ],
+  "offline_validation": {
+    "build_directory": "/tmp/fyp-prd276-build",
+    "configured_with": {
+      "BUILD_TESTS": true,
+      "BUILD_INTEGRATION_TESTS": true
+    },
+    "built_targets": [
+      "ardupilot_adapter_tests",
+      "mission_runner",
+      "ardupilot_sitl_probe",
+      "layer4_adapter_tests"
+    ],
+    "build_result": "passed",
+    "build_notes": "Generated MAVLink headers emitted compiler warnings; no build errors.",
+    "focused_tests": {
+      "run": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "complete_ardupilot_adapter_tests": {
+      "run": 112,
+      "passed": 111,
+      "skipped": 1,
+      "failed": 0,
+      "skipped_test": "ArduPilotAdapterTests.SitlNetworkSafetyValidatesFreshNamespaceProcEvidence"
+    },
+    "ctest_layer4_and_ardupilot": {
+      "run": 2,
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "approved_sitl": {
+    "binary": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+    "expected_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+    "observed_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+    "launch_arguments": [
+      "--model quad",
+      "--speedup 1",
+      "--serial0=none:",
+      "--serial1=udpclient:127.0.0.1:14540",
+      "--serial2=none:"
+    ],
+    "initial_arducopter_process_absent": true,
+    "process_id": 217286,
+    "network_namespace": "net:[4026532767]",
+    "shutdown_confirmed": true,
+    "timeout_wrapper_exit_code_after_sigint": 2,
+    "arducopter_process_remaining": false
+  },
+  "network_isolation": {
+    "prd24_verifier": "/tmp/fyp-prd272-live-check",
+    "unchanged": true,
+    "expected_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50b7f5a959",
+    "observed_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50b7f5a959",
+    "verified_before": true,
+    "verified_after": true,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": [],
+    "ipv6_routes": "Reviewed loopback/reject route set",
+    "wildcard_udp_listener_observed": false,
+    "transport_bound_to_loopback": true
+  },
+  "production_transport_run": {
+    "probe_executable": "/tmp/fyp-prd276-build/tests/integration/ardupilot_sitl_probe",
+    "probe_exit_code": 1,
+    "transport_connected_during_observation": true,
+    "transport_disconnected_after_observation": true,
+    "observation_duration_ms": 20000,
+    "poll_interval_ms": 50,
+    "readiness_sample_count": 400,
+    "required_stable_duration_ms": 5000,
+    "achieved_stable_duration_ms": 0,
+    "readiness_result": "NOT_READY",
+    "failure_reasons": [
+      "estimator_health",
+      "home_position"
+    ],
+    "vehicle_identity": {
+      "passed": true,
+      "system_id": 1,
+      "component_id": 1,
+      "vehicle_type": 2,
+      "autopilot_id": 3,
+      "loopback_peer": "127.0.0.1:48343"
+    },
+    "interval_request_acknowledgements": {
+      "MAV_CMD_SET_MESSAGE_INTERVAL": {
+        "MAV_RESULT_ACCEPTED": 4,
+        "rejected": 0
+      },
+      "MAV_CMD_REQUEST_MESSAGE": {
+        "MAV_RESULT_ACCEPTED": 1,
+        "rejected": 0
+      }
+    },
+    "telemetry": {
+      "GPS_RAW_INT": {
+        "received": 78,
+        "fix_type": 6,
+        "minimum_fix_type": 3,
+        "satellites_visible": 10,
+        "passed": true
+      },
+      "GLOBAL_POSITION_INT": {
+        "received": 78,
+        "latitude_deg": -35.3632621,
+        "longitude_deg": 149.1652374,
+        "altitude_amsl_m": 584.09,
+        "fresh": true,
+        "passed": true
+      },
+      "HOME_POSITION": {
+        "received": 0,
+        "request_acknowledged": true,
+        "passed": false
+      },
+      "EKF_STATUS_REPORT": {
+        "received": 73,
+        "final_flags": 167,
+        "required_flag_mask": 55,
+        "fresh": true,
+        "healthy": false,
+        "source_system": 1,
+        "source_component": 1
+      },
+      "gps_global_consistency": {
+        "horizontal_delta_m": 0.0,
+        "max_horizontal_delta_m": 25.0,
+        "altitude_delta_m": 0.0,
+        "max_altitude_delta_m": 10.0,
+        "max_timestamp_skew_ms": 1000,
+        "passed": true
+      }
+    }
+  },
+  "raw_capture": {
+    "path": "demo/results/LAYER_4_PRD27.2.6_RAW_MAVLINK.jsonl",
+    "format": "JSONL with direction, capture timestamp, peer, and raw datagram hex",
+    "datagram_records": 310,
+    "decoded_mavlink_frames": 310,
+    "rx_frame_count": 305,
+    "tx_frame_count": 5,
+    "rx_source_ids": {
+      "1/1": 305
+    },
+    "tx_source_ids": {
+      "255/190": 5
+    },
+    "message_counts": {
+      "RX_HEARTBEAT": 23,
+      "RX_GPS_RAW_INT": 78,
+      "RX_GLOBAL_POSITION_INT": 78,
+      "RX_EKF_STATUS_REPORT": 73,
+      "RX_HOME_POSITION": 0,
+      "RX_COMMAND_ACK": 5,
+      "RX_PARAM_VALUE": 34,
+      "RX_STATUSTEXT": 13,
+      "RX_TIMESYNC": 1,
+      "TX_COMMAND_LONG": 5
+    },
+    "outgoing_command_ids": {
+      "511": 4,
+      "512": 1
+    },
+    "outgoing_command_names": {
+      "511": "MAV_CMD_SET_MESSAGE_INTERVAL",
+      "512": "MAV_CMD_REQUEST_MESSAGE"
+    },
+    "mission_protocol_frames": 0,
+    "flight_command_frames": 0,
+    "independent_decoder": "pymavlink ardupilotmega",
+    "decoder_errors": 0,
+    "bytes": 59190,
+    "sha256": "1f44d5b65d9809e6711f1fd6e638d29ad21658e4c03a2a21bd0c1ca2fef428f5"
+  },
+  "readiness_samples": {
+    "temporary_path": "/tmp/fyp-prd276-run4/readiness-samples.jsonl",
+    "records": 400,
+    "sha256": "a474652f8282d635c049b322ee30fb1b1416c42c40c0cc6efb713b36331d5a30"
+  },
+  "safety": {
+    "mission_protocol_inbound": 0,
+    "mission_protocol_outbound": 0,
+    "mission_upload_readback_clear_or_activation": false,
+    "arm_mode_takeoff_land_actuator_or_mission_start_command": false,
+    "safety_result": "No mission protocol exchange or flight activity occurred."
+  },
+  "repository_preservation": {
+    "staged_or_committed_by_task": false,
+    "reset_restore_or_clean_used": false,
+    "layer3_tcs_v2_or_layer5_modified": false,
+    "preexisting_dirty_work_preserved": true,
+    "git_diff_check_unstaged_tracked_diff": "passed",
+    "new_report_and_evidence_whitespace_check": "passed",
+    "git_diff_check_cached_preexisting_content": "exit 2; pre-existing staged whitespace errors; task files were not staged"
+  },
+  "limitations": [
+    "The 20-second observation ended before home telemetry and healthy absolute-position estimator flags were established, so continuous readiness was not achieved.",
+    "PRD27.2.5 standalone-collector evidence is not a substitute for this production-transport result.",
+    "Mission upload, mission read-back, mission execution, and flight capability were not tested."
+  ]
+}

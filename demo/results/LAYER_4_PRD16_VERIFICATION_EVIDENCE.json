@@ -1,0 +1,363 @@
+{
+  "schema": "prd16_sitl_read_only_mission_verification.v1",
+  "primary_outcome": "UNKNOWN",
+  "test_started_at_epoch_ms": 1793586753766,
+  "evidence_recorded_at_utc": "2026-11-02T02:36:43.807535+00:00",
+  "preconditions": {
+    "reviewed_reports": {
+      "PRD4": "demo/results/LAYER_4_PRD4_VERIFICATION_REPORT.md",
+      "PRD8": "demo/results/LAYER_4_PRD8_LOOPBACK_CONFIGURATION_REPORT.md",
+      "PRD12": "demo/results/LAYER_4_PRD12_SERIAL1_UDP_TRANSPORT_REPORT.md",
+      "PRD14": "demo/results/LAYER_4_PRD14_SIK_RECOVERY_SUPPRESSION_INVESTIGATION.md",
+      "PRD15": "demo/results/LAYER_4_PRD15_SIK_GUARD_IMPLEMENTATION_REPORT.md"
+    },
+    "prd15_guard_present": true,
+    "prd15_binary": {
+      "path": "/tmp/fyp-prd15-sitl-build/sitl/bin/arducopter",
+      "sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "matches_prd15_record": true,
+      "build_configuration": {
+        "GCS_Common.cpp_has_CONFIG_HAL_BOARD_SITL": true,
+        "AP_RCProtocol.cpp_has_AP_RCPROTOCOL_UDP_ENABLED_0": true,
+        "AP_RCProtocol_UDP.cpp_has_AP_RCPROTOCOL_UDP_ENABLED_0": true
+      }
+    },
+    "preserved_original_binaries": {
+      "/home/shreevidya-n/ardupilot/build/sitl/bin/arducopter": "6960bff24f6a9ba5b84bd7f49befa15c32f7b2228af19f74dd88df1550344dfd",
+      "/tmp/fyp-prd8-sitl-build/sitl/bin/arducopter": "10adc5cb1b37420052b43cb68ff6a919d18d44ad66961c0c63c44d3f2b9c9576"
+    },
+    "original_binaries_unchanged": true,
+    "prd4_verifier_sha256": "6c5551719c4c13a2bc555c520dfceeb855c0985de54a2b866c9e97e20a939f12",
+    "prd4_verifier_unchanged": true,
+    "conflicting_processes": [],
+    "unprivileged_user_network_namespace_created": true,
+    "precondition_failures_before_runtime": []
+  },
+  "network_isolation": {
+    "namespace_id": "net:[4026533214]",
+    "sitl_pid": 735880,
+    "sitl_namespace_id": "net:[4026533214]",
+    "harness_and_sitl_namespace_match": true,
+    "interfaces_before": [
+      "lo               UNKNOWN        127.0.0.1/8 ::1/128"
+    ],
+    "only_loopback_interface": true,
+    "ipv4_routes_before": [],
+    "ipv6_routes_before": [],
+    "no_routes": true,
+    "socket_snapshot_before_probe": [
+      "udp ESTAB 0      0      127.0.0.1:59223 127.0.0.1:14541 users:((\"arducopter\",pid=735880,fd=10))"
+    ],
+    "wildcard_local_bindings_before_probe": [],
+    "interfaces_after": [
+      "lo               UNKNOWN        127.0.0.1/8 ::1/128"
+    ],
+    "ipv4_routes_after": [],
+    "ipv6_routes_after": [],
+    "prd4_runtime_verifier": "NOT_RUN: probe precondition failed before the mission runner could invoke it",
+    "no_wildcard_exception_used": true
+  },
+  "sitl": {
+    "command": [
+      "/tmp/fyp-prd15-sitl-build/sitl/bin/arducopter",
+      "--model",
+      "+",
+      "--speedup",
+      "1",
+      "--slave",
+      "0",
+      "--sim-address=127.0.0.1",
+      "-I0",
+      "--home=37.0,-122.0,100,0",
+      "--serial0=none:",
+      "--serial1=udpclient:127.0.0.1:14541",
+      "--serial2=none:"
+    ],
+    "binary_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+    "configured_serial_endpoint": "127.0.0.1:14541",
+    "serial0": "none:",
+    "serial1": "udpclient:127.0.0.1:14541",
+    "serial2": "none:",
+    "observed_socket_before_probe": [
+      "udp ESTAB 0      0      127.0.0.1:59223 127.0.0.1:14541 users:((\"arducopter\",pid=735880,fd=10))"
+    ]
+  },
+  "vehicle_identity": {
+    "expected": {
+      "system_id": 1,
+      "component_id": 1,
+      "autopilot_id": 3,
+      "vehicle_type": 2
+    },
+    "observed": null,
+    "heartbeat_validated": false,
+    "identity_established": false,
+    "reason": "Probe returned no snapshot because required fresh position/altitude/heading/mode telemetry was unavailable; its error did not expose a heartbeat identity."
+  },
+  "mission_reference": {
+    "source_file": "demo/results/LAYER_1_TO_4_PRD2_EVIDENCE.json",
+    "source_path": "pipeline.layer3.tcs",
+    "tcs_contract_version": "2.0",
+    "tcs_sha256_canonical_json": "9255ea77e7ccc8303bb34e06a28c1fde061561e15fc52361f1e53536e46c8d0d",
+    "intended_item_count": 3,
+    "intended_tcs": {
+      "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+      "constraints": [],
+      "contract_version": "2.0",
+      "generated_at_ms": 1793442477202,
+      "generation_status": "GENERATED",
+      "intent": "WAYPOINT_NAVIGATION",
+      "parameters": {
+        "target": {
+          "kind": "WAYPOINT",
+          "name": "ALPHA"
+        }
+      },
+      "points": [
+        {
+          "altitude": 100.09,
+          "altitude_reference_frame": "AMSL",
+          "heading": 0.0,
+          "position": {
+            "latitude": 36.9999999,
+            "longitude": -121.9999999
+          },
+          "time_from_start_s": 0,
+          "velocity": {
+            "down": 0.045000000000001705,
+            "east": 6.249168399979433,
+            "north": 7.8069132381946265
+          }
+        },
+        {
+          "altitude": 100.045,
+          "altitude_reference_frame": "AMSL",
+          "heading": 0.0,
+          "position": {
+            "latitude": 37.000049950000005,
+            "longitude": -121.99994995
+          },
+          "time_from_start_s": 1,
+          "velocity": {
+            "down": 0.045000000000001705,
+            "east": 6.249168399979433,
+            "north": 7.8069132381946265
+          }
+        },
+        {
+          "altitude": 100.0,
+          "altitude_reference_frame": "AMSL",
+          "heading": 0.0,
+          "position": {
+            "latitude": 37.0001,
+            "longitude": -121.9999
+          },
+          "time_from_start_s": 2,
+          "velocity": {
+            "down": 0.0,
+            "east": 0.0,
+            "north": 0.0
+          }
+        }
+      ],
+      "sequence_id": "tcs-cmd-1755a7da6d7e43b7ab7481264a1ec6c1-1793442477202",
+      "valid_until_ms": 1793442507202,
+      "velocity_frame": {
+        "identifier": "WGS84_LOCAL_NED_FIXED",
+        "origin": {
+          "latitude": 36.9999999,
+          "longitude": -121.9999999
+        }
+      }
+    },
+    "expected_mission_items_derived_from_tcs": [
+      {
+        "sequence": 0,
+        "frame": "MAV_FRAME_GLOBAL_INT",
+        "frame_value": 5,
+        "command": "MAV_CMD_NAV_WAYPOINT",
+        "command_value": 16,
+        "latitude_deg": 36.9999999,
+        "longitude_deg": -121.9999999,
+        "x_int": 369999999,
+        "y_int": -1219999999,
+        "altitude_m": 100.09,
+        "altitude_reference_frame": "AMSL",
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "current": 0,
+        "autocontinue": 1,
+        "mission_type": 0,
+        "time_from_start_s": 0
+      },
+      {
+        "sequence": 1,
+        "frame": "MAV_FRAME_GLOBAL_INT",
+        "frame_value": 5,
+        "command": "MAV_CMD_NAV_WAYPOINT",
+        "command_value": 16,
+        "latitude_deg": 37.000049950000005,
+        "longitude_deg": -121.99994995,
+        "x_int": 370000500,
+        "y_int": -1219999500,
+        "altitude_m": 100.045,
+        "altitude_reference_frame": "AMSL",
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "current": 0,
+        "autocontinue": 1,
+        "mission_type": 0,
+        "time_from_start_s": 1
+      },
+      {
+        "sequence": 2,
+        "frame": "MAV_FRAME_GLOBAL_INT",
+        "frame_value": 5,
+        "command": "MAV_CMD_NAV_WAYPOINT",
+        "command_value": 16,
+        "latitude_deg": 37.0001,
+        "longitude_deg": -121.9999,
+        "x_int": 370001000,
+        "y_int": -1219999000,
+        "altitude_m": 100.0,
+        "altitude_reference_frame": "AMSL",
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "current": 0,
+        "autocontinue": 1,
+        "mission_type": 0,
+        "time_from_start_s": 2
+      }
+    ],
+    "historical_upload_evidence": {
+      "source_path": "pipeline.layer4.upload",
+      "outcome": "VERIFIED",
+      "upload_acknowledged": true,
+      "readback_verified": true,
+      "item_count": 3,
+      "acknowledged_at_ms": 1793442478026
+    },
+    "current_verification_uses_historical_items_as_fresh_evidence": false
+  },
+  "probe": {
+    "executable": "/tmp/fyp-prd16-probe-build/tests/integration/ardupilot_sitl_probe",
+    "sha256": "9faad6f1670f71f1e205d26b0b1a4577e77bfd32ec35bbab8a29ec6c5266f612",
+    "exit_code": 1,
+    "result_json_emitted": false,
+    "error": "SITL_READ_ONLY_PROBE_FAILED: Required position, altitude, heading, or mode telemetry is missing, stale, or unknown",
+    "required_fresh_snapshot_established": false,
+    "heartbeat_identity_available_from_probe_output": false
+  },
+  "mission_protocol": {
+    "mission_runner_started": false,
+    "prd4_gate_passed": null,
+    "mission_request_list_sent": false,
+    "mission_request_int_sent_sequences": [],
+    "mission_upload_or_clear_sent": false,
+    "mission_count_responses_received": null,
+    "mission_item_responses_received": null,
+    "retrieved_items": [],
+    "semantic_comparison_performed": false,
+    "semantic_comparison_result": null,
+    "normalizations_applied": [],
+    "response_reason": "No mission protocol exchange was attempted; the runner was not started after the telemetry probe failed."
+  },
+  "message_counts": {
+    "mission_request_list_sent": 0,
+    "mission_request_int_sent": 0,
+    "mission_count_received_by_adapter": null,
+    "mission_item_int_received_by_adapter": null,
+    "mission_ack_received_by_adapter": null,
+    "probe_heartbeat_count": null,
+    "probe_telemetry_message_counts": null
+  },
+  "verification": {
+    "outcome": "UNKNOWN",
+    "complete_mission_retrieved": false,
+    "all_items_accounted_for": false,
+    "semantic_match": null,
+    "unknown_treated_as_success": false,
+    "blocker": "SITL_READ_ONLY_PROBE_FAILED: Required position, altitude, heading, or mode telemetry is missing, stale, or unknown"
+  },
+  "safety": {
+    "mission_upload_sent": false,
+    "mission_clear_sent": false,
+    "mission_start_sent": false,
+    "arming_or_mode_change_sent": false,
+    "guided_or_actuator_command_sent": false,
+    "parameter_write_sent": false,
+    "physical_endpoint_contacted": false,
+    "mission_request_sent": false,
+    "probe_send_syscall_count_preserved": false,
+    "probe_transmission_assessment": "Probe source implements telemetry receive only; runtime strace output was removed with the temporary test directory after the failure and is not retained as syscall evidence."
+  },
+  "cleanup": {
+    "sitl_pid": 735880,
+    "sitl_stopped": true,
+    "sitl_exit_code": -2,
+    "termination": "SIGINT",
+    "mission_runner_started": false,
+    "probe_exit_code": 1,
+    "no_conflicting_processes_remaining": true,
+    "copied_state_directory_removed": true,
+    "copied_eeprom_sha256_before": "bc500948ca87331e9e0661cab63e32f4fe59654b3767ebb2020444af20161e00",
+    "copied_eeprom_sha256_after": "a28607db534ce85e3f9f7d0e24562e7d505573f04185dac4863231f365aa48fe",
+    "original_eeprom_sha256_before": "bc500948ca87331e9e0661cab63e32f4fe59654b3767ebb2020444af20161e00",
+    "original_eeprom_sha256_after": "bc500948ca87331e9e0661cab63e32f4fe59654b3767ebb2020444af20161e00",
+    "original_eeprom_unchanged": true
+  },
+  "build": {
+    "command": "cmake -S CFR-Validator-main -B /tmp/fyp-prd16-probe-build -DBUILD_TESTS=ON -DBUILD_INTEGRATION_TESTS=ON && cmake --build /tmp/fyp-prd16-probe-build --target ardupilot_sitl_probe mission_runner -j2",
+    "exit_code": 0,
+    "build_directory": "/tmp/fyp-prd16-probe-build",
+    "probe_sha256": "9faad6f1670f71f1e205d26b0b1a4577e77bfd32ec35bbab8a29ec6c5266f612",
+    "runner_sha256": "b850750855288ce0fbc6415dacdc37531fc1529c505796ce70ac7fdcea767c7d",
+    "runner_started_for_protocol": false
+  },
+  "regression_tests": {
+    "command": "ctest --test-dir CFR-Validator-main/build --output-on-failure -R \"^(Layer4AdapterTests|ArduPilotAdapterTests)$\"",
+    "result": "PASS",
+    "suites": {
+      "Layer4AdapterTests": "PASS",
+      "ArduPilotAdapterTests": "PASS"
+    },
+    "passed": 2,
+    "failed": 0
+  },
+  "repository": {
+    "pre_prd16_status_counts": {
+      "entries": 828,
+      "staged_paths": 295,
+      "unstaged_tracked_paths": 96,
+      "untracked_paths": 533
+    },
+    "pre_deliverable_final_status_counts": {
+      "entries": 828,
+      "staged_paths": 295,
+      "unstaged_tracked_paths": 96,
+      "untracked_paths": 533
+    },
+    "staged_or_committed": false,
+    "source_files_modified_by_prd16": [],
+    "task_created_paths": [
+      "demo/results/LAYER_4_PRD16_VERIFICATION_REPORT.md",
+      "demo/results/LAYER_4_PRD16_VERIFICATION_EVIDENCE.json"
+    ],
+    "fyp_unstaged_diff_check": "PASS",
+    "fyp_staged_diff_check": "PRE-EXISTING FAILURE: 212 diagnostic lines",
+    "ardupilot_source_diff_check": "PASS"
+  },
+  "limitations": [
+    "The probe did not emit a snapshot; the exact missing telemetry field(s) and heartbeat identity are not available.",
+    "The PRD4 live verifier was not invoked because the read-only runner was not started.",
+    "No mission request/response was sent or received, so current stored mission contents and semantic match remain unknown.",
+    "The copied EEPROM changed during SITL startup; the original persisted state remained byte-identical and the copy was removed. No mission write operation was issued.",
+    "Probe send-syscall trace was not retained after the failed probe; no mission request was sent because the mission runner was never started."
+  ]
+}

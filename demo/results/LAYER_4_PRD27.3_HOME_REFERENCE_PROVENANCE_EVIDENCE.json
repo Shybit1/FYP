@@ -1,0 +1,157 @@
+{
+  "prd": "PRD27.3",
+  "scope": "Offline repository inspection and deterministic fake-peer verification only",
+  "verdict": "NOT_READY",
+  "home_reference": {
+    "classification_at_RUN2": "HOME_REFERENCE_CONTRACT_GAP",
+    "RUN2_independent_source_established": true,
+    "source": {
+      "message": "HOME_POSITION",
+      "system_id": 1,
+      "component_id": 1,
+      "endpoint": "127.0.0.1:58778",
+      "raw_capture_file": "LAYER_4_PRD27.3_SITL_MISSION_RUN2_RAW_MAVLINK.jsonl",
+      "pre_upload_timestamp_epoch_us": 1794033554556768,
+      "values": {
+        "latitude_degE7": 370000000,
+        "longitude_degE7": -1220000022,
+        "altitude_mm_MSL": 100090
+      },
+      "telemetry_readiness_age_ms_at_upload": 8,
+      "configured_freshness_limit_ms": 3000,
+      "identity_and_endpoint_pinned_by_adapter": true,
+      "coordinate_reference": "WGS84",
+      "altitude_reference": "AMSL"
+    },
+    "RUN2_readback_sequence_0": {
+      "source_file": "LAYER_4_PRD27.3_SITL_MISSION_RUN2_READBACK.json",
+      "frame": "GLOBAL",
+      "command": "MAV_CMD_NAV_WAYPOINT",
+      "latitude_degE7": 370000000,
+      "longitude_degE7": -1220000022,
+      "altitude_amsl_m": 100.08999633789062
+    },
+    "independent_comparison": {
+      "coordinates_exact": true,
+      "altitude_delta_m": 0.000003662109378410605,
+      "altitude_tolerance_m": 0.01,
+      "altitude_within_tolerance": true,
+      "derived_from_readback": false,
+      "historical_RUN2_evidence_modified": false
+    },
+    "contract_gap": {
+      "canonical_aircraft_state_v2_contains_home": false,
+      "adapter_stored_fresh_identity_pinned_home_telemetry": true,
+      "RUN2_comparator_preserved_pre_upload_reference": false,
+      "offline_fix": "Freeze and compare the operation-local HOME_POSITION snapshot in Layer 4; do not alter canonical, TCS, or Layer 3 contracts.",
+      "comparison_statuses": [
+        "AVAILABLE",
+        "UNAVAILABLE",
+        "STALE",
+        "INVALID",
+        "IDENTITY_MISMATCH"
+      ],
+      "known_mismatch_behavior": "REJECTED",
+      "matched_home_behavior": "Comparison succeeds, but overall provenance remains UNKNOWN"
+    }
+  },
+  "transaction_provenance": {
+    "classification": "TRANSACTION_PROVENANCE_UNRESOLVED",
+    "mission_transaction_identifier_in_responses": false,
+    "current_controls": [
+      "Operations serialized by upload_mutex_",
+      "Protocol queue cleared at operation start and bounded to 64 messages",
+      "Responses accepted only from pinned system/component and UDP peer",
+      "Mission type and response sequence checked",
+      "Messages timestamped before each request discarded",
+      "Per-request timeout; upload identity consumed to prevent automatic resubmission"
+    ],
+    "remaining_ambiguity": "A delayed same-peer, same-type, same-sequence response arriving after a new request is indistinguishable from that request's response.",
+    "adversarial_fake_peer_coverage": [
+      "Delayed identical sequence-0 response after timeout; overall result stays UNKNOWN",
+      "Duplicate and out-of-order response rejection",
+      "Wrong source component dropped",
+      "Wrong mission type rejected",
+      "Stale queued response before request discarded",
+      "Timeout followed by a later operation does not promote provenance"
+    ],
+    "safe_production_compatible_exclusive_ownership_mechanism_demonstrated": false,
+    "required_semantics": "UNKNOWN"
+  },
+  "production_changes": {
+    "justified": true,
+    "files": [
+      "CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp",
+      "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp"
+    ],
+    "TCS_v2_0_changed": false,
+    "layer_3_contract_changed": false,
+    "layer_5_changed": false,
+    "canonical_state_contract_changed": false,
+    "PRD24_verifier_changed": false
+  },
+  "tests": {
+    "adapter_fake_peer_suite": {
+      "test_cases": 122,
+      "passed": 121,
+      "skipped": 1,
+      "failed": 0,
+      "skipped_case": "SitlNetworkSafetyValidatesFreshNamespaceProcEvidence"
+    },
+    "ctest_regression": {
+      "selection": [
+        "CanonicalCfrIntegrationTests",
+        "Layer4AdapterTests",
+        "ArduPilotAdapterTests"
+      ],
+      "passed": 3,
+      "failed": 0,
+      "build_directory": "/tmp/prd273-home-reference-build-20261107"
+    },
+    "python_regression": {
+      "command": "python3 -m pytest -q demo/tests/test_layer1_to_layer4.py demo/tests/test_pipeline.py",
+      "passed": 41,
+      "subtests_passed": 10,
+      "failed": 0
+    },
+    "new_home_reference_cases": [
+      "Match with altitude difference inside the 0.01 m tolerance",
+      "Home coordinate mismatch rejected",
+      "Missing home reference remains unavailable",
+      "Stale home reference remains unavailable",
+      "Invalid home coordinates remain unavailable",
+      "HOME_POSITION from wrong system identity is not adopted"
+    ]
+  },
+  "live_actions": {
+    "sitl_started": false,
+    "live_mavlink_traffic": false,
+    "mission_upload_or_readback": false,
+    "arming_mode_flight_or_actuator_operation": false,
+    "offline_fake_peer_only": true
+  },
+  "worktree": {
+    "initial_status_entries": 1129,
+    "initial_status_sha256": "8a48f4e64f2e2139d3c840c63ea70a8320fb1a0f3864d1ba0b240d83f47edc5d",
+    "final_status_entries": 1131,
+    "final_status_snapshot": "/tmp/prd273-home-prov-final-status.GmGWn8",
+    "final_status_sha256": "781eca266d0f3c8fcec317a0dc763899848f4ca0be707d1c1219581b266979ca",
+    "comparison": "Removing the two new deliverable paths from the final `git status --short --untracked-files=all` snapshot yields the exact initial entry count and SHA-256.",
+    "preexisting_unrelated_status_entries_preserved": true,
+    "new_paths_created": [
+      "demo/results/LAYER_4_PRD27.3_HOME_REFERENCE_PROVENANCE_FINDINGS.md",
+      "demo/results/LAYER_4_PRD27.3_HOME_REFERENCE_PROVENANCE_EVIDENCE.json"
+    ],
+    "preexisting_untracked_files_modified_by_this_task": [
+      "CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp",
+      "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp"
+    ],
+    "prior_contents_of_preexisting_untracked_source_and_test_recoverable_from_git": false,
+    "tracked_diff_check": {
+      "unstaged": "PASS",
+      "staged": "FAIL due to pre-existing whitespace issues in staged files; no files were staged by this task"
+    },
+    "task_file_trailing_whitespace_scan": "PASS",
+    "staged_or_committed_by_this_task": false
+  }
+}

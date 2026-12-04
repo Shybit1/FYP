@@ -1,0 +1,26 @@
+{
+  "pcap_sha256": "97f238ad158c28596a93e5bf926ff10aba3197d260a30f5d6bd9291b3d0b2826",
+  "decoded_jsonl_sha256": "b4df8324ab3c4e892e2a529ab3e5d07156ba428a59d586f267dfc9b79733eec7",
+  "decoded_messages": 1029,
+  "decode_failures": 0,
+  "message_counts": {
+    "COMMAND_ACK": 18,
+    "COMMAND_LONG": 18,
+    "EKF_STATUS_REPORT": 184,
+    "GLOBAL_POSITION_INT": 189,
+    "GPS2_RAW": 189,
+    "GPS_GLOBAL_ORIGIN": 3,
+    "GPS_RAW_INT": 189,
+    "HEARTBEAT": 46,
+    "HOME_POSITION": 94,
+    "MISSION_ACK": 1,
+    "MISSION_COUNT": 3,
+    "MISSION_ITEM_INT": 12,
+    "MISSION_REQUEST": 4,
+    "MISSION_REQUEST_INT": 8,
+    "MISSION_REQUEST_LIST": 2,
+    "PARAM_VALUE": 41,
+    "STATUSTEXT": 24,
+    "TIMESYNC": 4
+  }
+}

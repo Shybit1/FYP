@@ -1,0 +1,17 @@
+{
+  "source": "production mission_runner TCS from the altitude-separated end-to-end execution",
+  "independent_reference": "absolute finite differences of successive AMSL altitudes divided by TCS time deltas",
+  "max_commanded_vertical_speed_mps": 5.0,
+  "max_independent_vertical_rate_mps": 5.0,
+  "configured_descent_rate_limit_mps": 5.0,
+  "commanded_within_limit": true,
+  "reference_within_limit": true,
+  "point_count": 5,
+  "segment_count": 4,
+  "segments": [
+    5.0,
+    5.0,
+    5.0,
+    5.0
+  ]
+}

@@ -1,0 +1,735 @@
+{
+  "prd": "PRD27.2.8",
+  "overall_result": "PASS_TELEMETRY_ONLY_CANONICAL_VALIDATION",
+  "acceptance": {
+    "isolated_namespace_preflight": true,
+    "approved_binary_identity": true,
+    "prd24_verifier_before_and_after_observation": true,
+    "production_telemetry_transport_connected": true,
+    "heartbeat_and_source_identity": true,
+    "sustained_telemetry_readiness": true,
+    "gps_true_north_heading": true,
+    "gps2_fallback_observed": true,
+    "gps1_priority_when_both_eligible": "OFFLINE_ADAPTER_REGRESSION_PASS_NOT_SIMULTANEOUSLY_OBSERVED_IN_SITL",
+    "live_canonical_state_serialized": true,
+    "live_canonical_state_parsed": "ACCEPTED",
+    "live_mission_validation": "ACCEPTED_USING_CAPTURED_STATE_TIMESTAMP",
+    "mission_protocol_or_flight_activity": false,
+    "live_sitl_acceptance": "PASS_TELEMETRY_ONLY_CANONICAL_VALIDATION",
+    "mission_upload_readback_or_flight_acceptance": "NOT_PERFORMED",
+    "reason": "The authorized rerun loaded the approved hash-verified GPS-yaw defaults. GPS1 yaw remained unavailable; fresh GPS2 TRUE_NORTH yaw reached the production serializer, parser, and canonical CFR validator. Mission transfer and flight activity were not authorized or performed."
+  },
+  "scope": {
+    "type": "isolated_telemetry_only_sitl_acceptance",
+    "prd": "PRD27.2.8",
+    "tcs_v2_changed": false,
+    "layer3_contract_changed": false,
+    "layer5_changed": false,
+    "prd24_verifier_modified": false,
+    "repository_changes_staged_or_committed": false,
+    "repository_reset_restored_cleaned_or_checked_out": false,
+    "mission_upload_readback_or_activation": false,
+    "arming_mode_change_or_flight_command": false,
+    "external_network_endpoint_contacted": false,
+    "no_sitl_process_remains": true
+  },
+  "worktree": {
+    "pre_run_status_path": "/tmp/prd278-pre-sitl-git-status.txt",
+    "pre_run_status_lines": 1075,
+    "pre_run_status_sha256": "ee9b587d0305d1e8c08c32e9fa8be7a84e150a849051dac00a5144bb9ab75dd8",
+    "post_run_status_path": "/tmp/prd278-post-sitl-git-status.txt",
+    "post_run_status_lines": 1077,
+    "post_run_status_sha256": "b433dbf526b53e6585130c24296f134f5972c9ffcd64baff5bbeff9d49541669",
+    "difference": "Only the two requested new raw MAVLink and readiness JSONL artifacts were added; no pre-existing status path disappeared. The existing report and evidence artifacts were updated in place."
+  },
+  "approved_sitl": {
+    "binary": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+    "expected_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+    "observed_sha256_before": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+    "observed_sha256_after": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+    "build_id": "6276d9e2a0a65cafbc81a4fb1b4a88de1a9d30ae",
+    "gps_yaw_parameter_file": "copter-gps-for-yaw.parm",
+    "previously_recorded_parameter_sha256": "2f4b0be29b87e6d722b57eb11ea693838ac3c339f43d3d4a57116179fb8f35ff",
+    "parameter_file_found": true,
+    "parameter_file_path": "/home/shreevidya-n/ardupilot/Tools/autotest/default_params/copter-gps-for-yaw.parm",
+    "parameter_file_observed_sha256": "2f4b0be29b87e6d722b57eb11ea693838ac3c339f43d3d4a57116179fb8f35ff",
+    "parameter_file_matches_historical_hash": true,
+    "parameter_file_contents": {
+      "GPS1_TYPE": 17,
+      "GPS2_TYPE": 18,
+      "SIM_GPS2_ENABLE": 1,
+      "SIM_GPS1_HDG": 4,
+      "SIM_GPS2_HDG": 1,
+      "EK3_SRC1_YAW": 2
+    },
+    "parameter_file_loaded_in_prd278_run": false,
+    "prd278_launch_omitted_defaults_argument": true,
+    "prd278_startup_log": "/tmp/prd278-arducopter.log",
+    "prd278_startup_log_loaded_defaults": [
+      "@ROMFS/default_params/copter.parm"
+    ],
+    "parameter_file_recreated_or_substituted": false
+  },
+  "configuration_diagnosis": {
+    "cause": "The PRD27.2.8 launch omitted the historically approved copter-gps-for-yaw.parm file, so the intended moving-baseline GPS1/GPS2 and simulated heading configuration was not loaded.",
+    "confidence": "CONFIRMED",
+    "evidence": [
+      {
+        "path": "demo/results/LAYER_4_PRD27.2.8_EVIDENCE.json",
+        "finding": "Recorded launch arguments contain no --defaults parameter-file argument."
+      },
+      {
+        "path": "/tmp/prd278-arducopter.log",
+        "finding": "Startup reports only @ROMFS/default_params/copter.parm."
+      },
+      {
+        "path": "/home/shreevidya-n/ardupilot/libraries/AP_GPS/AP_GPS_Params.cpp",
+        "location": "line 31",
+        "finding": "GPS instance TYPE defaults to 0 (None)."
+      },
+      {
+        "path": "/home/shreevidya-n/ardupilot/libraries/AP_GPS/AP_GPS.cpp",
+        "location": "lines 1432-1437",
+        "finding": "GPS2_RAW is not emitted when GPS2 type is None."
+      },
+      {
+        "path": "/home/shreevidya-n/ardupilot/libraries/SITL/SIM_GPS.cpp",
+        "location": "lines 42, 122, 189-193",
+        "finding": "Simulated GPS ENABLE defaults to disabled, heading defaults to none, and backend startup auto-enables only GPS1."
+      },
+      {
+        "path": "demo/results/LAYER_4_PRD27.2.8_RAW_MAVLINK.jsonl",
+        "finding": "All 429 GPS_RAW_INT yaw values are zero; no GPS2_RAW frames were received."
+      }
+    ],
+    "heading_semantics_unchanged": true,
+    "course_over_ground_or_compass_substitution": false,
+    "gps2_interval_ack_proves_stream_data": false,
+    "autopilot_version_observed": false,
+    "gps_configuration_proven_by_param_value_capture": false,
+    "previous_prd277_run": {
+      "approved_defaults_argument_present": true,
+      "gps2_raw_interval_request_sent": false,
+      "requested_message_ids": [
+        193,
+        24,
+        33,
+        242
+      ],
+      "gps_raw_int_yaw_zero_count": 429,
+      "interpretation": "GPS1 is configured as the moving-baseline base; the earlier capture did not request GPS2_RAW and therefore did not establish whether the configured rover's heading stream was emitted."
+    },
+    "sitl_launched_during_diagnostic": false
+  },
+  "isolation": {
+    "unchanged_prd24_verifier": "/tmp/fyp-prd272-live-check",
+    "verifier_expected_and_observed_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50b7f5a959",
+    "verifier_source_sha256": "60330a98fc0ef2278b2a8819563449fc64b0a5fdef3bf0b248835c65afe2f398",
+    "namespace_creation_command": "unshare --user --map-root-user --net --fork",
+    "network_namespace": "net:[4026533981]",
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": [],
+    "ipv6_route_rows": 3,
+    "loopback_endpoint_preflight": "UDP bind to 127.0.0.1:14540 passed",
+    "prd24_prestart_real_namespace_test": {
+      "command": "PRD24_REAL_NAMESPACE_CHECK=1 /home/shreevidya-n/fyp/CFR-Validator-main/build/tests/unit/ardupilot_adapter_tests --gtest_filter=ArduPilotAdapterTests.SitlNetworkSafetyValidatesFreshNamespaceProcEvidence --gtest_color=no",
+      "exit_code": 0,
+      "tests": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "live_process_verifier_before_probe": {
+      "command": "/tmp/fyp-prd272-live-check 344985",
+      "exit_code": 0,
+      "verified": true,
+      "process_id": 344985,
+      "process_name": "arducopter",
+      "network_namespace": "net:[4026533981]",
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": [],
+      "socket_bindings": [
+        {
+          "protocol": "udp",
+          "local_address": "127.0.0.1",
+          "local_port": 36996,
+          "wildcard": false
+        }
+      ],
+      "evidence_path": "/tmp/prd278-prd24-live-before-probe.json"
+    },
+    "live_process_verifier_after_probe": {
+      "command": "/tmp/fyp-prd272-live-check 344985",
+      "exit_code": 0,
+      "verified": true,
+      "network_namespace": "net:[4026533981]",
+      "evidence_path": "/tmp/prd278-prd24-live-after-probe.json"
+    }
+  },
+  "run": {
+    "sitl_pid": 344985,
+    "sitl_process_name": "arducopter",
+    "sitl_executable": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+    "sitl_namespace": "net:[4026533981]",
+    "sitl_launch_arguments": [
+      "--model quad",
+      "--speedup 1",
+      "--serial0=none:",
+      "--serial1=udpclient:127.0.0.1:14540",
+      "--serial2=none:"
+    ],
+    "probe_executable": "/tmp/fyp-prd278-final-build/tests/integration/ardupilot_sitl_probe",
+    "probe_sha256": "54fb4db2deae92d17859f12ba5680e2f6ec2f6fb948b8238e09ee1443e8545c9",
+    "probe_command": "/tmp/fyp-prd278-final-build/tests/integration/ardupilot_sitl_probe demo/results/LAYER_4_PRD27.2.8_RAW_MAVLINK.jsonl demo/results/LAYER_4_PRD27.2.8_READINESS_SAMPLES.jsonl /tmp/prd278-live-canonical-state.json",
+    "probe_exit_code": 1,
+    "observation_duration_ms": 90000,
+    "maximum_observation_ms": 90000,
+    "poll_interval_ms": 50,
+    "readiness_window_ms": 5000,
+    "readiness_sample_count": 1797,
+    "not_ready_samples": 866,
+    "ready_samples": 931,
+    "ready_interval_contiguous": true,
+    "sample_derived_ready_span_ms": 46586,
+    "probe_reported_stable_duration_ms": 46597,
+    "final_readiness_status": "READY",
+    "final_failure_reasons": [],
+    "acquisition_failure_reason_sample_counts": {
+      "estimator_health": 599,
+      "estimator_interval_request": 20,
+      "global_position": 259,
+      "gps": 259,
+      "gps_global_consistency": 275,
+      "home_position": 479,
+      "required_stream_interval_requests": 21,
+      "vehicle_identity": 19
+    },
+    "first_nonready_failure_reason_counts": {
+      "estimator_health": 866,
+      "estimator_interval_request": 20,
+      "global_position": 235,
+      "gps": 235,
+      "gps_global_consistency": 235,
+      "home_position": 434,
+      "required_stream_interval_requests": 22,
+      "vehicle_identity": 19
+    },
+    "source_identity": {
+      "system_id": 1,
+      "component_id": 1,
+      "vehicle_type": 2,
+      "autopilot_id": 3,
+      "endpoint_host": "127.0.0.1",
+      "endpoint_port": 36996
+    },
+    "readiness_checks": {
+      "gps_fix_type": 6,
+      "gps_minimum_fix_type": 3,
+      "home_position": true,
+      "global_position": true,
+      "estimator_flags": 831,
+      "estimator_required_mask": 55,
+      "gps_global_position_consistency": true,
+      "home_request_ack_result": 4,
+      "home_request_ack_diagnostic_only": true
+    },
+    "canonical_state": {
+      "serializer_invoked": true,
+      "serializer_success": false,
+      "canonical_state_written": false,
+      "canonical_state_path": "/tmp/prd278-live-canonical-state.json",
+      "parser_invoked": false,
+      "mission_validation_invoked": false,
+      "error": "canonical state requires a fresh TRUE_NORTH GPS heading"
+    },
+    "shutdown": {
+      "signal_sent": "SIGINT",
+      "signal_target_pid": 344985,
+      "initial_bounded_wait_observed_process": true,
+      "subsequent_process_presence_check": false,
+      "no_arducopter_process_remains": true,
+      "SIGTERM_or_forced_kill_used": false,
+      "note": "The wrapper's initial five-second check still observed the process; a later independent check found the PID absent. Timely graceful exit within that initial wait was not established."
+    }
+  },
+  "live_mavlink": {
+    "raw_capture_path": "demo/results/LAYER_4_PRD27.2.8_RAW_MAVLINK.jsonl",
+    "raw_capture_format": "JSONL direction/epoch timestamp/peer/raw datagram hex",
+    "raw_capture_lines": 1800,
+    "raw_capture_sha256": "7d1e43dfd381e92fdaf0727b599bb05c10b3c8d7f1f84e236ba482b094dcb18a",
+    "rx_datagrams": 1794,
+    "tx_datagrams": 6,
+    "rx_source_ids": {
+      "1/1": 1794
+    },
+    "tx_source_ids": {
+      "255/190": 6
+    },
+    "decoder": "pymavlink ardupilotmega",
+    "decoded_datagrams": 1800,
+    "decode_errors": 0,
+    "message_counts": {
+      "RX_HEARTBEAT": 94,
+      "RX_GPS_RAW_INT": 429,
+      "RX_GPS2_RAW": 0,
+      "RX_GLOBAL_POSITION_INT": 429,
+      "RX_EKF_STATUS_REPORT": 424,
+      "RX_HOME_POSITION": 343,
+      "RX_COMMAND_ACK": 6,
+      "RX_PARAM_VALUE": 39,
+      "RX_STATUSTEXT": 20,
+      "RX_TIMESYNC": 9,
+      "RX_GPS_GLOBAL_ORIGIN": 1,
+      "TX_COMMAND_LONG": 6
+    },
+    "gps_yaw_values": {
+      "GPS_RAW_INT:0": 429,
+      "GPS2_RAW": 0
+    },
+    "outbound_command_long_ids": {
+      "511_MAV_CMD_SET_MESSAGE_INTERVAL": 5,
+      "410_MAV_CMD_GET_HOME_POSITION": 1
+    },
+    "gps2_stream_request": {
+      "message_id": 124,
+      "acknowledged": true,
+      "ack_result": "MAV_RESULT_ACCEPTED",
+      "ack_proves_gps2_configured_or_streaming": false,
+      "gps2_frames_observed": false
+    },
+    "mission_protocol_frames": 0,
+    "vehicle_control_frames": 0
+  },
+  "authorized_rerun": {
+    "run_directory": "/tmp/prd278-authorized-rerun-20261107T0902",
+    "result": "PASS_TELEMETRY_ONLY_CANONICAL_VALIDATION",
+    "launch_command": "unshare --user --map-root-user --net --fork bash /tmp/prd278-authorized-rerun.sh",
+    "launch_command_artifact": "demo/results/LAYER_4_PRD27.2.8_RERUN_LAUNCH_COMMAND.txt",
+    "working_directory": "/tmp/prd278-authorized-rerun-20261107T0902",
+    "worktree_preflight": {
+      "command": "git status --short --untracked-files=all",
+      "status_path": "/tmp/prd278-rerun-preflight-status.txt",
+      "entries": 1077,
+      "sha256": "b433dbf526b53e6585130c24296f134f5972c9ffcd64baff5bbeff9d49541669",
+      "staged_summary": "/tmp/prd278-rerun-preflight-staged-summary.txt",
+      "unstaged_summary": "/tmp/prd278-rerun-preflight-unstaged-summary.txt",
+      "preservation": "No existing staged, unstaged, or untracked file was staged, committed, reset, restored, cleaned, checked out, or deleted."
+    },
+    "approved_sitl": {
+      "binary": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+      "expected_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "observed_sha256_before": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "observed_sha256_after": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "defaults_file": "/home/shreevidya-n/ardupilot/Tools/autotest/default_params/copter-gps-for-yaw.parm",
+      "expected_defaults_sha256": "2f4b0be29b87e6d722b57eb11ea693838ac3c339f43d3d4a57116179fb8f35ff",
+      "observed_defaults_sha256": "2f4b0be29b87e6d722b57eb11ea693838ac3c339f43d3d4a57116179fb8f35ff",
+      "startup_log": "demo/results/LAYER_4_PRD27.2.8_RERUN_SITL_STARTUP.log",
+      "startup_log_sha256": "d59763f0d5c35a798ba522c9cd36a6d86c15964335200931fb651fc3c0cfe7cf",
+      "loaded_defaults_confirmation": "Loaded defaults from @ROMFS/default_params/copter.parm,/home/shreevidya-n/ardupilot/Tools/autotest/default_params/copter-gps-for-yaw.parm"
+    },
+    "isolation": {
+      "namespace_creation": "unshare --user --map-root-user --net --fork",
+      "network_namespace": "net:[4026533706]",
+      "interfaces": ["lo"],
+      "ipv4_external_routes": [],
+      "ipv6_external_routes": [],
+      "reviewed_ipv6_loopback_route_rows": 3,
+      "approved_probe_endpoint": "127.0.0.1:14540",
+      "sitl_udp_binding": "127.0.0.1:52200",
+      "prd24_verifier": "/tmp/fyp-prd272-live-check",
+      "prd24_verifier_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50b7f5a959",
+      "prd24_command_before_and_after": "/tmp/fyp-prd272-live-check 357619",
+      "before": {
+        "exit_code": 0,
+        "verified": true,
+        "artifact": "demo/results/LAYER_4_PRD27.2.8_RERUN_PRD24_BEFORE.json",
+        "sha256": "ca6717be2069ef7878cfb1ee1d5ac7be525b5e61cb134acae717153409901df5"
+      },
+      "after": {
+        "exit_code": 0,
+        "verified": true,
+        "artifact": "demo/results/LAYER_4_PRD27.2.8_RERUN_PRD24_AFTER.json",
+        "sha256": "ca6717be2069ef7878cfb1ee1d5ac7be525b5e61cb134acae717153409901df5"
+      },
+      "namespace_preflight_artifact": "demo/results/LAYER_4_PRD27.2.8_RERUN_NAMESPACE_PREFLIGHT.txt",
+      "namespace_preflight_sha256": "21a6464a255adbd5afb40db33aa6ff15fc9412f76f1c7d051ad75ca81fa610bb",
+      "namespace_preflight_copy_note": "Only trailing column padding was normalized in the persisted text copy; unmodified raw command output remains in the run directory."
+    },
+    "process": {
+      "pid": 357619,
+      "process_name": "arducopter",
+      "executable": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+      "sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "network_namespace": "net:[4026533706]",
+      "same_namespace_as_runner": true,
+      "identity_artifact": "demo/results/LAYER_4_PRD27.2.8_RERUN_PROCESS_IDENTITY.txt",
+      "identity_artifact_sha256": "9edfaf182a6ece74c0a1cd09b7df73402950c2d44a8c66d94646c30ac9ded6e8",
+      "shutdown_signal": "SIGINT",
+      "shutdown_confirmed": true,
+      "no_sitl_process_remains": true,
+      "forced_termination_used": false
+    },
+    "production_probe": {
+      "executable": "/tmp/fyp-prd278-final-build/tests/integration/ardupilot_sitl_probe",
+      "sha256": "54fb4db2deae92d17859f12ba5680e2f6ec2f6fb948b8238e09ee1443e8545c9",
+      "command": "/tmp/fyp-prd278-final-build/tests/integration/ardupilot_sitl_probe /tmp/prd278-authorized-rerun-20261107T0902/raw-mavlink.jsonl /tmp/prd278-authorized-rerun-20261107T0902/readiness-samples.jsonl /tmp/prd278-authorized-rerun-20261107T0902/canonical-state.json",
+      "exit_code": 0,
+      "result": "PASS",
+      "observation_duration_ms": 35018,
+      "maximum_observation_ms": 90000,
+      "poll_interval_ms": 50,
+      "required_stable_duration_ms": 5000,
+      "stable_duration_ms": 5010,
+      "readiness_status": "READY",
+      "readiness_sample_count": 700,
+      "not_ready_samples": 599,
+      "ready_samples": 101,
+      "first_ready_sample_index": 600,
+      "final_failure_reasons": [],
+      "probe_summary_artifact": "demo/results/LAYER_4_PRD27.2.8_RERUN_PROBE_SUMMARY.json",
+      "probe_summary_sha256": "b85393353e523dd76d7dc4e9a88d60b95e2eb15a0863c1dce754fb19559b4482"
+    },
+    "telemetry": {
+      "source_identity": {
+        "system_id": 1,
+        "component_id": 1,
+        "vehicle_type": 2,
+        "autopilot_id": 3,
+        "host": "127.0.0.1",
+        "port": 52200
+      },
+      "gps_fix_type_selected": 6,
+      "minimum_gps_fix_type": 3,
+      "home_position_passed": true,
+      "global_position_passed": true,
+      "ekf_status_flags": 831,
+      "required_ekf_mask": 55,
+      "gps_global_position_consistency_passed": true,
+      "home_position_request_ack_result": 4,
+      "home_position_request_ack_diagnostic_only": true,
+      "raw_capture": {
+        "artifact": "demo/results/LAYER_4_PRD27.2.8_RERUN_RAW_MAVLINK.jsonl",
+        "lines": 784,
+        "sha256": "ed4a8e68f82dbb08e7d390587b7973b52adb595aaa13fd7a15d5a3526ba67c4b",
+        "rx_datagrams": 778,
+        "tx_datagrams": 6,
+        "decode_errors": 0,
+        "message_counts": {
+          "RX_HEARTBEAT": 39,
+          "RX_GPS_RAW_INT": 154,
+          "RX_GPS2_RAW": 154,
+          "RX_GLOBAL_POSITION_INT": 154,
+          "RX_EKF_STATUS_REPORT": 149,
+          "RX_HOME_POSITION": 57,
+          "RX_COMMAND_ACK": 6,
+          "RX_PARAM_VALUE": 38,
+          "RX_STATUSTEXT": 23,
+          "RX_TIMESYNC": 3,
+          "RX_GPS_GLOBAL_ORIGIN": 1,
+          "TX_COMMAND_LONG": 6
+        },
+        "mission_protocol_frames": 0,
+        "vehicle_control_frames": 0
+      },
+      "heading_selection": {
+        "gps1": {
+          "message": "GPS_RAW_INT",
+          "frame_count": 154,
+          "fix_type_counts": {
+            "0": 42,
+            "1": 1,
+            "6": 111
+          },
+          "yaw_zero_count": 154,
+          "eligible_heading_frame_count": 0
+        },
+        "gps2": {
+          "message": "GPS2_RAW",
+          "frame_count": 154,
+          "yaw_zero_count": 42,
+          "nonzero_yaw_frame_count": 112,
+          "eligible_heading_frame_count": 111,
+          "yaw_values_centidegrees": {
+            "35300": 111,
+            "35305": 1
+          },
+          "fix_type_counts": {
+            "0": 42,
+            "1": 1,
+            "6": 111
+          }
+        },
+        "selected_source": "GPS2_RAW",
+        "production_eligibility_gate": {
+          "source_file": "CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp",
+          "gps_fix_predicate_lines": "95-110",
+          "yaw_validity_lines": "87-89",
+          "gps1_both_required_line": 1861,
+          "gps2_both_required_line": 1877
+        },
+        "selected_heading_deg": 353.0,
+        "reference": "TRUE_NORTH",
+        "source_field": "yaw",
+        "source_id": "1:1",
+        "source_host": "127.0.0.1",
+        "source_port": 52200,
+        "observed_at_epoch_ms": 1794022513337,
+        "matching_raw_gps2_frame": {
+          "captured_at_epoch_ms": 1794022513337,
+          "fix_type": 6,
+          "yaw_centidegrees": 35300,
+          "source_system": 1,
+          "source_component": 1
+        },
+        "state_timestamp_ms": 1794022513381,
+        "serialized_age_ms": 44,
+        "freshness_limit_ms": 3000,
+        "gps2_interval_request_acknowledged": true,
+        "gps2_interval_request_result": 0,
+        "compass_or_course_over_ground_substitution": false
+      },
+      "outbound_commands": {
+        "message_interval_ids": [193, 24, 124, 33, 242],
+        "home_position_request_command_id": 410,
+        "mission_protocol_messages": 0,
+        "flight_or_actuator_commands": 0
+      }
+    },
+    "canonical_handoff": {
+      "serializer": "ardupilot::canonical_state_from_telemetry",
+      "serializer_succeeded": true,
+      "canonical_state_artifact": "demo/results/LAYER_4_PRD27.2.8_RERUN_CANONICAL_STATE.json",
+      "canonical_state_sha256": "4fc057366285f52a8091ede12cc317d410d055f2f9425ddd3df4585e5ca69266",
+      "contract": "canonical_aircraft_state.v2",
+      "parser": "ardupilot::read_canonical_state_file",
+      "parser_result": "ACCEPTED",
+      "validator": "validate_canonical_cfr_json",
+      "validation_result": "ACCEPTED",
+      "cfr_fixture": "CNL-Normalizer-main/integration/fixtures/cfr/waypoint_navigation.json",
+      "validation_clock": "Test clock fixed to serialized state.timestamp_ms; this validates the state at observation time without changing or refreshing the captured timestamp.",
+      "validation_clock_timestamp_ms": 1794022513381,
+      "validation_artifact": "demo/results/LAYER_4_PRD27.2.8_RERUN_CANONICAL_VALIDATION.json",
+      "validation_artifact_sha256": "a865db0e5027c736f72b7e3122d5a8694b9402be2f0abf20c6cf6286f040a3ad",
+      "validation_helper_source": "/tmp/prd278_validate_live_state.cpp",
+      "validation_helper_binary": "/tmp/prd278_validate_live_state",
+      "validation_helper_sha256": "6e6fba58a5d3d78531c7d68bc5f5ce77ae89786118b0fd186a37f4e1f32de577",
+      "vehicle_adapter_instantiated": false,
+      "mavlink_connection_opened_by_validation": false
+    },
+    "safety": {
+      "mission_upload_download_clear_or_readback": false,
+      "mission_protocol_transactions": false,
+      "arming_or_mode_change": false,
+      "mission_activation": false,
+      "flight_or_actuator_commands": false,
+      "external_network_communication": false
+    },
+    "artifacts": {
+      "raw_mavlink": "demo/results/LAYER_4_PRD27.2.8_RERUN_RAW_MAVLINK.jsonl",
+      "readiness_samples": "demo/results/LAYER_4_PRD27.2.8_RERUN_READINESS_SAMPLES.jsonl",
+      "readiness_samples_sha256": "0ee97ff91a1ca5813b9e3280a565b62e9ffe59ff9b080b8abcbaba3eca310d56",
+      "canonical_state": "demo/results/LAYER_4_PRD27.2.8_RERUN_CANONICAL_STATE.json",
+      "canonical_validation": "demo/results/LAYER_4_PRD27.2.8_RERUN_CANONICAL_VALIDATION.json",
+      "probe_summary": "demo/results/LAYER_4_PRD27.2.8_RERUN_PROBE_SUMMARY.json",
+      "startup_log": "demo/results/LAYER_4_PRD27.2.8_RERUN_SITL_STARTUP.log",
+      "launch_command": "demo/results/LAYER_4_PRD27.2.8_RERUN_LAUNCH_COMMAND.txt",
+      "process_identity": "demo/results/LAYER_4_PRD27.2.8_RERUN_PROCESS_IDENTITY.txt",
+      "namespace_preflight": "demo/results/LAYER_4_PRD27.2.8_RERUN_NAMESPACE_PREFLIGHT.txt",
+      "prd24_before": "demo/results/LAYER_4_PRD27.2.8_RERUN_PRD24_BEFORE.json",
+      "prd24_after": "demo/results/LAYER_4_PRD27.2.8_RERUN_PRD24_AFTER.json"
+    },
+    "full_ctest": {
+      "command": "ctest --test-dir /tmp/fyp-prd278-final-build --output-on-failure",
+      "exit_code": 0,
+      "targets": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/prd278-rerun-ctest.log",
+      "log_sha256": "7a0c42cd984f2776613b5862a159b5ae6593c4c5806d3af47840cf8308f8910a"
+    },
+    "full_adapter_suite": {
+      "command": "/tmp/fyp-prd278-final-build/tests/unit/ardupilot_adapter_tests --gtest_color=no",
+      "exit_code": 0,
+      "run": 120,
+      "passed": 119,
+      "failed": 0,
+      "skipped": 1,
+      "skipped_test": "ArduPilotAdapterTests.SitlNetworkSafetyValidatesFreshNamespaceProcEvidence",
+      "log": "/tmp/prd278-rerun-adapter-tests.log",
+      "log_sha256": "1900085962b8061fb4c8414a0f8e95ccd982d3e6c937fc29fd3e44a8607d48e4",
+      "gps1_priority_test": "ArduPilotAdapterTests.GpsPrimaryRegainsPriorityWhenItBecomesEligibleAgain",
+      "gps2_fallback_test": "ArduPilotAdapterTests.GpsPrimaryInvalidYawFallsBackToSecondarySource",
+      "gps1_expiry_fallback_test": "ArduPilotAdapterTests.GpsPrimaryExpiryWithoutFurtherPacketsSelectsEligibleSecondarySource"
+    },
+    "canonical_integration_suite": {
+      "command": "/tmp/fyp-prd278-final-build/tests/unit/cfr_integration_tests --gtest_color=no",
+      "exit_code": 0,
+      "run": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "serialized_handoff_test": "CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed",
+      "log": "/tmp/prd278-rerun-canonical-integration-tests.log",
+      "log_sha256": "60701d6701d7cced30dd0c8a4dec86c4d27c0c5d679027eb0c85122edc6b2d70"
+    },
+    "python_regression": {
+      "command": "pytest -q demo/tests/test_layer1_to_layer4.py demo/tests/test_pipeline.py",
+      "exit_code": 0,
+      "passed": 41,
+      "subtests_passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "log": "/tmp/prd278-rerun-python-tests.log",
+      "log_sha256": "6fb17fca1dfd750f821d81abe382c5d5bbdaab01bd394352ebc3240abe915829"
+    },
+    "final_worktree_status": {
+      "entries": 1088,
+      "snapshot": "/tmp/prd278-rerun-final-status.txt",
+      "sha256": "82de26c096f88759da4129f66a5aa8ccf1e9d8db0bf7f83837b150a88418dd8e",
+      "new_artifacts_added": 11,
+      "existing_worktree_paths_preserved": true
+    }
+  },
+  "offline_regression": {
+    "temporary_build_directory": "/tmp/fyp-prd278-final-build",
+    "build_configuration": {
+      "BUILD_TESTS": true,
+      "BUILD_INTEGRATION_TESTS": true
+    },
+    "build_command": "cmake --build /tmp/fyp-prd278-final-build -j2",
+    "build_exit_code": 0,
+    "first_ctest_attempt": {
+      "command": "ctest --test-dir /tmp/fyp-prd278-final-build --output-on-failure",
+      "exit_code": 8,
+      "reason": "The first invocation ran concurrently with the in-progress build; six configured test executables had not yet been built."
+    },
+    "full_ctest_rerun": {
+      "command": "ctest --test-dir /tmp/fyp-prd278-final-build --output-on-failure",
+      "exit_code": 0,
+      "targets": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0
+    },
+    "ardupilot_adapter_suite": {
+      "command": "/tmp/fyp-prd278-final-build/tests/unit/ardupilot_adapter_tests --gtest_color=no",
+      "exit_code": 0,
+      "run": 120,
+      "passed": 119,
+      "failed": 0,
+      "skipped": 1,
+      "skipped_test": "ArduPilotAdapterTests.SitlNetworkSafetyValidatesFreshNamespaceProcEvidence",
+      "note": "The opt-in test was separately run and passed in a disposable namespace before startup."
+    },
+    "focused_serialized_handoff": {
+      "test": "CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed",
+      "command": "/tmp/fyp-prd278-final-build/tests/unit/cfr_integration_tests --gtest_filter=CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed --gtest_color=no",
+      "exit_code": 0,
+      "run": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "diagnosis_focused_adapter_tests": {
+      "command": "/tmp/fyp-prd278-final-build/tests/unit/ardupilot_adapter_tests --gtest_filter=ArduPilotAdapterTests.EarthReferencedGpsYawIsSeparateFromCompassHeading:ArduPilotAdapterTests.GpsPrimaryInvalidYawFallsBackToSecondarySource:ArduPilotAdapterTests.GpsPrimaryRegainsPriorityWhenItBecomesEligibleAgain:ArduPilotAdapterTests.GpsPrimaryExpiryWithoutFurtherPacketsSelectsEligibleSecondarySource:ArduPilotAdapterTests.GpsSecondaryExpiryWithoutFurtherPacketsFailsClosed:ArduPilotAdapterTests.InvalidGpsPacketsDoNotRefreshStoredHeadingTimestamps --gtest_color=no",
+      "exit_code": 0,
+      "run": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "test_names": [
+        "ArduPilotAdapterTests.EarthReferencedGpsYawIsSeparateFromCompassHeading",
+        "ArduPilotAdapterTests.GpsPrimaryInvalidYawFallsBackToSecondarySource",
+        "ArduPilotAdapterTests.GpsPrimaryRegainsPriorityWhenItBecomesEligibleAgain",
+        "ArduPilotAdapterTests.GpsPrimaryExpiryWithoutFurtherPacketsSelectsEligibleSecondarySource",
+        "ArduPilotAdapterTests.GpsSecondaryExpiryWithoutFurtherPacketsFailsClosed",
+        "ArduPilotAdapterTests.InvalidGpsPacketsDoNotRefreshStoredHeadingTimestamps"
+      ]
+    },
+    "python_regression": {
+      "command": "pytest -q demo/tests/test_layer1_to_layer4.py demo/tests/test_pipeline.py",
+      "exit_code": 0,
+      "passed": 41,
+      "subtests_passed": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "diff_checks": {
+    "scoped_deliverables": {
+      "result": "PASS",
+      "diagnostics": 0,
+      "checked_files": 13,
+      "files": [
+        "demo/results/LAYER_4_PRD27.2.8_FINAL_ACCEPTANCE_REPORT.md",
+        "demo/results/LAYER_4_PRD27.2.8_EVIDENCE.json",
+        "demo/results/LAYER_4_PRD27.2.8_RERUN_RAW_MAVLINK.jsonl",
+        "demo/results/LAYER_4_PRD27.2.8_RERUN_READINESS_SAMPLES.jsonl",
+        "demo/results/LAYER_4_PRD27.2.8_RERUN_CANONICAL_STATE.json",
+        "demo/results/LAYER_4_PRD27.2.8_RERUN_CANONICAL_VALIDATION.json",
+        "demo/results/LAYER_4_PRD27.2.8_RERUN_PROBE_SUMMARY.json",
+        "demo/results/LAYER_4_PRD27.2.8_RERUN_SITL_STARTUP.log",
+        "demo/results/LAYER_4_PRD27.2.8_RERUN_LAUNCH_COMMAND.txt",
+        "demo/results/LAYER_4_PRD27.2.8_RERUN_PRD24_BEFORE.json",
+        "demo/results/LAYER_4_PRD27.2.8_RERUN_PRD24_AFTER.json",
+        "demo/results/LAYER_4_PRD27.2.8_RERUN_PROCESS_IDENTITY.txt",
+        "demo/results/LAYER_4_PRD27.2.8_RERUN_NAMESPACE_PREFLIGHT.txt"
+      ],
+      "method": "git diff --no-index --check /dev/null <untracked deliverable>; exit 1 denotes the expected untracked-file diff, with zero whitespace diagnostics. All JSON artifacts were parsed."
+    },
+    "full_worktree_unstaged": {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "diagnostics": 0,
+      "log": "/tmp/prd278-rerun-final-unstaged-diff-check.log",
+      "finding": "No unstaged whitespace diagnostics."
+    },
+    "full_worktree_staged": {
+      "command": "git diff --cached --check",
+      "exit_code": 2,
+      "diagnostics": 212,
+      "affected_paths": 49,
+      "log": "/tmp/prd278-rerun-final-staged-diff-check.log",
+      "finding": "Pre-existing whitespace diagnostics in staged work, including generated build artifacts and unrelated README content. No staged files were changed by this task."
+    }
+  },
+  "artifacts": {
+    "report": "demo/results/LAYER_4_PRD27.2.8_FINAL_ACCEPTANCE_REPORT.md",
+    "evidence": "demo/results/LAYER_4_PRD27.2.8_EVIDENCE.json",
+    "raw_mavlink": "demo/results/LAYER_4_PRD27.2.8_RAW_MAVLINK.jsonl",
+    "readiness_samples": "demo/results/LAYER_4_PRD27.2.8_READINESS_SAMPLES.jsonl",
+    "authorized_rerun_raw_mavlink": "demo/results/LAYER_4_PRD27.2.8_RERUN_RAW_MAVLINK.jsonl",
+    "authorized_rerun_readiness_samples": "demo/results/LAYER_4_PRD27.2.8_RERUN_READINESS_SAMPLES.jsonl",
+    "authorized_rerun_canonical_state": "demo/results/LAYER_4_PRD27.2.8_RERUN_CANONICAL_STATE.json",
+    "authorized_rerun_canonical_validation": "demo/results/LAYER_4_PRD27.2.8_RERUN_CANONICAL_VALIDATION.json",
+    "authorized_rerun_probe_summary": "demo/results/LAYER_4_PRD27.2.8_RERUN_PROBE_SUMMARY.json",
+    "authorized_rerun_startup_log": "demo/results/LAYER_4_PRD27.2.8_RERUN_SITL_STARTUP.log",
+    "authorized_rerun_launch_command": "demo/results/LAYER_4_PRD27.2.8_RERUN_LAUNCH_COMMAND.txt",
+    "authorized_rerun_prd24_before": "demo/results/LAYER_4_PRD27.2.8_RERUN_PRD24_BEFORE.json",
+    "authorized_rerun_prd24_after": "demo/results/LAYER_4_PRD27.2.8_RERUN_PRD24_AFTER.json"
+  },
+  "limitations_and_next_step": [
+    "GPS1 was not eligible for yaw in the approved moving-baseline configuration, so live simultaneous GPS1/GPS2 priority was not observed; GPS1 priority and restoration are covered by the passing adapter regression suite.",
+    "Mission upload/read-back, arming, mode/mission activation, flight validation, and actuator commands were outside authorization and were not performed.",
+    "This result is telemetry-only canonical validation evidence, not mission execution acceptance."
+  ],
+  "safety": {
+    "sitl_launched_in_disposable_network_namespace": true,
+    "namespace_had_only_loopback_interface": true,
+    "prd24_verifier_unchanged": true,
+    "external_endpoints_contacted": false,
+    "mission_protocol_requests_sent": false,
+    "mission_protocol_frames_received": false,
+    "arming_mode_or_vehicle_control_commands_sent": false,
+    "mission_uploaded_or_read_back": false,
+    "mission_activated": false,
+    "flight_or_actuator_commands_sent": false,
+    "process_stopped_and_absence_verified": true,
+    "authorized_rerun_prd24_passed_before_and_after": true,
+    "authorized_rerun_only_loopback_namespace": true,
+    "authorized_rerun_external_routes_or_endpoints": false
+  }
+}

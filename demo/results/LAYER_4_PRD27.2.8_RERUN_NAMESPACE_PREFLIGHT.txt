@@ -1,0 +1,12 @@
+2026-11-07T09:04:38,218169754+05:30
+runner_pid=357588
+runner_network_namespace=net:[4026533706]
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP>
+
+IPv4 routes
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1
+
+IPv6 routes
+local ::1 dev lo table local proto kernel metric 0 pref medium

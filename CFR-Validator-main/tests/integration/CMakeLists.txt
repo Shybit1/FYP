@@ -1,0 +1,3 @@
+add_executable(ardupilot_sitl_probe ardupilot_sitl_probe.cpp)
+target_link_libraries(ardupilot_sitl_probe PRIVATE cfr_canonical_state_handoff)
+target_compile_features(ardupilot_sitl_probe PRIVATE cxx_std_20)

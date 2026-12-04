@@ -1,0 +1,1 @@
+{"schema_version":"1.0","command_id":"fixture-waypoint-001","intent":"WAYPOINT_NAVIGATION","parameters":{"target":{"kind":"WAYPOINT","name":"ALPHA"}},"constraints":[]}

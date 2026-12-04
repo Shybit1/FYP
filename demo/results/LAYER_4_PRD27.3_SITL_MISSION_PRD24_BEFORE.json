@@ -1,0 +1,6 @@
+{
+  "status": "NOT_RUN",
+  "expected_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50f7b5a959",
+  "observed_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50b7f5a959",
+  "reason": "Verifier identity gate failed before SITL startup; the verifier was not invoked."
+}

@@ -1,0 +1,460 @@
+test_ardupilot_mode_rejects_as_unsupported (demo.tests.test_pipeline.DemoPipelineTests.test_ardupilot_mode_rejects_as_unsupported) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_ardupilot_sitl_without_authoritative_state_rejects_before_runner (demo.tests.test_pipeline.DemoPipelineTests.test_ardupilot_sitl_without_authoritative_state_rejects_before_runner) ... ok
+test_available_telemetry_with_invalid_canonical_metadata_rejects_before_runner (demo.tests.test_pipeline.DemoPipelineTests.test_available_telemetry_with_invalid_canonical_metadata_rejects_before_runner) ... ok
+test_available_telemetry_without_planning_config_rejects_before_runner (demo.tests.test_pipeline.DemoPipelineTests.test_available_telemetry_without_planning_config_rejects_before_runner) ... ok
+test_bare_hold_is_rejected_before_layer4_submission (demo.tests.test_pipeline.DemoPipelineTests.test_bare_hold_is_rejected_before_layer4_submission) ... ok
+test_bridge_killed_runner_keeps_timeout_timing_status (demo.tests.test_pipeline.DemoPipelineTests.test_bridge_killed_runner_keeps_timeout_timing_status) ... ok
+test_canonical_planning_state_is_consumed_by_mission_runner (demo.tests.test_pipeline.DemoPipelineTests.test_canonical_planning_state_is_consumed_by_mission_runner) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_concurrent_duplicate_execution_id_is_rejected_once (demo.tests.test_pipeline.DemoPipelineTests.test_concurrent_duplicate_execution_id_is_rejected_once) ... ok
+test_configured_canonical_planning_state_reaches_direct_runner (demo.tests.test_pipeline.DemoPipelineTests.test_configured_canonical_planning_state_reaches_direct_runner) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+FAIL
+test_constraints_are_preserved_in_l3_artifacts (demo.tests.test_pipeline.DemoPipelineTests.test_constraints_are_preserved_in_l3_artifacts) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_dashboard_startup_is_read_only_and_exposes_readiness_indicators (demo.tests.test_pipeline.DemoPipelineTests.test_dashboard_startup_is_read_only_and_exposes_readiness_indicators) ... ok
+test_duplicate_execution_id_preserves_original_status_history (demo.tests.test_pipeline.DemoPipelineTests.test_duplicate_execution_id_preserves_original_status_history) ... ok
+test_failed_prepare_timing_and_unreached_submit (demo.tests.test_pipeline.DemoPipelineTests.test_failed_prepare_timing_and_unreached_submit) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_five_second_hold_is_preserved_and_tcs_schema_valid (demo.tests.test_pipeline.DemoPipelineTests.test_five_second_hold_is_preserved_and_tcs_schema_valid) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+FAIL
+test_generated_unsupported_altitude_is_not_reported_as_success (demo.tests.test_pipeline.DemoPipelineTests.test_generated_unsupported_altitude_is_not_reported_as_success) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_health_and_presets_are_read_only_get_resources (demo.tests.test_pipeline.DemoPipelineTests.test_health_and_presets_are_read_only_get_resources) ... ok
+test_latency_fields_are_valid_and_correlated (demo.tests.test_pipeline.DemoPipelineTests.test_latency_fields_are_valid_and_correlated) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_latency_summary_counts_missing_and_invalid_durations (demo.tests.test_pipeline.DemoPipelineTests.test_latency_summary_counts_missing_and_invalid_durations) ... ok
+test_layer1_failure_has_failed_timing_and_unreached_runner (demo.tests.test_pipeline.DemoPipelineTests.test_layer1_failure_has_failed_timing_and_unreached_runner) ... ok
+test_layer1_rejects_zero_negative_and_malformed_hold_durations (demo.tests.test_pipeline.DemoPipelineTests.test_layer1_rejects_zero_negative_and_malformed_hold_durations) ... ok
+test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+
+  test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration=None) ... ERROR
+CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+  test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'value': 0, 'unit': 'SECONDS'}) ... ERROR
+CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+  test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'value': -5, 'unit': 'SECONDS'}) ... ERROR
+CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+  test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'value': 30}) ... ERROR
+CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+  test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'unit': 'SECONDS'}) ... ERROR
+CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+  test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'value': 'NaN', 'unit': 'SECONDS'}) ... ERROR
+CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+  test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'value': 5, 'unit': 'DAYS'}) ... ERROR
+test_layer3_failure_timing_and_unreached_adapter (demo.tests.test_pipeline.DemoPipelineTests.test_layer3_failure_timing_and_unreached_adapter) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+FAIL
+test_layer_2_rejection_short_circuits_layer_3 (demo.tests.test_pipeline.DemoPipelineTests.test_layer_2_rejection_short_circuits_layer_3) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_layer_3_capability_rejection_is_real (demo.tests.test_pipeline.DemoPipelineTests.test_layer_3_capability_rejection_is_real) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_reused_execution_id_is_isolated_by_restart_namespace (demo.tests.test_pipeline.DemoPipelineTests.test_reused_execution_id_is_isolated_by_restart_namespace) ... ok
+test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe (demo.tests.test_pipeline.DemoPipelineTests.test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_server_rebuilds_stale_runner_binary (demo.tests.test_pipeline.DemoPipelineTests.test_server_rebuilds_stale_runner_binary) ... ok
+test_sitl_read_only_verification_requires_runtime_isolation_before_request (demo.tests.test_pipeline.DemoPipelineTests.test_sitl_read_only_verification_requires_runtime_isolation_before_request) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_sitl_upload_requires_runtime_verified_network_isolation_before_connect (demo.tests.test_pipeline.DemoPipelineTests.test_sitl_upload_requires_runtime_verified_network_isolation_before_connect) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_status_endpoint_reports_timestamped_transitions_and_memory_scope (demo.tests.test_pipeline.DemoPipelineTests.test_status_endpoint_reports_timestamped_transitions_and_memory_scope) ... ok
+test_status_endpoint_returns_unknown_for_unknown_execution (demo.tests.test_pipeline.DemoPipelineTests.test_status_endpoint_returns_unknown_for_unknown_execution) ... ok
+test_status_history_is_isolated_between_concurrent_execution_ids (demo.tests.test_pipeline.DemoPipelineTests.test_status_history_is_isolated_between_concurrent_execution_ids) ... ok
+test_test_only_expired_tcs_reaches_adapter_validation (demo.tests.test_pipeline.DemoPipelineTests.test_test_only_expired_tcs_reaches_adapter_validation) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_test_only_hard_constraint_reaches_adapter_validation (demo.tests.test_pipeline.DemoPipelineTests.test_test_only_hard_constraint_reaches_adapter_validation) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_test_only_hooks_are_disabled_by_default (demo.tests.test_pipeline.DemoPipelineTests.test_test_only_hooks_are_disabled_by_default) ... ok
+test_three_hundred_second_hold_is_allowed_and_301_seconds_stops_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_three_hundred_second_hold_is_allowed_and_301_seconds_stops_before_layer4) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+FAIL
+test_valid_live_snapshot_is_converted_once_before_runner (demo.tests.test_pipeline.DemoPipelineTests.test_valid_live_snapshot_is_converted_once_before_runner) ... ok
+test_webots_mode_emits_separate_lifecycle_stages (demo.tests.test_pipeline.DemoPipelineTests.test_webots_mode_emits_separate_lifecycle_stages) ... CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+ERROR
+test_webots_stale_heartbeat_is_rejected_before_runner_submission (demo.tests.test_pipeline.DemoPipelineTests.test_webots_stale_heartbeat_is_rejected_before_runner_submission) ... ok
+
+======================================================================
+ERROR: test_ardupilot_mode_rejects_as_unsupported (demo.tests.test_pipeline.DemoPipelineTests.test_ardupilot_mode_rejects_as_unsupported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 1051, in test_ardupilot_mode_rejects_as_unsupported
+    value = run_cfr(
+        cfr("WAYPOINT_NAVIGATION", {"target": {"kind": "WAYPOINT", "name": "ALPHA"}}),
+        adapter_mode="ardupilot_sitl",
+    )
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_canonical_planning_state_is_consumed_by_mission_runner (demo.tests.test_pipeline.DemoPipelineTests.test_canonical_planning_state_is_consumed_by_mission_runner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 222, in test_canonical_planning_state_is_consumed_by_mission_runner
+    value = run_cfr(
+        cfr("WAYPOINT_NAVIGATION", {"target": {"kind": "WAYPOINT", "name": "ALPHA"}}),
+        canonical_state_file=source.name,
+    )
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_constraints_are_preserved_in_l3_artifacts (demo.tests.test_pipeline.DemoPipelineTests.test_constraints_are_preserved_in_l3_artifacts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 1083, in test_constraints_are_preserved_in_l3_artifacts
+    value = run_cfr(cfr("ALTITUDE_CHANGE", {
+        "direction": "UP",
+        "target_altitude": {"value": 100, "unit": "METERS", "reference_frame": "AGL"},
+    }, constraints))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_failed_prepare_timing_and_unreached_submit (demo.tests.test_pipeline.DemoPipelineTests.test_failed_prepare_timing_and_unreached_submit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 911, in test_failed_prepare_timing_and_unreached_submit
+    self.assertEqual(value["flight_execution"]["status"], "FAILED")
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'flight_execution'
+
+======================================================================
+ERROR: test_generated_unsupported_altitude_is_not_reported_as_success (demo.tests.test_pipeline.DemoPipelineTests.test_generated_unsupported_altitude_is_not_reported_as_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 1003, in test_generated_unsupported_altitude_is_not_reported_as_success
+    value = run_cfr(cfr("ALTITUDE_CHANGE", {
+        "direction": "UP",
+        "target_altitude": {"value": 100, "unit": "METERS", "reference_frame": "AGL"},
+    }))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_latency_fields_are_valid_and_correlated (demo.tests.test_pipeline.DemoPipelineTests.test_latency_fields_are_valid_and_correlated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 762, in test_latency_fields_are_valid_and_correlated
+    self.assertEqual(latency["adapter_execution_id"], value["flight_execution"]["execution_id"])
+                                                      ~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'flight_execution'
+
+======================================================================
+ERROR: test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 842, in test_layer2_rejects_external_hold_without_duration_before_layer4
+    value = run_cfr(cfr("HOLD_LOITER", parameters))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'value': 0, 'unit': 'SECONDS'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 842, in test_layer2_rejects_external_hold_without_duration_before_layer4
+    value = run_cfr(cfr("HOLD_LOITER", parameters))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'value': -5, 'unit': 'SECONDS'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 842, in test_layer2_rejects_external_hold_without_duration_before_layer4
+    value = run_cfr(cfr("HOLD_LOITER", parameters))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'value': 30})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 842, in test_layer2_rejects_external_hold_without_duration_before_layer4
+    value = run_cfr(cfr("HOLD_LOITER", parameters))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'unit': 'SECONDS'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 842, in test_layer2_rejects_external_hold_without_duration_before_layer4
+    value = run_cfr(cfr("HOLD_LOITER", parameters))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'value': 'NaN', 'unit': 'SECONDS'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 842, in test_layer2_rejects_external_hold_without_duration_before_layer4
+    value = run_cfr(cfr("HOLD_LOITER", parameters))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_layer2_rejects_external_hold_without_duration_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) (duration={'value': 5, 'unit': 'DAYS'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 842, in test_layer2_rejects_external_hold_without_duration_before_layer4
+    value = run_cfr(cfr("HOLD_LOITER", parameters))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_layer_2_rejection_short_circuits_layer_3 (demo.tests.test_pipeline.DemoPipelineTests.test_layer_2_rejection_short_circuits_layer_3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 1061, in test_layer_2_rejection_short_circuits_layer_3
+    value = run_cfr(cfr("ALTITUDE_CHANGE", {
+        "direction": "UP",
+        "target_altitude": {"value": 100, "unit": "METERS"},
+    }))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_layer_3_capability_rejection_is_real (demo.tests.test_pipeline.DemoPipelineTests.test_layer_3_capability_rejection_is_real)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 1070, in test_layer_3_capability_rejection_is_real
+    value = run_cfr(cfr("FORMATION_CHANGE", {"formation": {"type": "WEDGE"}}))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe (demo.tests.test_pipeline.DemoPipelineTests.test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 960, in test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe
+    value = run_cfr(cfr("WAYPOINT_NAVIGATION", {"target": {"kind": "WAYPOINT", "name": "ALPHA"}}))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_sitl_read_only_verification_requires_runtime_isolation_before_request (demo.tests.test_pipeline.DemoPipelineTests.test_sitl_read_only_verification_requires_runtime_isolation_before_request)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 386, in test_sitl_read_only_verification_requires_runtime_isolation_before_request
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_sitl_upload_requires_runtime_verified_network_isolation_before_connect (demo.tests.test_pipeline.DemoPipelineTests.test_sitl_upload_requires_runtime_verified_network_isolation_before_connect)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 340, in test_sitl_upload_requires_runtime_verified_network_isolation_before_connect
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_test_only_expired_tcs_reaches_adapter_validation (demo.tests.test_pipeline.DemoPipelineTests.test_test_only_expired_tcs_reaches_adapter_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 949, in test_test_only_expired_tcs_reaches_adapter_validation
+    self.assertEqual(value["flight_execution"]["status"], "FAILED")
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'flight_execution'
+
+======================================================================
+ERROR: test_test_only_hard_constraint_reaches_adapter_validation (demo.tests.test_pipeline.DemoPipelineTests.test_test_only_hard_constraint_reaches_adapter_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 938, in test_test_only_hard_constraint_reaches_adapter_validation
+    self.assertEqual(value["flight_execution"]["status"], "FAILED")
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'flight_execution'
+
+======================================================================
+ERROR: test_webots_mode_emits_separate_lifecycle_stages (demo.tests.test_pipeline.DemoPipelineTests.test_webots_mode_emits_separate_lifecycle_stages)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 1021, in test_webots_mode_emits_separate_lifecycle_stages
+    value = run_cfr(cfr("WAYPOINT_NAVIGATION", {"target": {"kind": "WAYPOINT", "name": "ALPHA"}}))
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 33, in run_cfr
+    server.ensure_runner()
+    ~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/server.py", line 113, in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+======================================================================
+FAIL: test_configured_canonical_planning_state_reaches_direct_runner (demo.tests.test_pipeline.DemoPipelineTests.test_configured_canonical_planning_state_reaches_direct_runner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 580, in test_configured_canonical_planning_state_reaches_direct_runner
+    self.assertEqual(value["layer2"]["status"], "SUCCESS")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ERROR' != 'SUCCESS'
+- ERROR
++ SUCCESS
+
+
+======================================================================
+FAIL: test_five_second_hold_is_preserved_and_tcs_schema_valid (demo.tests.test_pipeline.DemoPipelineTests.test_five_second_hold_is_preserved_and_tcs_schema_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 859, in test_five_second_hold_is_preserved_and_tcs_schema_valid
+    self.assertEqual(value["layer2"]["status"], "SUCCESS")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ERROR' != 'SUCCESS'
+- ERROR
++ SUCCESS
+
+
+======================================================================
+FAIL: test_layer3_failure_timing_and_unreached_adapter (demo.tests.test_pipeline.DemoPipelineTests.test_layer3_failure_timing_and_unreached_adapter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 920, in test_layer3_failure_timing_and_unreached_adapter
+    self.assertEqual(value["layer3"]["status"], "REJECTED")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'NOT_EXECUTED' != 'REJECTED'
+- NOT_EXECUTED
++ REJECTED
+
+
+======================================================================
+FAIL: test_three_hundred_second_hold_is_allowed_and_301_seconds_stops_before_layer4 (demo.tests.test_pipeline.DemoPipelineTests.test_three_hundred_second_hold_is_allowed_and_301_seconds_stops_before_layer4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/tests/test_pipeline.py", line 874, in test_three_hundred_second_hold_is_allowed_and_301_seconds_stops_before_layer4
+    self.assertEqual(accepted["layer2"]["status"], "SUCCESS")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'ERROR' != 'SUCCESS'
+- ERROR
++ SUCCESS
+
+
+----------------------------------------------------------------------
+Ran 39 tests in 1.359s
+
+FAILED (failures=4, errors=21)

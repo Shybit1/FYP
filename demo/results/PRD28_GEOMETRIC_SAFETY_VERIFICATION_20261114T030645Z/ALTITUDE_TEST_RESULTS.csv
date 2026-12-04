@@ -1,0 +1,4 @@
+case,expected_unsafe,status,stage,detected_unsafe,accepted_safe
+circle_altitude_above,False,SUCCESS,,False,True
+altitude_interpolation_conflict,True,REJECTED,LAYER_3,True,False
+altitude_interpolation_separated,False,SUCCESS,,False,True

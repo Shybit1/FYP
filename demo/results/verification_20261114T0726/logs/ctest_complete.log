@@ -1,0 +1,21 @@
+Test project /tmp/fyp-copybuild-gptGUL/build
+    Start 1: CFRValidatorUnitTests
+1/8 Test #1: CFRValidatorUnitTests .................   Passed    0.01 sec
+    Start 2: Layer3AcceptanceTests
+2/8 Test #2: Layer3AcceptanceTests .................   Passed    0.03 sec
+    Start 3: CanonicalCfrIntegrationTests
+3/8 Test #3: CanonicalCfrIntegrationTests ..........   Passed    0.76 sec
+    Start 4: Layer4AdapterTests
+4/8 Test #4: Layer4AdapterTests ....................   Passed    0.02 sec
+    Start 5: ArduPilotAdapterTests
+5/8 Test #5: ArduPilotAdapterTests .................   Passed   20.90 sec
+    Start 6: webots_adapter_tests
+6/8 Test #6: webots_adapter_tests ..................   Passed    0.02 sec
+    Start 7: Layer5FaultRecoveryTests
+7/8 Test #7: Layer5FaultRecoveryTests ..............   Passed    0.03 sec
+    Start 8: Layer5AircraftStateIntegrationTests
+8/8 Test #8: Layer5AircraftStateIntegrationTests ...   Passed    0.02 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =  21.79 sec

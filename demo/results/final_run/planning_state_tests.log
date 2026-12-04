@@ -1,0 +1,12 @@
+test_complete_inputs_create_truthful_projection_and_metadata (test_planning_state.PlanningStateTests.test_complete_inputs_create_truthful_projection_and_metadata) ... ok
+test_identity_mismatch_is_rejected (test_planning_state.PlanningStateTests.test_identity_mismatch_is_rejected) ... ok
+test_invalid_heading_alignment_rejects_north_reference (test_planning_state.PlanningStateTests.test_invalid_heading_alignment_rejects_north_reference) ... ok
+test_missing_airspeed_is_rejected_instead_of_using_ground_speed (test_planning_state.PlanningStateTests.test_missing_airspeed_is_rejected_instead_of_using_ground_speed) ... ok
+test_planning_status_endpoint_reports_missing_required_state (test_planning_state.PlanningStateTests.test_planning_status_endpoint_reports_missing_required_state) ... ok
+test_stale_and_future_receipts_are_rejected (test_planning_state.PlanningStateTests.test_stale_and_future_receipts_are_rejected) ... ok
+test_unavailable_or_invalid_field_is_rejected (test_planning_state.PlanningStateTests.test_unavailable_or_invalid_field_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.505s
+
+OK

@@ -1,0 +1,438 @@
+{
+  "method": "Spherical azimuthal-equidistant horizontal segment calculation plus exact linear altitude parameter intervals; independently calculated from saved JSON fixtures.",
+  "cases": [
+    {
+      "case": "circle_crossing",
+      "expected_unsafe": true,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 150.0,
+        "horizontal_occupancy_parameter_intervals": [
+          [
+            0.3500000000282147,
+            0.6500000000348845
+          ]
+        ],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [
+          [
+            0.3500000000282147,
+            0.6500000000348845
+          ]
+        ],
+        "minimum_horizontal_distance_m": 5.913936515415246e-06,
+        "expected_unsafe": true
+      },
+      "matches_label": true
+    },
+    {
+      "case": "circle_outside",
+      "expected_unsafe": false,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 150.0,
+        "horizontal_occupancy_parameter_intervals": [],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [],
+        "minimum_horizontal_distance_m": 19.9999940856687,
+        "expected_unsafe": false
+      },
+      "matches_label": true
+    },
+    {
+      "case": "circle_tangent",
+      "expected_unsafe": true,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 150.0,
+        "horizontal_occupancy_parameter_intervals": [
+          [
+            0.49965608158438585,
+            0.5003439184787135
+          ]
+        ],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [
+          [
+            0.49965608158438585,
+            0.5003439184787135
+          ]
+        ],
+        "minimum_horizontal_distance_m": 3.9999940860007137,
+        "expected_unsafe": true
+      },
+      "matches_label": true
+    },
+    {
+      "case": "circle_margin_tangent",
+      "expected_unsafe": true,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 150.0,
+        "horizontal_occupancy_parameter_intervals": [
+          [
+            0.49965608158438585,
+            0.5003439184787135
+          ]
+        ],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [
+          [
+            0.49965608158438585,
+            0.5003439184787135
+          ]
+        ],
+        "minimum_horizontal_distance_m": 3.9999940860007137,
+        "expected_unsafe": true
+      },
+      "matches_label": true
+    },
+    {
+      "case": "circle_outside_margin",
+      "expected_unsafe": false,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 150.0,
+        "horizontal_occupancy_parameter_intervals": [],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [],
+        "minimum_horizontal_distance_m": 4.009994086522207,
+        "expected_unsafe": false
+      },
+      "matches_label": true
+    },
+    {
+      "case": "circle_altitude_above",
+      "expected_unsafe": false,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 150.0,
+        "horizontal_occupancy_parameter_intervals": [
+          [
+            0.3500000000282147,
+            0.6500000000348845
+          ]
+        ],
+        "vertical_occupancy_parameter_intervals": [],
+        "simultaneous_3d_occupancy_intervals": [],
+        "minimum_horizontal_distance_m": 5.913936515415246e-06,
+        "expected_unsafe": false
+      },
+      "matches_label": true
+    },
+    {
+      "case": "altitude_interpolation_conflict",
+      "expected_unsafe": true,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 130.0,
+        "horizontal_occupancy_parameter_intervals": [
+          [
+            0.3500000000282147,
+            0.6500000000348845
+          ]
+        ],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.4,
+            0.6
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [
+          [
+            0.4,
+            0.6
+          ]
+        ],
+        "minimum_horizontal_distance_m": 5.913936515415246e-06,
+        "expected_unsafe": true
+      },
+      "matches_label": true
+    },
+    {
+      "case": "altitude_interpolation_separated",
+      "expected_unsafe": false,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 130.0,
+        "horizontal_occupancy_parameter_intervals": [
+          [
+            0.3500000000282147,
+            0.6500000000348845
+          ]
+        ],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.75,
+            1.0
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [],
+        "minimum_horizontal_distance_m": 5.913936515415246e-06,
+        "expected_unsafe": false
+      },
+      "matches_label": true
+    },
+    {
+      "case": "polygon_crossing",
+      "expected_unsafe": true,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 150.0,
+        "horizontal_occupancy_parameter_intervals": [
+          [
+            0.40000000002585245,
+            0.40000000002585245
+          ],
+          [
+            0.600000000036381,
+            0.600000000036381
+          ],
+          [
+            0.40000000002585245,
+            0.600000000036381
+          ]
+        ],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [
+          [
+            0.40000000002585245,
+            0.40000000002585245
+          ],
+          [
+            0.600000000036381,
+            0.600000000036381
+          ],
+          [
+            0.40000000002585245,
+            0.600000000036381
+          ]
+        ],
+        "minimum_horizontal_distance_m": null,
+        "expected_unsafe": true
+      },
+      "matches_label": true
+    },
+    {
+      "case": "polygon_outside",
+      "expected_unsafe": false,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 150.0,
+        "horizontal_occupancy_parameter_intervals": [],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [],
+        "minimum_horizontal_distance_m": null,
+        "expected_unsafe": false
+      },
+      "matches_label": true
+    },
+    {
+      "case": "polygon_edge_contact",
+      "expected_unsafe": true,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 150.0,
+        "horizontal_occupancy_parameter_intervals": [
+          [
+            0.4000000000252845,
+            0.4000000000252845
+          ],
+          [
+            0.6000000000378147,
+            0.6000000000378147
+          ],
+          [
+            0.4000000000252845,
+            0.6000000000378147
+          ]
+        ],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [
+          [
+            0.4000000000252845,
+            0.4000000000252845
+          ],
+          [
+            0.6000000000378147,
+            0.6000000000378147
+          ],
+          [
+            0.4000000000252845,
+            0.6000000000378147
+          ]
+        ],
+        "minimum_horizontal_distance_m": null,
+        "expected_unsafe": true
+      },
+      "matches_label": true
+    },
+    {
+      "case": "concave_polygon_crossing",
+      "expected_unsafe": true,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 150.0,
+        "horizontal_occupancy_parameter_intervals": [
+          [
+            0.40000000002843406,
+            0.40000000002843406
+          ],
+          [
+            0.4500000000108187,
+            0.4500000000108187
+          ],
+          [
+            0.5500000000172831,
+            0.5500000000172831
+          ],
+          [
+            0.6000000000440991,
+            0.6000000000440991
+          ],
+          [
+            0.40000000002843406,
+            0.4500000000108187
+          ],
+          [
+            0.5500000000172831,
+            0.6000000000440991
+          ]
+        ],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [
+          [
+            0.40000000002843406,
+            0.40000000002843406
+          ],
+          [
+            0.4500000000108187,
+            0.4500000000108187
+          ],
+          [
+            0.5500000000172831,
+            0.5500000000172831
+          ],
+          [
+            0.6000000000440991,
+            0.6000000000440991
+          ],
+          [
+            0.40000000002843406,
+            0.4500000000108187
+          ],
+          [
+            0.5500000000172831,
+            0.6000000000440991
+          ]
+        ],
+        "minimum_horizontal_distance_m": null,
+        "expected_unsafe": true
+      },
+      "matches_label": true
+    },
+    {
+      "case": "self_intersecting_polygon",
+      "expected_unsafe": true,
+      "reference": {
+        "reference_method": "independent spherical azimuthal-equidistant segment calculation",
+        "start_altitude_amsl_m": 150.0,
+        "target_altitude_amsl_m": 150.0,
+        "horizontal_occupancy_parameter_intervals": [
+          [
+            0.4999997398122366,
+            0.4999997398122366
+          ],
+          [
+            0.5000002602432763,
+            0.5000002602432763
+          ],
+          [
+            0.4999997398122366,
+            0.5000002602432763
+          ]
+        ],
+        "vertical_occupancy_parameter_intervals": [
+          [
+            0.0,
+            1.0
+          ]
+        ],
+        "simultaneous_3d_occupancy_intervals": [
+          [
+            0.4999997398122366,
+            0.4999997398122366
+          ],
+          [
+            0.5000002602432763,
+            0.5000002602432763
+          ],
+          [
+            0.4999997398122366,
+            0.5000002602432763
+          ]
+        ],
+        "minimum_horizontal_distance_m": null,
+        "expected_unsafe": true
+      },
+      "matches_label": true
+    }
+  ]
+}

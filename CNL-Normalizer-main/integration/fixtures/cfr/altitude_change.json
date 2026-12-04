@@ -1,0 +1,1 @@
+{"schema_version":"1.0","command_id":"fixture-altitude-001","intent":"ALTITUDE_CHANGE","parameters":{"direction":"UP","target_altitude":{"value":100,"unit":"METERS","reference_frame":"AGL"}},"constraints":[]}

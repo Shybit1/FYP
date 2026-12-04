@@ -1,0 +1,1 @@
+/usr/bin/c++  -Wall -Wextra -Wpedantic -Wl,--dependency-file=CMakeFiles/layer4_adapter_tests.dir/link.d CMakeFiles/layer4_adapter_tests.dir/test_layer4_adapter.cpp.o -o layer4_adapter_tests  ../../src/libcfr_layer4.a ../../lib/libgtest.a ../../lib/libgtest_main.a ../../src/libcfr_layer3.a ../../src/libcfr_validator_impl.a ../../lib/libgtest.a

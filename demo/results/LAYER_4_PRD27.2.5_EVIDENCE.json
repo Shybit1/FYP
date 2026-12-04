@@ -1,0 +1,212 @@
+{
+  "prd": "PRD27.2.5",
+  "result": "PASS",
+  "scope": "ArduPilot estimator telemetry compatibility and telemetry-only readiness",
+  "implementation": {
+    "dialect": "ardupilotmega",
+    "estimator_messages_supported": [
+      {
+        "name": "ESTIMATOR_STATUS",
+        "id": 230,
+        "validation": "Common estimator flags and finite, nonnegative accuracy values are evaluated using their common-message semantics."
+      },
+      {
+        "name": "EKF_STATUS_REPORT",
+        "id": 193,
+        "validation": "ArduPilot EKF flags and finite, nonnegative velocity/position variance values are evaluated using ArduPilot-specific semantics."
+      }
+    ],
+    "required_readiness_flag_mask": 55,
+    "rejected_ekf_flags": {
+      "EKF_UNINITIALIZED": 1024,
+      "EKF_GPS_GLITCHING": 32768
+    },
+    "telemetry_interval_request": {
+      "command": "MAV_CMD_SET_MESSAGE_INTERVAL",
+      "message_id": 193,
+      "acknowledgement_is_source_validated": true,
+      "denied_or_missing_request_is_not_reported_as_success": true
+    },
+    "changed_paths": [
+      "CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp",
+      "CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp",
+      "CFR-Validator-main/src/CMakeLists.txt",
+      "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp",
+      "demo/results/LAYER_4_PRD27.2.5_ESTIMATOR_COMPATIBILITY_REPORT.md",
+      "demo/results/LAYER_4_PRD27.2.5_EVIDENCE.json",
+      "demo/results/LAYER_4_PRD27.2.5_RAW_MAVLINK.jsonl"
+    ]
+  },
+  "offline_validation": {
+    "build": {
+      "command": "cmake --build /tmp/fyp-prd27-build --target ardupilot_adapter_tests mission_runner -j2",
+      "result": "passed",
+      "targets": [
+        "ardupilot_adapter_tests",
+        "mission_runner"
+      ],
+      "notes": "Generated MAVLink headers emitted compiler warnings; build completed without errors."
+    },
+    "focused_tests": {
+      "result": "passed",
+      "passed": 9,
+      "failed": 0
+    },
+    "complete_ardupilot_adapter_suite": {
+      "result": "passed",
+      "run": 111,
+      "passed": 110,
+      "skipped": 1,
+      "failed": 0,
+      "skipped_test": "ArduPilotAdapterTests.SitlNetworkSafetyValidatesFreshNamespaceProcEvidence"
+    },
+    "ctest": {
+      "command": "ctest --test-dir /tmp/fyp-prd27-build --output-on-failure -R '^(Layer4AdapterTests|ArduPilotAdapterTests)$'",
+      "run": 2,
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "approved_sitl": {
+    "path": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+    "sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+    "previous_process_absent": true,
+    "shutdown_confirmed": true,
+    "remaining_arducopter_process": false
+  },
+  "network_isolation": {
+    "prd24_verifier": "unchanged",
+    "verifier_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50b7f5a959",
+    "verified_before": true,
+    "verified_after": true,
+    "shared_network_namespace": "net:[4026533651]",
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": [],
+    "ipv6_routes": "Expected loopback/reject route set",
+    "external_connectivity": false,
+    "udp_listeners": "Loopback-only; no wildcard listener observed"
+  },
+  "live_telemetry": {
+    "duration_seconds": 50,
+    "collector_endpoint": "127.0.0.1:14540",
+    "expected_source_system_component": "1/1",
+    "total_mavlink_frames": 1078,
+    "all_frames_from_expected_source": true,
+    "independent_decoder": {
+      "dialect": "ardupilotmega",
+      "parser_errors": 0
+    },
+    "message_counts": {
+      "HEARTBEAT": 53,
+      "GPS_RAW_INT": 227,
+      "GLOBAL_POSITION_INT": 227,
+      "HOME_POSITION": 141,
+      "EKF_STATUS_REPORT": 222,
+      "ESTIMATOR_STATUS": 0,
+      "COMMAND_ACK": 146,
+      "STATUSTEXT": 19,
+      "MAVLINK_111": 4,
+      "MAVLINK_22": 38,
+      "MAVLINK_49": 1
+    },
+    "interval_requests": {
+      "command": "MAV_CMD_SET_MESSAGE_INTERVAL",
+      "acknowledgement_result": "MAV_RESULT_ACCEPTED",
+      "acknowledgements_accepted": 146,
+      "acknowledgements_rejected": 0,
+      "message_id_request_counts": {
+        "24": 37,
+        "33": 37,
+        "242": 36,
+        "193": 36
+      },
+      "unresolved_requests": 0,
+      "ekf_status_message_unsupported_text_observed": false
+    },
+    "gps": {
+      "fix_type": 6,
+      "minimum_required_fix_type": 3,
+      "passed": true,
+      "satellites_visible": 10
+    },
+    "global_position": {
+      "latitude_deg": -35.3632621,
+      "longitude_deg": 149.1652375,
+      "altitude_amsl_m": 584.08,
+      "fresh": true,
+      "passed": true
+    },
+    "home_position": {
+      "latitude_deg": -35.3632621,
+      "longitude_deg": 149.1652374,
+      "altitude_amsl_m": 584.09,
+      "fresh": true,
+      "passed": true
+    },
+    "gps_global_consistency": {
+      "position_delta_m": 0.009078135015582866,
+      "maximum_position_delta_m": 25.0,
+      "altitude_delta_m": 0.009999999999990905,
+      "maximum_altitude_delta_m": 10.0,
+      "passed": true
+    },
+    "estimator": {
+      "format": "EKF_STATUS_REPORT",
+      "source_system": 1,
+      "source_component": 1,
+      "final_flags": 831,
+      "required_flag_mask": 55,
+      "required_flags_satisfied": true,
+      "variance_values_finite_and_nonnegative": true,
+      "startup_unhealthy_flags_observed_and_rejected": [
+        0,
+        167,
+        1024
+      ],
+      "passed": true
+    },
+    "readiness": {
+      "status": "READY",
+      "failure_reasons": [],
+      "observation_window_ms": 5000,
+      "maximum_continuous_ready_ms": 6250,
+      "passed_five_second_window": true,
+      "sample_count": 413,
+      "final_sample_age_ms": {
+        "estimator": 51,
+        "global_position": 56,
+        "gps": 56,
+        "home_position": 50
+      }
+    },
+    "capture": {
+      "path": "demo/results/LAYER_4_PRD27.2.5_RAW_MAVLINK.jsonl",
+      "records": 1078,
+      "bytes": 579479,
+      "sha256": "65fdd8c2585c11831776b24c9acfef32bd81e9af69796f06a85b0f20a93b8fc7"
+    }
+  },
+  "safety": {
+    "mission_protocol_frames_received": 0,
+    "mission_protocol_frames_sent": 0,
+    "mission_upload_readback_clear_or_activation": false,
+    "arming_mode_change_actuator_command_or_flight": false,
+    "safety_statement": "No mission protocol exchange or flight activity occurred."
+  },
+  "worktree": {
+    "staged_or_committed_by_task": false,
+    "git_reset_restore_checkout_or_clean_used": false,
+    "preexisting_dirty_work_preserved": true,
+    "preexisting_untracked_adapter_files_mean_full_content_attribution_is_not_possible": true,
+    "unstaged_git_diff_check": "passed",
+    "touched_cmake_staged_diff_check": "passed",
+    "repository_cached_diff_check": "failed on pre-existing whitespace issues in unrelated staged files"
+  },
+  "limitations": [
+    "The live collector decoded real SITL telemetry and invoked the production readiness helper, while production transport parsing and ACK provenance were exercised by offline fake-peer tests rather than by a live MavlinkArduPilotTransport session.",
+    "The production adapter explicitly requests estimator status; GPS, global-position, and home intervals were requested by the live collector, so live production-transport acquisition of those streams was not established.",
+    "Mission upload, read-back, mission execution, and flight capability were not tested and are outside this PRD."
+  ]
+}

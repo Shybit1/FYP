@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcfr_layer4.a CMakeFiles/cfr_layer4.dir/flight_controller_adapter.cpp.o CMakeFiles/cfr_layer4.dir/mock_flight_controller_adapter.cpp.o
+/usr/bin/ranlib libcfr_layer4.a

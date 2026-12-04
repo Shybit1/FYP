@@ -1,0 +1,355 @@
+{
+  "document": "FIVE_LAYER_RUNTIME_INTEGRATION_CONTRACT_DESIGN_20261111",
+  "scope": "Offline design and verification only; no production integration or behavior change.",
+  "verdict": "BLOCKED_BY_REQUIREMENTS",
+  "verdict_basis": [
+    "Layer 5 is not linked or called by the production mission_runner.",
+    "Runtime authority, required signal policy, missing/stale input policy, and actuator-feedback trust are not established by existing requirements.",
+    "The current Layer 5 API can produce NORMAL for an empty HealthInput and does not guarantee that required sensor faults prevent recovery_established."
+  ],
+  "architecture": {
+    "production_flow": [
+      "Layer 1 CFR construction",
+      "Layer 2 validation",
+      "Layer 3 trajectory and TCS construction/validation",
+      "Layer 4 telemetry, safety gates, adapter behavior"
+    ],
+    "layer5_status": "Standalone library; no production Layer 4-to-Layer 5 handoff or mission_runner consumer.",
+    "contracts_preserved": [
+      "TCS v2.0",
+      "Layer 3-to-Layer 4 contract",
+      "Layer 2-to-Layer 4 safety and validation gates"
+    ]
+  },
+  "evidence_references": [
+    {
+      "path": "CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp",
+      "finding": "Canonical v2 producer pins expected loopback ArduCopter identity and records field availability, values, units/reference, source, timestamp, freshness and provenance."
+    },
+    {
+      "path": "demo/results/CANONICAL_AIRCRAFT_STATE_V2.md",
+      "finding": "Canonical contract documents required/optional state and freshness/skew constraints."
+    },
+    {
+      "path": "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp",
+      "finding": "Layer 5 input/output types, simulation marker, actuator suggestions, and AircraftState conversion interface."
+    },
+    {
+      "path": "CFR-Validator-main/src/layer5/fault_recovery.cpp",
+      "finding": "Input checks, signal fault severity, assessment and allocation behavior; no nonempty expected-signal requirement."
+    },
+    {
+      "path": "CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp",
+      "finding": "Telemetry snapshot includes observed aircraft/vehicle fields but no acquired measured actuator-health/effectiveness field."
+    },
+    {
+      "path": "demo/backend/mission_runner.cpp",
+      "finding": "Production runner does not call Layer 5."
+    },
+    {
+      "path": "CFR-Validator-main/src/CMakeLists.txt",
+      "finding": "Layer 5 is a separate library target."
+    },
+    {
+      "path": "demo/results/LAYER_5_IMPLEMENTATION_REPORT.md",
+      "finding": "Documents standalone/simulation-oriented implementation scope."
+    }
+  ],
+  "canonical_input_facts": {
+    "contract": "canonical_aircraft_state.v2",
+    "required_fields": [
+      "WGS84 latitude/longitude",
+      "AMSL altitude",
+      "NED velocity",
+      "true-north heading"
+    ],
+    "optional_fields": [
+      "AGL altitude",
+      "pitch",
+      "roll",
+      "airspeed",
+      "fuel remaining",
+      "energy state"
+    ],
+    "field_freshness_limit_ms": 3000,
+    "maximum_required_field_skew_ms": 1000,
+    "timestamp_domain": "Epoch milliseconds in canonical evidence; Layer 5 now_ms does not encode its clock domain.",
+    "identity": [
+      "source host/port",
+      "system/component identity",
+      "vehicle type",
+      "autopilot"
+    ],
+    "mapping_loss": [
+      "HealthInput::from_aircraft_state receives AircraftState rather than the complete canonical envelope.",
+      "Endpoint/autopilot/vehicle type identity evidence is not preserved through that API.",
+      "NOT_APPLICABLE is currently mapped like other non-available evidence."
+    ]
+  },
+  "confirmed_implementation_gaps": [
+    {
+      "id": "empty-input-normal",
+      "severity": "high",
+      "evidence": "FaultRecoveryMonitor::assess validates supplied identifiers but does not require a nonempty expected_signals or signals collection; a default assessment with no requests can remain NORMAL/recovery-established.",
+      "implication": "Cannot treat status or recovery_established as a safety authorization."
+    },
+    {
+      "id": "severity-policy-unbound",
+      "severity": "high",
+      "evidence": "Canonical conversion does not establish SignalObservation::critical; required signal faults are warning-level unless the caller supplies critical=true.",
+      "implication": "Required missing/stale/invalid sensor evidence may coexist with recovery_established=true when no requested objective is infeasible."
+    },
+    {
+      "id": "identity-envelope-loss",
+      "severity": "medium",
+      "evidence": "Layer 5 conversion takes AircraftState; complete source endpoint, autopilot and vehicle-type envelope are outside its input.",
+      "implication": "Downstream identity binding cannot rely on the current Layer 5 input alone."
+    },
+    {
+      "id": "actuator-feedback-absent",
+      "severity": "high",
+      "evidence": "Inspected Layer 4 adapter does not acquire measured actuator health/position/effectiveness; Layer 5 actuator observations are caller supplied.",
+      "implication": "Allocation assumptions are not measured vehicle feedback and cannot authorize actuator output."
+    },
+    {
+      "id": "no-runtime-output-contract",
+      "severity": "medium",
+      "evidence": "HealthAssessment and event history are in-memory API types; no versioned Layer 5 output schema or persistence contract is defined.",
+      "implication": "No stable production interchange, audit, or restart semantics."
+    }
+  ],
+  "contract_fields": [
+    {
+      "item": "canonical snapshot identity and envelope",
+      "source": "Layer 4 canonical v2 handoff",
+      "consumer": "Proposed Layer 5 admission adapter",
+      "availability": "Implemented at Layer 4; absent from current Layer 5 input",
+      "semantics": "Contract version, capture time, source host/port, system/component, vehicle type and autopilot",
+      "validity": "Canonical producer validates pinned identity",
+      "safety_implication": "Without envelope, cannot bind assessment to verified vehicle",
+      "acceptance": "Wrong/missing identity never yields runtime authorization",
+      "status": "partial"
+    },
+    {
+      "item": "position",
+      "source": "Canonical v2 GPS evidence",
+      "consumer": "Layer 5 signal mapping",
+      "availability": "Required for accepted canonical snapshot",
+      "semantics": "WGS84 latitude/longitude in degrees",
+      "validity": "Fresh <= 3000 ms, validated frame/range",
+      "safety_implication": "Missing or stale position cannot imply health",
+      "acceptance": "Unavailable/stale/invalid position cannot authorize recovery",
+      "status": "implemented-source-policy-unresolved"
+    },
+    {
+      "item": "altitude",
+      "source": "Canonical v2 GPS evidence",
+      "consumer": "Layer 5 signal mapping",
+      "availability": "Required",
+      "semantics": "Altitude in meters AMSL",
+      "validity": "Fresh <= 3000 ms with datum retained",
+      "safety_implication": "Do not replace missing AMSL with AGL or zero",
+      "acceptance": "Missing or wrong datum cannot authorize recovery",
+      "status": "implemented-source-policy-unresolved"
+    },
+    {
+      "item": "velocity",
+      "source": "Canonical v2 telemetry evidence",
+      "consumer": "Layer 5 signal mapping",
+      "availability": "Required",
+      "semantics": "North/east/down components in m/s",
+      "validity": "Fresh <= 3000 ms; required-field skew <= 1000 ms",
+      "safety_implication": "No zero/default substitution",
+      "acceptance": "Missing/stale/non-finite/frame mismatch blocks approved recovery use",
+      "status": "implemented-source-policy-unresolved"
+    },
+    {
+      "item": "heading",
+      "source": "GPS_RAW_INT or GPS2_RAW yaw in canonical v2",
+      "consumer": "Layer 5 signal mapping",
+      "availability": "Required",
+      "semantics": "Absolute true-north clockwise heading, degrees",
+      "validity": "Source checked and fresh <= 3000 ms",
+      "safety_implication": "Relative/magnetic heading cannot be silently substituted",
+      "acceptance": "Wrong source/reference or stale heading cannot authorize recovery",
+      "status": "implemented-source-policy-unresolved"
+    },
+    {
+      "item": "optional telemetry",
+      "source": "Canonical v2",
+      "consumer": "Future signal mappings if approved",
+      "availability": "AGL, attitude, airspeed, fuel and energy may be unavailable",
+      "semantics": "Field-specific units and reference",
+      "validity": "Per-field evidence and freshness",
+      "safety_implication": "Unavailable data remains unknown; not healthy",
+      "acceptance": "Missing optional data remains explicitly unavailable with reason",
+      "status": "partial"
+    },
+    {
+      "item": "per-field availability",
+      "source": "Canonical v2 field records",
+      "consumer": "Layer 5 observations",
+      "availability": "Available/unavailable/not-applicable at source",
+      "semantics": "Preserve exact availability, nullable value, unit/reference and reason",
+      "validity": "Canonical schema validation",
+      "safety_implication": "Collapsing not-applicable and unavailable loses meaning",
+      "acceptance": "All states round-trip or unsupported states are rejected",
+      "status": "partial"
+    },
+    {
+      "item": "timestamps and freshness",
+      "source": "Canonical per-field evidence",
+      "consumer": "Layer 5 monitor",
+      "availability": "Copied to signal observations",
+      "semantics": "Observed epoch ms and maximum age ms",
+      "validity": "Layer 5 now_ms must use same clock domain; current API does not encode it",
+      "safety_implication": "Clock mismatch can misclassify stale/fresh",
+      "acceptance": "Future, stale, or mismatched-domain evidence cannot authorize recovery",
+      "status": "partial"
+    },
+    {
+      "item": "provenance",
+      "source": "Canonical v2 per-field and source envelope",
+      "consumer": "Layer 5 assessment/audit",
+      "availability": "Field-level provenance copied; complete envelope dropped",
+      "semantics": "Source identity, MAVLink message/field, endpoint, vehicle and observation time",
+      "validity": "Must remain bound to the exact snapshot",
+      "safety_implication": "Cannot independently prove vehicle association without envelope",
+      "acceptance": "Assessment retains immutable complete provenance",
+      "status": "partial"
+    },
+    {
+      "item": "upstream validation outcomes",
+      "source": "Layer 2, Layer 3 and Layer 4",
+      "consumer": "Proposed Layer 5 admission boundary",
+      "availability": "No explicit Layer 5 input",
+      "semantics": "Per-gate result and reason bound to the same snapshot",
+      "validity": "Upstream contracts",
+      "safety_implication": "Layer 5 must never override a failed upstream gate",
+      "acceptance": "Any upstream rejection prevents runtime authorization",
+      "status": "missing"
+    },
+    {
+      "item": "required signals and criticality",
+      "source": "Layer 5 caller input; no approved project policy found",
+      "consumer": "Layer 5 monitor",
+      "availability": "Caller-configured",
+      "semantics": "Required IDs and criticality/severity",
+      "validity": "Must be fixed/versioned before runtime use",
+      "safety_implication": "Empty input can appear NORMAL; required faults default to warnings absent critical flag",
+      "acceptance": "Empty/incomplete inputs and required failures fail closed under approved policy",
+      "status": "missing"
+    },
+    {
+      "item": "measured actuator feedback",
+      "source": "No inspected Layer 4 source",
+      "consumer": "Future Layer 5 actuator model",
+      "availability": "Missing",
+      "semantics": "Measured health/effectiveness distinct from commanded effort",
+      "validity": "Source, units, identity and freshness need approval",
+      "safety_implication": "Never infer health from absent observation or requested command",
+      "acceptance": "Missing feedback cannot produce assumed-healthy actuator",
+      "status": "missing"
+    },
+    {
+      "item": "control requests and actuator assumptions",
+      "source": "Layer 5 caller",
+      "consumer": "Layer 5 allocator",
+      "availability": "Caller supplied, chiefly simulation tests",
+      "semantics": "Requested effort and actuator bounds/effectiveness in normalized range",
+      "validity": "Numeric validation exists; runtime provenance/freshness absent",
+      "safety_implication": "Allocation is not measured behavior or authorization",
+      "acceptance": "No unverified inputs enter runtime allocation",
+      "status": "simulation-only-runtime-policy-missing"
+    },
+    {
+      "item": "assessment output",
+      "source": "Layer 5 monitor",
+      "consumer": "Current standalone caller; proposed diagnostic consumer",
+      "availability": "In-memory API",
+      "semantics": "Faults, severity/status, operating state, recovery flag, events",
+      "validity": "No versioned output schema; recovery flag meaning unresolved",
+      "safety_implication": "NORMAL/recovery_established are not safety claims",
+      "acceptance": "Output explicitly diagnostic/advisory unless separately approved",
+      "status": "partial"
+    },
+    {
+      "item": "allocation output",
+      "source": "Layer 5 allocator",
+      "consumer": "No current production consumer",
+      "availability": "Simulation-only suggestion",
+      "semantics": "Allocation based on caller-provided effectiveness and requests",
+      "validity": "No physical response feedback",
+      "safety_implication": "Must not automatically become actuator command",
+      "acceptance": "No actuator path consumes allocations without separate approval and safety case",
+      "status": "simulation-only-runtime-policy-missing"
+    },
+    {
+      "item": "fault/recovery history",
+      "source": "Layer 5 monitor",
+      "consumer": "Current in-memory process",
+      "availability": "Process-local events",
+      "semantics": "No persistence/retention/audit schema",
+      "validity": "Clock and identity binding unspecified",
+      "safety_implication": "Restart loses history; audit obligations unmet if required",
+      "acceptance": "Approved persistence, integrity and retention tested",
+      "status": "partial"
+    },
+    {
+      "item": "failure result",
+      "source": "Future Layer 5 adapter",
+      "consumer": "Runner/caller",
+      "availability": "No runtime handoff; invalid structure currently throws",
+      "semantics": "Typed fail-closed outcome proposed",
+      "validity": "Must retain reason and source snapshot",
+      "safety_implication": "No success-shaped fallback",
+      "acceptance": "All invalid/unavailable/stale/contradictory/exception paths cannot produce success",
+      "status": "missing"
+    }
+  ],
+  "unresolved_decisions": [
+    "Advisory-only versus runtime safety participation.",
+    "Authoritative aircraft-health assessor and its relationship to Layer 4 validity.",
+    "Mandatory signal set and criticality/severity policy.",
+    "Availability and trustworthiness of measured actuator-health telemetry.",
+    "Required behavior for stale, unavailable, invalid, contradictory, or wrong-identity health data.",
+    "Whether allocation may influence actual control outputs and, if so, required independent controller/safety case.",
+    "Approved meaning of recovery_established.",
+    "Persistence, retention, integrity, and auditability requirements.",
+    "Authoritative clock domain and clock discontinuity behavior.",
+    "Whether NOT_APPLICABLE must remain distinct from UNAVAILABLE."
+  ],
+  "proposed_sequence": [
+    "Obtain owner decisions and define the authority and required-signal policy.",
+    "Define a versioned immutable handoff envelope preserving the canonical snapshot and full identity/provenance.",
+    "Define completeness validation and typed fail-closed outcomes; distinguish diagnostics from authorization.",
+    "Determine whether measured actuator feedback exists; exclude allocation from runtime control until separately approved.",
+    "Define versioned output and audit persistence contracts.",
+    "Add production-path fault-injection tests through the runner/adapters.",
+    "Seek independent review before any separately authorized runtime integration."
+  ],
+  "acceptance_criteria": [
+    "Authority, mandatory signal set, criticality, freshness, clock domain, identity, and missing-data policy are approved and versioned.",
+    "Layer 5 receives an immutable canonical v2 snapshot and complete provenance envelope.",
+    "Unavailable, not-applicable, stale, invalid, contradictory, incomplete, and wrong-identity inputs have explicit tested outcomes and are never silently healthy.",
+    "Empty or incomplete input cannot produce a success-shaped runtime safety result.",
+    "Layer 2, Layer 3/TCS, and Layer 4 gates remain mandatory and cannot be bypassed.",
+    "Layer 5 output validity and recovery_established semantics are explicitly defined.",
+    "Allocation cannot reach actuators without separate approval and a safety case; commanded effort is never represented as measured feedback.",
+    "History persistence, retention, integrity, identity binding and restart behavior meet approved requirements.",
+    "End-to-end tests exercise the production pipeline; standalone unit tests alone are not integration evidence."
+  ],
+  "verification": {
+    "offline_tests": [
+      {
+        "command": "ctest --test-dir /tmp/five-layer-acceptance-20261111 -R '^Layer5(FaultRecovery|AircraftStateIntegration)Tests$' --output-on-failure",
+        "result": "2/2 passed",
+        "limitation": "Verifies Layer 5 unit and AircraftState conversion suites only; does not prove production integration or runtime safety."
+      }
+    ],
+    "production_files_modified": false,
+    "sitl_or_arducopter_started": false,
+    "mavlink_or_mission_transaction_performed": false,
+    "actuator_or_flight_action_performed": false
+  }
+}

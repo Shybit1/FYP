@@ -1,0 +1,139 @@
+{
+  "schema_version": "layer_4_prd5_verification_evidence.v1",
+  "test_timestamp": "2026-10-31T20:36:21+05:30",
+  "final_verification_status": "REJECTED",
+  "status_explanation": "The required isolated network namespace could not be created, so the PRD4 runtime isolation gate was not run against SITL and read-only mission verification was not attempted.",
+  "pre_test_review": {
+    "runtime_isolation_verifier_reviewed": true,
+    "runtime_isolation_regression_tests_reviewed": true,
+    "documented_namespace_procedure_reviewed": true,
+    "read_only_mission_verification_reviewed": true,
+    "read_only_operation": "verify_stored_mission sends MISSION_REQUEST_LIST and MISSION_REQUEST_INT only; no upload or flight-control operation was invoked."
+  },
+  "isolation_admission": {
+    "status": "REJECTED",
+    "required_namespace_creation_attempt": {
+      "command": "unshare --net true",
+      "exit_code": 1,
+      "error": "unshare: unshare failed: Operation not permitted"
+    },
+    "documented_privileged_namespace_creation_attempt": {
+      "command": "sudo -n unshare --net true",
+      "exit_code": 1,
+      "error": "sudo: interactive authentication is required"
+    },
+    "runner_started": false,
+    "sitl_started": false,
+    "mavproxy_started": false,
+    "runtime_gate_executed_against_sitl": false,
+    "ambient_audit_process_network_namespace": "net:[4026531833]",
+    "ambient_interfaces": [
+      {
+        "name": "lo",
+        "flags": ["LOOPBACK", "UP", "LOWER_UP"]
+      },
+      {
+        "name": "wlo1",
+        "flags": ["BROADCAST", "MULTICAST", "UP"]
+      }
+    ],
+    "ambient_socket_inspection_timestamp": "2026-10-31T20:36:21+05:30",
+    "ambient_wildcard_socket_observations": [
+      {
+        "protocol": "UDP",
+        "local_endpoint": "0.0.0.0:5353",
+        "process": "firefox",
+        "pid": 572327
+      },
+      {
+        "protocol": "UDP",
+        "local_endpoint": "[::]:5353"
+      }
+    ],
+    "ambient_other_listener_observations": [
+      {
+        "protocol": "UDP",
+        "local_endpoints": [
+          "127.0.0.54:53",
+          "127.0.0.53%lo:53",
+          "127.0.0.1:323",
+          "[::1]:323"
+        ]
+      },
+      {
+        "protocol": "TCP",
+        "local_endpoints": [
+          "127.0.0.53%lo:53",
+          "127.0.0.1:44135",
+          "127.0.0.1:37099",
+          "127.0.0.1:631",
+          "127.0.0.1:38271",
+          "127.0.0.54:53",
+          "[::1]:631"
+        ]
+      }
+    ],
+    "isolation_established": false,
+    "failure_reason": "Unprivileged namespace creation was denied, and the documented privileged method requires interactive authentication unavailable to this run. The ambient namespace also has the non-loopback wlo1 interface and wildcard UDP listeners; it is not acceptable as the isolated SITL environment."
+  },
+  "endpoint_and_identity": {
+    "planned_endpoint_from_historical_evidence": "127.0.0.1:43025",
+    "endpoint_contacted": false,
+    "expected_system_id_from_historical_evidence": 1,
+    "expected_component_id_from_historical_evidence": 1,
+    "observed_system_id": null,
+    "observed_component_id": null,
+    "heartbeat_received": false
+  },
+  "mission_readback": {
+    "status": "NOT_ATTEMPTED",
+    "mission_request_sent": false,
+    "items_received": null,
+    "item_comparisons": null,
+    "normalizations_applied": [],
+    "reason": "Stopped before network activity because isolation could not be positively established."
+  },
+  "historical_intended_mission_reference": {
+    "evidence_file": "LAYER_1_TO_4_PRD2_EVIDENCE.json",
+    "tcs_contract_version": "2.0",
+    "intended_item_count": 3,
+    "historical_endpoint": "127.0.0.1:43025",
+    "historical_system_id": 1,
+    "historical_component_id": 1,
+    "historical_readback_status": "VERIFIED",
+    "current_test_used_historical_readback_as_fresh_evidence": false
+  },
+  "safety": {
+    "mavlink_packets_sent": false,
+    "mission_upload_or_reupload_sent": false,
+    "flight_control_commands_sent": false,
+    "safety_gate_weakened_or_bypassed": false
+  },
+  "cleanup": {
+    "sitl_or_mavproxy_started_by_test": false,
+    "active_sitl_runner_or_mavproxy_process_found_afterward": false,
+    "cleanup_required_for_test_started_processes": false,
+    "result": "No test processes were launched; process inspection found no mission_runner, ArduCopter SITL, or MAVProxy process."
+  },
+  "regression_tests": {
+    "ctest": {
+      "command": "ctest --test-dir CFR-Validator-main/build --output-on-failure",
+      "passed": 6,
+      "failed": 0,
+      "result": "PASS",
+      "run_timestamp": "2026-10-31T20:36:21+05:30"
+    },
+    "python": {
+      "command": "PYTHONPATH=.. PYTHONDONTWRITEBYTECODE=1 python3 -m unittest demo.tests.test_pipeline demo.tests.test_webots_diagnostic demo.tests.test_verification_evidence demo.tests.test_planning_state -v",
+      "passed": 77,
+      "failed": 0,
+      "result": "PASS",
+      "run_timestamp": "2026-10-31T20:36:21+05:30"
+    }
+  },
+  "limitations": [
+    "Live isolation admission was not demonstrated.",
+    "No live SITL connection, heartbeat, or stored-mission read-back occurred.",
+    "Semantic verification of the currently stored mission remains unverified."
+  ]
+}

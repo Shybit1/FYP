@@ -1,0 +1,31 @@
+[  1%] Built target cfr_ardupilot_mavlink_headers
+[ 21%] Built target cfr_validator_impl
+[ 24%] Built target gtest
+[ 26%] Building CXX object src/CMakeFiles/cfr_layer3.dir/trajectory_generator.cpp.o
+[ 31%] Built target cfr_layer5
+[ 35%] Built target cfr_validate_cli
+[ 38%] Built target gtest_main
+[ 49%] Built target cfr_validator_tests
+[ 52%] Built target layer5_fault_recovery_tests
+[ 56%] Built target layer5_aircraft_state_integration_tests
+[ 57%] Linking CXX static library libcfr_layer3.a
+[ 57%] Built target cfr_layer3
+[ 63%] Built target cfr_layer4
+[ 64%] Building CXX object tests/unit/CMakeFiles/layer3_acceptance_tests.dir/test_layer3_acceptance.cpp.o
+[ 70%] Built target cfr_ardupilot_adapter
+[ 73%] Built target cfr_webots_adapter
+[ 75%] Linking CXX executable layer4_adapter_tests
+[ 77%] Built target layer4_adapter_tests
+[ 78%] Linking CXX executable ardupilot_adapter_tests
+[ 80%] Built target ardupilot_adapter_tests
+[ 82%] Linking CXX executable webots_adapter_tests
+[ 84%] Built target webots_adapter_tests
+[ 87%] Built target cfr_canonical_state_handoff
+[ 89%] Linking CXX executable mission_runner
+[ 91%] Built target mission_runner
+[ 92%] Linking CXX executable cfr_integration_tests
+[ 94%] Built target cfr_integration_tests
+[ 96%] Linking CXX executable five_layer_functional_harness
+[ 98%] Built target five_layer_functional_harness
+[100%] Linking CXX executable layer3_acceptance_tests
+[100%] Built target layer3_acceptance_tests

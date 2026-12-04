@@ -1,0 +1,166 @@
+.pipeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pipeline .flow-arrow {
+  display: none;
+}
+
+.stage-card {
+  min-width: 0;
+}
+
+.stage-duration {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+}
+
+.observability-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.observability-panel {
+  min-width: 0;
+}
+
+.observability-panel details {
+  margin-top: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.observability-panel summary,
+.trajectory-details summary {
+  cursor: pointer;
+  color: var(--ink);
+  font: 600 11px 'DM Mono', monospace;
+}
+
+.observability-panel .table-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+.observability-panel table,
+.trajectory-details table {
+  min-width: 720px;
+  font-size: 10px;
+}
+
+.observability-panel th,
+.observability-panel td,
+.trajectory-details th,
+.trajectory-details td {
+  padding: 7px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.evidence-status {
+  color: var(--muted);
+  font: 600 11px 'DM Mono', monospace;
+}
+
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 12px 0;
+}
+
+.evidence-grid > div {
+  min-width: 0;
+  padding: 9px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.evidence-grid dt {
+  color: var(--muted);
+  font: 9px 'DM Mono', monospace;
+  text-transform: uppercase;
+}
+
+.evidence-grid dd {
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+
+.observability-note {
+  margin: 8px 0;
+  color: var(--muted);
+  font: 10px/1.5 'DM Mono', monospace;
+  overflow-wrap: anywhere;
+}
+
+.advisory-boundary {
+  padding: 9px 10px;
+  border-left: 3px solid var(--green-bright);
+  background: rgba(56, 117, 84, .08);
+  color: var(--green-bright);
+  font: 600 9px/1.5 'DM Mono', monospace;
+}
+
+.observability-panel pre {
+  max-height: 360px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.trajectory-details {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.trajectory-details .table-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+.processing-details {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.processing-details summary {
+  cursor: pointer;
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+}
+
+@media (max-width: 1050px) {
+  .pipeline {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .observability-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .evidence-grid {
+    grid-template-columns: 1fr;
+  }
+}

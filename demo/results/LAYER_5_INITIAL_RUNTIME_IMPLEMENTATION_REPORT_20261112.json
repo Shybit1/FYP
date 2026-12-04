@@ -1,0 +1,137 @@
+{
+  "schema": "layer5_initial_runtime_implementation_report.v1",
+  "verdict": {
+    "implementation": "COMPLETE_WITHIN_OFFLINE_PRD_SCOPE",
+    "focused_verification": "PASSED",
+    "system_acceptance": "NOT_CLAIMED",
+    "sitl_or_live_activity_authorized": false
+  },
+  "executive_summary": "Layer 5 is integrated as a fail-safe advisory reporting side path. It consumes the same parsed canonical v2 document and validated AircraftState, verifies the canonical handoff, assesses health conservatively, records bounded in-process audit history, and reports allocation as unavailable because measured actuator feedback is not available. The mission runner's Layer 2-4 decisions and gates remain authoritative.",
+  "architecture": {
+    "data_flow": [
+      "Read and parse canonical aircraft-state document once",
+      "Pass validated AircraftState and canonical envelope to Layer 2-4 pipeline",
+      "Pass the same AircraftState and envelope to the Layer 5 advisory adapter",
+      "Validate canonical source identity, state snapshot, field evidence, provenance, freshness, and required-field skew",
+      "Attach the advisory result to mission-runner output without changing pipeline status or gates"
+    ],
+    "canonical_constraints": {
+      "contract": "canonical_aircraft_state.v2",
+      "per_field_freshness_limit_ms": 3000,
+      "maximum_required_field_skew_ms": 1000
+    },
+    "synthetic_state_behavior": "NOT_ASSESSED; synthetic demo state is not represented as canonical Layer 4 evidence",
+    "invalid_evidence_behavior": "INVALID_INPUT with explicit reason, no established recovery, and allocation unavailable"
+  },
+  "implementation": {
+    "health_assessment": [
+      "Empty input cannot produce NORMAL",
+      "Missing required signals are reported",
+      "Unavailable, stale, invalid, out-of-range, and unclassified signals remain distinguishable",
+      "Current evidence determines recovery establishment; insufficient current evidence cannot retain established recovery",
+      "Signal criticality is registry-defined, not caller-overridable; all mappings remain UNCLASSIFIED until explicitly resolved"
+    ],
+    "actuator_health_and_allocation": {
+      "measured_feedback_interface_available": false,
+      "commanded_effort_used_as_health_evidence": false,
+      "runtime_recommendation_status": "UNAVAILABLE",
+      "runtime_exposes_executable_actuator_commands": false,
+      "evidence_limitations_reported": true
+    },
+    "history": {
+      "storage": "bounded_in_process",
+      "capacity_records": 256,
+      "durable_persistence": false,
+      "records_timestamped_and_sequenced": true,
+      "dropped_record_count_and_truncation_reported": true
+    },
+    "mission_runner": {
+      "integration": "Layer 5 output is attached at the reporting boundary",
+      "primary_pipeline_depends_on_layer5_success": false,
+      "tcs_v2_0_changed": false
+    }
+  },
+  "changed_paths": [
+    "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp",
+    "CFR-Validator-main/src/layer5/fault_recovery.cpp",
+    "CFR-Validator-main/include/cfr_validator/layer5/runtime_advisory.hpp",
+    "CFR-Validator-main/src/layer5/runtime_advisory.cpp",
+    "CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp",
+    "CFR-Validator-main/tests/unit/test_layer5_aircraft_state_integration.cpp",
+    "CFR-Validator-main/src/CMakeLists.txt",
+    "CFR-Validator-main/CMakeLists.txt",
+    "demo/backend/mission_runner.cpp",
+    "demo/tests/test_layer1_to_layer4.py",
+    "demo/results/LAYER_5_INITIAL_RUNTIME_IMPLEMENTATION_REPORT_20261112.md",
+    "demo/results/LAYER_5_INITIAL_RUNTIME_IMPLEMENTATION_REPORT_20261112.json"
+  ],
+  "unchanged_boundaries": {
+    "layer2_production_contract_and_behavior": true,
+    "layer3_production_contract_and_behavior": true,
+    "layer4_production_contract_and_behavior": true,
+    "tcs_contract_version": "2.0",
+    "prd24_isolation_verifier": true,
+    "owner_decision_register": true
+  },
+  "tests": [
+    {
+      "command": "cmake --build CFR-Validator-main/build --target layer5_fault_recovery_tests layer5_aircraft_state_integration_tests mission_runner -j2",
+      "result": "PASSED"
+    },
+    {
+      "command": "ctest --test-dir CFR-Validator-main/build --output-on-failure -R 'Layer5(FaultRecovery|AircraftStateIntegration)Tests'",
+      "result": "2/2 PASSED"
+    },
+    {
+      "command": "cmake --build CFR-Validator-main/build --target cfr_validator_tests layer3_acceptance_tests layer4_adapter_tests -j2",
+      "result": "PASSED"
+    },
+    {
+      "command": "ctest --test-dir CFR-Validator-main/build --output-on-failure -R '^(CFRValidatorUnitTests|Layer3AcceptanceTests|Layer4AdapterTests|Layer5FaultRecoveryTests|Layer5AircraftStateIntegrationTests)$'",
+      "result": "5/5 PASSED"
+    },
+    {
+      "command": "python3 -m unittest demo.tests.test_layer1_to_layer4",
+      "result": "2/2 PASSED; software-only mock Layer 4 integration"
+    }
+  ],
+  "not_run": [
+    "SITL",
+    "runtime MAVLink",
+    "network or socket adapter tests",
+    "mission upload or read-back",
+    "arming, activation, or flight operations",
+    "unrestricted test suites"
+  ],
+  "limitations": [
+    "The exact D4 signal-to-criticality mapping remains UNCLASSIFIED pending owner review; consequently current signal evidence cannot establish NORMAL/recovery.",
+    "No measured actuator-feedback acquisition interface exists, so runtime scalar allocation remains unavailable.",
+    "History is in-process bounded memory only; it is not durable and has no crash recovery.",
+    "Isolated SITL verification and full-system acceptance are separate, not performed, and not authorized by this report."
+  ],
+  "worktree": {
+    "initial_baseline_recorded_before_implementation": {
+      "status_entries": 1147,
+      "status_hash": "214f828b52dcc250201b7386882a74385a3297ba9b4797241b55bd0813d28237",
+      "staged_paths": 295,
+      "staged_insertions": 25659,
+      "unstaged_paths": 107,
+      "unstaged_insertions": 14521,
+      "unstaged_deletions": 695
+    },
+    "final_after_report_creation": {
+      "status_entries": 1158,
+      "staged_paths": 295,
+      "staged_insertions": 25659,
+      "unstaged_paths": 108,
+      "unstaged_insertions": 16617,
+      "unstaged_deletions": 573
+    },
+    "attribution": "The repository was already substantially dirty. The nine-entry increase before creation of these two reports cannot be conclusively attributed in full; validation built in the existing in-repository build directory and pre-existing untracked work remains present. Final status after report creation contains 1,158 entries.",
+    "staged_or_committed_by_this_task": false,
+    "destructive_git_commands_used": false,
+    "unstaged_git_diff_check": "CLEAN",
+    "authored_implementation_file_whitespace": "CLEAN",
+    "staged_git_diff_check": "120 pre-existing whitespace issues reported; staged files were not modified to remediate them"
+  }
+}

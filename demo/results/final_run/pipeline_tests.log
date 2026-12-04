@@ -1,0 +1,68 @@
+test_ardupilot_mode_rejects_as_unsupported (test_pipeline.DemoPipelineTests.test_ardupilot_mode_rejects_as_unsupported) ... ok
+test_bare_hold_is_rejected_before_layer4_submission (test_pipeline.DemoPipelineTests.test_bare_hold_is_rejected_before_layer4_submission) ... ok
+test_bridge_killed_runner_keeps_timeout_timing_status (test_pipeline.DemoPipelineTests.test_bridge_killed_runner_keeps_timeout_timing_status) ... ok
+test_constraints_are_preserved_in_l3_artifacts (test_pipeline.DemoPipelineTests.test_constraints_are_preserved_in_l3_artifacts) ... ok
+test_dashboard_startup_is_read_only_and_exposes_readiness_indicators (test_pipeline.DemoPipelineTests.test_dashboard_startup_is_read_only_and_exposes_readiness_indicators) ... ok
+test_failed_prepare_timing_and_unreached_submit (test_pipeline.DemoPipelineTests.test_failed_prepare_timing_and_unreached_submit) ... ok
+test_five_second_hold_is_preserved_and_tcs_schema_valid (test_pipeline.DemoPipelineTests.test_five_second_hold_is_preserved_and_tcs_schema_valid) ... ok
+test_generated_unsupported_altitude_is_not_reported_as_success (test_pipeline.DemoPipelineTests.test_generated_unsupported_altitude_is_not_reported_as_success) ... ok
+test_health_and_presets_are_read_only_get_resources (test_pipeline.DemoPipelineTests.test_health_and_presets_are_read_only_get_resources) ... ok
+test_latency_fields_are_valid_and_correlated (test_pipeline.DemoPipelineTests.test_latency_fields_are_valid_and_correlated) ... ok
+test_latency_summary_counts_missing_and_invalid_durations (test_pipeline.DemoPipelineTests.test_latency_summary_counts_missing_and_invalid_durations) ... ok
+test_layer1_failure_has_failed_timing_and_unreached_runner (test_pipeline.DemoPipelineTests.test_layer1_failure_has_failed_timing_and_unreached_runner) ... ok
+test_layer1_rejects_zero_negative_and_malformed_hold_durations (test_pipeline.DemoPipelineTests.test_layer1_rejects_zero_negative_and_malformed_hold_durations) ... ok
+test_layer2_rejects_external_hold_without_duration_before_layer4 (test_pipeline.DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4) ... ok
+test_layer3_failure_timing_and_unreached_adapter (test_pipeline.DemoPipelineTests.test_layer3_failure_timing_and_unreached_adapter) ... ok
+test_layer_2_rejection_short_circuits_layer_3 (test_pipeline.DemoPipelineTests.test_layer_2_rejection_short_circuits_layer_3) ... ok
+test_layer_3_capability_rejection_is_real (test_pipeline.DemoPipelineTests.test_layer_3_capability_rejection_is_real) ... ok
+test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe (test_pipeline.DemoPipelineTests.test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe) ... CMake Warning at /home/shreevidya-n/ardupilot/modules/gtest/googletest/CMakeLists.txt:54 (project):
+  VERSION keyword not followed by a value or was followed by a value that
+  expanded to nothing.
+
+
+CMake Warning (deprecated) at /home/shreevidya-n/ardupilot/modules/gtest/googletest/CMakeLists.txt:56 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (policy) at /home/shreevidya-n/ardupilot/modules/gtest/googletest/cmake/internal_utils.cmake:243 (find_package):
+  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules
+  are removed.  Run "cmake --help-policy CMP0148" for policy details.  Use
+  the cmake_policy command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  /home/shreevidya-n/ardupilot/modules/gtest/googletest/CMakeLists.txt:91 (include)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- ArduPilot adapter surface intentionally includes controller-specific design markers: ARDUPILOT
+-- ArduPilot adapter surface intentionally includes controller-specific design markers: MAVLINK
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/fyp-mission-console-build
+[ 47%] Built target cfr_validator_impl
+[ 56%] Built target cfr_layer3
+[ 69%] Built target cfr_layer4
+[ 78%] Built target cfr_webots_adapter
+[ 82%] Built target cfr_ardupilot_mavlink_headers
+[ 91%] Built target cfr_ardupilot_adapter
+[100%] Built target mission_runner
+Built /home/shreevidya-n/fyp/demo/backend/mission_runner
+ok
+test_server_rebuilds_stale_runner_binary (test_pipeline.DemoPipelineTests.test_server_rebuilds_stale_runner_binary) ... ok
+test_status_endpoint_reports_timestamped_transitions_and_memory_scope (test_pipeline.DemoPipelineTests.test_status_endpoint_reports_timestamped_transitions_and_memory_scope) ... ok
+test_status_endpoint_returns_unknown_for_unknown_execution (test_pipeline.DemoPipelineTests.test_status_endpoint_returns_unknown_for_unknown_execution) ... ok
+test_test_only_expired_tcs_reaches_adapter_validation (test_pipeline.DemoPipelineTests.test_test_only_expired_tcs_reaches_adapter_validation) ... ok
+test_test_only_hard_constraint_reaches_adapter_validation (test_pipeline.DemoPipelineTests.test_test_only_hard_constraint_reaches_adapter_validation) ... ok
+test_test_only_hooks_are_disabled_by_default (test_pipeline.DemoPipelineTests.test_test_only_hooks_are_disabled_by_default) ... ok
+test_three_hundred_second_hold_is_allowed_and_301_seconds_stops_before_layer4 (test_pipeline.DemoPipelineTests.test_three_hundred_second_hold_is_allowed_and_301_seconds_stops_before_layer4) ... ok
+test_webots_mode_emits_separate_lifecycle_stages (test_pipeline.DemoPipelineTests.test_webots_mode_emits_separate_lifecycle_stages) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 6.590s
+
+OK

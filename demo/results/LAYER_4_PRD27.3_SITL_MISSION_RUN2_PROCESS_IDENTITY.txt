@@ -1,0 +1,11 @@
+pid=385889
+comm=arducopter
+exe=/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter
+cmdline=/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter --model quad --speedup 1 --home=37.0,-122.0,100,0 --defaults /home/shreevidya-n/ardupilot/Tools/autotest/default_params/copter-gps-for-yaw.parm --serial0=none: --serial1=udpclient:127.0.0.1:14540 --serial2=none: 
+exe_sha256=53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e
+sitl_network_namespace=net:[4026533322]
+runner_network_namespace=net:[4026533322]
+udp_sockets:
+State Recv-Q Send-Q Local Address:Port  Peer Address:Port Process                                 
+ESTAB 0      0          127.0.0.1:58778    127.0.0.1:14540 users:(("arducopter",pid=385889,fd=10))
+sitl_process_stopped=yes

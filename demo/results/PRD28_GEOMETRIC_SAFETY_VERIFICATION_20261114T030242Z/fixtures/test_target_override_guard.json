@@ -1,0 +1,28 @@
+{
+  "cfr": {
+    "schema_version": "1.0",
+    "command_id": "prd28-geographic-safety",
+    "intent": "WAYPOINT_NAVIGATION",
+    "parameters": {
+      "target": {
+        "kind": "WAYPOINT",
+        "name": "ALPHA"
+      }
+    },
+    "constraints": []
+  },
+  "environment": {
+    "geographic_no_fly_zones": []
+  },
+  "targets": {
+    "named_targets": [
+      {
+        "name": "ALPHA",
+        "latitude_deg": 37.0,
+        "longitude_deg": -121.9997747857809,
+        "altitude_m": 150.0,
+        "altitude_reference": "AMSL"
+      }
+    ]
+  }
+}

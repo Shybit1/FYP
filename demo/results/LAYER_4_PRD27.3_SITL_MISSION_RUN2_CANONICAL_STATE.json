@@ -1,0 +1,248 @@
+{
+  "contract": "canonical_aircraft_state.v2",
+  "fields": {
+    "airspeed_mps": {
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": null,
+      "provenance": {
+        "field": "airspeed_mps",
+        "message": "VFR_HUD",
+        "protocol": "MAVLink"
+      },
+      "reason": "SOURCE_FIELD_NOT_PUBLISHED",
+      "reference": "AIRSPEED",
+      "source_id": "1:1",
+      "status": "UNAVAILABLE",
+      "unit": "m/s",
+      "value": null
+    },
+    "altitude_agl_m": {
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": null,
+      "provenance": {
+        "field": "altitude_agl_m",
+        "message": "ALTITUDE",
+        "protocol": "MAVLink"
+      },
+      "reason": "SOURCE_FIELD_NOT_PUBLISHED",
+      "reference": "AGL",
+      "source_id": "1:1",
+      "status": "UNAVAILABLE",
+      "unit": "m",
+      "value": null
+    },
+    "altitude_amsl_m": {
+      "age_ms": 34,
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": 1794033548551,
+      "provenance": {
+        "field": "altitude_amsl_m",
+        "message": "GLOBAL_POSITION_INT",
+        "protocol": "MAVLink"
+      },
+      "reference": "AMSL",
+      "source_id": "1:1",
+      "status": "AVAILABLE",
+      "unit": "m",
+      "value": 100.1
+    },
+    "energy_state": {
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": null,
+      "provenance": {
+        "field": "energy_state",
+        "message": "SYS_STATUS",
+        "protocol": "MAVLink"
+      },
+      "reason": "SOURCE_FIELD_NOT_PUBLISHED",
+      "reference": "BATTERY_ENERGY",
+      "source_id": "1:1",
+      "status": "UNAVAILABLE",
+      "unit": "ratio",
+      "value": null
+    },
+    "fuel_remaining_percent": {
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": null,
+      "provenance": {
+        "field": "fuel_remaining_percent",
+        "message": "BATTERY_STATUS",
+        "protocol": "MAVLink"
+      },
+      "reason": "SOURCE_FIELD_NOT_PUBLISHED",
+      "reference": "FUEL",
+      "source_id": "1:1",
+      "status": "UNAVAILABLE",
+      "unit": "%",
+      "value": null
+    },
+    "heading_deg_true_north": {
+      "age_ms": 34,
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": 1794033548551,
+      "provenance": {
+        "field": "yaw",
+        "message": "GPS2_RAW",
+        "protocol": "MAVLink"
+      },
+      "reference": "TRUE_NORTH",
+      "source_id": "1:1",
+      "status": "AVAILABLE",
+      "unit": "deg",
+      "value": 0.0
+    },
+    "latitude_deg": {
+      "age_ms": 34,
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": 1794033548551,
+      "provenance": {
+        "field": "latitude_deg",
+        "message": "GLOBAL_POSITION_INT",
+        "protocol": "MAVLink"
+      },
+      "reference": "WGS84",
+      "source_id": "1:1",
+      "status": "AVAILABLE",
+      "unit": "deg",
+      "value": 37.0
+    },
+    "longitude_deg": {
+      "age_ms": 34,
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": 1794033548551,
+      "provenance": {
+        "field": "longitude_deg",
+        "message": "GLOBAL_POSITION_INT",
+        "protocol": "MAVLink"
+      },
+      "reference": "WGS84",
+      "source_id": "1:1",
+      "status": "AVAILABLE",
+      "unit": "deg",
+      "value": -122.0
+    },
+    "pitch_deg": {
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": null,
+      "provenance": {
+        "field": "pitch_deg",
+        "message": "ATTITUDE",
+        "protocol": "MAVLink"
+      },
+      "reason": "SOURCE_FIELD_NOT_PUBLISHED",
+      "reference": "BODY_ATTITUDE",
+      "source_id": "1:1",
+      "status": "UNAVAILABLE",
+      "unit": "deg",
+      "value": null
+    },
+    "roll_deg": {
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": null,
+      "provenance": {
+        "field": "roll_deg",
+        "message": "ATTITUDE",
+        "protocol": "MAVLink"
+      },
+      "reason": "SOURCE_FIELD_NOT_PUBLISHED",
+      "reference": "BODY_ATTITUDE",
+      "source_id": "1:1",
+      "status": "UNAVAILABLE",
+      "unit": "deg",
+      "value": null
+    },
+    "velocity_down_mps": {
+      "age_ms": 34,
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": 1794033548551,
+      "provenance": {
+        "field": "velocity_down_mps",
+        "message": "GLOBAL_POSITION_INT",
+        "protocol": "MAVLink"
+      },
+      "reference": "NED",
+      "source_id": "1:1",
+      "status": "AVAILABLE",
+      "unit": "m/s",
+      "value": 0.0
+    },
+    "velocity_east_mps": {
+      "age_ms": 34,
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": 1794033548551,
+      "provenance": {
+        "field": "velocity_east_mps",
+        "message": "GLOBAL_POSITION_INT",
+        "protocol": "MAVLink"
+      },
+      "reference": "NED",
+      "source_id": "1:1",
+      "status": "AVAILABLE",
+      "unit": "m/s",
+      "value": 0.0
+    },
+    "velocity_north_mps": {
+      "age_ms": 34,
+      "freshness_limit_ms": 3000,
+      "observed_at_epoch_ms": 1794033548551,
+      "provenance": {
+        "field": "velocity_north_mps",
+        "message": "GLOBAL_POSITION_INT",
+        "protocol": "MAVLink"
+      },
+      "reference": "NED",
+      "source_id": "1:1",
+      "status": "AVAILABLE",
+      "unit": "m/s",
+      "value": 0.0
+    }
+  },
+  "planning_state": {
+    "contract": "planning_aircraft_state.v2",
+    "max_snapshot_skew_ms": 1000,
+    "requirements": [
+      "altitude_amsl_m",
+      "heading_deg_true_north",
+      "latitude_deg",
+      "longitude_deg",
+      "velocity_down_mps",
+      "velocity_east_mps",
+      "velocity_north_mps"
+    ],
+    "sampled_at_epoch_ms": 1794033548585,
+    "source": {
+      "autopilot_id": 3,
+      "component_id": 1,
+      "source_host": "127.0.0.1",
+      "source_port": 58778,
+      "system_id": 1,
+      "vehicle_type": 2
+    }
+  },
+  "state": {
+    "airspeed": null,
+    "airspeed_valid": false,
+    "altitude_agl": null,
+    "altitude_amsl": 100.1,
+    "energy_state": null,
+    "fuel_remaining_percent": null,
+    "heading": 0.0,
+    "is_valid": true,
+    "pitch": null,
+    "position": {
+      "altitude": 100.1,
+      "latitude": 37.0,
+      "longitude": -122.0
+    },
+    "position_valid": true,
+    "roll": null,
+    "timestamp_ms": 1794033548585,
+    "velocity": {
+      "down": 0.0,
+      "east": 0.0,
+      "north": 0.0
+    },
+    "velocity_valid": true,
+    "vertical_velocity": 0.0
+  }
+}

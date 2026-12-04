@@ -1,0 +1,491 @@
+{
+  "allocation_recommendation": {
+    "evidence_limitations": [
+      "No measured actuator-feedback acquisition interface is established.",
+      "No actuator health or effectiveness is inferred from commanded or requested effort.",
+      "No executable actuator-command fields are exposed."
+    ],
+    "kind": "SCALAR_ADVISORY_ONLY",
+    "reason": "No approved control request or trustworthy measured actuator feedback is available.",
+    "status": "UNAVAILABLE",
+    "value": null
+  },
+  "assessment": {
+    "evidence_classified": true,
+    "evidence_complete": true,
+    "faults": [
+      {
+        "category": "SENSOR_MISSING",
+        "component": "heading_deg",
+        "description": "Optional warning sensor signal is missing",
+        "detected_at_ms": 1794626117526,
+        "fault_id": "L5F-000001",
+        "severity": "WARNING",
+        "status": "ACTIVE"
+      }
+    ],
+    "recovery_decision": "Operating degraded; requested control objectives remain feasible",
+    "recovery_established": true,
+    "signals": [
+      {
+        "availability": "UNAVAILABLE",
+        "criticality": "WARNING",
+        "freshness_limit_ms": 0,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 0,
+        "proposed_criticality": "WARNING",
+        "provenance": "",
+        "reason": "Optional warning signal is missing",
+        "required": false,
+        "signal_id": "heading_deg",
+        "status": "MISSING",
+        "validity": "UNKNOWN",
+        "value": null
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "WARNING",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "WARNING",
+        "provenance": "1:1 {\"field\":\"airspeed_mps\",\"message\":\"VFR_HUD\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": false,
+        "signal_id": "airspeed_mps",
+        "status": "OBSERVED",
+        "validity": "VALID",
+        "value": 20.0
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "WARNING",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "WARNING",
+        "provenance": "1:1 {\"field\":\"altitude_agl_m\",\"message\":\"ALTITUDE\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": false,
+        "signal_id": "altitude_agl_m",
+        "status": "OBSERVED",
+        "validity": "VALID",
+        "value": 200.0
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "CRITICAL",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "CRITICAL",
+        "provenance": "1:1 {\"field\":\"altitude_amsl_m\",\"message\":\"GLOBAL_POSITION_INT\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": true,
+        "signal_id": "altitude_amsl_m",
+        "status": "HEALTHY",
+        "validity": "VALID",
+        "value": 300.0
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "WARNING",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "WARNING",
+        "provenance": "1:1 {\"field\":\"energy_state\",\"message\":\"SYS_STATUS\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": false,
+        "signal_id": "energy_state",
+        "status": "OBSERVED",
+        "validity": "VALID",
+        "value": 0.9
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "WARNING",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "WARNING",
+        "provenance": "1:1 {\"field\":\"fuel_remaining_percent\",\"message\":\"BATTERY_STATUS\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": false,
+        "signal_id": "fuel_remaining_percent",
+        "status": "OBSERVED",
+        "validity": "VALID",
+        "value": 80.0
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "CRITICAL",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "CRITICAL",
+        "provenance": "1:1 {\"field\":\"yaw\",\"message\":\"GPS_RAW_INT\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": true,
+        "signal_id": "heading_deg_true_north",
+        "status": "HEALTHY",
+        "validity": "VALID",
+        "value": 90.0
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "CRITICAL",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "CRITICAL",
+        "provenance": "1:1 {\"field\":\"latitude_deg\",\"message\":\"GLOBAL_POSITION_INT\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": true,
+        "signal_id": "latitude_deg",
+        "status": "HEALTHY",
+        "validity": "VALID",
+        "value": 37.0
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "CRITICAL",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "CRITICAL",
+        "provenance": "1:1 {\"field\":\"longitude_deg\",\"message\":\"GLOBAL_POSITION_INT\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": true,
+        "signal_id": "longitude_deg",
+        "status": "HEALTHY",
+        "validity": "VALID",
+        "value": -122.0
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "WARNING",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "WARNING",
+        "provenance": "1:1 {\"field\":\"pitch_deg\",\"message\":\"ATTITUDE\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": false,
+        "signal_id": "pitch_deg",
+        "status": "OBSERVED",
+        "validity": "VALID",
+        "value": 0.0
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "WARNING",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "WARNING",
+        "provenance": "1:1 {\"field\":\"roll_deg\",\"message\":\"ATTITUDE\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": false,
+        "signal_id": "roll_deg",
+        "status": "OBSERVED",
+        "validity": "VALID",
+        "value": 0.0
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "CRITICAL",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "CRITICAL",
+        "provenance": "1:1 {\"field\":\"velocity_down_mps\",\"message\":\"GLOBAL_POSITION_INT\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": true,
+        "signal_id": "velocity_down_mps",
+        "status": "HEALTHY",
+        "validity": "VALID",
+        "value": 0.0
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "CRITICAL",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "CRITICAL",
+        "provenance": "1:1 {\"field\":\"velocity_east_mps\",\"message\":\"GLOBAL_POSITION_INT\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": true,
+        "signal_id": "velocity_east_mps",
+        "status": "HEALTHY",
+        "validity": "VALID",
+        "value": 0.0
+      },
+      {
+        "availability": "AVAILABLE",
+        "criticality": "CRITICAL",
+        "freshness_limit_ms": 3000,
+        "mapping_approval": "APPROVED",
+        "observed_at_ms": 1794626117526,
+        "proposed_criticality": "CRITICAL",
+        "provenance": "1:1 {\"field\":\"velocity_north_mps\",\"message\":\"GLOBAL_POSITION_INT\",\"protocol\":\"MAVLink\"}",
+        "reason": "",
+        "required": true,
+        "signal_id": "velocity_north_mps",
+        "status": "HEALTHY",
+        "validity": "VALID",
+        "value": 0.0
+      }
+    ],
+    "state": "DEGRADED",
+    "unresolved_conditions": [
+      "heading_deg: optional warning signal is missing"
+    ]
+  },
+  "history": {
+    "capacity": 256,
+    "dropped_records": 0,
+    "durable_persistence": false,
+    "empty_history_is_healthy_evidence": false,
+    "history_available": true,
+    "history_loss_reported": false,
+    "latest_sequence": 1,
+    "retained_records": 1,
+    "storage": "bounded_in_process",
+    "timestamp_ordering": "NONDECREASING",
+    "truncated": false
+  },
+  "monitor_history": {
+    "dropped_records": 0,
+    "events": [
+      {
+        "detail": "L5F-000001 SENSOR_MISSING heading_deg WARNING Optional warning sensor signal is missing",
+        "timestamp_ms": 1794626117526,
+        "type": "FAULT_DETECTED"
+      },
+      {
+        "detail": "DEGRADED: Operating degraded; requested control objectives remain feasible",
+        "timestamp_ms": 1794626117526,
+        "type": "ASSESSMENT"
+      },
+      {
+        "detail": "Operating degraded; requested control objectives remain feasible",
+        "timestamp_ms": 1794626117526,
+        "type": "RECOVERY_DECISION"
+      }
+    ],
+    "retained_records": 3,
+    "truncated": false
+  },
+  "observed_source": {
+    "canonical_contract": "canonical_aircraft_state.v2",
+    "fields": {
+      "airspeed_mps": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "airspeed_mps",
+          "message": "VFR_HUD",
+          "protocol": "MAVLink"
+        },
+        "reference": "AIRSPEED",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "m/s",
+        "value": 20.0
+      },
+      "altitude_agl_m": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "altitude_agl_m",
+          "message": "ALTITUDE",
+          "protocol": "MAVLink"
+        },
+        "reference": "AGL",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "m",
+        "value": 200.0
+      },
+      "altitude_amsl_m": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "altitude_amsl_m",
+          "message": "GLOBAL_POSITION_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "AMSL",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "m",
+        "value": 300.0
+      },
+      "energy_state": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "energy_state",
+          "message": "SYS_STATUS",
+          "protocol": "MAVLink"
+        },
+        "reference": "BATTERY_ENERGY",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "ratio",
+        "value": 0.9
+      },
+      "fuel_remaining_percent": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "fuel_remaining_percent",
+          "message": "BATTERY_STATUS",
+          "protocol": "MAVLink"
+        },
+        "reference": "FUEL",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "%",
+        "value": 80.0
+      },
+      "heading_deg_true_north": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "yaw",
+          "message": "GPS_RAW_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "TRUE_NORTH",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "deg",
+        "value": 90.0
+      },
+      "latitude_deg": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "latitude_deg",
+          "message": "GLOBAL_POSITION_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "WGS84",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "deg",
+        "value": 37.0
+      },
+      "longitude_deg": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "longitude_deg",
+          "message": "GLOBAL_POSITION_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "WGS84",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "deg",
+        "value": -122.0
+      },
+      "pitch_deg": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "pitch_deg",
+          "message": "ATTITUDE",
+          "protocol": "MAVLink"
+        },
+        "reference": "BODY_ATTITUDE",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "deg",
+        "value": 0.0
+      },
+      "roll_deg": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "roll_deg",
+          "message": "ATTITUDE",
+          "protocol": "MAVLink"
+        },
+        "reference": "BODY_ATTITUDE",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "deg",
+        "value": 0.0
+      },
+      "velocity_down_mps": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "velocity_down_mps",
+          "message": "GLOBAL_POSITION_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "NED",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "m/s",
+        "value": 0.0
+      },
+      "velocity_east_mps": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "velocity_east_mps",
+          "message": "GLOBAL_POSITION_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "NED",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "m/s",
+        "value": 0.0
+      },
+      "velocity_north_mps": {
+        "age_ms": 0,
+        "freshness_limit_ms": 3000,
+        "observed_at_epoch_ms": 1794626117526,
+        "provenance": {
+          "field": "velocity_north_mps",
+          "message": "GLOBAL_POSITION_INT",
+          "protocol": "MAVLink"
+        },
+        "reference": "NED",
+        "source_id": "1:1",
+        "status": "AVAILABLE",
+        "unit": "m/s",
+        "value": 0.0
+      }
+    },
+    "identity": {
+      "autopilot_id": 3,
+      "component_id": 1,
+      "source_host": "127.0.0.1",
+      "source_port": 14550,
+      "system_id": 1,
+      "vehicle_type": 2
+    }
+  },
+  "schema": "layer5_advisory_assessment.v1",
+  "status": "ASSESSED"
+}

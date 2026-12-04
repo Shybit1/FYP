@@ -1,0 +1,276 @@
+{
+  "schema": "prd27.2.3-sitl-telemetry-readiness-evidence-v1",
+  "task": "PRD27.2.3 Isolated SITL Telemetry Readiness Verification",
+  "overall_result": "NOT READY",
+  "completion_status": "NOT READY — ESTIMATOR_STATUS unavailable; five-second readiness was not established",
+  "scope": "Real isolated SITL telemetry readiness only; mission upload, mission read-back, mission execution, and flight capability are not verified.",
+  "previously_recorded_evidence": {
+    "prd27_2_r2": {
+      "report": "demo/results/LAYER_4_PRD27.2-R2_SITL_ISOLATION_CLOSURE_REPORT.md",
+      "evidence": "demo/results/LAYER_4_PRD27.2-R2_EVIDENCE.json",
+      "result": "PASS — loopback-only isolation baseline",
+      "binary_path": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+      "binary_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "network_namespace": "net:[4026533543]",
+      "telemetry_readiness": "NOT_ESTABLISHED"
+    },
+    "prd27_2_1": {
+      "report": "demo/results/LAYER_4_PRD27.2.1_SITL_POSITION_INITIALISATION_REPORT.md",
+      "recorded_finding": "Earlier fresh global-position telemetry could be zero-valued while GPS fix/home readiness was absent."
+    },
+    "prd27_2_2": {
+      "report": "demo/results/LAYER_4_PRD27.2.2_TELEMETRY_READINESS_GATE_REPORT.md",
+      "recorded_default_observation_window_ms": 5000,
+      "recorded_minimum_gps_fix_type": 3,
+      "live_sitl_readiness_before_this_run": "UNVERIFIED"
+    }
+  },
+  "newly_observed_evidence": {
+    "preflight": {
+      "approved_binary": {
+        "path": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+        "exists": true,
+        "executable": true,
+        "expected_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+        "observed_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+        "identity": "VERIFIED"
+      },
+      "build_configuration": {
+        "define": "AP_RCPROTOCOL_UDP_ENABLED=0",
+        "config_log": "/tmp/fyp-prd272-sitl-no-udp/config.log",
+        "compile_commands": "/tmp/fyp-prd272-sitl-no-udp/sitl/compile_commands.json",
+        "status": "VERIFIED"
+      },
+      "previous_sitl_process": {
+        "recorded_pid": 102708,
+        "present_before_run": false,
+        "active_arducopter_process_before_run": false
+      },
+      "namespace_recreation": {
+        "command": "unshare --user --map-root-user --net",
+        "status": "PASS",
+        "interfaces": [
+          "lo"
+        ],
+        "ipv4_routes": [],
+        "ipv6_route_baseline": "Expected local loopback/reject route records"
+      }
+    },
+    "prd24_isolation_verifier": {
+      "path": "/tmp/fyp-prd272-live-check",
+      "recorded_r2_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50b7f5a959",
+      "observed_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50b7f5a959",
+      "unchanged_preserved_executable": true,
+      "invocation": "/tmp/fyp-prd272-live-check 147298",
+      "exit_code": 0,
+      "verified": true,
+      "evidence_file": "/tmp/fyp-prd2723-run/prd24-isolation-verification.json",
+      "evidence_file_sha256": "112f4d93ae9506eccb4a8bd247cfed99fe6e3ee3b1414f16276fda41527ce404",
+      "network_namespace": "net:[4026533651]",
+      "runner_network_namespace": "net:[4026533651]",
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+        "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+      ],
+      "socket_bindings": [
+        {
+          "protocol": "udp",
+          "local_address": "127.0.0.1",
+          "local_port": 14540,
+          "wildcard": false
+        },
+        {
+          "protocol": "udp",
+          "local_address": "127.0.0.1",
+          "local_port": 35620,
+          "wildcard": false
+        }
+      ],
+      "wildcard_listeners": "ABSENT",
+      "non_loopback_listeners": "ABSENT",
+      "post_observation_verifier": "NOT_RUN"
+    },
+    "sitl_run": {
+      "run_directory": "/tmp/fyp-prd2723-run",
+      "binary": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+      "process_id": 147298,
+      "collector_process_id": 147292,
+      "sitl_executable": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+      "sitl_network_namespace": "net:[4026533651]",
+      "collector_network_namespace": "net:[4026533651]",
+      "namespace_entry_command": "unshare --user --map-root-user --net bash /tmp/prd273-run.sh",
+      "bounded_sitl_command": "timeout --signal=INT --kill-after=5s 45s /tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter --model quad --speedup 1 --serial0=none: --serial1=udpclient:127.0.0.1:14540 --serial2=none:",
+      "launch_arguments": [
+        "--model quad",
+        "--speedup 1",
+        "--serial0=none:",
+        "--serial1=udpclient:127.0.0.1:14540",
+        "--serial2=none:"
+      ],
+      "bounded_timeout_seconds": 45,
+      "telemetry_observation_seconds": 25,
+      "startup_log": "/tmp/fyp-prd2723-run/sitl-startup.log",
+      "startup_log_sha256": "adf0806f36a0bf8873ee9c66643e0c87b894b6a8a5a672116c08a30b88d3ad99",
+      "startup_home_line_interpreted_as_telemetry": false
+    },
+    "telemetry_capture": {
+      "collector_endpoint": "127.0.0.1:14540",
+      "source_system_component": "1/1",
+      "start_local": "2026-11-05T07:51:02.696+05:30",
+      "end_local": "2026-11-05T07:51:27.712+05:30",
+      "raw_capture": {
+        "path": "/tmp/fyp-prd2723-run/raw-mavlink.jsonl",
+        "sha256": "65f07fa5a0ca95735f809dcc581053340da90d0185894dc402dd4fd845383941",
+        "datagram_records": 364,
+        "total_decoded_mavlink_frames": 364,
+        "unexpected_source_identity_frames": 0,
+        "non_loopback_sources": 0
+      },
+      "readiness_samples": {
+        "path": "/tmp/fyp-prd2723-run/readiness-samples.jsonl",
+        "sha256": "e2b27f64e912407cfbe5bd45c991ae88d75c859705c99472ff2bc149088a376a",
+        "sample_count": 215,
+        "sampling_interval_ms": 100
+      },
+      "collector_summary": {
+        "path": "/tmp/fyp-prd2723-run/collector-summary.json",
+        "sha256": "5316ddf3784572a3741e09be8b613b907f8ce92b7faa4c5327e6783d62888954",
+        "message_counts": {
+          "HEARTBEAT": 28,
+          "GPS_RAW_INT": 102,
+          "GLOBAL_POSITION_INT": 102,
+          "HOME_POSITION": 16,
+          "ESTIMATOR_STATUS": 0,
+          "COMMAND_ACK": 48,
+          "STATUSTEXT": 28,
+          "PARAM_VALUE": 37,
+          "TIMESYNC": 2,
+          "GPS_GLOBAL_ORIGIN": 1
+        },
+        "outgoing_gcs_heartbeats": 12,
+        "outgoing_set_message_interval_requests": 48,
+        "command_ack_results": {
+          "MAV_RESULT_ACCEPTED": 36,
+          "MAV_RESULT_DENIED": 12,
+          "message_id_attribution": "UNKNOWN; COMMAND_ACK only identifies command 511"
+        },
+        "mission_protocol_frames_received": 0,
+        "outgoing_mission_protocol_frames": 0,
+        "unexpected_non_loopback_source": false
+      }
+    },
+    "shutdown": {
+      "signal_sent_to_sitl": "SIGINT",
+      "sitl_pid": 147298,
+      "sitl_process_absent_after_wait": true,
+      "active_arducopter_process_after_run": false,
+      "shutdown_status": "CONFIRMED",
+      "timeout_wrapper_exit_code": 2,
+      "collector_exit_code": 0
+    },
+    "offline_tests": {
+      "focused_readiness": {
+        "command": "/tmp/fyp-prd27-build/tests/unit/ardupilot_adapter_tests --gtest_filter='ArduPilotAdapterTests.MissionUploadFailsClosedOnUnreadyTelemetry:ArduPilotAdapterTests.MissionUploadRejectsStaleRequiredTelemetry:ArduPilotAdapterTests.MissionUploadRequiresTelemetryToRemainReadyForWindow:ArduPilotAdapterTests.MissionUploadHonorsFiveSecondReadinessWindow:ArduPilotAdapterTests.BriefValidTelemetryCannotSatisfyReadinessWindow'",
+        "run": 5,
+        "passed": 5,
+        "failed": 0
+      },
+      "complete_ardupilot_adapter_suite": {
+        "command": "/tmp/fyp-prd27-build/tests/unit/ardupilot_adapter_tests",
+        "run": 105,
+        "passed": 104,
+        "skipped": 1,
+        "failed": 0,
+        "skipped_test": "ArduPilotAdapterTests.SitlNetworkSafetyValidatesFreshNamespaceProcEvidence"
+      },
+      "ctest_layer4_and_ardupilot": {
+        "command": "ctest --test-dir /tmp/fyp-prd27-build --output-on-failure -R '^(Layer4AdapterTests|ArduPilotAdapterTests)$'",
+        "targets_run": 2,
+        "passed": 2,
+        "failed": 0
+      }
+    }
+  },
+  "derived_comparisons": {
+    "gps_valid": {
+      "result": true,
+      "fix_type": 6,
+      "minimum_fix_type": 3,
+      "satellites_visible": 10,
+      "latitude_deg": -35.3632621,
+      "longitude_deg": 149.1652374,
+      "altitude_amsl_m": 584.09,
+      "latest_age_ms": 51
+    },
+    "global_position_valid": {
+      "result": true,
+      "latitude_deg": -35.3632621,
+      "longitude_deg": 149.1652374,
+      "altitude_amsl_m": 584.09,
+      "relative_altitude_m": -0.005,
+      "latest_position_age_ms": 51,
+      "latest_altitude_age_ms": 51
+    },
+    "home_position_valid": {
+      "result": true,
+      "latitude_deg": -35.3632621,
+      "longitude_deg": 149.1652374,
+      "altitude_amsl_m": 584.09,
+      "latest_age_ms": 50,
+      "first_observed_after_run_start_ms": 22129
+    },
+    "estimator_health": {
+      "result": "NOT_READY",
+      "available": false,
+      "fresh": false,
+      "estimator_status_message_count": 0,
+      "flags": null,
+      "required_flags_mask": 55,
+      "failure_reason": "estimator_health"
+    },
+    "gps_global_consistency": {
+      "result": true,
+      "horizontal_delta_m": 0.0,
+      "altitude_delta_m": 0.0,
+      "maximum_horizontal_delta_m": 25.0,
+      "maximum_altitude_delta_m": 10.0,
+      "maximum_timestamp_skew_ms": 1000
+    },
+    "five_second_observation_window": {
+      "required_ms": 5000,
+      "observed_full_ready_duration_ms": 0,
+      "all_non_estimator_checks_continuously_passed_ms": 2849,
+      "result": "NOT_READY"
+    },
+    "overall_readiness": {
+      "status": "NOT_READY",
+      "failure_reasons": [
+        "estimator_health"
+      ]
+    }
+  },
+  "unverified_assumptions": {
+    "cause_of_missing_estimator_status": "UNKNOWN — the run does not establish whether SITL did not publish the message or the telemetry request was unsupported for that message ID.",
+    "which_message_ids_correspond_to_denied_interval_acknowledgements": "UNKNOWN — the ACKs did not carry an attribution to individual requested message IDs.",
+    "full_live_upload_safety_gate": "NOT_INVOKED — upload was prohibited by this PRD; the pure production telemetry-readiness helper was evaluated without mission API calls.",
+    "post_observation_prd24_recheck": "NOT_RUN — the unchanged PRD24 verifier passed before telemetry collection.",
+    "mission_upload_readback_and_flight_capability": "UNKNOWN — explicitly outside scope and not tested."
+  },
+  "safety_activity": {
+    "mission_count_sent": false,
+    "mission_item_or_item_int_sent": false,
+    "mission_protocol_exchange": "NOT_PERFORMED",
+    "mission_readback_or_clear": "NOT_PERFORMED",
+    "mission_activation": "NOT_PERFORMED",
+    "arming": "NOT_PERFORMED",
+    "flight_mode_change": "NOT_PERFORMED",
+    "actuator_commands": "NOT_PERFORMED",
+    "flight_execution": "NOT_STARTED",
+    "external_network_connection": "NOT_POSSIBLE_IN_VERIFIED_NAMESPACE"
+  }
+}

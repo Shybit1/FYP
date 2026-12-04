@@ -1,0 +1,187 @@
+{
+  "schema": "five_layer_demo_dashboard_implementation_report.v1",
+  "date": "2026-11-12",
+  "verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "implementation": {
+    "detailed_output_default": true,
+    "summary_option": "--summary",
+    "detailed_option": "--detailed",
+    "evidence_files": [
+      "summary.json",
+      "summary.md",
+      "layer_events.json",
+      "scenario_outputs.json",
+      "telemetry_snapshot.json",
+      "health_assessment.json"
+    ],
+    "dashboard": {
+      "read_only": true,
+      "bind_address": "127.0.0.1",
+      "default_telemetry_source": "disabled",
+      "optional_telemetry_source": "deterministic_fake",
+      "live_telemetry_implemented": false
+    },
+    "production_paths": [
+      "CNL-Normalizer-main/cfr_builder/pipeline.py",
+      "CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp",
+      "demo/scripts/offline_five_layer_demo.py",
+      "demo/backend/observability.py",
+      "demo/backend/dashboard_server.py",
+      "demo/frontend/dashboard.html",
+      "demo/frontend/dashboard.css",
+      "demo/frontend/dashboard.js"
+    ]
+  },
+  "runs": [
+    {
+      "run_id": "20261112T094916Z-888797a4",
+      "mode": "detailed",
+      "result": "PASS",
+      "event_count": 17,
+      "scenario_count": 4
+    },
+    {
+      "run_id": "20261112T095207Z-3e712047",
+      "mode": "summary",
+      "result": "PASS",
+      "event_count": 17,
+      "scenario_count": 4
+    },
+    {
+      "run_id": "20261112T095731Z-a65737cd",
+      "mode": "detailed",
+      "result": "PASS",
+      "event_count": 17,
+      "scenario_count": 4
+    }
+  ],
+  "scenarios": [
+    "normal_processing",
+    "invalid_input",
+    "degraded_telemetry",
+    "layer5_non_interference"
+  ],
+  "safety_checks": {
+    "repeatability": "PASS",
+    "external_transport_rejected_before_adapter_construction": true,
+    "layer5_authoritative_non_interference": true,
+    "actuator_or_flight_control_outputs": false,
+    "network_services_started": false,
+    "simulator_or_sitl_started": false,
+    "mission_upload_or_readback": false
+  },
+  "checks": [
+    {
+      "command": "cmake --build /tmp/l5-hardening-build-20261112 --target five_layer_functional_harness -j2",
+      "exit_code": 0,
+      "result": "BUILD_SUCCEEDED"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 ./demo/run_offline_demo.sh --summary",
+      "exit_code": 0,
+      "result": "PASS",
+      "run_id": "20261112T095207Z-3e712047"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 ./demo/run_offline_demo.sh --detailed",
+      "exit_code": 0,
+      "result": "PASS",
+      "run_id": "20261112T095731Z-a65737cd"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s demo/tests -p 'test_dashboard_observability.py' -v",
+      "exit_code": 0,
+      "tests_run": 5,
+      "tests_passed": 5
+    },
+    {
+      "command": "MISSION_RUNNER_BINARY=/tmp/l5-hardening-build-20261112/mission_runner PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s demo/tests -p 'test_layer1_to_layer4.py' -v",
+      "exit_code": 0,
+      "tests_run": 3,
+      "tests_passed": 3
+    },
+    {
+      "command": "node --check demo/frontend/dashboard.js",
+      "exit_code": 0,
+      "result": "SYNTAX_VALID"
+    },
+    {
+      "command": "In-process DashboardService evidence/API smoke check",
+      "exit_code": 0,
+      "result": "PASS",
+      "selectable_runs": 3,
+      "events_per_run": 17,
+      "fake_source_first_state": "CONNECTING",
+      "markdown_export": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "result": "NO_WHITESPACE_ERRORS_REPORTED"
+    }
+  ],
+  "preservation": {
+    "baseline": {
+      "status_paths": 1181,
+      "staged_paths": 295,
+      "unstaged_tracked_paths": 108,
+      "branch": "main",
+      "head_resolvable": false
+    },
+    "final_before_reports": {
+      "status_paths": 1209,
+      "staged_paths": 295,
+      "unstaged_tracked_paths": 108,
+      "untracked_paths": 914
+    },
+    "final_after_reports": {
+      "status_paths": 1211,
+      "staged_paths": 295,
+      "unstaged_tracked_paths": 108,
+      "untracked_paths": 916
+    },
+    "staged_or_committed_by_this_task": false,
+    "original_mission_runner_sha256": "c9b9bd2140352cb133bb9aabb65bc4285e8fad60dfa8b0b4d327bbd65dad316f",
+    "build_directory": "/tmp/l5-hardening-build-20261112",
+    "preexisting_path_attribution": "Cannot be fully reconstructed because HEAD is unresolved and the worktree was heavily modified."
+  },
+  "limitations": [
+    "Dashboard HTTP server and browser UI were not launched because the execution addendum prohibits starting network services.",
+    "Dashboard service endpoints were exercised directly in-process; JavaScript syntax was checked, but browser rendering remains unverified.",
+    "Live telemetry is not implemented; disabled and deterministic fake sources are the only options.",
+    "No live SITL, Webots, MAVLink, flight, or hardware acceptance is claimed.",
+    "Latency optimization was not started."
+  ],
+  "changed_paths": [
+    "CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp",
+    "demo/README.md",
+    "demo/backend/dashboard_server.py",
+    "demo/backend/observability.py",
+    "demo/frontend/dashboard.css",
+    "demo/frontend/dashboard.html",
+    "demo/frontend/dashboard.js",
+    "demo/run_offline_demo.sh",
+    "demo/scripts/offline_five_layer_demo.py",
+    "demo/tests/test_dashboard_observability.py",
+    "demo/results/offline_demo_runs/20261112T094916Z-888797a4/health_assessment.json",
+    "demo/results/offline_demo_runs/20261112T094916Z-888797a4/layer_events.json",
+    "demo/results/offline_demo_runs/20261112T094916Z-888797a4/scenario_outputs.json",
+    "demo/results/offline_demo_runs/20261112T094916Z-888797a4/summary.json",
+    "demo/results/offline_demo_runs/20261112T094916Z-888797a4/summary.md",
+    "demo/results/offline_demo_runs/20261112T094916Z-888797a4/telemetry_snapshot.json",
+    "demo/results/offline_demo_runs/20261112T095207Z-3e712047/health_assessment.json",
+    "demo/results/offline_demo_runs/20261112T095207Z-3e712047/layer_events.json",
+    "demo/results/offline_demo_runs/20261112T095207Z-3e712047/scenario_outputs.json",
+    "demo/results/offline_demo_runs/20261112T095207Z-3e712047/summary.json",
+    "demo/results/offline_demo_runs/20261112T095207Z-3e712047/summary.md",
+    "demo/results/offline_demo_runs/20261112T095207Z-3e712047/telemetry_snapshot.json",
+    "demo/results/offline_demo_runs/20261112T095731Z-a65737cd/health_assessment.json",
+    "demo/results/offline_demo_runs/20261112T095731Z-a65737cd/layer_events.json",
+    "demo/results/offline_demo_runs/20261112T095731Z-a65737cd/scenario_outputs.json",
+    "demo/results/offline_demo_runs/20261112T095731Z-a65737cd/summary.json",
+    "demo/results/offline_demo_runs/20261112T095731Z-a65737cd/summary.md",
+    "demo/results/offline_demo_runs/20261112T095731Z-a65737cd/telemetry_snapshot.json",
+    "demo/results/FIVE_LAYER_DEMO_DASHBOARD_IMPLEMENTATION_REPORT_20261112.md",
+    "demo/results/FIVE_LAYER_DEMO_DASHBOARD_IMPLEMENTATION_REPORT_20261112.json"
+  ]
+}

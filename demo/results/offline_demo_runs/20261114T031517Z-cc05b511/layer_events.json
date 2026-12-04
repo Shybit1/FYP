@@ -1,0 +1,3004 @@
+{
+  "schema": "five_layer_observability_events.v1",
+  "run_id": "20261114T031517Z-cc05b511",
+  "max_events": 500,
+  "truncated": false,
+  "events": [
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "shared_input",
+      "layer": 1,
+      "layer_name": "Input and mission processing",
+      "event_id": "20261114T031517Z-cc05b511:shared_input:layer1",
+      "timestamp_utc": "2026-11-14T03:15:17.561891+00:00",
+      "input_summary": {
+        "command": "GO TO WAYPOINT ALPHA",
+        "source": "offline_command_fixture"
+      },
+      "operation": "build_cfr_from_command",
+      "output_summary": {
+        "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "intent": "WAYPOINT_NAVIGATION",
+        "constraint_count": 0,
+        "canonical_cfr": {
+          "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+          "constraints": [],
+          "intent": "WAYPOINT_NAVIGATION",
+          "parameters": {
+            "target": {
+              "kind": "WAYPOINT",
+              "name": "ALPHA"
+            }
+          },
+          "schema_version": "1.0"
+        }
+      },
+      "status": "SUCCESS",
+      "reason_code": null,
+      "duration_ms": 106.9613540021237,
+      "provenance": {
+        "kind": "offline_input",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/normal_processing/layer1"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "normal_processing",
+      "layer": 2,
+      "layer_name": "Constraint validation",
+      "event_id": "20261114T031517Z-cc05b511:normal_processing:layer2",
+      "timestamp_utc": "2026-11-14T03:15:17.561891+00:00",
+      "input_summary": {
+        "cfr": {
+          "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+          "constraints": [],
+          "intent": "WAYPOINT_NAVIGATION",
+          "parameters": {
+            "target": {
+              "kind": "WAYPOINT",
+              "name": "ALPHA"
+            }
+          },
+          "schema_version": "1.0"
+        },
+        "status": "SUCCESS"
+      },
+      "operation": "validate_canonical_cfr_json",
+      "output_summary": {
+        "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "vmp_id": "vmp-1794626117527",
+        "reason_code": null,
+        "constraint_results": []
+      },
+      "status": "VALIDATED",
+      "reason_code": null,
+      "duration_ms": 0.324391,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/normal_processing"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "normal_processing",
+      "layer": 3,
+      "layer_name": "Adaptation and trajectory generation",
+      "event_id": "20261114T031517Z-cc05b511:normal_processing:layer3",
+      "timestamp_utc": "2026-11-14T03:15:17.561891+00:00",
+      "input_summary": {
+        "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "constraint_results": [],
+        "status": "VALIDATED",
+        "vmp_id": "vmp-1794626117527"
+      },
+      "operation": "L2ToL3Adapter and TrajectoryGenerator",
+      "output_summary": {
+        "intent": "WAYPOINT_NAVIGATION",
+        "tcs_contract_version": "2.0",
+        "waypoint_count": 30
+      },
+      "status": "GENERATED",
+      "reason_code": null,
+      "duration_ms": 0.114683,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/normal_processing"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "normal_processing",
+      "layer": 4,
+      "layer_name": "Canonical telemetry and execution adapter",
+      "event_id": "20261114T031517Z-cc05b511:normal_processing:layer4",
+      "timestamp_utc": "2026-11-14T03:15:17.561891+00:00",
+      "input_summary": {
+        "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "mission_intent": "WAYPOINT_NAVIGATION",
+        "mission_parameters": {
+          "target": {
+            "kind": "WAYPOINT",
+            "name": "ALPHA"
+          }
+        },
+        "point_count": 30,
+        "points": 30,
+        "resolved_targets": [
+          {
+            "geometry": {
+              "altitude": 56.0,
+              "altitude_reference": "AGL",
+              "latitude": 37.0001,
+              "longitude": -121.9999
+            },
+            "kind": "WAYPOINT",
+            "name": "ALPHA"
+          }
+        ],
+        "status": "GENERATED",
+        "tcs_command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "tcs_contract_version": "2.0",
+        "tcs_sequence_id": "tcs-cmd-4c60fd803e2c498a85bf0ca391fc2612-1794626117527",
+        "trajectory_points": [
+          {
+            "altitude": 200.0,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.0,
+              "longitude": -122.0
+            },
+            "time_from_start_s": 0,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 195.0344827586207,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00000344827586,
+              "longitude": -121.99999655172414
+            },
+            "time_from_start_s": 1,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 190.06896551724137,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000006896551724,
+              "longitude": -121.99999310344828
+            },
+            "time_from_start_s": 2,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 185.10344827586206,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00001034482759,
+              "longitude": -121.99998965517241
+            },
+            "time_from_start_s": 3,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 180.13793103448276,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00001379310345,
+              "longitude": -121.99998620689655
+            },
+            "time_from_start_s": 4,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 175.17241379310343,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00001724137931,
+              "longitude": -121.99998275862069
+            },
+            "time_from_start_s": 5,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 170.20689655172413,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00002068965517,
+              "longitude": -121.99997931034483
+            },
+            "time_from_start_s": 6,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 165.24137931034483,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000024137931035,
+              "longitude": -121.99997586206896
+            },
+            "time_from_start_s": 7,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 160.27586206896552,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.0000275862069,
+              "longitude": -121.9999724137931
+            },
+            "time_from_start_s": 8,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 155.31034482758622,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00003103448276,
+              "longitude": -121.99996896551724
+            },
+            "time_from_start_s": 9,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 150.3448275862069,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00003448275862,
+              "longitude": -121.99996551724138
+            },
+            "time_from_start_s": 10,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 145.3793103448276,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000037931034484,
+              "longitude": -121.99996206896552
+            },
+            "time_from_start_s": 11,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 140.41379310344828,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000041379310346,
+              "longitude": -121.99995862068965
+            },
+            "time_from_start_s": 12,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 135.44827586206895,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00004482758621,
+              "longitude": -121.99995517241379
+            },
+            "time_from_start_s": 13,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 130.48275862068965,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00004827586207,
+              "longitude": -121.99995172413793
+            },
+            "time_from_start_s": 14,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 125.51724137931033,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00005172413793,
+              "longitude": -121.99994827586207
+            },
+            "time_from_start_s": 15,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 120.55172413793103,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000055172413795,
+              "longitude": -121.9999448275862
+            },
+            "time_from_start_s": 16,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 115.58620689655173,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00005862068966,
+              "longitude": -121.99994137931034
+            },
+            "time_from_start_s": 17,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 110.62068965517241,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00006206896552,
+              "longitude": -121.99993793103448
+            },
+            "time_from_start_s": 18,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 105.65517241379311,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00006551724138,
+              "longitude": -121.99993448275862
+            },
+            "time_from_start_s": 19,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 100.68965517241378,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000068965517244,
+              "longitude": -121.99993103448276
+            },
+            "time_from_start_s": 20,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 95.72413793103448,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000072413793106,
+              "longitude": -121.9999275862069
+            },
+            "time_from_start_s": 21,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 90.75862068965517,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00007586206897,
+              "longitude": -121.99992413793103
+            },
+            "time_from_start_s": 22,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 85.79310344827586,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00007931034483,
+              "longitude": -121.99992068965517
+            },
+            "time_from_start_s": 23,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 80.82758620689656,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00008275862069,
+              "longitude": -121.99991724137931
+            },
+            "time_from_start_s": 24,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 75.86206896551725,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000086206896555,
+              "longitude": -121.99991379310345
+            },
+            "time_from_start_s": 25,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 70.89655172413794,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00008965517242,
+              "longitude": -121.99991034482758
+            },
+            "time_from_start_s": 26,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 65.93103448275863,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00009310344828,
+              "longitude": -121.99990689655172
+            },
+            "time_from_start_s": 27,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 60.9655172413793,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00009655172414,
+              "longitude": -121.99990344827586
+            },
+            "time_from_start_s": 28,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 56.0,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.0001,
+              "longitude": -121.9999
+            },
+            "time_from_start_s": 29,
+            "velocity": {
+              "down": 0.0,
+              "east": 0.0,
+              "north": 0.0
+            }
+          }
+        ]
+      },
+      "operation": "ArduPilotAdapter and canonical_state_from_telemetry",
+      "output_summary": {
+        "adapter": "ArduPilotAdapter",
+        "transport": "in-memory fake; no sockets",
+        "canonical_schema": "canonical_aircraft_state.v2",
+        "execution_id": "ardupilot-exec-1"
+      },
+      "status": "COMPLETED",
+      "reason_code": null,
+      "duration_ms": 5.431481,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/normal_processing"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "normal_processing",
+      "layer": 5,
+      "layer_name": "Advisory health assessment",
+      "event_id": "20261114T031517Z-cc05b511:normal_processing:layer5",
+      "timestamp_utc": "2026-11-14T03:15:17.561891+00:00",
+      "input_summary": {
+        "adapter": "ArduPilotAdapter",
+        "canonical_document": {
+          "contract": "canonical_aircraft_state.v2",
+          "fields": {
+            "airspeed_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "airspeed_mps",
+                "message": "VFR_HUD",
+                "protocol": "MAVLink"
+              },
+              "reference": "AIRSPEED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 20.0
+            },
+            "altitude_agl_m": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "altitude_agl_m",
+                "message": "ALTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "AGL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m",
+              "value": 200.0
+            },
+            "altitude_amsl_m": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "altitude_amsl_m",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "AMSL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m",
+              "value": 300.0
+            },
+            "energy_state": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "energy_state",
+                "message": "SYS_STATUS",
+                "protocol": "MAVLink"
+              },
+              "reference": "BATTERY_ENERGY",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "ratio",
+              "value": 0.9
+            },
+            "fuel_remaining_percent": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "fuel_remaining_percent",
+                "message": "BATTERY_STATUS",
+                "protocol": "MAVLink"
+              },
+              "reference": "FUEL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "%",
+              "value": 80.0
+            },
+            "heading_deg_true_north": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "yaw",
+                "message": "GPS_RAW_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "TRUE_NORTH",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 90.0
+            },
+            "latitude_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "latitude_deg",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "WGS84",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 37.0
+            },
+            "longitude_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "longitude_deg",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "WGS84",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": -122.0
+            },
+            "pitch_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "pitch_deg",
+                "message": "ATTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "BODY_ATTITUDE",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 0.0
+            },
+            "roll_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "roll_deg",
+                "message": "ATTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "BODY_ATTITUDE",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 0.0
+            },
+            "velocity_down_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "velocity_down_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            },
+            "velocity_east_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "velocity_east_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            },
+            "velocity_north_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117526,
+              "provenance": {
+                "field": "velocity_north_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            }
+          },
+          "planning_state": {
+            "contract": "planning_aircraft_state.v2",
+            "max_snapshot_skew_ms": 1000,
+            "requirements": [
+              "altitude_amsl_m",
+              "heading_deg_true_north",
+              "latitude_deg",
+              "longitude_deg",
+              "velocity_down_mps",
+              "velocity_east_mps",
+              "velocity_north_mps"
+            ],
+            "sampled_at_epoch_ms": 1794626117526,
+            "source": {
+              "autopilot_id": 3,
+              "component_id": 1,
+              "source_host": "127.0.0.1",
+              "source_port": 14550,
+              "system_id": 1,
+              "vehicle_type": 2
+            }
+          },
+          "state": {
+            "airspeed": 20.0,
+            "airspeed_valid": true,
+            "altitude_agl": 200.0,
+            "altitude_amsl": 300.0,
+            "energy_state": 0.9,
+            "fuel_remaining_percent": 80.0,
+            "heading": 90.0,
+            "is_valid": true,
+            "pitch": 0.0,
+            "position": {
+              "altitude": 300.0,
+              "latitude": 37.0,
+              "longitude": -122.0
+            },
+            "position_valid": true,
+            "roll": 0.0,
+            "timestamp_ms": 1794626117526,
+            "velocity": {
+              "down": 0.0,
+              "east": 0.0,
+              "north": 0.0
+            },
+            "velocity_valid": true,
+            "vertical_velocity": 0.0
+          }
+        },
+        "execution_id": "ardupilot-exec-1",
+        "status": "COMPLETED",
+        "transport": "in-memory fake; no sockets",
+        "vehicle_state": "Required ArduPilot telemetry is fresh"
+      },
+      "operation": "RuntimeAdvisoryAdapter",
+      "output_summary": {
+        "status": "ASSESSED",
+        "assessment_state": "DEGRADED",
+        "recovery_established": true,
+        "signal_count": 14
+      },
+      "status": "ASSESSED",
+      "reason_code": null,
+      "duration_ms": 4.208683,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/normal_processing"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "invalid_input",
+      "layer": 2,
+      "layer_name": "Constraint validation",
+      "event_id": "20261114T031517Z-cc05b511:invalid_input:layer2",
+      "timestamp_utc": "2026-11-14T03:15:17.595806+00:00",
+      "input_summary": {
+        "cfr": {
+          "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+          "constraints": [],
+          "intent": "WAYPOINT_NAVIGATION",
+          "parameters": {
+            "target": {
+              "kind": "WAYPOINT",
+              "name": "ALPHA"
+            }
+          },
+          "schema_version": "1.0"
+        },
+        "status": "SUCCESS"
+      },
+      "operation": "validate_canonical_cfr_json",
+      "output_summary": {
+        "command_id": null,
+        "vmp_id": null,
+        "reason_code": "CONSTRAINT_VIOLATION",
+        "constraint_results": [
+          {
+            "actual_value": 20.0,
+            "constraint_id": "offline-demo-impossible-min-speed",
+            "limit_value": 1000.0,
+            "margin": -980.0,
+            "message": "Speed below minimum",
+            "status": "FAIL"
+          }
+        ]
+      },
+      "status": "REJECTED",
+      "reason_code": "CONSTRAINT_VIOLATION",
+      "duration_ms": 0.463225,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/invalid_input"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "invalid_input",
+      "layer": 3,
+      "layer_name": "Adaptation and trajectory generation",
+      "event_id": "20261114T031517Z-cc05b511:invalid_input:layer3",
+      "timestamp_utc": "2026-11-14T03:15:17.595806+00:00",
+      "input_summary": {
+        "constraint_results": [
+          {
+            "actual_value": 20.0,
+            "constraint_id": "offline-demo-impossible-min-speed",
+            "limit_value": 1000.0,
+            "margin": -980.0,
+            "message": "Speed below minimum",
+            "status": "FAIL"
+          }
+        ],
+        "reason": "Speed below minimum",
+        "reason_code": "CONSTRAINT_VIOLATION",
+        "status": "REJECTED",
+        "test_constraint_id": "offline-demo-impossible-min-speed"
+      },
+      "operation": "L2ToL3Adapter and TrajectoryGenerator",
+      "output_summary": {
+        "intent": null,
+        "tcs_contract_version": null,
+        "waypoint_count": 0
+      },
+      "status": "NOT_EXECUTED",
+      "reason_code": null,
+      "duration_ms": null,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/invalid_input"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "invalid_input",
+      "layer": 4,
+      "layer_name": "Canonical telemetry and execution adapter",
+      "event_id": "20261114T031517Z-cc05b511:invalid_input:layer4",
+      "timestamp_utc": "2026-11-14T03:15:17.595806+00:00",
+      "input_summary": {
+        "status": "NOT_EXECUTED"
+      },
+      "operation": "ArduPilotAdapter and canonical_state_from_telemetry",
+      "output_summary": {
+        "canonical_schema": "canonical_aircraft_state.v2",
+        "adapter": "ArduPilotAdapter",
+        "execution_submitted": false
+      },
+      "status": "CANONICAL_READY_EXECUTION_NOT_SUBMITTED",
+      "reason_code": null,
+      "duration_ms": 1.175267,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/invalid_input"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "invalid_input",
+      "layer": 5,
+      "layer_name": "Advisory health assessment",
+      "event_id": "20261114T031517Z-cc05b511:invalid_input:layer5",
+      "timestamp_utc": "2026-11-14T03:15:17.595806+00:00",
+      "input_summary": {
+        "adapter": "ArduPilotAdapter",
+        "canonical_document": {
+          "contract": "canonical_aircraft_state.v2",
+          "fields": {
+            "airspeed_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "airspeed_mps",
+                "message": "VFR_HUD",
+                "protocol": "MAVLink"
+              },
+              "reference": "AIRSPEED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 20.0
+            },
+            "altitude_agl_m": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "altitude_agl_m",
+                "message": "ALTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "AGL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m",
+              "value": 200.0
+            },
+            "altitude_amsl_m": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "altitude_amsl_m",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "AMSL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m",
+              "value": 300.0
+            },
+            "energy_state": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "energy_state",
+                "message": "SYS_STATUS",
+                "protocol": "MAVLink"
+              },
+              "reference": "BATTERY_ENERGY",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "ratio",
+              "value": 0.9
+            },
+            "fuel_remaining_percent": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "fuel_remaining_percent",
+                "message": "BATTERY_STATUS",
+                "protocol": "MAVLink"
+              },
+              "reference": "FUEL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "%",
+              "value": 80.0
+            },
+            "heading_deg_true_north": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "yaw",
+                "message": "GPS_RAW_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "TRUE_NORTH",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 90.0
+            },
+            "latitude_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "latitude_deg",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "WGS84",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 37.0
+            },
+            "longitude_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "longitude_deg",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "WGS84",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": -122.0
+            },
+            "pitch_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "pitch_deg",
+                "message": "ATTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "BODY_ATTITUDE",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 0.0
+            },
+            "roll_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "roll_deg",
+                "message": "ATTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "BODY_ATTITUDE",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 0.0
+            },
+            "velocity_down_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "velocity_down_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            },
+            "velocity_east_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "velocity_east_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            },
+            "velocity_north_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117588,
+              "provenance": {
+                "field": "velocity_north_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            }
+          },
+          "planning_state": {
+            "contract": "planning_aircraft_state.v2",
+            "max_snapshot_skew_ms": 1000,
+            "requirements": [
+              "altitude_amsl_m",
+              "heading_deg_true_north",
+              "latitude_deg",
+              "longitude_deg",
+              "velocity_down_mps",
+              "velocity_east_mps",
+              "velocity_north_mps"
+            ],
+            "sampled_at_epoch_ms": 1794626117588,
+            "source": {
+              "autopilot_id": 3,
+              "component_id": 1,
+              "source_host": "127.0.0.1",
+              "source_port": 14550,
+              "system_id": 1,
+              "vehicle_type": 2
+            }
+          },
+          "state": {
+            "airspeed": 20.0,
+            "airspeed_valid": true,
+            "altitude_agl": 200.0,
+            "altitude_amsl": 300.0,
+            "energy_state": 0.9,
+            "fuel_remaining_percent": 80.0,
+            "heading": 90.0,
+            "is_valid": true,
+            "pitch": 0.0,
+            "position": {
+              "altitude": 300.0,
+              "latitude": 37.0,
+              "longitude": -122.0
+            },
+            "position_valid": true,
+            "roll": 0.0,
+            "timestamp_ms": 1794626117588,
+            "velocity": {
+              "down": 0.0,
+              "east": 0.0,
+              "north": 0.0
+            },
+            "velocity_valid": true,
+            "vertical_velocity": 0.0
+          }
+        },
+        "status": "CANONICAL_READY_EXECUTION_NOT_SUBMITTED"
+      },
+      "operation": "RuntimeAdvisoryAdapter",
+      "output_summary": {
+        "reason": "Layer 2 rejected the mission before Layer 5 mission reporting",
+        "status": "NOT_ASSESSED"
+      },
+      "status": "NOT_ASSESSED",
+      "reason_code": null,
+      "duration_ms": null,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/invalid_input"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "degraded_telemetry",
+      "layer": 2,
+      "layer_name": "Constraint validation",
+      "event_id": "20261114T031517Z-cc05b511:degraded_telemetry:layer2",
+      "timestamp_utc": "2026-11-14T03:15:17.631267+00:00",
+      "input_summary": {
+        "cfr": {
+          "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+          "constraints": [],
+          "intent": "WAYPOINT_NAVIGATION",
+          "parameters": {
+            "target": {
+              "kind": "WAYPOINT",
+              "name": "ALPHA"
+            }
+          },
+          "schema_version": "1.0"
+        },
+        "status": "SUCCESS"
+      },
+      "operation": "validate_canonical_cfr_json",
+      "output_summary": {
+        "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "vmp_id": "vmp-1794626117599",
+        "reason_code": null,
+        "constraint_results": []
+      },
+      "status": "VALIDATED",
+      "reason_code": null,
+      "duration_ms": 0.369608,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/degraded_telemetry"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "degraded_telemetry",
+      "layer": 3,
+      "layer_name": "Adaptation and trajectory generation",
+      "event_id": "20261114T031517Z-cc05b511:degraded_telemetry:layer3",
+      "timestamp_utc": "2026-11-14T03:15:17.631267+00:00",
+      "input_summary": {
+        "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "constraint_results": [],
+        "status": "VALIDATED",
+        "vmp_id": "vmp-1794626117599"
+      },
+      "operation": "L2ToL3Adapter and TrajectoryGenerator",
+      "output_summary": {
+        "intent": "WAYPOINT_NAVIGATION",
+        "tcs_contract_version": "2.0",
+        "waypoint_count": 30
+      },
+      "status": "GENERATED",
+      "reason_code": null,
+      "duration_ms": 0.121439,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/degraded_telemetry"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "degraded_telemetry",
+      "layer": 4,
+      "layer_name": "Canonical telemetry and execution adapter",
+      "event_id": "20261114T031517Z-cc05b511:degraded_telemetry:layer4",
+      "timestamp_utc": "2026-11-14T03:15:17.631267+00:00",
+      "input_summary": {
+        "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "mission_intent": "WAYPOINT_NAVIGATION",
+        "mission_parameters": {
+          "target": {
+            "kind": "WAYPOINT",
+            "name": "ALPHA"
+          }
+        },
+        "point_count": 30,
+        "points": 30,
+        "resolved_targets": [
+          {
+            "geometry": {
+              "altitude": 56.0,
+              "altitude_reference": "AGL",
+              "latitude": 37.0001,
+              "longitude": -121.9999
+            },
+            "kind": "WAYPOINT",
+            "name": "ALPHA"
+          }
+        ],
+        "status": "GENERATED",
+        "tcs_command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "tcs_contract_version": "2.0",
+        "tcs_sequence_id": "tcs-cmd-4c60fd803e2c498a85bf0ca391fc2612-1794626117599",
+        "trajectory_points": [
+          {
+            "altitude": 200.0,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.0,
+              "longitude": -122.0
+            },
+            "time_from_start_s": 0,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 195.0344827586207,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00000344827586,
+              "longitude": -121.99999655172414
+            },
+            "time_from_start_s": 1,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 190.06896551724137,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000006896551724,
+              "longitude": -121.99999310344828
+            },
+            "time_from_start_s": 2,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 185.10344827586206,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00001034482759,
+              "longitude": -121.99998965517241
+            },
+            "time_from_start_s": 3,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 180.13793103448276,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00001379310345,
+              "longitude": -121.99998620689655
+            },
+            "time_from_start_s": 4,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 175.17241379310343,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00001724137931,
+              "longitude": -121.99998275862069
+            },
+            "time_from_start_s": 5,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 170.20689655172413,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00002068965517,
+              "longitude": -121.99997931034483
+            },
+            "time_from_start_s": 6,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 165.24137931034483,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000024137931035,
+              "longitude": -121.99997586206896
+            },
+            "time_from_start_s": 7,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 160.27586206896552,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.0000275862069,
+              "longitude": -121.9999724137931
+            },
+            "time_from_start_s": 8,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 155.31034482758622,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00003103448276,
+              "longitude": -121.99996896551724
+            },
+            "time_from_start_s": 9,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 150.3448275862069,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00003448275862,
+              "longitude": -121.99996551724138
+            },
+            "time_from_start_s": 10,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 145.3793103448276,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000037931034484,
+              "longitude": -121.99996206896552
+            },
+            "time_from_start_s": 11,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 140.41379310344828,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000041379310346,
+              "longitude": -121.99995862068965
+            },
+            "time_from_start_s": 12,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 135.44827586206895,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00004482758621,
+              "longitude": -121.99995517241379
+            },
+            "time_from_start_s": 13,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 130.48275862068965,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00004827586207,
+              "longitude": -121.99995172413793
+            },
+            "time_from_start_s": 14,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 125.51724137931033,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00005172413793,
+              "longitude": -121.99994827586207
+            },
+            "time_from_start_s": 15,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 120.55172413793103,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000055172413795,
+              "longitude": -121.9999448275862
+            },
+            "time_from_start_s": 16,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 115.58620689655173,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00005862068966,
+              "longitude": -121.99994137931034
+            },
+            "time_from_start_s": 17,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 110.62068965517241,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00006206896552,
+              "longitude": -121.99993793103448
+            },
+            "time_from_start_s": 18,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 105.65517241379311,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00006551724138,
+              "longitude": -121.99993448275862
+            },
+            "time_from_start_s": 19,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 100.68965517241378,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000068965517244,
+              "longitude": -121.99993103448276
+            },
+            "time_from_start_s": 20,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 95.72413793103448,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000072413793106,
+              "longitude": -121.9999275862069
+            },
+            "time_from_start_s": 21,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 90.75862068965517,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00007586206897,
+              "longitude": -121.99992413793103
+            },
+            "time_from_start_s": 22,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 85.79310344827586,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00007931034483,
+              "longitude": -121.99992068965517
+            },
+            "time_from_start_s": 23,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 80.82758620689656,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00008275862069,
+              "longitude": -121.99991724137931
+            },
+            "time_from_start_s": 24,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 75.86206896551725,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000086206896555,
+              "longitude": -121.99991379310345
+            },
+            "time_from_start_s": 25,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 70.89655172413794,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00008965517242,
+              "longitude": -121.99991034482758
+            },
+            "time_from_start_s": 26,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 65.93103448275863,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00009310344828,
+              "longitude": -121.99990689655172
+            },
+            "time_from_start_s": 27,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 60.9655172413793,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00009655172414,
+              "longitude": -121.99990344827586
+            },
+            "time_from_start_s": 28,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 56.0,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.0001,
+              "longitude": -121.9999
+            },
+            "time_from_start_s": 29,
+            "velocity": {
+              "down": 0.0,
+              "east": 0.0,
+              "north": 0.0
+            }
+          }
+        ]
+      },
+      "operation": "ArduPilotAdapter and canonical_state_from_telemetry",
+      "output_summary": {
+        "adapter": "ArduPilotAdapter",
+        "transport": "in-memory fake; no sockets",
+        "canonical_schema": "canonical_aircraft_state.v2",
+        "execution_id": "ardupilot-exec-1"
+      },
+      "status": "COMPLETED",
+      "reason_code": null,
+      "duration_ms": 5.159409,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/degraded_telemetry"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "degraded_telemetry",
+      "layer": 5,
+      "layer_name": "Advisory health assessment",
+      "event_id": "20261114T031517Z-cc05b511:degraded_telemetry:layer5",
+      "timestamp_utc": "2026-11-14T03:15:17.631267+00:00",
+      "input_summary": {
+        "adapter": "ArduPilotAdapter",
+        "canonical_document": {
+          "contract": "canonical_aircraft_state.v2",
+          "fields": {
+            "airspeed_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "airspeed_mps",
+                "message": "VFR_HUD",
+                "protocol": "MAVLink"
+              },
+              "reference": "AIRSPEED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 20.0
+            },
+            "altitude_agl_m": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "altitude_agl_m",
+                "message": "ALTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "AGL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m",
+              "value": 200.0
+            },
+            "altitude_amsl_m": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "altitude_amsl_m",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "AMSL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m",
+              "value": 300.0
+            },
+            "energy_state": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "energy_state",
+                "message": "SYS_STATUS",
+                "protocol": "MAVLink"
+              },
+              "reference": "BATTERY_ENERGY",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "ratio",
+              "value": 0.9
+            },
+            "fuel_remaining_percent": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "fuel_remaining_percent",
+                "message": "BATTERY_STATUS",
+                "protocol": "MAVLink"
+              },
+              "reference": "FUEL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "%",
+              "value": 80.0
+            },
+            "heading_deg_true_north": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "yaw",
+                "message": "GPS_RAW_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "TRUE_NORTH",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 90.0
+            },
+            "latitude_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "latitude_deg",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "WGS84",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 37.0
+            },
+            "longitude_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "longitude_deg",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "WGS84",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": -122.0
+            },
+            "pitch_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "pitch_deg",
+                "message": "ATTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "BODY_ATTITUDE",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 0.0
+            },
+            "roll_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "roll_deg",
+                "message": "ATTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "BODY_ATTITUDE",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 0.0
+            },
+            "velocity_down_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "velocity_down_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            },
+            "velocity_east_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "velocity_east_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            },
+            "velocity_north_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117598,
+              "provenance": {
+                "field": "velocity_north_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            }
+          },
+          "planning_state": {
+            "contract": "planning_aircraft_state.v2",
+            "max_snapshot_skew_ms": 1000,
+            "requirements": [
+              "altitude_amsl_m",
+              "heading_deg_true_north",
+              "latitude_deg",
+              "longitude_deg",
+              "velocity_down_mps",
+              "velocity_east_mps",
+              "velocity_north_mps"
+            ],
+            "sampled_at_epoch_ms": 1794626117598,
+            "source": {
+              "autopilot_id": 3,
+              "component_id": 1,
+              "source_host": "127.0.0.1",
+              "source_port": 14550,
+              "system_id": 1,
+              "vehicle_type": 2
+            }
+          },
+          "state": {
+            "airspeed": 20.0,
+            "airspeed_valid": true,
+            "altitude_agl": 200.0,
+            "altitude_amsl": 300.0,
+            "energy_state": 0.9,
+            "fuel_remaining_percent": 80.0,
+            "heading": 90.0,
+            "is_valid": true,
+            "pitch": 0.0,
+            "position": {
+              "altitude": 300.0,
+              "latitude": 37.0,
+              "longitude": -122.0
+            },
+            "position_valid": true,
+            "roll": 0.0,
+            "timestamp_ms": 1794626117598,
+            "velocity": {
+              "down": 0.0,
+              "east": 0.0,
+              "north": 0.0
+            },
+            "velocity_valid": true,
+            "vertical_velocity": 0.0
+          }
+        },
+        "execution_id": "ardupilot-exec-1",
+        "status": "COMPLETED",
+        "transport": "in-memory fake; no sockets",
+        "vehicle_state": "Required ArduPilot telemetry is fresh"
+      },
+      "operation": "RuntimeAdvisoryAdapter",
+      "output_summary": {
+        "status": "ASSESSED",
+        "assessment_state": "CRITICAL",
+        "recovery_established": false,
+        "signal_count": 14
+      },
+      "status": "ASSESSED",
+      "reason_code": null,
+      "duration_ms": 4.088312,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/degraded_telemetry"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "layer5_non_interference",
+      "layer": 2,
+      "layer_name": "Constraint validation",
+      "event_id": "20261114T031517Z-cc05b511:layer5_non_interference:layer2",
+      "timestamp_utc": "2026-11-14T03:15:17.673424+00:00",
+      "input_summary": {
+        "cfr": {
+          "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+          "constraints": [],
+          "intent": "WAYPOINT_NAVIGATION",
+          "parameters": {
+            "target": {
+              "kind": "WAYPOINT",
+              "name": "ALPHA"
+            }
+          },
+          "schema_version": "1.0"
+        },
+        "status": "SUCCESS"
+      },
+      "operation": "validate_canonical_cfr_json",
+      "output_summary": {
+        "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "vmp_id": "vmp-1794626117635",
+        "reason_code": null,
+        "constraint_results": []
+      },
+      "status": "VALIDATED",
+      "reason_code": null,
+      "duration_ms": 0.327439,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/layer5_non_interference"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "layer5_non_interference",
+      "layer": 3,
+      "layer_name": "Adaptation and trajectory generation",
+      "event_id": "20261114T031517Z-cc05b511:layer5_non_interference:layer3",
+      "timestamp_utc": "2026-11-14T03:15:17.673424+00:00",
+      "input_summary": {
+        "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "constraint_results": [],
+        "status": "VALIDATED",
+        "vmp_id": "vmp-1794626117635"
+      },
+      "operation": "L2ToL3Adapter and TrajectoryGenerator",
+      "output_summary": {
+        "intent": "WAYPOINT_NAVIGATION",
+        "tcs_contract_version": "2.0",
+        "waypoint_count": 30
+      },
+      "status": "GENERATED",
+      "reason_code": null,
+      "duration_ms": 0.114765,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/layer5_non_interference"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "layer5_non_interference",
+      "layer": 4,
+      "layer_name": "Canonical telemetry and execution adapter",
+      "event_id": "20261114T031517Z-cc05b511:layer5_non_interference:layer4",
+      "timestamp_utc": "2026-11-14T03:15:17.673424+00:00",
+      "input_summary": {
+        "command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "mission_intent": "WAYPOINT_NAVIGATION",
+        "mission_parameters": {
+          "target": {
+            "kind": "WAYPOINT",
+            "name": "ALPHA"
+          }
+        },
+        "point_count": 30,
+        "points": 30,
+        "resolved_targets": [
+          {
+            "geometry": {
+              "altitude": 56.0,
+              "altitude_reference": "AGL",
+              "latitude": 37.0001,
+              "longitude": -121.9999
+            },
+            "kind": "WAYPOINT",
+            "name": "ALPHA"
+          }
+        ],
+        "status": "GENERATED",
+        "tcs_command_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+        "tcs_contract_version": "2.0",
+        "tcs_sequence_id": "tcs-cmd-4c60fd803e2c498a85bf0ca391fc2612-1794626117635",
+        "trajectory_points": [
+          {
+            "altitude": 200.0,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.0,
+              "longitude": -122.0
+            },
+            "time_from_start_s": 0,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 195.0344827586207,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00000344827586,
+              "longitude": -121.99999655172414
+            },
+            "time_from_start_s": 1,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 190.06896551724137,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000006896551724,
+              "longitude": -121.99999310344828
+            },
+            "time_from_start_s": 2,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 185.10344827586206,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00001034482759,
+              "longitude": -121.99998965517241
+            },
+            "time_from_start_s": 3,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 180.13793103448276,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00001379310345,
+              "longitude": -121.99998620689655
+            },
+            "time_from_start_s": 4,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 175.17241379310343,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00001724137931,
+              "longitude": -121.99998275862069
+            },
+            "time_from_start_s": 5,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 170.20689655172413,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00002068965517,
+              "longitude": -121.99997931034483
+            },
+            "time_from_start_s": 6,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 165.24137931034483,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000024137931035,
+              "longitude": -121.99997586206896
+            },
+            "time_from_start_s": 7,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 160.27586206896552,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.0000275862069,
+              "longitude": -121.9999724137931
+            },
+            "time_from_start_s": 8,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 155.31034482758622,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00003103448276,
+              "longitude": -121.99996896551724
+            },
+            "time_from_start_s": 9,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 150.3448275862069,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00003448275862,
+              "longitude": -121.99996551724138
+            },
+            "time_from_start_s": 10,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 145.3793103448276,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000037931034484,
+              "longitude": -121.99996206896552
+            },
+            "time_from_start_s": 11,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 140.41379310344828,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000041379310346,
+              "longitude": -121.99995862068965
+            },
+            "time_from_start_s": 12,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 135.44827586206895,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00004482758621,
+              "longitude": -121.99995517241379
+            },
+            "time_from_start_s": 13,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 130.48275862068965,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00004827586207,
+              "longitude": -121.99995172413793
+            },
+            "time_from_start_s": 14,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 125.51724137931033,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00005172413793,
+              "longitude": -121.99994827586207
+            },
+            "time_from_start_s": 15,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 120.55172413793103,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000055172413795,
+              "longitude": -121.9999448275862
+            },
+            "time_from_start_s": 16,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 115.58620689655173,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00005862068966,
+              "longitude": -121.99994137931034
+            },
+            "time_from_start_s": 17,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 110.62068965517241,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00006206896552,
+              "longitude": -121.99993793103448
+            },
+            "time_from_start_s": 18,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 105.65517241379311,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00006551724138,
+              "longitude": -121.99993448275862
+            },
+            "time_from_start_s": 19,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 100.68965517241378,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000068965517244,
+              "longitude": -121.99993103448276
+            },
+            "time_from_start_s": 20,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 95.72413793103448,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000072413793106,
+              "longitude": -121.9999275862069
+            },
+            "time_from_start_s": 21,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 90.75862068965517,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00007586206897,
+              "longitude": -121.99992413793103
+            },
+            "time_from_start_s": 22,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 85.79310344827586,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00007931034483,
+              "longitude": -121.99992068965517
+            },
+            "time_from_start_s": 23,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 80.82758620689656,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00008275862069,
+              "longitude": -121.99991724137931
+            },
+            "time_from_start_s": 24,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 75.86206896551725,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.000086206896555,
+              "longitude": -121.99991379310345
+            },
+            "time_from_start_s": 25,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 70.89655172413794,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00008965517242,
+              "longitude": -121.99991034482758
+            },
+            "time_from_start_s": 26,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 65.93103448275863,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00009310344828,
+              "longitude": -121.99990689655172
+            },
+            "time_from_start_s": 27,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 60.9655172413793,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.00009655172414,
+              "longitude": -121.99990344827586
+            },
+            "time_from_start_s": 28,
+            "velocity": {
+              "down": 4.9655172413793105,
+              "east": 0.3069367990714072,
+              "north": 0.38268152495368174
+            }
+          },
+          {
+            "altitude": 56.0,
+            "altitude_reference": "AGL",
+            "heading": 90.0,
+            "position": {
+              "latitude": 37.0001,
+              "longitude": -121.9999
+            },
+            "time_from_start_s": 29,
+            "velocity": {
+              "down": 0.0,
+              "east": 0.0,
+              "north": 0.0
+            }
+          }
+        ]
+      },
+      "operation": "ArduPilotAdapter and canonical_state_from_telemetry",
+      "output_summary": {
+        "adapter": "ArduPilotAdapter",
+        "transport": "in-memory fake; no sockets",
+        "canonical_schema": "canonical_aircraft_state.v2",
+        "execution_id": "ardupilot-exec-1"
+      },
+      "status": "COMPLETED",
+      "reason_code": null,
+      "duration_ms": 5.3957049999999995,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/layer5_non_interference"
+      }
+    },
+    {
+      "schema": "five_layer_observability_event.v1",
+      "run_id": "20261114T031517Z-cc05b511",
+      "correlation_id": "cmd-4c60fd803e2c498a85bf0ca391fc2612",
+      "scenario_id": "layer5_non_interference",
+      "layer": 5,
+      "layer_name": "Advisory health assessment",
+      "event_id": "20261114T031517Z-cc05b511:layer5_non_interference:layer5",
+      "timestamp_utc": "2026-11-14T03:15:17.673424+00:00",
+      "input_summary": {
+        "adapter": "ArduPilotAdapter",
+        "canonical_document": {
+          "contract": "canonical_aircraft_state.v2",
+          "fields": {
+            "airspeed_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "airspeed_mps",
+                "message": "VFR_HUD",
+                "protocol": "MAVLink"
+              },
+              "reference": "AIRSPEED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 20.0
+            },
+            "altitude_agl_m": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "altitude_agl_m",
+                "message": "ALTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "AGL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m",
+              "value": 200.0
+            },
+            "altitude_amsl_m": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "altitude_amsl_m",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "AMSL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m",
+              "value": 300.0
+            },
+            "energy_state": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "energy_state",
+                "message": "SYS_STATUS",
+                "protocol": "MAVLink"
+              },
+              "reference": "BATTERY_ENERGY",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "ratio",
+              "value": 0.9
+            },
+            "fuel_remaining_percent": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "fuel_remaining_percent",
+                "message": "BATTERY_STATUS",
+                "protocol": "MAVLink"
+              },
+              "reference": "FUEL",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "%",
+              "value": 80.0
+            },
+            "heading_deg_true_north": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "yaw",
+                "message": "GPS_RAW_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "TRUE_NORTH",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 90.0
+            },
+            "latitude_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "latitude_deg",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "WGS84",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 37.0
+            },
+            "longitude_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "longitude_deg",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "WGS84",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": -122.0
+            },
+            "pitch_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "pitch_deg",
+                "message": "ATTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "BODY_ATTITUDE",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 0.0
+            },
+            "roll_deg": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "roll_deg",
+                "message": "ATTITUDE",
+                "protocol": "MAVLink"
+              },
+              "reference": "BODY_ATTITUDE",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "deg",
+              "value": 0.0
+            },
+            "velocity_down_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "velocity_down_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            },
+            "velocity_east_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "velocity_east_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            },
+            "velocity_north_mps": {
+              "age_ms": 0,
+              "freshness_limit_ms": 3000,
+              "observed_at_epoch_ms": 1794626117634,
+              "provenance": {
+                "field": "velocity_north_mps",
+                "message": "GLOBAL_POSITION_INT",
+                "protocol": "MAVLink"
+              },
+              "reference": "NED",
+              "source_id": "1:1",
+              "status": "AVAILABLE",
+              "unit": "m/s",
+              "value": 0.0
+            }
+          },
+          "planning_state": {
+            "contract": "planning_aircraft_state.v2",
+            "max_snapshot_skew_ms": 1000,
+            "requirements": [
+              "altitude_amsl_m",
+              "heading_deg_true_north",
+              "latitude_deg",
+              "longitude_deg",
+              "velocity_down_mps",
+              "velocity_east_mps",
+              "velocity_north_mps"
+            ],
+            "sampled_at_epoch_ms": 1794626117634,
+            "source": {
+              "autopilot_id": 3,
+              "component_id": 1,
+              "source_host": "127.0.0.1",
+              "source_port": 14550,
+              "system_id": 1,
+              "vehicle_type": 2
+            }
+          },
+          "state": {
+            "airspeed": 20.0,
+            "airspeed_valid": true,
+            "altitude_agl": 200.0,
+            "altitude_amsl": 300.0,
+            "energy_state": 0.9,
+            "fuel_remaining_percent": 80.0,
+            "heading": 90.0,
+            "is_valid": true,
+            "pitch": 0.0,
+            "position": {
+              "altitude": 300.0,
+              "latitude": 37.0,
+              "longitude": -122.0
+            },
+            "position_valid": true,
+            "roll": 0.0,
+            "timestamp_ms": 1794626117634,
+            "velocity": {
+              "down": 0.0,
+              "east": 0.0,
+              "north": 0.0
+            },
+            "velocity_valid": true,
+            "vertical_velocity": 0.0
+          }
+        },
+        "execution_id": "ardupilot-exec-1",
+        "status": "COMPLETED",
+        "transport": "in-memory fake; no sockets",
+        "vehicle_state": "Required ArduPilot telemetry is fresh"
+      },
+      "operation": "RuntimeAdvisoryAdapter",
+      "output_summary": {
+        "status": "ASSESSED",
+        "assessment_state": "DEGRADED",
+        "recovery_established": true,
+        "signal_count": 14
+      },
+      "status": "ASSESSED",
+      "reason_code": null,
+      "duration_ms": 4.509021,
+      "provenance": {
+        "kind": "offline_in_memory",
+        "source": "production_execution_result",
+        "details_ref": "scenario_outputs.json#/layer5_non_interference"
+      }
+    }
+  ]
+}

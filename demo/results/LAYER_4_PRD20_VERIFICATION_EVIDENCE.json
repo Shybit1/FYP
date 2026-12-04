@@ -1,0 +1,85 @@
+{
+  "task": "PRD20_BOUNDED_READ_ONLY_SITL_MISSION_VERIFICATION",
+  "final_outcome": "UNKNOWN",
+  "final_reason": "Mission data was retrieved but no historically recorded intended TCS v2.0 reference was available to compare against it.",
+  "approved_binary": {
+    "path": "/tmp/fyp-prd15-sitl-build/sitl/bin/arducopter",
+    "sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e"
+  },
+  "runtime_safety": {
+    "namespace_isolated": true,
+    "loopback_only": true,
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": [
+      "127.0.0.0/8 dev lo"
+    ],
+    "ipv6_routes": [
+      "::1/128 dev lo"
+    ],
+    "no_default_routes": true,
+    "no_external_routes": true,
+    "wildcard_tcp_listener_present": false,
+    "wildcard_udp_listener_present": false
+  },
+  "endpoint": {
+    "host": "127.0.0.1",
+    "port": 14541
+  },
+  "heartbeat": {
+    "type": 2,
+    "autopilot": 3,
+    "base_mode": 81,
+    "custom_mode": 0,
+    "system_status": 3,
+    "mavlink_version": 3,
+    "system_id": 1,
+    "component_id": 1
+  },
+  "mission_request": {
+    "request_list_sent": true,
+    "request_list_target": {"system_id": 1, "component_id": 1},
+    "mission_count": 1,
+    "mission_item_requests": [
+      {"seq": 0}
+    ],
+    "mission_items": [
+      {
+        "seq": 0,
+        "frame": 0,
+        "command": 16,
+        "x": -353632621,
+        "y": 1491652374,
+        "z": 584.0899658203125,
+        "param1": 0.0,
+        "param2": 0.0,
+        "param3": 0.0,
+        "param4": 0.0,
+        "current": 0,
+        "autocontinue": 1,
+        "mission_type": 0
+      }
+    ]
+  },
+  "semantic_comparison": {
+    "reference_established": false,
+    "reference_location": "No repository artifact or prior upload evidence was available for a TCS v2.0 mission reference in this environment.",
+    "reason": "Mission retrieval succeeded, but the intended mission reference was unavailable and therefore semantic verification was deliberately not inferred."
+  },
+  "cleanup": {
+    "sitl_stopped": true,
+    "temporary_state_removed": true,
+    "no_prohibited_commands_transmitted": true,
+    "no_external_connection": true,
+    "no_mission_upload": true,
+    "no_mission_modification": true,
+    "no_mission_execution": true
+  },
+  "git_status_summary": {
+    "staged_files_preserved": true,
+    "unstaged_files_preserved": true,
+    "no_stage_or_commit_performed": true,
+    "tracked_diff_check_clean": true
+  }
+}

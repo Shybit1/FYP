@@ -1,0 +1,70 @@
+{
+  "command_id": "cmd-1755a7da6d7e43b7ab7481264a1ec6c1",
+  "constraints": [],
+  "contract_version": "2.0",
+  "generated_at_ms": 1794033548862,
+  "generation_status": "GENERATED",
+  "intent": "WAYPOINT_NAVIGATION",
+  "parameters": {
+    "target": {
+      "kind": "WAYPOINT",
+      "name": "ALPHA"
+    }
+  },
+  "points": [
+    {
+      "altitude": 100.1,
+      "altitude_reference_frame": "AMSL",
+      "heading": 0.0,
+      "position": {
+        "latitude": 37.0,
+        "longitude": -122.0
+      },
+      "time_from_start_s": 0,
+      "velocity": {
+        "down": 0.04999999999999716,
+        "east": 6.256784556408084,
+        "north": 7.800810663943414
+      }
+    },
+    {
+      "altitude": 100.05,
+      "altitude_reference_frame": "AMSL",
+      "heading": 0.0,
+      "position": {
+        "latitude": 37.00005,
+        "longitude": -121.99995
+      },
+      "time_from_start_s": 1,
+      "velocity": {
+        "down": 0.04999999999999716,
+        "east": 6.256784556408084,
+        "north": 7.800810663943414
+      }
+    },
+    {
+      "altitude": 100.0,
+      "altitude_reference_frame": "AMSL",
+      "heading": 0.0,
+      "position": {
+        "latitude": 37.0001,
+        "longitude": -121.9999
+      },
+      "time_from_start_s": 2,
+      "velocity": {
+        "down": 0.0,
+        "east": 0.0,
+        "north": 0.0
+      }
+    }
+  ],
+  "sequence_id": "tcs-cmd-1755a7da6d7e43b7ab7481264a1ec6c1-1794033548862",
+  "valid_until_ms": 1794033578862,
+  "velocity_frame": {
+    "identifier": "WGS84_LOCAL_NED_FIXED",
+    "origin": {
+      "latitude": 37.0,
+      "longitude": -122.0
+    }
+  }
+}

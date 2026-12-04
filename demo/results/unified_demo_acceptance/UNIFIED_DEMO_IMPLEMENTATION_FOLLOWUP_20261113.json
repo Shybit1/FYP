@@ -1,0 +1,101 @@
+{
+  "schema": "unified_five_layer_demo_implementation_followup.v1",
+  "date": "2026-11-13",
+  "verdict": "IMPLEMENTATION_IN_PROGRESS",
+  "scope": [
+    "interactive mission console",
+    "scenario laboratory",
+    "telemetry and health dashboard",
+    "execution history and reports"
+  ],
+  "production_path": {
+    "request": "demo/frontend/app.js -> POST /command",
+    "backend": "demo/backend/server.py Handler.do_POST -> execute_command -> _execute_in_memory_acceptance",
+    "transport": "explicit in-memory Layer 4 transport; no external telemetry transport",
+    "pipeline": [
+      "production Layer 1 CFR output",
+      "production Layer 2 validator",
+      "production Layer 3 adapter and trajectory generator",
+      "production Layer 4 ArduPilotAdapter and canonical_state_from_telemetry",
+      "production Layer 5 runtime advisory"
+    ],
+    "response": "backend serializes the actual harness response; frontend renders layer results, evidence, and advisory"
+  },
+  "features": {
+    "scenario_ids": [
+      "healthy",
+      "constraint_violation",
+      "trajectory_adaptation",
+      "Layer 4 telemetry degradation",
+      "recovery",
+      "non_interference"
+    ],
+    "history": {
+      "entry_limit": 8,
+      "storage": "page memory only",
+      "export_formats": [
+        "JSON",
+        "Markdown"
+      ],
+      "includes_actual_backend_results": true
+    },
+    "dashboard": {
+      "recorded_offline_evidence": true,
+      "live_telemetry_enabled": false,
+      "fake_telemetry_labeled_simulated": true
+    },
+    "remote_stylesheet_import_removed": true
+  },
+  "tests": [
+    {
+      "command": "node demo/tests/test_frontend.js",
+      "result": "passed",
+      "passed": 16,
+      "failed": 0
+    },
+    {
+      "command": "python -m pytest demo/tests/test_interactive_console_observability.py demo/tests/test_dashboard_observability.py -q",
+      "result": "passed",
+      "passed": 11,
+      "failed": 0
+    },
+    {
+      "command": "python -m pytest demo/tests/test_five_layer_functional_integration.py::FiveLayerFunctionalIntegrationTests::test_scenario_laboratory_constraint_rejection_and_trajectory_adaptation -q",
+      "result": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "command": "python -m pytest demo/tests/test_five_layer_functional_integration.py::FiveLayerFunctionalIntegrationTests::test_complete_pipeline_quality_recovery_and_non_interference -q",
+      "result": "passed",
+      "passed": 1,
+      "failed": 0
+    },
+    {
+      "command": "cmake --build /tmp/l5-hardening-build-20261112 --target five_layer_functional_harness -j1",
+      "result": "passed earlier in this implementation stage; not rerun for final documentation/frontend checks"
+    }
+  ],
+  "limitations": [
+    "Browser-served UI was not launched or manually exercised; frontend tests use a test DOM and real backend handler/in-memory production path.",
+    "No live telemetry, Webots, SITL, MAVLink, upload, actuator, or flight-control behavior is verified.",
+    "Some optional warning evidence remains constrained by canonical-v2 field availability and Layer 3 preconditions.",
+    "Console history is page-memory-only; saved dashboard evidence is historical.",
+    "No performance baseline or latency optimization was attempted."
+  ],
+  "worktree": {
+    "status_entries": 1246,
+    "staged": 295,
+    "unstaged": 108,
+    "untracked": 951,
+    "no_stage_or_commit": true,
+    "no_reset_restore_checkout_clean_delete": true,
+    "git_diff_check": "passed for tracked unstaged changes",
+    "git_diff_cached_check": "exited 2 on pre-existing staged whitespace findings; not modified",
+    "protected_sha256": {
+      "demo/backend/mission_runner": "1695901970cc1e86a62560140698c3af81ef0778f64b354e02b995c5211be4d5",
+      "CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp": "92d800b3e0ef7f350880564e4de3d32adeee03689156c5a464f12c7cead233d5",
+      "CFR-Validator-main/src/layer5/runtime_advisory.cpp": "b601f7df11e6645975c5da0ee39cefe3052ae7f6adefa3d419eeb40d3613c5f5"
+    }
+  }
+}

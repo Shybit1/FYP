@@ -1,0 +1,188 @@
+{
+  "task": "PRD27.2.1 SITL Position Initialization Investigation",
+  "result": "PASS — ROOT CAUSE IDENTIFIED",
+  "mission_readback_verified": false,
+  "evidence_review": {
+    "prd272_evidence_json": {
+      "path": "demo/results/LAYER_4_PRD27.2_EVIDENCE.json",
+      "exists": true,
+      "size_bytes": 0,
+      "content_status": "UNKNOWN"
+    },
+    "prd272_r1_evidence_json": {
+      "path": "demo/results/LAYER_4_PRD27.2-R1_EVIDENCE.json",
+      "reviewed": true,
+      "finding": "Preserved approved binary and isolation evidence; no GPS/EKF readiness finding."
+    },
+    "prd272_r2_evidence_json": {
+      "path": "demo/results/LAYER_4_PRD27.2-R2_EVIDENCE.json",
+      "reviewed": true,
+      "finding": "Isolation PASS only; no GPS_RAW_INT, GLOBAL_POSITION_INT, HOME_POSITION, or EKF telemetry."
+    }
+  },
+  "approved_binary": {
+    "path": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+    "sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+    "build_option": "AP_RCPROTOCOL_UDP_ENABLED=0",
+    "historical_identity_status": "VERIFIED in R2 evidence"
+  },
+  "earlier_run": {
+    "artifact_directory": "/tmp/fyp-prd272-run3",
+    "startup_log": "/tmp/fyp-prd272-run3/sitl.log",
+    "raw_capture": "/tmp/fyp-prd272-run3/raw-mavlink.jsonl",
+    "telemetry_snapshot": "/tmp/fyp-prd272-run3/telemetry-snapshot.json",
+    "canonical_state": "/tmp/fyp-prd272-run3/canonical-state.json",
+    "runner_result": "/tmp/fyp-prd272-run3/upload-result.json",
+    "startup_home_log": {
+      "latitude_deg": 37.0,
+      "longitude_deg": -122.0,
+      "altitude_m": 100.0,
+      "heading_deg": 0.0,
+      "meaning": "Configured SITL startup home log; not independent GPS/EKF readiness evidence."
+    },
+    "parameter_file_observed": "/home/shreevidya-n/ardupilot/Tools/autotest/default_params/copter-gps-for-yaw.parm",
+    "probe": {
+      "deadline_seconds": 15,
+      "poll_interval_ms": 50,
+      "success_predicate_included_gps_fix_type": false,
+      "success_predicate_included_satellite_count": false,
+      "success_predicate_included_ekf_health": false,
+      "success_predicate_included_home_position": false
+    },
+    "raw_message_counts": {
+      "GPS_RAW_INT": 26,
+      "GLOBAL_POSITION_INT": 26,
+      "HOME_POSITION": 0,
+      "EKF_STATUS_REPORT": 0,
+      "ESTIMATOR_STATUS": 0,
+      "STATUSTEXT": 6
+    },
+    "gps_raw_int": {
+      "first_25_samples": {
+        "fix_type": 0,
+        "satellites_visible": 0,
+        "latitude_deg": 0.0,
+        "longitude_deg": 0.0,
+        "altitude_m": 0.0
+      },
+      "last_sample_time_since_capture_start_s": 11.886,
+      "last_sample": {
+        "fix_type": 1,
+        "satellites_visible": 3,
+        "latitude_deg": 36.7107346,
+        "longitude_deg": -121.0462082,
+        "altitude_m": 99.3
+      },
+      "established_3d_fix_observed": false
+    },
+    "global_position_int": {
+      "sample_count": 26,
+      "time_span_from_first_captured_packet_s": {
+        "first": 5.627,
+        "last": 11.873
+      },
+      "all_samples": {
+        "latitude_deg": 0.0,
+        "longitude_deg": 0.0,
+        "altitude_amsl_m": 0.0,
+        "relative_altitude_m": 0.0
+      }
+    },
+    "status_text_observations": [
+      {
+        "time_since_capture_start_s": 8.987,
+        "text": "EKF3 waiting for GPS config data",
+        "count": 2
+      },
+      {
+        "time_since_capture_start_s": 11.794,
+        "text": "GPS receiver probing/detection messages",
+        "details": [
+          "GPS 1: probing for u-blox at 460800 baud",
+          "GPS 2: probing for u-blox at 460800 baud",
+          "GPS 1: detected u-blox",
+          "GPS 2: detected u-blox"
+        ]
+      }
+    ],
+    "telemetry_snapshot": {
+      "sampled_at_epoch_ms": 1793792800844,
+      "latitude_deg": 0.0,
+      "longitude_deg": 0.0,
+      "altitude_amsl_m": 0.0,
+      "field_validity": "VALID",
+      "position_provenance": "MAVLink GLOBAL_POSITION_INT",
+      "snapshot_hash_sha256": "c6691a73daf4f9d3bc3352832852c49ee374e835a3edf0af5c94dfc73af1f6e5"
+    },
+    "runner_result": {
+      "status": "ERROR",
+      "stage": "LAYER_2",
+      "reason": "Upload-only test requires the verified SITL home near 37.0,-122.0 at 100 m AMSL",
+      "adapter_connect": "NOT_REACHED",
+      "adapter_submit": "NOT_REACHED",
+      "mission_upload": "NOT_REACHED",
+      "mission_readback": "NOT_REACHED"
+    },
+    "mission_protocol_messages_observed_in_run3": "NONE_SENT_BY_PREFLIGHT_PATH"
+  },
+  "later_r2_run": {
+    "artifact_directory": "/tmp/fyp-prd272-r2-run",
+    "startup_log_home": {
+      "latitude_deg": -35.363262,
+      "longitude_deg": 149.165237,
+      "altitude_m": 584.0,
+      "heading_deg": 353.0,
+      "interpretation": "SITL startup home log at a different location from run3; does not establish GPS/EKF convergence or HOME_POSITION telemetry.",
+      "explicit_home_argument": "UNKNOWN — complete R2 launch arguments are not preserved in the inspected R2 evidence."
+    },
+    "network_isolation": {
+      "result": "PASS",
+      "verified": true,
+      "network_namespace": "net:[4026533543]",
+      "interfaces": [
+        "lo"
+      ],
+      "ipv4_routes": [],
+      "wildcard_listeners": "ABSENT"
+    },
+    "gps_telemetry": "UNKNOWN — no raw MAVLink capture or telemetry snapshot preserved",
+    "home_position_message": "UNKNOWN — not captured",
+    "ekf_readiness": "UNKNOWN — not captured",
+    "mission_protocol_activity": "NOT_PERFORMED"
+  },
+  "root_cause": {
+    "immediate_preflight_rejection": "ESTABLISHED — runner origin check rejected canonical zero latitude/longitude/AMSL altitude before Layer 2 validation and before adapter connection.",
+    "readiness_boundary_cause": "ESTABLISHED — probe returned fresh zero-valued GLOBAL_POSITION_INT fields as VALID without requiring GPS fix, satellite count, EKF health, or HOME_POSITION.",
+    "contributing_timing_evidence": "GPS_RAW_INT remained fix_type 0 / 0 satellites through nearly the whole probe window; EKF reported waiting for GPS config; last GPS sample was only fix_type 1 with 3 satellites.",
+    "specific_reason_for_slow_gps_startup": "UNKNOWN — preserved run ends before a settled 3D fix/global position/home/EKF state."
+  },
+  "recommended_readiness_criteria": {
+    "heartbeat": "Expected system/component identity; sample age <=3000 ms.",
+    "gps": "GPS_RAW_INT fix_type >=3 and satellites_visible >=6 for 5 consecutive samples over >=5 seconds.",
+    "global_position": "5 consecutive fresh samples over >=5 seconds; age <=3000 ms; within 25 m of configured origin; AMSL altitude within 10 m of 100 m; reject uninitialized all-zero position/altitude.",
+    "home": "Receive HOME_POSITION from the identified peer; coordinates within 25 m and altitude within 10 m of configured origin; otherwise remain UNKNOWN.",
+    "ekf": "Version-verified EKF status indicates healthy attitude, horizontal/vertical velocity, absolute horizontal position, and absolute vertical position for 5 consecutive samples.",
+    "stability": "Position spread <=5 m across the qualification window.",
+    "timeout": "Bound the read-only initialization wait at 60 seconds; on timeout, list unmet fields and stop before adapter connection."
+  },
+  "verification_and_safety": {
+    "offline_raw_mavlink_decode": "PASS",
+    "new_live_sitl_diagnostic": "NOT RUN — historical raw capture and telemetry snapshot established the failing readiness path; no additional launch needed.",
+    "historical_r2_focused_isolation_test": "PASS — 1/1",
+    "historical_r2_ordinary_adapter_suite": "PASS — 99 passed, 1 skipped; not a GPS/EKF readiness test",
+    "mission_protocol_exchange": "NOT_PERFORMED",
+    "mission_upload": "NOT_PERFORMED",
+    "mission_download": "NOT_PERFORMED",
+    "mission_clear": "NOT_PERFORMED",
+    "mission_activation": "NOT_PERFORMED",
+    "arming_or_mode_change": "NOT_PERFORMED",
+    "flight_execution": "NOT_STARTED",
+    "external_network": "NOT_USED",
+    "production_code_modified": false
+  },
+  "readiness_decision": {
+    "another_controlled_mission_readback_attempt_justified": false,
+    "required_next_step": "Establish and pass the bounded read-only GPS/global-position/HOME_POSITION/EKF readiness gate inside the already verified PRD24 loopback-only environment before a separately authorized mission read-back attempt.",
+    "mission_readback_status": "UNVERIFIED"
+  }
+}

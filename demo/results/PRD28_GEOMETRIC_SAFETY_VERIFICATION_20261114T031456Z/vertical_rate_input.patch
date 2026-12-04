@@ -1,0 +1,42 @@
+--- fyp_test/CFR-Validator-main/src/trajectory_generator.cpp	2026-11-14 01:52:02.000000000 +0000
++++ /mnt/data/workfix/fyp_test/CFR-Validator-main/src/trajectory_generator.cpp	2026-11-14 02:17:01.102988987 +0000
+@@ -649,13 +649,21 @@
+             const HorizontalPosition target{resolved_target.latitude, resolved_target.longitude};
+             const auto [east_distance, north_distance] = fixed_frame_displacement_m(start, target);
+             const double distance = std::hypot(east_distance, north_distance);
+-            const auto duration = static_cast<std::uint32_t>(std::max(2.0, std::ceil(distance / config_.default_cruise_speed_ms)));
+-            if (duration > config_.max_trajectory_horizon_s) return failure(command_id, "TRAJECTORY_GENERATION_FAILURE", "trajectory_generation", "Waypoint route exceeds configured horizon");
+             const auto frame = resolved_target.altitude_reference;
+             if (frame == AltitudeReferenceFrame::AGL && !state.altitude_agl) {
+                 return failure(command_id, "REQUIRED_FIELD_UNAVAILABLE", "runtime_context", "AGL altitude is required by this waypoint");
+             }
+             const double start_altitude = frame == AltitudeReferenceFrame::AGL ? *state.altitude_agl : state.altitude_amsl;
++            const double altitude_delta = resolved_target.altitude - start_altitude;
++            const double vertical_limit = altitude_delta >= 0.0 ? config_.max_climb_rate_ms : config_.max_descent_rate_ms;
++            const double horizontal_duration = std::ceil(distance / config_.default_cruise_speed_ms);
++            const double vertical_duration = std::ceil(std::abs(altitude_delta) / vertical_limit);
++            const double required_duration = std::max({2.0, horizontal_duration, vertical_duration});
++            if (!std::isfinite(required_duration) || required_duration > config_.max_trajectory_horizon_s ||
++                required_duration > static_cast<double>(std::numeric_limits<std::uint32_t>::max())) {
++                return failure(command_id, "TRAJECTORY_GENERATION_FAILURE", "trajectory_generation", "Waypoint route exceeds configured horizon or vertical-rate limits");
++            }
++            const auto duration = static_cast<std::uint32_t>(required_duration);
+             add_interpolated_points(points, start, target, start_altitude, resolved_target.altitude,
+                                     config_.default_cruise_speed_ms, 0, duration, frame, state.heading);
+         } else if (mission.intent == "FORMATION_CHANGE") {
+@@ -735,6 +743,15 @@
+ 
+     if (points.empty()) return failure(command_id, "TRAJECTORY_GENERATION_FAILURE", "trajectory_generation", "Generator produced no trajectory points");
+ 
++    // Defense in depth: no generated segment may violate configured vertical limits.
++    for (const auto& point : points) {
++        if (!std::isfinite(point.velocity.down) ||
++            point.velocity.down > config_.max_descent_rate_ms + 1e-9 ||
++            -point.velocity.down > config_.max_climb_rate_ms + 1e-9) {
++            return failure(command_id, "TRAJECTORY_CONSTRAINT_VIOLATION", "trajectory_validation", "Generated vertical velocity exceeds configured climb/descent rate");
++        }
++    }
++
+     for (const auto& constraint : mission.constraints) {
+         const auto& parameters = constraint.operand;
+         const std::string kind = normalize_kind(constraint.kind);

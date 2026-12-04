@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://canonical-aero.example/schemas/cfr-v1.json",
+  "title": "Canonical CFR v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "command_id", "intent", "parameters", "constraints"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "command_id": {"type": "string", "minLength": 1},
+    "intent": {"enum": ["ALTITUDE_CHANGE", "WAYPOINT_NAVIGATION", "FORMATION_CHANGE", "HOLD_LOITER", "ABORT_RTL"]},
+    "parameters": {"type": "object"},
+    "constraints": {"type": "array", "items": {"$ref": "#/$defs/constraint"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"intent": {"const": "ALTITUDE_CHANGE"}}}, "then": {"properties": {"parameters": {"additionalProperties": false, "required": ["direction", "target_altitude"], "properties": {"direction": {"enum": ["UP", "DOWN"]}, "target_altitude": {"$ref": "#/$defs/altitude"}}}}}},
+    {"if": {"properties": {"intent": {"const": "WAYPOINT_NAVIGATION"}}}, "then": {"properties": {"parameters": {"additionalProperties": false, "required": ["target"], "properties": {"target": {"$ref": "#/$defs/target"}}}}}},
+    {"if": {"properties": {"intent": {"const": "FORMATION_CHANGE"}}}, "then": {"properties": {"parameters": {"additionalProperties": false, "required": ["formation"], "properties": {"formation": {"type": "object", "additionalProperties": false, "required": ["type"], "properties": {"type": {"type": "string", "minLength": 1}}}}}}}},
+    {"if": {"properties": {"intent": {"const": "HOLD_LOITER"}}}, "then": {"properties": {"parameters": {"additionalProperties": false, "required": ["mode", "hold_position", "duration"], "properties": {"mode": {"enum": ["HOLD", "LOITER"]}, "hold_position": {"const": true}, "duration": {"$ref": "#/$defs/duration"}, "altitude": {"$ref": "#/$defs/altitude"}}}}}},
+    {"if": {"properties": {"intent": {"const": "ABORT_RTL"}}}, "then": {"properties": {"parameters": {"additionalProperties": false, "required": ["action"], "properties": {"action": {"const": "RTL"}}}}}}
+  ],
+  "$defs": {
+    "speed": {"type": "object", "additionalProperties": false, "required": ["value", "unit"], "properties": {"value": {"type": "number"}, "unit": {"enum": ["KMH", "MPH", "MPS", "KNOTS"]}}},
+    "altitude": {"type": "object", "additionalProperties": false, "required": ["value", "unit", "reference_frame"], "properties": {"value": {"type": "number"}, "unit": {"enum": ["METERS", "FEET"]}, "reference_frame": {"enum": ["AGL", "AMSL"]}}},
+    "duration": {"type": "object", "additionalProperties": false, "required": ["value", "unit"], "properties": {"value": {"type": "number", "exclusiveMinimum": 0}, "unit": {"enum": ["SECONDS", "MINUTES", "HOURS"]}}},
+    "target": {"type": "object", "additionalProperties": false, "required": ["kind", "name"], "properties": {"kind": {"enum": ["WAYPOINT", "SECTOR", "ZONE", "POINT", "HOME", "BASE", "RALLY", "LANDING"]}, "name": {"type": "string", "minLength": 1}}},
+    "constraint": {"type": "object", "additionalProperties": false, "required": ["constraint_id", "kind", "operator", "operand"], "properties": {"constraint_id": {"type": "string", "minLength": 1}, "kind": {"enum": ["MAX_SPEED", "MIN_SPEED", "MAX_ALTITUDE", "MIN_ALTITUDE", "NO_FLY_ZONE"]}, "operator": {"enum": ["LE", "GE", "EXCLUDES"]}, "operand": {}}, "allOf": [
+      {"if": {"properties": {"kind": {"const": "MAX_SPEED"}}}, "then": {"properties": {"operator": {"const": "LE"}, "operand": {"$ref": "#/$defs/speed"}}}},
+      {"if": {"properties": {"kind": {"const": "MIN_SPEED"}}}, "then": {"properties": {"operator": {"const": "GE"}, "operand": {"$ref": "#/$defs/speed"}}}},
+      {"if": {"properties": {"kind": {"const": "MAX_ALTITUDE"}}}, "then": {"properties": {"operator": {"const": "LE"}, "operand": {"$ref": "#/$defs/altitude"}}}},
+      {"if": {"properties": {"kind": {"const": "MIN_ALTITUDE"}}}, "then": {"properties": {"operator": {"const": "GE"}, "operand": {"$ref": "#/$defs/altitude"}}}},
+      {"if": {"properties": {"kind": {"const": "NO_FLY_ZONE"}}}, "then": {"properties": {"operator": {"const": "EXCLUDES"}, "operand": {"type": "object", "additionalProperties": false, "required": ["kind", "name"], "properties": {"kind": {"const": "ZONE"}, "name": {"type": "string", "minLength": 1}}}}}}
+    ]}
+  }
+}

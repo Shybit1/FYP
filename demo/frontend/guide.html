@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FYP · Mission Assurance Studio</title>
+  <link rel="stylesheet" href="/guide.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="identity"><div class="identity-icon">⌁</div><div><strong>FLIGHT / FIVE</strong><small>FYP MISSION ASSURANCE</small></div></div>
+      <div class="divider"></div>
+      <div class="side-section"><span class="section-label" data-t="control">CONTROL DESK</span>
+        <form id="command-form" aria-label="Run an offline mission">
+          <label for="command" data-t="intent">OPERATOR COMMAND</label>
+          <textarea id="command" rows="3" maxlength="240" required spellcheck="false">GO TO WAYPOINT ALPHA</textarea>
+          <span class="small-help">Layer 1 receives your command unchanged. Unsupported commands are rejected.</span>
+          <label for="presets" data-t="presets">MISSION PRESET</label>
+          <select id="presets"><option value="">Choose example…</option></select>
+          <label for="scenario" data-t="scenario">EVIDENCE SCENARIO</label>
+          <select id="scenario"></select>
+          <button class="run-btn" type="submit" id="run-btn"><span>▶</span> <span data-t="execute">RUN OFFLINE MISSION</span></button>
+        </form>
+      </div>
+      <div class="divider"></div>
+      <div class="side-section"><div class="side-head"><span class="section-label" data-t="history">SESSION HISTORY</span><span class="count" id="history-count">0</span></div><div id="history" class="history"><p class="muted">No runs in this session.</p></div></div>
+      <div class="sidebar-footer"><div class="safety-dot"></div><div><strong>OFFLINE • MOCK EXECUTION</strong><span>No vehicle, motors, or SITL. Source snapshots are archived fixtures.</span></div></div>
+    </aside>
+    <div class="main">
+      <header class="header"><div class="breadcrumbs">MISSION SYSTEM / <b>ASSURANCE STUDIO</b></div><div class="header-actions"><span class="mock-pill"><span class="pulse"></span> MOCK CONTROLLER</span><button id="lang" type="button" class="ghost" aria-label="Toggle Kannada and English">ಕನ್ನಡ / EN</button><a class="ghost" href="/dashboard" title="Historical real in-memory harness evidence" data-t="archive">ARCHIVE ↗</a></div></header>
+      <div class="content">
+        <div class="hero"><div><div class="eyebrow"><span class="eyebrow-line"></span> SAFETY-AWARE AUTONOMOUS SYSTEMS</div><h1 data-t="title">Mission Assurance <em>Studio.</em></h1><p data-t="subtitle">Explore how a natural-language mission becomes a checked trajectory, a mock execution, and an advisory assessment — with every layer's actual software output exposed.</p></div><div class="hero-graphic" aria-hidden="true"><div class="radar"></div><span>↗</span></div></div>
+        <div class="banner" role="note"><span class="banner-icon">ⓘ</span><div><strong>Evidence boundary</strong><p id="boundary-desc">Layer 1 executes Python source. Layers 2, 3 and 5 execute an archived compiled runner. Layer 4 is a mock. Layer 5 evaluates a replayed canonical telemetry fixture, not fresh aircraft telemetry.</p></div><span class="banner-tag">NO FLIGHT AUTHORITY</span></div>
+        <div class="metrics"><div><span>RUN RESULT</span><strong id="metric-result">NOT STARTED</strong><small id="metric-result-caption">Submit a command</small></div><div><span>TRAJECTORY RECORDS</span><strong id="metric-points">—</strong><small>From Layer 3 output</small></div><div><span>HEALTH ADVISORY</span><strong id="metric-health">—</strong><small>Separate from execution result</small></div><div><span>PIPELINE ELAPSED</span><strong id="metric-time">—</strong><small>Host wall time (not flight latency)</small></div></div>
+        <div class="section-heading"><div><div class="eyebrow">01 / TRACE</div><h2 data-t="flow">Five-layer processing trace</h2></div><div class="playback"><span id="replay-badge">AWAITING EXECUTION</span><button id="prev-step" class="btn-icon" disabled aria-label="Previous layer">‹</button><button id="next-step" class="btn-icon" disabled aria-label="Next layer">›</button><button id="play-steps" class="btn-quiet" disabled>▷ PLAY TRACE</button></div></div>
+        <p class="replay-note" id="replay-note">After completion, trace playback reveals recorded outputs. It is a visualization, not live stage-by-stage execution.</p>
+        <div class="layer-track" id="layer-track" aria-label="Five processing stages">
+          <div class="empty-trace">Run a mission to inspect the actual layer results.</div>
+        </div>
+        <div class="grid-two">
+          <section class="panel"><div class="panel-head"><div><div class="eyebrow">02 / TRAJECTORY</div><h2 data-t="route">Generated flight path</h2></div><span class="tag" id="route-status">NO DATA</span></div><div id="route-view" class="route-view"><div class="map-empty">Awaiting trajectory generation</div></div><div class="panel-foot"><span id="route-caption">No physical aircraft track is displayed.</span><span>WGS84 waypoints</span></div></section>
+          <section class="panel"><div class="panel-head"><div><div class="eyebrow">03 / OBSERVABILITY</div><h2 data-t="evidence">Evidence &amp; advisories</h2></div><span class="tag" id="health-tag">NO ASSESSMENT</span></div><div id="signal-list" class="signal-list"><div class="map-empty">No telemetry assessment yet.</div></div><div class="panel-foot"><span id="health-caption">Historical canonical fixture • rebased timestamps</span></div></section>
+        </div>
+        <section class="panel inspector"><div class="panel-head"><div><div class="eyebrow">04 / TECHNICAL RECORD</div><h2 data-t="inspector">Inspect structured evidence</h2></div><div class="inspector-actions"><select id="inspect-select" aria-label="Select layer output"><option value="1">Layer 1 · CFR</option><option value="2">Layer 2 · VMP</option><option value="3">Layer 3 · TCS</option><option value="4">Layer 4 · Mock execution</option><option value="5">Layer 5 · Advisory</option></select><button id="export-json" class="btn-quiet" disabled>↓ EXPORT JSON</button></div></div><pre id="inspector-code" class="code">// Run a mission to display the JSON emitted by its processing layers.</pre></section>
+        <footer><span>FINAL-YEAR PROJECT · FIVE-LAYER UAV MISSION SYSTEM</span><span>Research claims are separate from engineering verification.</span></footer>
+      </div>
+    </div>
+  </div>
+  <script src="/guide.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,325 @@
+{
+  "document": "FIVE_LAYER_IMPLEMENTATION_PLAN_READINESS_AUDIT_20261111",
+  "scope": "Offline-only plan audit. No production changes, SITL, MAVLink, network, mission, flight, or actuator activity.",
+  "overall_readiness_verdict": "READY_WITH_BLOCKERS",
+  "planning_status": "Plan is substantial and suitable for continued owner review after corrections.",
+  "implementation_authorization": "NOT_GRANTED",
+  "system_acceptance": "NOT_ESTABLISHED",
+  "executive_findings": [
+    "The plan's current architecture and major safety boundaries match inspected source.",
+    "All D1-D6 owner approvals remain PENDING and implementation authorizations remain NOT_GRANTED.",
+    "Phase 2 must explicitly preserve the complete canonical source identity envelope, not only AircraftState or the partial CanonicalAircraftStateInput.",
+    "Phase 4 must separate scalar recommendations from current per-actuator simulated command suggestions.",
+    "Phase 6 needs a precise non-interference point and tests proving Layer 5 errors cannot alter the primary runner result or dispatch.",
+    "Phase 7 needs exact commands, fixtures, and acceptance oracles.",
+    "The 8/8 versus 9 ArduPilot failures historical reports remain unreconciled; the ArduPilot suite was not run because it uses sockets and network activity was prohibited.",
+    "Markdown and JSON disagree on whether Phase 8 is a conditional Phase 9 dependency."
+  ],
+  "source_verified_architecture": {
+    "production_runner": "Layer 1 CFR -> Layer 2 validation -> Layer 3 adaptation/generation -> TCS v2.0 -> Layer 4 adapter/execution. mission_runner links Layers 3-4 and adapters/canonical handoff, but not cfr_layer5.",
+    "layer5_current": "Separate cfr_layer5 library depending on aircraft-state core, direct unit tests, no production Layer 4-to-Layer 5 handoff.",
+    "canonical_state": {
+      "contract": "canonical_aircraft_state.v2",
+      "per_field_freshness_ms": 3000,
+      "maximum_required_field_skew_ms": 1000,
+      "timestamp_domain": "Epoch milliseconds in canonical records; Layer 5 now_ms does not encode a clock domain.",
+      "identity_in_envelope": [
+        "autopilot_id",
+        "system_id",
+        "component_id",
+        "vehicle_type",
+        "source_host",
+        "source_port"
+      ],
+      "handoff_gap": "HealthInput::from_aircraft_state accepts AircraftState only. CanonicalAircraftStateInput exposes state, vehicle_type, source_host and source_port, not the entire source identity tuple. Preserve/bind the original validated envelope in a Layer 5-only wrapper without changing Layer 4 contracts."
+    },
+    "layer5_facts": [
+      "Empty HealthInput is accepted and default HealthAssessment can remain NORMAL and recovery_established=true.",
+      "Sensor criticality defaults false and is caller-controlled; requiredness is separate.",
+      "Stale sensor evidence can produce DEGRADED while recovery_established remains true; the current integration test asserts this.",
+      "Actuator effectiveness/availability are caller supplied; inspected ArduPilot adapter has no measured actuator feedback acquisition path.",
+      "Current allocation includes per-actuator simulated command suggestions, not a scalar-only production interface.",
+      "Fault history is an unbounded process-local vector with no persistence, retention, or loss-report contract."
+    ],
+    "frozen_boundaries": [
+      "TCS v2.0",
+      "Layer 2 contracts",
+      "Layer 3 contracts",
+      "Layer 4 contracts",
+      "PRD24 isolation verifier"
+    ]
+  },
+  "phase_readiness": [
+    {
+      "phase": 0,
+      "name": "Owner-decision approval and requirement freeze",
+      "readiness": "BLOCKED",
+      "architecture_fit": "Correct top-level gate.",
+      "blocking_prerequisites": [
+        "D1-D6 dispositions remain pending.",
+        "Separate implementation authorization is not granted."
+      ],
+      "proposed_correction": "Distinguish policy-level owner approval in Phase 0 from technical contract details designed in Phase 1; keep implementation authorization separate."
+    },
+    {
+      "phase": 1,
+      "name": "Runtime interface and data-contract design",
+      "readiness": "CONDITIONAL",
+      "architecture_fit": "Correct to define a Layer 5-only boundary before production wiring.",
+      "blocking_prerequisites": [
+        "Approved authority, evidence, status/error, clock, and output semantics."
+      ],
+      "proposed_correction": "Enumerate envelope fields, provenance binding, clock domain, unavailable/unknown/invalid states, serialization version, and failure behavior; do not decide pending owner policy."
+    },
+    {
+      "phase": 2,
+      "name": "Canonical aircraft-state handoff",
+      "readiness": "BLOCKED",
+      "architecture_fit": "A Layer 5-only wrapper can preserve canonical evidence without changing Layer 4 contracts.",
+      "blocking_prerequisites": [
+        "Complete identity envelope preservation.",
+        "Assessment-time freshness check with explicit clock domain.",
+        "Approved NOT_APPLICABLE mapping."
+      ],
+      "proposed_correction": "Specify exact immutable input, all identity components, binding to field evidence, freshness/skew tests, and source-envelope mismatch tests."
+    },
+    {
+      "phase": 3,
+      "name": "Health assessment and fault classification",
+      "readiness": "BLOCKED",
+      "architecture_fit": "Implementable after policy is approved.",
+      "blocking_prerequisites": [
+        "D3 fail-safe semantics pending.",
+        "D4 exact signal-to-criticality mapping pending.",
+        "No approved required-signal registry."
+      ],
+      "proposed_correction": "Use a table-driven deterministic test matrix tied to approved D3/D4 outcomes; unknown signals cannot silently default healthy."
+    },
+    {
+      "phase": 4,
+      "name": "Recovery assessment and allocation recommendations",
+      "readiness": "BLOCKED",
+      "architecture_fit": "Scalar advisory output is feasible as a separate contract.",
+      "blocking_prerequisites": [
+        "D1 and D5 pending.",
+        "No measured actuator feedback source found.",
+        "Current API emits per-actuator simulated command suggestions."
+      ],
+      "proposed_correction": "Define scalar-only non-executable recommendation and evidence limitations; keep current per-actuator suggestions out of production output; do not claim physical health or recovery."
+    },
+    {
+      "phase": 5,
+      "name": "Fault-history persistence and auditability",
+      "readiness": "BLOCKED",
+      "architecture_fit": "Can be isolated after a record schema and owner policy exist.",
+      "blocking_prerequisites": [
+        "D6 pending.",
+        "Storage technology and retention duration unspecified.",
+        "Current event records lack structured evidence and loss status."
+      ],
+      "proposed_correction": "Do not select storage or retention; define deterministic ordering, reload, truncation, unavailable-history and resource-bound tests only after D6 approval."
+    },
+    {
+      "phase": 6,
+      "name": "Mission-runner integration",
+      "readiness": "BLOCKED",
+      "architecture_fit": "mission_runner is an actual integration point but currently has no Layer 5 link/call.",
+      "blocking_prerequisites": [
+        "Separate integration authorization.",
+        "Precise call point and exception/non-interference semantics.",
+        "Production-path differential test harness."
+      ],
+      "proposed_correction": "Guarantee side-path errors cannot escape into the main pipeline catch or change Layer 2-4 result, TCS, adapter readiness, submission, or dispatch. Compare behavior with advisory disabled/enabled/faulted."
+    },
+    {
+      "phase": 7,
+      "name": "Offline integration and regression testing",
+      "readiness": "CONDITIONAL",
+      "architecture_fit": "Correct regression phase after implementation.",
+      "blocking_prerequisites": [
+        "Production-path integration exists.",
+        "Historical adapter-suite baseline discrepancy remains unresolved.",
+        "Network activity is prohibited for this audit."
+      ],
+      "proposed_correction": "List exact commands, targets, fixtures, expected outputs, evidence artifacts, and report ArduPilotAdapterTests as not run when network is prohibited."
+    },
+    {
+      "phase": 8,
+      "name": "Isolated SITL verification",
+      "readiness": "BLOCKED_SEPARATE_AUTHORIZATION",
+      "architecture_fit": "Read-only telemetry observation is distinct from offline testing but still starts SITL and uses telemetry traffic.",
+      "blocking_prerequisites": [
+        "Explicit bounded SITL authorization.",
+        "Exact PRD24 verifier interface/invocation.",
+        "Binary, namespace, process, endpoint, provenance, before/after evidence gates."
+      ],
+      "proposed_correction": "Clarify that read-only does not mean no MAVLink/network activity, give exact verifier entry point and stop conditions, and make phase optional to non-SITL acceptance."
+    },
+    {
+      "phase": 9,
+      "name": "Full-system acceptance",
+      "readiness": "CONDITIONAL",
+      "architecture_fit": "Independent acceptance for an explicitly bounded advisory scope is appropriate and is not flight acceptance.",
+      "blocking_prerequisites": [
+        "Approved decisions and implementation.",
+        "Offline end-to-end evidence.",
+        "Owner and independent review."
+      ],
+      "proposed_correction": "Align conditional Phase 8 dependency in Markdown and JSON and include formal sign-off/evidence checklist."
+    }
+  ],
+  "dependency_audit": {
+    "valid_sequence": "Phases 0 through 7 are conservatively ordered; Phase 8 requires separate authorization; Phase 9 requires formal acceptance.",
+    "issues": [
+      {
+        "id": "phase0_phase1_boundary",
+        "finding": "Phase 0 freezes owner policy and Phase 1 designs details. Avoid requiring technical contract detail approval before Phase 1; Phase 1 must not invent pending owner policy."
+      },
+      {
+        "id": "phase8_phase9_mismatch",
+        "finding": "Markdown says Phase 9 depends on all applicable prior phases, while JSON dependency_matrix makes Phase 8 unconditional.",
+        "correction": "Phase 9 depends on Phase 8 only if accepted scope explicitly includes separately authorized SITL evidence."
+      }
+    ]
+  },
+  "acceptance_criteria_audit": {
+    "all_phases_have_acceptance_criteria": true,
+    "all_phases_have_explicit_exit_conditions": true,
+    "all_phases_have_objective_reproducible_oracles": false,
+    "gaps": [
+      "Phase 0 owner/reviewer acceptance needs a recorded disposition artifact.",
+      "Phase 2 lacks a complete deterministic identity, envelope, validity, unit/reference, freshness/skew case matrix.",
+      "Phase 3 needs exact expected outcomes from approved D3/D4 policy for empty, incomplete, stale, invalid, mixed-quality, unknown and provenance mismatch.",
+      "Phase 4 needs schema-level proof no executable per-actuator commands enter production output and limitations are attached.",
+      "Phase 5 needs approved retention/storage semantics before exact persistence tests can be specified.",
+      "Phase 6 needs explicit call point and differential runner oracle for advisory disabled/enabled/faulted cases.",
+      "Phase 7 lacks exact test commands/targets and expected named suite inventory in the plan itself.",
+      "Phase 8 lacks exact verifier invocation and artifact checklist; it requires live authorized SITL/telemetry activity.",
+      "Phase 9 needs a formal acceptance signature, scope, and conditional Phase 8 evidence rule."
+    ],
+    "recommended_evidence_template": [
+      "Command and build directory/configuration",
+      "Test target/case",
+      "Deterministic fixture/input",
+      "Expected result/assertion",
+      "Evidence artifact path",
+      "Owner/reviewer sign-off where non-automatable"
+    ]
+  },
+  "safety_architecture_assessment": {
+    "tcs_v2_0_frozen": true,
+    "layer2_to_layer4_contracts_frozen": true,
+    "prd24_verifier_unchanged": true,
+    "advisory_only_boundary_present": true,
+    "actuator_commands_prohibited": true,
+    "measured_actuator_feedback_assumed": false,
+    "unknown_promoted_to_healthy_or_verified": false,
+    "mission_runner_noninterference_fully_specified": false,
+    "findings": [
+      "The no-bypass/no-command intent is strong, but current Layer 5 allocation contains simulated per-actuator command suggestions; production output must use a separate scalar non-executable interface.",
+      "Layer 5 exception handling must not modify the primary runner status or dispatch.",
+      "Layer 4 canonical evidence must stay immutable and identity-bound; Layer 5 inference must remain distinct from observed telemetry."
+    ]
+  },
+  "test_baseline": {
+    "commands_run": [
+      {
+        "command": "cmake --build /tmp/five-layer-acceptance-20261111 --target layer5_fault_recovery_tests layer5_aircraft_state_integration_tests -j2",
+        "result": "PASS",
+        "scope": "Rebuilt only the two local Layer 5 test targets."
+      },
+      {
+        "command": "ctest --test-dir /tmp/five-layer-acceptance-20261111 -R '^Layer5(FaultRecovery|AircraftStateIntegration)Tests$' --output-on-failure",
+        "result": "PASS: 2/2 CTest targets",
+        "scope": "Layer5FaultRecoveryTests and Layer5AircraftStateIntegrationTests only."
+      }
+    ],
+    "historical_reports": [
+      {
+        "report": "demo/results/FIVE_LAYER_INTEGRATION_READINESS_REPORT.md",
+        "claim": "Full registered CTest passed 8/8 suites, including ArduPilotAdapterTests.",
+        "build_directory": "/tmp/five-layer-acceptance-20261111"
+      },
+      {
+        "report": "demo/results/LAYER_5_IMPLEMENTATION_REPORT.md",
+        "claim": "Full CTest in /tmp/fyp-layer5-build had 9 of 100 ArduPilotAdapterTests failing; 7/7 excluding the adapter suite passed.",
+        "build_directory": "/tmp/fyp-layer5-build"
+      }
+    ],
+    "reconciliation": "UNRESOLVED. Historical builds/reports do not prove identical source/configuration/binaries. The ArduPilot adapter suite was not rerun because its test source uses POSIX sockets, polling, threads, and fake-peer transport, and this audit prohibits network activity. Do not treat either historical claim as current full-regression acceptance.",
+    "network_tests_run": false,
+    "sitl_or_mavlink_run": false
+  },
+  "owner_decisions": [
+    {
+      "decision_id": "D1",
+      "proposed_decision": "ADVISORY_ONLY",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D2",
+      "proposed_decision": "LAYER4_OBSERVATION_LAYER5_FAULT_ASSESSMENT",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D3",
+      "proposed_decision": "FAIL_SAFE_HEALTH_ASSESSMENT",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D4",
+      "proposed_decision": "EXPLICIT_PER_SIGNAL_CRITICALITY",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D5",
+      "proposed_decision": "MEASURED_FEEDBACK_REQUIRED_ADVISORY_ALLOCATION",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D6",
+      "proposed_decision": "BOUNDED_AUDITABLE_FAULT_HISTORY",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED"
+    }
+  ],
+  "proposed_plan_corrections_not_applied": [
+    "Clarify Phase 0 policy decisions versus Phase 1 technical contract design.",
+    "Specify exact Layer 5 immutable canonical envelope and identity binding.",
+    "Add assessment-time clock/freshness semantics and detailed deterministic test oracles.",
+    "Separate scalar recommendation output from existing per-actuator command suggestions.",
+    "Define Phase 6 placement and exception/non-interference behavior with differential runner tests.",
+    "Add exact Phase 7 commands, test targets, fixtures, and artifact expectations.",
+    "Add Phase 8 exact PRD24 verifier invocation, evidence gates, and statement that telemetry involves network activity.",
+    "Make Phase 8 an optional dependency of Phase 9 consistently in Markdown and JSON."
+  ],
+  "worktree": {
+    "initial_status_entries": 1141,
+    "initial_status_sha256": "45bc5bc8b930c78e521d93b607d5055108ae5fd2c89b863d9205fc6cfeac1261",
+    "final_status_entries": 1143,
+    "final_status_sha256": "67bf4ec9702726480acd08e249bbf25f6a97e565ae541971aca9649cd0adea26",
+    "remove_only_two_audit_deliverables_reproduces_initial": true,
+    "filtered_status_entries": 1141,
+    "filtered_status_sha256": "45bc5bc8b930c78e521d93b607d5055108ae5fd2c89b863d9205fc6cfeac1261",
+    "only_new_files": [
+      "demo/results/FIVE_LAYER_IMPLEMENTATION_PLAN_READINESS_AUDIT_20261111.md",
+      "demo/results/FIVE_LAYER_IMPLEMENTATION_PLAN_READINESS_AUDIT_20261111.json"
+    ],
+    "staged_or_committed": false,
+    "production_files_modified": false,
+    "existing_evidence_overwritten": false
+  },
+  "audit_activity": {
+    "sitl_started": false,
+    "mavlink_or_network_activity": false,
+    "mission_upload_readback": false,
+    "arming_activation_flight_or_actuator_command": false,
+    "prd24_verifier_modified_or_bypassed": false
+  },
+  "final_verdict": "READY_WITH_BLOCKERS"
+}

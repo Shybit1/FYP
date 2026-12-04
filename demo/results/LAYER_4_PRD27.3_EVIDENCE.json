@@ -1,0 +1,156 @@
+{
+  "prd": "PRD27.3",
+  "status": "OFFLINE_PROTOCOL_PASS",
+  "live_sitl_transaction": false,
+  "live_sitl_mission_upload": false,
+  "live_sitl_mission_readback": false,
+  "live_flight_acceptance": false,
+  "verification_scope": {
+    "offline_protocol_investigation": true,
+    "fake_peer_protocol_checks": true,
+    "read_back_item_comparison": true,
+    "provenance_fail_closed": true,
+    "live_sitl_acceptance": false
+  },
+  "production_path": {
+    "transport": "MavlinkArduPilotTransport::verify_stored_mission",
+    "adapter": "ArduPilotAdapter::verify_stored_mission",
+    "runner": "demo/backend/mission_runner.cpp",
+    "source_files": [
+      "CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp",
+      "demo/backend/mission_runner.cpp"
+    ],
+    "semantics": {
+      "UNKNOWN": "Timeout, missing response, or uncertain provenance",
+      "REJECTED": "Rejected ACK, mismatch, out-of-order items, or endpoint/identity failure",
+      "VERIFIED": "Item-by-item read-back matches and provenance remains established"
+    }
+  },
+  "exact_tests": [
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationDoesNotRequireCanonicalPositionTelemetry",
+      "asserts": [
+        "result.outcome == MissionUploadOutcome::UNKNOWN",
+        "result.readback_completed == true"
+      ]
+    },
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationMatchesExactStoredTcs",
+      "asserts": [
+        "outcome == MissionUploadOutcome::UNKNOWN or VERIFIED according to provenance gate",
+        "read-back item count and values matched"
+      ]
+    },
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationAcceptsDocumentedArduPilotNormalization",
+      "asserts": [
+        "documented normalization is accepted without weakening provenance",
+        "read-back semantics remain deterministic"
+      ]
+    },
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationReportsCoordinateAltitudeAndHeadingMismatches",
+      "asserts": [
+        "outcome == MissionUploadOutcome::REJECTED",
+        "coordinate, altitude, or heading mismatch is rejected"
+      ]
+    },
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsWrongTypeOrOutOfOrderItems",
+      "asserts": [
+        "outcome == MissionUploadOutcome::REJECTED",
+        "readback_completed == false when ordering/type cannot be trusted"
+      ]
+    },
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationDiscardsQueuedPreRequestItems",
+      "asserts": [
+        "stale queued item is discarded",
+        "verification recovers or fails closed cleanly"
+      ]
+    },
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsUnexpectedCountType",
+      "asserts": [
+        "outcome == MissionUploadOutcome::REJECTED"
+      ]
+    },
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsUnexpectedAckType",
+      "asserts": [
+        "outcome == MissionUploadOutcome::REJECTED"
+      ]
+    },
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationDropsWrongSourceIdentity",
+      "asserts": [
+        "outcome == MissionUploadOutcome::UNKNOWN",
+        "readback_completed == false"
+      ]
+    },
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsMissingOrAdditionalItems",
+      "asserts": [
+        "outcome == MissionUploadOutcome::REJECTED"
+      ]
+    },
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationReportsReadbackFailureAndUnknownTimeout",
+      "asserts": [
+        "rejected outcome == MissionUploadOutcome::REJECTED",
+        "timeout outcome == MissionUploadOutcome::UNKNOWN"
+      ]
+    },
+    {
+      "name": "ArduPilotAdapterTests.ReadOnlyMissionVerificationFailsClosedOnEndpointOrIdentityMismatch",
+      "asserts": [
+        "identity mismatch does not permit VERIFIED",
+        "endpoint mismatch is REJECTED"
+      ]
+    }
+  ],
+  "regression": {
+    "ctest": {
+      "command": "cd /home/shreevidya-n/fyp/CFR-Validator-main && ctest --test-dir build --output-on-failure -R '^(CanonicalCfrIntegrationTests|Layer4AdapterTests|ArduPilotAdapterTests)$'",
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "summary": "100% tests passed, 0 tests failed out of 3"
+    },
+    "ardupilot_adapter_binary": {
+      "command": "cd /home/shreevidya-n/fyp/CFR-Validator-main && ./build/tests/unit/ardupilot_adapter_tests --gtest_color=no",
+      "exit_code": 0,
+      "passed": 120,
+      "failed": 0,
+      "skipped": 0,
+      "suite": "ArduPilotAdapterTests"
+    },
+    "python_regression": {
+      "command": "cd /home/shreevidya-n/fyp && pytest -q demo/tests/test_layer1_to_layer4.py demo/tests/test_pipeline.py",
+      "exit_code": 0,
+      "passed": 41,
+      "subtests_passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "summary": "41 passed, 10 subtests passed in 69.87s"
+    }
+  },
+  "git_preservation": {
+    "status": "preserved",
+    "staged_or_committed": false,
+    "reset_or_restore_or_clean_used": false,
+    "diff_check_for_scoped_files": {
+      "command": "git diff --check -- demo/results/LAYER_4_PRD27.3_MISSION_PROTOCOL_VERIFICATION_REPORT.md demo/results/LAYER_4_PRD27.3_EVIDENCE.json",
+      "exit_code": 0,
+      "issues": 0
+    }
+  },
+  "acceptance_state": {
+    "offline_protocol_pass": true,
+    "sitl_mission_transaction_pass": false,
+    "mission_verification_pass": false,
+    "flight_acceptance": false,
+    "note": "The repository already contains a correct offline mission-protocol read-back verification implementation and passing deterministic regressions. No live mission transaction was executed in this pass."
+  }
+}

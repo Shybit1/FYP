@@ -1,0 +1,311 @@
+{
+  "milestone": "W3.4.28",
+  "repository": "/home/shreevidya-n/fyp",
+  "revision": "NO_VALID_REVISION",
+  "git_status_porcelain": "AM .vscode/settings.json\nAM CFR-Validator-main/CMakeLists.txt\nAM CFR-Validator-main/README.md\nAM CFR-Validator-main/build/CMakeCache.txt\nA  CFR-Validator-main/build/CMakeFiles/4.4.3/CMakeCCompiler.cmake\nA  CFR-Validator-main/build/CMakeFiles/4.4.3/CMakeCXXCompiler.cmake\nA  CFR-Validator-main/build/CMakeFiles/4.4.3/CMakeDetermineCompilerABI_C.bin\nA  CFR-Validator-main/build/CMakeFiles/4.4.3/CMakeDetermineCompilerABI_CXX.bin\nA  CFR-Validator-main/build/CMakeFiles/4.4.3/CMakeSystem.cmake\nA  CFR-Validator-main/build/CMakeFiles/4.4.3/CompilerIdC/CMakeCCompilerId.c\nA  CFR-Validator-main/build/CMakeFiles/4.4.3/CompilerIdC/a.out\nA  CFR-Validator-main/build/CMakeFiles/4.4.3/CompilerIdCXX/CMakeCXXCompilerId.cpp\nA  CFR-Validator-main/build/CMakeFiles/4.4.3/CompilerIdCXX/a.out\nAM CFR-Validator-main/build/CMakeFiles/CMakeConfigureLog.yaml\nA  CFR-Validator-main/build/CMakeFiles/CMakeDirectoryInformation.cmake\nA  CFR-Validator-main/build/CMakeFiles/InstallScripts.json\nAM CFR-Validator-main/build/CMakeFiles/Makefile.cmake\nAM CFR-Validator-main/build/CMakeFiles/Makefile2\nAM CFR-Validator-main/build/CMakeFiles/TargetDirectories.txt\nA  CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/DependInfo.cmake\nA  CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/build.make\nA  CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/cmake_clean.cmake\nAM CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/compiler_depend.make\nA  CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/compiler_depend.ts\nA  CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/depend.make\nA  CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/flags.make\nA  CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/integration/cfr_validate_cli.cpp.o\nA  CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/integration/cfr_validate_cli.cpp.o.d\nA  CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/link.d\nA  CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/link.txt\nAM CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/progress.make\nA  CFR-Validator-main/build/CMakeFiles/cmake.check_cache\nAM CFR-Validator-main/build/CMakeFiles/progress.marks\nA  CFR-Validator-main/build/CTestTestfile.cmake\nAM CFR-Validator-main/build/Makefile\nAM CFR-Validator-main/build/Testing/Temporary/CTestCostData.txt\nAM CFR-Validator-main/build/Testing/Temporary/LastTest.log\nAM CFR-Validator-main/build/cfr_validate_cli\nA  CFR-Validator-main/build/cmake_install.cmake\nA  CFR-Validator-main/build/googletest/CMakeFiles/CMakeDirectoryInformation.cmake\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/DependInfo.cmake\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/build.make\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/cmake_clean.cmake\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/cmake_clean_target.cmake\nAM CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/compiler_depend.make\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/compiler_depend.ts\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/depend.make\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/flags.make\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/link.txt\nAM CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/progress.make\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o.d\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/DependInfo.cmake\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/build.make\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/cmake_clean.cmake\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/cmake_clean_target.cmake\nAM CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/compiler_depend.make\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/compiler_depend.ts\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/depend.make\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/flags.make\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/link.txt\nAM CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/progress.make\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o\nA  CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o.d\nA  CFR-Validator-main/build/googletest/CMakeFiles/progress.marks\nA  CFR-Validator-main/build/googletest/CTestTestfile.cmake\nA  CFR-Validator-main/build/googletest/Makefile\nA  CFR-Validator-main/build/googletest/cmake_install.cmake\nA  CFR-Validator-main/build/lib/libgtest.a\nA  CFR-Validator-main/build/lib/libgtest_main.a\nA  CFR-Validator-main/build/src/CMakeFiles/CMakeDirectoryInformation.cmake\nAM CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/DependInfo.cmake\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/aircraft_state_validator.cpp.o\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/aircraft_state_validator.cpp.o.d\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/audit_logger.cpp.o\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/audit_logger.cpp.o.d\nAM CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/build.make\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/clock.cpp.o\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/clock.cpp.o.d\nAM CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/cmake_clean.cmake\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/cmake_clean_target.cmake\nAM CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/compiler_depend.make\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/compiler_depend.ts\nAM CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/constraint_engine.cpp.o\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/constraint_engine.cpp.o.d\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/depend.make\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/flags.make\nAM CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/json_boundary.cpp.o\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/json_boundary.cpp.o.d\nAM CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/link.txt\nAM CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/progress.make\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/refinement_engine.cpp.o\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/refinement_engine.cpp.o.d\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/simulator.cpp.o\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/simulator.cpp.o.d\nAM CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/trajectory_generator.cpp.o\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/trajectory_generator.cpp.o.d\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/types.cpp.o\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/types.cpp.o.d\nAM CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/validator.cpp.o\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/validator.cpp.o.d\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/vmp_builder.cpp.o\nA  CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/vmp_builder.cpp.o.d\nAM CFR-Validator-main/build/src/CMakeFiles/progress.marks\nA  CFR-Validator-main/build/src/CTestTestfile.cmake\nAM CFR-Validator-main/build/src/Makefile\nA  CFR-Validator-main/build/src/cmake_install.cmake\nAM CFR-Validator-main/build/src/libcfr_validator_impl.a\nA  CFR-Validator-main/build/tests/CMakeFiles/CMakeDirectoryInformation.cmake\nAM CFR-Validator-main/build/tests/CMakeFiles/progress.marks\nA  CFR-Validator-main/build/tests/CTestTestfile.cmake\nA  CFR-Validator-main/build/tests/Makefile\nA  CFR-Validator-main/build/tests/cmake_install.cmake\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/CMakeDirectoryInformation.cmake\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/DependInfo.cmake\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/build.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/cmake_clean.cmake\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/compiler_depend.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/compiler_depend.ts\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/depend.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/flags.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/link.d\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/link.txt\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/progress.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/test_cfr_integration.cpp.o\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/test_cfr_integration.cpp.o.d\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/DependInfo.cmake\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/build.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/cmake_clean.cmake\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/compiler_depend.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/compiler_depend.ts\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/depend.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/flags.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/link.d\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/link.txt\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/progress.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/test_clock.cpp.o\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/test_clock.cpp.o.d\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/test_layer2_acceptance.cpp.o\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/test_layer2_acceptance.cpp.o.d\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/test_state_validation.cpp.o\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/test_state_validation.cpp.o.d\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/test_types_validation.cpp.o\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/test_types_validation.cpp.o.d\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/test_validator_contract.cpp.o\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/test_validator_contract.cpp.o.d\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/DependInfo.cmake\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/build.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/cmake_clean.cmake\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/compiler_depend.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/compiler_depend.ts\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/depend.make\nA  CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/flags.make\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/link.d\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/link.txt\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/progress.make\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/test_layer3_acceptance.cpp.o\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/test_layer3_acceptance.cpp.o.d\nAM CFR-Validator-main/build/tests/unit/CMakeFiles/progress.marks\nAM CFR-Validator-main/build/tests/unit/CTestTestfile.cmake\nAM CFR-Validator-main/build/tests/unit/Makefile\nAM CFR-Validator-main/build/tests/unit/cfr_integration_tests\nAM CFR-Validator-main/build/tests/unit/cfr_validator_tests\nA  CFR-Validator-main/build/tests/unit/cmake_install.cmake\nAM CFR-Validator-main/build/tests/unit/layer3_acceptance_tests\nA  CFR-Validator-main/cmake/Findnlohmann_json.cmake\nA  CFR-Validator-main/include/cfr_validator/clock.hpp\nA  CFR-Validator-main/include/cfr_validator/json_boundary.hpp\nAM CFR-Validator-main/include/cfr_validator/trajectory_generator.hpp\nA  CFR-Validator-main/include/cfr_validator/types.hpp\nA  CFR-Validator-main/include/cfr_validator/validator.hpp\nA  CFR-Validator-main/integration/cfr_validate_cli.cpp\nAM CFR-Validator-main/schemas/tcs.schema.json\nAM CFR-Validator-main/src/CMakeLists.txt\nA  CFR-Validator-main/src/aircraft_state_validator.cpp\nA  CFR-Validator-main/src/audit_logger.cpp\nA  CFR-Validator-main/src/clock.cpp\nAM CFR-Validator-main/src/constraint_engine.cpp\nAM CFR-Validator-main/src/json_boundary.cpp\nA  CFR-Validator-main/src/refinement_engine.cpp\nA  CFR-Validator-main/src/simulator.cpp\nAM CFR-Validator-main/src/trajectory_generator.cpp\nA  CFR-Validator-main/src/types.cpp\nAM CFR-Validator-main/src/validator.cpp\nA  CFR-Validator-main/src/vmp_builder.cpp\nA  CFR-Validator-main/tests/CMakeLists.txt\nAM CFR-Validator-main/tests/unit/CMakeLists.txt\nA  CFR-Validator-main/tests/unit/test_cfr_integration.cpp\nA  CFR-Validator-main/tests/unit/test_clock.cpp\nAM CFR-Validator-main/tests/unit/test_layer2_acceptance.cpp\nAM CFR-Validator-main/tests/unit/test_layer3_acceptance.cpp\nA  CFR-Validator-main/tests/unit/test_state_validation.cpp\nA  CFR-Validator-main/tests/unit/test_types_validation.cpp\nA  CFR-Validator-main/tests/unit/test_validator_contract.cpp\nA  CNL-Normalizer-main/__init__.py\nAD CNL-Normalizer-main/__pycache__/__init__.cpython-314.pyc\nA  CNL-Normalizer-main/cfr_builder/__init__.py\nAD CNL-Normalizer-main/cfr_builder/__pycache__/__init__.cpython-311.pyc\nAM CNL-Normalizer-main/cfr_builder/__pycache__/__init__.cpython-314.pyc\nAD CNL-Normalizer-main/cfr_builder/__pycache__/builder.cpython-311.pyc\nAM CNL-Normalizer-main/cfr_builder/__pycache__/builder.cpython-314.pyc\nAD CNL-Normalizer-main/cfr_builder/__pycache__/errors.cpython-311.pyc\nAM CNL-Normalizer-main/cfr_builder/__pycache__/errors.cpython-314.pyc\nAD CNL-Normalizer-main/cfr_builder/__pycache__/pipeline.cpython-311.pyc\nAM CNL-Normalizer-main/cfr_builder/__pycache__/pipeline.cpython-314.pyc\nAM CNL-Normalizer-main/cfr_builder/builder.py\nA  CNL-Normalizer-main/cfr_builder/errors.py\nA  CNL-Normalizer-main/cfr_builder/pipeline.py\nA  CNL-Normalizer-main/cleaner.py\nA  CNL-Normalizer-main/constraint_extractor/__init__.py\nAM CNL-Normalizer-main/constraint_extractor/__pycache__/__init__.cpython-314.pyc\nA  CNL-Normalizer-main/constraint_extractor/__pycache__/constraint_result.cpython-314.pyc\nAM CNL-Normalizer-main/constraint_extractor/__pycache__/constraint_types.cpython-314.pyc\nAD CNL-Normalizer-main/constraint_extractor/__pycache__/extractor.cpython-311.pyc\nAM CNL-Normalizer-main/constraint_extractor/__pycache__/extractor.cpython-314.pyc\nA  CNL-Normalizer-main/constraint_extractor/constraint_result.py\nA  CNL-Normalizer-main/constraint_extractor/constraint_types.py\nA  CNL-Normalizer-main/constraint_extractor/extractor.py\nA  CNL-Normalizer-main/entities.py\nA  CNL-Normalizer-main/grammar_parser/DroneCommands.g4\nA  CNL-Normalizer-main/grammar_parser/DroneCommandsLexer.py\nA  CNL-Normalizer-main/grammar_parser/DroneCommandsParser.py\nA  CNL-Normalizer-main/grammar_parser/DroneCommandsVisitor.py\nA  CNL-Normalizer-main/grammar_parser/__init__.py\nA  CNL-Normalizer-main/grammar_parser/__pycache__/__init__.cpython-314.pyc\nA  CNL-Normalizer-main/grammar_parser/__pycache__/intent_mapper.cpython-314.pyc\nA  CNL-Normalizer-main/grammar_parser/__pycache__/parse_result.cpython-314.pyc\nA  CNL-Normalizer-main/grammar_parser/__pycache__/parser.cpython-314.pyc\nAM CNL-Normalizer-main/grammar_parser/__pycache__/visitor.cpython-314.pyc\nA  CNL-Normalizer-main/grammar_parser/exceptions.py\nA  CNL-Normalizer-main/grammar_parser/intent_mapper.py\nA  CNL-Normalizer-main/grammar_parser/parse_result.py\nA  CNL-Normalizer-main/grammar_parser/parser.py\nA  CNL-Normalizer-main/grammar_parser/pyproject.toml\nA  CNL-Normalizer-main/grammar_parser/requirements.txt\nA  CNL-Normalizer-main/grammar_parser/tests/__pycache__/conftest.cpython-314-pytest-9.1.1.pyc\nA  CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_abort.cpython-314-pytest-9.1.1.pyc\nA  CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_altitude.cpython-314-pytest-9.1.1.pyc\nA  CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_errors.cpython-314-pytest-9.1.1.pyc\nA  CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_formation.cpython-314-pytest-9.1.1.pyc\nA  CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_loiter.cpython-314-pytest-9.1.1.pyc\nA  CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_navigation.cpython-314-pytest-9.1.1.pyc\nA  CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_parser.cpython-314-pytest-9.1.1.pyc\nA  CNL-Normalizer-main/grammar_parser/tests/conftest.py\nA  CNL-Normalizer-main/grammar_parser/tests/test_abort.py\nA  CNL-Normalizer-main/grammar_parser/tests/test_altitude.py\nA  CNL-Normalizer-main/grammar_parser/tests/test_errors.py\nA  CNL-Normalizer-main/grammar_parser/tests/test_formation.py\nA  CNL-Normalizer-main/grammar_parser/tests/test_loiter.py\nA  CNL-Normalizer-main/grammar_parser/tests/test_navigation.py\nA  CNL-Normalizer-main/grammar_parser/tests/test_parser.py\nA  CNL-Normalizer-main/grammar_parser/visitor.py\nAD CNL-Normalizer-main/integration/__pycache__/test_l1_l2.cpython-314-pytest-9.1.1.pyc\nA  CNL-Normalizer-main/integration/fixtures/cfr/abort_rtl.json\nA  CNL-Normalizer-main/integration/fixtures/cfr/altitude_change.json\nA  CNL-Normalizer-main/integration/fixtures/cfr/formation_change.json\nA  CNL-Normalizer-main/integration/fixtures/cfr/hold_loiter.json\nA  CNL-Normalizer-main/integration/fixtures/cfr/waypoint_navigation.json\nAM CNL-Normalizer-main/integration/test_l1_l2.py\nA  CNL-Normalizer-main/normalizer/__init__.py\nA  CNL-Normalizer-main/normalizer/__pycache__/__init__.cpython-314.pyc\nA  CNL-Normalizer-main/normalizer/__pycache__/cleaner.cpython-314.pyc\nA  CNL-Normalizer-main/normalizer/__pycache__/entities.cpython-314.pyc\nA  CNL-Normalizer-main/normalizer/__pycache__/numbers.cpython-314.pyc\nA  CNL-Normalizer-main/normalizer/__pycache__/stopwords.cpython-314.pyc\nA  CNL-Normalizer-main/normalizer/__pycache__/synonyms.cpython-314.pyc\nA  CNL-Normalizer-main/normalizer/__pycache__/units.cpython-314.pyc\nA  CNL-Normalizer-main/normalizer/cleaner.py\nA  CNL-Normalizer-main/normalizer/entities.py\nA  CNL-Normalizer-main/normalizer/numbers.py\nA  CNL-Normalizer-main/normalizer/stopwords.py\nA  CNL-Normalizer-main/normalizer/synonyms.py\nA  CNL-Normalizer-main/normalizer/units.py\nAM CNL-Normalizer-main/normalizer/vmp_schema.json\nAM CNL-Normalizer-main/schemas/cfr.schema.json\nA  CNL-Normalizer-main/stopwords.py\nA  CNL-Normalizer-main/synonyms.py\nAD CNL-Normalizer-main/tests/__pycache__/test_cleaner.cpython-314-pytest-9.1.1.pyc\nAD CNL-Normalizer-main/tests/__pycache__/test_contract_schema.cpython-314-pytest-9.1.1.pyc\nAD CNL-Normalizer-main/tests/__pycache__/test_entities.cpython-314-pytest-9.1.1.pyc\nAD CNL-Normalizer-main/tests/__pycache__/test_normalizer.cpython-314-pytest-9.1.1.pyc\nAD CNL-Normalizer-main/tests/__pycache__/test_numbers.cpython-314-pytest-9.1.1.pyc\nAD CNL-Normalizer-main/tests/__pycache__/test_stopwords.cpython-314-pytest-9.1.1.pyc\nAD CNL-Normalizer-main/tests/__pycache__/test_synonyms.cpython-314-pytest-9.1.1.pyc\nAD CNL-Normalizer-main/tests/__pycache__/test_units.cpython-314-pytest-9.1.1.pyc\nA  CNL-Normalizer-main/tests/test_cleaner.py\nAM CNL-Normalizer-main/tests/test_contract_schema.py\nA  CNL-Normalizer-main/tests/test_entities.py\nA  CNL-Normalizer-main/tests/test_normalizer.py\nA  CNL-Normalizer-main/tests/test_numbers.py\nA  CNL-Normalizer-main/tests/test_stopwords.py\nA  CNL-Normalizer-main/tests/test_synonyms.py\nA  CNL-Normalizer-main/tests/test_units.py\nA  CNL-Normalizer-main/units.py\nAM PHASE_7A_HANDOFF.md\n?? \"AUDIT ONLY PRE LAYER 4.md\"\n?? CFR-Validator-main/PHASE_8_2_5_MAVLINK_TELEMETRY.md\n?? CFR-Validator-main/PHASE_8_2_6_COMMAND_EXECUTION_DESIGN.md\n?? CFR-Validator-main/PHASE_8_2_7_EXECUTION_CONTRACT_HARDENING.md\n?? CFR-Validator-main/build/CMakeFiles/CMakeRuleHashes.txt\n?? CFR-Validator-main/build/CMakeFiles/cfr_validate_cli.dir/compiler_depend.internal\n?? CFR-Validator-main/build/CMakeFiles/mission_runner.dir/\n?? CFR-Validator-main/build/googletest/CMakeFiles/gtest.dir/compiler_depend.internal\n?? CFR-Validator-main/build/googletest/CMakeFiles/gtest_main.dir/compiler_depend.internal\n?? CFR-Validator-main/build/mission_runner\n?? CFR-Validator-main/build/src/CMakeFiles/cfr_ardupilot_adapter.dir/\n?? CFR-Validator-main/build/src/CMakeFiles/cfr_ardupilot_mavlink_headers.dir/\n?? CFR-Validator-main/build/src/CMakeFiles/cfr_layer3.dir/\n?? CFR-Validator-main/build/src/CMakeFiles/cfr_layer4.dir/\n?? CFR-Validator-main/build/src/CMakeFiles/cfr_validator_impl.dir/compiler_depend.internal\n?? CFR-Validator-main/build/src/CMakeFiles/cfr_webots_adapter.dir/\n?? CFR-Validator-main/build/src/generated/\n?? CFR-Validator-main/build/src/libcfr_ardupilot_adapter.a\n?? CFR-Validator-main/build/src/libcfr_layer3.a\n?? CFR-Validator-main/build/src/libcfr_layer4.a\n?? CFR-Validator-main/build/src/libcfr_webots_adapter.a\n?? CFR-Validator-main/build/tests/unit/CMakeFiles/ardupilot_adapter_tests.dir/\n?? CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_integration_tests.dir/compiler_depend.internal\n?? CFR-Validator-main/build/tests/unit/CMakeFiles/cfr_validator_tests.dir/compiler_depend.internal\n?? CFR-Validator-main/build/tests/unit/CMakeFiles/layer3_acceptance_tests.dir/compiler_depend.internal\n?? CFR-Validator-main/build/tests/unit/CMakeFiles/layer4_adapter_tests.dir/\n?? CFR-Validator-main/build/tests/unit/CMakeFiles/webots_adapter_tests.dir/\n?? CFR-Validator-main/build/tests/unit/ardupilot_adapter_tests\n?? CFR-Validator-main/build/tests/unit/layer4_adapter_tests\n?? CFR-Validator-main/build/tests/unit/webots_adapter_tests\n?? CFR-Validator-main/include/cfr_validator/ardupilot/\n?? CFR-Validator-main/include/cfr_validator/flight_controller_adapter.hpp\n?? CFR-Validator-main/include/cfr_validator/mock_flight_controller_adapter.hpp\n?? CFR-Validator-main/include/cfr_validator/webots/\n?? CFR-Validator-main/src/ardupilot/\n?? CFR-Validator-main/src/flight_controller_adapter.cpp\n?? CFR-Validator-main/src/mock_flight_controller_adapter.cpp\n?? CFR-Validator-main/src/webots/\n?? CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp\n?? CFR-Validator-main/tests/unit/test_layer4_adapter.cpp\n?? CFR-Validator-main/tests/unit/test_webots_adapter.cpp\n?? CNL-Normalizer-main/grammar_parser/tests/__pycache__/conftest.cpython-311-pytest-9.1.1.pyc\n?? CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_abort.cpython-311-pytest-9.1.1.pyc\n?? CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_altitude.cpython-311-pytest-9.1.1.pyc\n?? CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_errors.cpython-311-pytest-9.1.1.pyc\n?? CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_formation.cpython-311-pytest-9.1.1.pyc\n?? CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_loiter.cpython-311-pytest-9.1.1.pyc\n?? CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_navigation.cpython-311-pytest-9.1.1.pyc\n?? CNL-Normalizer-main/grammar_parser/tests/__pycache__/test_parser.cpython-311-pytest-9.1.1.pyc\n?? PHASE_7B_L2_L3_AUDIT.md\n?? PHASE_7C_L3_L4_ADAPTER_CONTRACT.md\n?? PHASE_7C_REPOSITORY_VERIFICATION.md\n?? PHASE_8.3.1_INDEPENDENT_DESIGN_AUDIT_REPORT.md\n?? PHASE_8.3_DISPATCH_READINESS_DESIGN.md\n?? Training-Whisper-Tiny.ipynb\n?? demo/\n?? eval_audio/\n?? webots/\n?? whisper-tiny-drone/",
+  "started_utc": "2026-10-29T02:01:29.052666+00:00",
+  "source_hashes_before": {
+    "demo/backend/server.py": {
+      "size_bytes": 28853,
+      "sha256": "500dc271191f430a16691b1aa98e1fa89a268d7311c37869ac6f4820727154ac"
+    },
+    "demo/backend/planning_state.py": {
+      "size_bytes": 11407,
+      "sha256": "0c589e1833064e7c2afd703b71ca69ea491c27940fbd6d384f09b233e32e3e10"
+    },
+    "demo/backend/mission_runner.cpp": {
+      "size_bytes": 35806,
+      "sha256": "f55f96a9088dbcc91a5946b374429d78d3d7fe2606d605676b02564ae51a0262"
+    },
+    "demo/frontend/app.js": {
+      "size_bytes": 26152,
+      "sha256": "0712304f1f28305c996f196d9d17633e9b31ac397a00161efa817bad5a15dd88"
+    },
+    "demo/frontend/index.html": {
+      "size_bytes": 9368,
+      "sha256": "a11993d236f4192678dff3f0eb16558bdbc6a8bf58feabbf725fa81ffd6b887e"
+    },
+    "demo/tests/test_pipeline.py": {
+      "size_bytes": 46405,
+      "sha256": "9eca7667c72b4cf19158e07f4ad05dc505947d0ac042293197ce66ce356120e7"
+    },
+    "demo/tests/frontend_startup.test.js": {
+      "size_bytes": 18088,
+      "sha256": "28f4335e28ddc3a846097841d78e1af1e4ffc55f48d70564480583bea343011b"
+    },
+    "demo/tests/test_frontend.js": {
+      "size_bytes": 10379,
+      "sha256": "33424536e80a2097c596a9e57be7647c7c531d140bf398bc8a8ffb7d5a88c185"
+    },
+    "demo/scripts/run_w3_4_24_verification.py": {
+      "size_bytes": 14795,
+      "sha256": "32bde64211fe42444404f74018943b6fc60c52b9df93c5b979bec76e7af06fce"
+    },
+    "demo/tests/test_verification_evidence.py": {
+      "size_bytes": 2891,
+      "sha256": "5a3454181ea16091719429458ed0603047e21785293529c49536046b26f6445b"
+    },
+    "CFR-Validator-main/include/cfr_validator/trajectory_generator.hpp": {
+      "size_bytes": 7206,
+      "sha256": "054292cad17d8dfb87e055f92d96e0a752714887b9e8ed8844753f782d62c924"
+    },
+    "CFR-Validator-main/src/trajectory_generator.cpp": {
+      "size_bytes": 46054,
+      "sha256": "033f147f009194c0a905fd0932c92bc8f6b2c9882598b9b6fab8e81387e41a39"
+    },
+    "CFR-Validator-main/tests/unit/test_layer3_acceptance.cpp": {
+      "size_bytes": 42898,
+      "sha256": "9b8f69cac74ac23ddcecb7fb9f5486c5938af711682bf7200764b27993b18263"
+    },
+    "CFR-Validator-main/src/validator.cpp": {
+      "size_bytes": 31071,
+      "sha256": "68eeaffe2302186146f44e6d911b21f075fa5b93efd17d1df7f88a038561f373"
+    },
+    "CFR-Validator-main/tests/unit/test_layer2_acceptance.cpp": {
+      "size_bytes": 19220,
+      "sha256": "559b74fbbc6d48d8f1aebc6ba659fa2b1fb3c7995bdefff62448001c7da3dec7"
+    },
+    "CFR-Validator-main/schemas/tcs.schema.json": {
+      "size_bytes": 6153,
+      "sha256": "80f5016288b1e29fe78b395156118de2dd1f8ab14b2840c551f31bdb1aff8907"
+    }
+  },
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "demo/tests/frontend_startup.test.js"
+      ],
+      "started_utc": "2026-10-29T02:01:29.208469+00:00",
+      "completed_utc": "2026-10-29T02:01:32.973737+00:00",
+      "exit_code": 0,
+      "stdout": "TAP version 13\n# Subtest: startup and refresh are inert until explicit form submission\nok 1 - startup and refresh are inert until explicit form submission\n  ---\n  duration_ms: 270.97984\n  type: 'test'\n  ...\n# Subtest: unavailable or stale telemetry is never reported fresh and blocks execution\nok 2 - unavailable or stale telemetry is never reported fresh and blocks execution\n  ---\n  duration_ms: 265.314121\n  type: 'test'\n  ...\n# Subtest: readiness indicators remain independent\nok 3 - readiness indicators remain independent\n  ---\n  duration_ms: 133.264606\n  type: 'test'\n  ...\n# Subtest: unknown outcomes are not rendered or summarized as success\nok 4 - unknown outcomes are not rendered or summarized as success\n  ---\n  duration_ms: 265.0994\n  type: 'test'\n  ...\n# Subtest: unavailable execution status terminates polling without success\nok 5 - unavailable execution status terminates polling without success\n  ---\n  duration_ms: 159.240714\n  type: 'test'\n  ...\n# Subtest: a non-JSON 404 still reports the unavailable execution record\nok 6 - a non-JSON 404 still reports the unavailable execution record\n  ---\n  duration_ms: 158.713081\n  type: 'test'\n  ...\n# Subtest: a non-JSON 500 response becomes a visible terminal polling error\nok 7 - a non-JSON 500 response becomes a visible terminal polling error\n  ---\n  duration_ms: 183.353643\n  type: 'test'\n  ...\n# Subtest: status server errors and network failures stop at an operator-visible terminal error\nok 8 - status server errors and network failures stop at an operator-visible terminal error\n  ---\n  duration_ms: 313.02555\n  type: 'test'\n  ...\n# Subtest: a status response for another execution ID is rejected\nok 9 - a status response for another execution ID is rejected\n  ---\n  duration_ms: 153.678011\n  type: 'test'\n  ...\n# Subtest: a status response with no execution ID is rejected\nok 10 - a status response with no execution ID is rejected\n  ---\n  duration_ms: 152.642236\n  type: 'test'\n  ...\n# Subtest: a delayed response from an older submission cannot overwrite active status\nok 11 - a delayed response from an older submission cannot overwrite active status\n  ---\n  duration_ms: 155.754566\n  type: 'test'\n  ...\n# Subtest: an older submission error cannot overwrite a newer execution error display\nok 12 - an older submission error cannot overwrite a newer execution error display\n  ---\n  duration_ms: 153.684402\n  type: 'test'\n  ...\n# Subtest: a stalled status request is aborted at its request timeout\nok 13 - a stalled status request is aborted at its request timeout\n  ---\n  duration_ms: 164.479191\n  type: 'test'\n  ...\n# Subtest: a stalled status body is covered by the same request timeout\nok 14 - a stalled status body is covered by the same request timeout\n  ---\n  duration_ms: 165.253642\n  type: 'test'\n  ...\n# Subtest: the overall status polling deadline bounds stalled requests\nok 15 - the overall status polling deadline bounds stalled requests\n  ---\n  duration_ms: 163.624789\n  type: 'test'\n  ...\n# Subtest: acknowledgment is not presented as completion or success\nok 16 - acknowledgment is not presented as completion or success\n  ---\n  duration_ms: 153.356556\n  type: 'test'\n  ...\n# Subtest: status polling reaches its configured attempt bound\nok 17 - status polling reaches its configured attempt bound\n  ---\n  duration_ms: 152.468904\n  type: 'test'\n  ...\n# Subtest: backend command errors remain visible to the operator\nok 18 - backend command errors remain visible to the operator\n  ---\n  duration_ms: 263.064065\n  type: 'test'\n  ...\n1..18\n# tests 18\n# suites 0\n# pass 18\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 3620.027815\n",
+      "stderr": "",
+      "tests_discovered": 18,
+      "passed": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "command": [
+        "node",
+        "--test",
+        "demo/tests/test_frontend.js"
+      ],
+      "started_utc": "2026-10-29T02:01:32.978991+00:00",
+      "completed_utc": "2026-10-29T02:01:33.604887+00:00",
+      "exit_code": 0,
+      "stdout": "TAP version 13\n# Subtest: initial load and refresh perform health and preset reads without posting commands\nok 1 - initial load and refresh perform health and preset reads without posting commands\n  ---\n  duration_ms: 16.50841\n  type: 'test'\n  ...\n# Subtest: selecting a preset populates the input without executing it\nok 2 - selecting a preset populates the input without executing it\n  ---\n  duration_ms: 2.974614\n  type: 'test'\n  ...\n# Subtest: synthetic demo mode is explicit and uses the selected mode in its command payload\nok 3 - synthetic demo mode is explicit and uses the selected mode in its command payload\n  ---\n  duration_ms: 124.726427\n  type: 'test'\n  ...\n# Subtest: one form submission posts one existing command payload and renders results\nok 4 - one form submission posts one existing command payload and renders results\n  ---\n  duration_ms: 129.96548\n  type: 'test'\n  ...\n# Subtest: the command input remains a native form submission path for Enter\nok 5 - the command input remains a native form submission path for Enter\n  ---\n  duration_ms: 0.565891\n  type: 'test'\n  ...\n# Subtest: initial page visibly states synthetic-state and non-live-telemetry boundaries\nok 6 - initial page visibly states synthetic-state and non-live-telemetry boundaries\n  ---\n  duration_ms: 0.678467\n  type: 'test'\n  ...\n1..6\n# tests 6\n# suites 0\n# pass 6\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 471.688708\n",
+      "stderr": "",
+      "tests_discovered": 6,
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "command": [
+        "/home/shreevidya-n/venv-ardupilot/bin/python3",
+        "-m",
+        "unittest",
+        "demo.tests.test_planning_state",
+        "demo.tests.test_webots_diagnostic",
+        "-v"
+      ],
+      "started_utc": "2026-10-29T02:01:33.609464+00:00",
+      "completed_utc": "2026-10-29T02:01:34.956022+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_canonical_adapter_maps_only_explicit_complete_values (demo.tests.test_planning_state.PlanningStateTests.test_canonical_adapter_maps_only_explicit_complete_values) ... ok\ntest_canonical_adapter_rejects_missing_authoritative_fields (demo.tests.test_planning_state.PlanningStateTests.test_canonical_adapter_rejects_missing_authoritative_fields) ... ok\ntest_complete_inputs_create_truthful_projection_and_metadata (demo.tests.test_planning_state.PlanningStateTests.test_complete_inputs_create_truthful_projection_and_metadata) ... ok\ntest_identity_mismatch_is_rejected (demo.tests.test_planning_state.PlanningStateTests.test_identity_mismatch_is_rejected) ... ok\ntest_invalid_heading_alignment_rejects_north_reference (demo.tests.test_planning_state.PlanningStateTests.test_invalid_heading_alignment_rejects_north_reference) ... ok\ntest_missing_airspeed_is_rejected_instead_of_using_ground_speed (demo.tests.test_planning_state.PlanningStateTests.test_missing_airspeed_is_rejected_instead_of_using_ground_speed) ... ok\ntest_planning_status_endpoint_reports_missing_required_state (demo.tests.test_planning_state.PlanningStateTests.test_planning_status_endpoint_reports_missing_required_state) ... ok\ntest_stale_and_future_receipts_are_rejected (demo.tests.test_planning_state.PlanningStateTests.test_stale_and_future_receipts_are_rejected) ... ok\ntest_unavailable_or_invalid_field_is_rejected (demo.tests.test_planning_state.PlanningStateTests.test_unavailable_or_invalid_field_is_rejected) ... ok\ntest_telemetry_endpoint_is_read_only_and_fails_closed_unconfigured (demo.tests.test_webots_diagnostic.DiagnosticEndpointTests.test_telemetry_endpoint_is_read_only_and_fails_closed_unconfigured) ... ok\ntest_missing_and_invalid_configuration_fail_closed (demo.tests.test_webots_diagnostic.FramedTransportTests.test_missing_and_invalid_configuration_fail_closed) ... ok\ntest_partial_reads_and_multiple_frames (demo.tests.test_webots_diagnostic.FramedTransportTests.test_partial_reads_and_multiple_frames) ... ok\ntest_rejects_invalid_frames (demo.tests.test_webots_diagnostic.FramedTransportTests.test_rejects_invalid_frames) ... ok\ntest_rejects_truncated_frame_on_eof (demo.tests.test_webots_diagnostic.FramedTransportTests.test_rejects_truncated_frame_on_eof) ... ok\ntest_backend_and_field_reference_cannot_change_or_be_fabricated (demo.tests.test_webots_diagnostic.ProviderValidationTests.test_backend_and_field_reference_cannot_change_or_be_fabricated) ... ok\ntest_disconnect_invalidates_cache_and_reconnect_establishes_new_session (demo.tests.test_webots_diagnostic.ProviderValidationTests.test_disconnect_invalidates_cache_and_reconnect_establishes_new_session) ... ok\ntest_invalid_sample_does_not_refresh_receipt_freshness (demo.tests.test_webots_diagnostic.ProviderValidationTests.test_invalid_sample_does_not_refresh_receipt_freshness) ... ok\ntest_mismatched_session_and_invalid_field_semantics_rejected (demo.tests.test_webots_diagnostic.ProviderValidationTests.test_mismatched_session_and_invalid_field_semantics_rejected) ... ok\ntest_rejects_watermark_sequence_and_simulation_rewind (demo.tests.test_webots_diagnostic.ProviderValidationTests.test_rejects_watermark_sequence_and_simulation_rewind) ... ok\ntest_repeated_simulation_time_does_not_refresh_receipt_freshness (demo.tests.test_webots_diagnostic.ProviderValidationTests.test_repeated_simulation_time_does_not_refresh_receipt_freshness) ... ok\ntest_tcp_handshake_coalesced_messages_and_shutdown_invalidation (demo.tests.test_webots_diagnostic.ProviderValidationTests.test_tcp_handshake_coalesced_messages_and_shutdown_invalidation) ... ok\ntest_watermark_validity_freshness_and_duplicate_rejection (demo.tests.test_webots_diagnostic.ProviderValidationTests.test_watermark_validity_freshness_and_duplicate_rejection) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 1.177s\n\nOK\n",
+      "tests_discovered": 22,
+      "passed": 22,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "command": [
+        "/home/shreevidya-n/venv-ardupilot/bin/python3",
+        "-m",
+        "unittest",
+        "demo.tests.test_verification_evidence",
+        "-v"
+      ],
+      "started_utc": "2026-10-29T02:01:34.961016+00:00",
+      "completed_utc": "2026-10-29T02:01:35.120940+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_concurrent_reservations_cannot_claim_the_same_path (demo.tests.test_verification_evidence.VerificationEvidenceTests.test_concurrent_reservations_cannot_claim_the_same_path) ... ok\ntest_requested_evidence_path_is_reserved_without_overwrite (demo.tests.test_verification_evidence.VerificationEvidenceTests.test_requested_evidence_path_is_reserved_without_overwrite) ... ok\ntest_source_manifest_records_hashes_and_sizes (demo.tests.test_verification_evidence.VerificationEvidenceTests.test_source_manifest_records_hashes_and_sizes) ... ok\ntest_timeout_preserves_partial_stdout_and_stderr (demo.tests.test_verification_evidence.VerificationEvidenceTests.test_timeout_preserves_partial_stdout_and_stderr) ... ok\ntest_unittest_counts_are_parsed_from_stderr (demo.tests.test_verification_evidence.VerificationEvidenceTests.test_unittest_counts_are_parsed_from_stderr) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.065s\n\nOK\n",
+      "tests_discovered": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "command": [
+        "/home/shreevidya-n/venv-ardupilot/bin/python3",
+        "-m",
+        "unittest",
+        "demo.tests.test_pipeline.DemoPipelineTests.test_available_telemetry_without_planning_config_rejects_before_runner",
+        "demo.tests.test_pipeline.DemoPipelineTests.test_available_telemetry_with_invalid_canonical_metadata_rejects_before_runner",
+        "demo.tests.test_pipeline.DemoPipelineTests.test_valid_live_snapshot_is_converted_once_before_runner",
+        "-v"
+      ],
+      "started_utc": "2026-10-29T02:01:35.129446+00:00",
+      "completed_utc": "2026-10-29T02:01:35.410936+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_available_telemetry_without_planning_config_rejects_before_runner (demo.tests.test_pipeline.DemoPipelineTests.test_available_telemetry_without_planning_config_rejects_before_runner) ... ok\ntest_available_telemetry_with_invalid_canonical_metadata_rejects_before_runner (demo.tests.test_pipeline.DemoPipelineTests.test_available_telemetry_with_invalid_canonical_metadata_rejects_before_runner) ... ok\ntest_valid_live_snapshot_is_converted_once_before_runner (demo.tests.test_pipeline.DemoPipelineTests.test_valid_live_snapshot_is_converted_once_before_runner) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.009s\n\nOK\n",
+      "tests_discovered": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "command": [
+        "cmake",
+        "-S",
+        "/home/shreevidya-n/fyp/CFR-Validator-main",
+        "-B",
+        "/tmp/w3-4-28-layer3-i2c59p3s",
+        "-DBUILD_TESTS=ON",
+        "-DBUILD_INTEGRATION_TESTS=OFF"
+      ],
+      "started_utc": "2026-10-29T02:01:35.416519+00:00",
+      "completed_utc": "2026-10-29T02:01:36.357547+00:00",
+      "exit_code": 0,
+      "stdout": "-- The CXX compiler identification is GNU 15.2.0\n-- Detecting CXX compiler ABI info\n-- Detecting CXX compiler ABI info - done\n-- Check for working CXX compiler: /usr/bin/c++ - skipped\n-- Detecting CXX compile features\n-- Detecting CXX compile features - done\n-- The C compiler identification is GNU 15.2.0\n-- Detecting C compiler ABI info\n-- Detecting C compiler ABI info - done\n-- Check for working C compiler: /usr/bin/cc - skipped\n-- Detecting C compile features\n-- Detecting C compile features - done\n-- Found PythonInterp: /home/shreevidya-n/venv-ardupilot/bin/python (found version \"3.14.4\")\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n-- Found Threads: TRUE\n-- Found Python3: /home/shreevidya-n/venv-ardupilot/bin/python3 (found version \"3.14.4\") found components: Interpreter\n-- ArduPilot adapter surface intentionally includes controller-specific design markers: ARDUPILOT\n-- ArduPilot adapter surface intentionally includes controller-specific design markers: MAVLINK\n-- Configuring done (0.9s)\n-- Generating done (0.0s)\n-- Build files have been written to: /tmp/w3-4-28-layer3-i2c59p3s\n",
+      "stderr": "CMake Warning at /home/shreevidya-n/ardupilot/modules/gtest/googletest/CMakeLists.txt:54 (project):\n  VERSION keyword not followed by a value or was followed by a value that\n  expanded to nothing.\n\n\nCMake Deprecation Warning at /home/shreevidya-n/ardupilot/modules/gtest/googletest/CMakeLists.txt:56 (cmake_minimum_required):\n  Compatibility with CMake < 3.10 will be removed from a future version of\n  CMake.\n\n  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax\n  to tell CMake that the project requires at least <min> but has been updated\n  to work with policies introduced by <max> or earlier.\n\n\nCMake Warning (dev) at /home/shreevidya-n/ardupilot/modules/gtest/googletest/cmake/internal_utils.cmake:243 (find_package):\n  Policy CMP0148 is not set: The FindPythonInterp and FindPythonLibs modules\n  are removed.  Run \"cmake --help-policy CMP0148\" for policy details.  Use\n  the cmake_policy command to set the policy and suppress this warning.\n\nCall Stack (most recent call first):\n  /home/shreevidya-n/ardupilot/modules/gtest/googletest/CMakeLists.txt:91 (include)\nThis warning is for project developers.  Use -Wno-dev to suppress it.\n\n",
+      "tests_discovered": null,
+      "passed": null,
+      "failures": null,
+      "errors": null,
+      "skipped": null
+    },
+    {
+      "command": [
+        "cmake",
+        "--build",
+        "/tmp/w3-4-28-layer3-i2c59p3s",
+        "--target",
+        "layer3_acceptance_tests",
+        "-j2"
+      ],
+      "started_utc": "2026-10-29T02:01:36.363662+00:00",
+      "completed_utc": "2026-10-29T02:02:05.435024+00:00",
+      "exit_code": 0,
+      "stdout": "[  5%] Building CXX object googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o\n[ 10%] Building CXX object src/CMakeFiles/cfr_validator_impl.dir/types.cpp.o\n[ 15%] Building CXX object src/CMakeFiles/cfr_validator_impl.dir/clock.cpp.o\n[ 21%] Building CXX object src/CMakeFiles/cfr_validator_impl.dir/validator.cpp.o\n[ 26%] Linking CXX static library ../lib/libgtest.a\n[ 26%] Built target gtest\n[ 31%] Building CXX object src/CMakeFiles/cfr_validator_impl.dir/simulator.cpp.o\n[ 36%] Building CXX object src/CMakeFiles/cfr_validator_impl.dir/constraint_engine.cpp.o\n[ 42%] Building CXX object src/CMakeFiles/cfr_validator_impl.dir/refinement_engine.cpp.o\n[ 47%] Building CXX object src/CMakeFiles/cfr_validator_impl.dir/aircraft_state_validator.cpp.o\n[ 52%] Building CXX object googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o\n[ 57%] Linking CXX static library ../lib/libgtest_main.a\n[ 57%] Built target gtest_main\n[ 63%] Building CXX object src/CMakeFiles/cfr_validator_impl.dir/vmp_builder.cpp.o\n[ 68%] Building CXX object src/CMakeFiles/cfr_validator_impl.dir/audit_logger.cpp.o\n[ 73%] Building CXX object src/CMakeFiles/cfr_validator_impl.dir/json_boundary.cpp.o\n[ 78%] Linking CXX static library libcfr_validator_impl.a\n[ 78%] Built target cfr_validator_impl\n[ 84%] Building CXX object src/CMakeFiles/cfr_layer3.dir/trajectory_generator.cpp.o\n[ 89%] Linking CXX static library libcfr_layer3.a\n[ 89%] Built target cfr_layer3\n[ 94%] Building CXX object tests/unit/CMakeFiles/layer3_acceptance_tests.dir/test_layer3_acceptance.cpp.o\n[100%] Linking CXX executable layer3_acceptance_tests\n[100%] Built target layer3_acceptance_tests\n",
+      "stderr": "",
+      "tests_discovered": null,
+      "passed": null,
+      "failures": null,
+      "errors": null,
+      "skipped": null
+    },
+    {
+      "command": [
+        "/tmp/w3-4-28-layer3-i2c59p3s/tests/unit/layer3_acceptance_tests",
+        "--gtest_filter=Layer3Acceptance.HoldDurationIsRequiredPositiveAndBoundedByConfiguredHorizon:Layer3Acceptance.ConfiguredAndGeneratedHorizonsNeverExceedThreeHundredSeconds:Layer3Acceptance.EquivalentSupportedDurationUnitsProduceEquivalentSeconds:Layer3Acceptance.NonRepresentableDurationsAreRejectedWithoutRounding"
+      ],
+      "started_utc": "2026-10-29T02:02:05.447890+00:00",
+      "completed_utc": "2026-10-29T02:02:05.468893+00:00",
+      "exit_code": 0,
+      "stdout": "Running main() from /home/shreevidya-n/ardupilot/modules/gtest/googletest/src/gtest_main.cc\nNote: Google Test filter = Layer3Acceptance.HoldDurationIsRequiredPositiveAndBoundedByConfiguredHorizon:Layer3Acceptance.ConfiguredAndGeneratedHorizonsNeverExceedThreeHundredSeconds:Layer3Acceptance.EquivalentSupportedDurationUnitsProduceEquivalentSeconds:Layer3Acceptance.NonRepresentableDurationsAreRejectedWithoutRounding\n[==========] Running 4 tests from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 4 tests from Layer3Acceptance\n[ RUN      ] Layer3Acceptance.HoldDurationIsRequiredPositiveAndBoundedByConfiguredHorizon\n[       OK ] Layer3Acceptance.HoldDurationIsRequiredPositiveAndBoundedByConfiguredHorizon (6 ms)\n[ RUN      ] Layer3Acceptance.ConfiguredAndGeneratedHorizonsNeverExceedThreeHundredSeconds\n[       OK ] Layer3Acceptance.ConfiguredAndGeneratedHorizonsNeverExceedThreeHundredSeconds (2 ms)\n[ RUN      ] Layer3Acceptance.EquivalentSupportedDurationUnitsProduceEquivalentSeconds\n[       OK ] Layer3Acceptance.EquivalentSupportedDurationUnitsProduceEquivalentSeconds (1 ms)\n[ RUN      ] Layer3Acceptance.NonRepresentableDurationsAreRejectedWithoutRounding\n[       OK ] Layer3Acceptance.NonRepresentableDurationsAreRejectedWithoutRounding (1 ms)\n[----------] 4 tests from Layer3Acceptance (12 ms total)\n\n[----------] Global test environment tear-down\n[==========] 4 tests from 1 test suite ran. (12 ms total)\n[  PASSED  ] 4 tests.\n",
+      "stderr": "",
+      "tests_discovered": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "not_run": [
+    {
+      "check": "CTest",
+      "reason": "Skipped by default to preserve CFR-Validator-main/build/Testing/Temporary/LastTest.log. Use --include-ctest only after reviewing that side effect."
+    },
+    {
+      "check": "Full pipeline suite",
+      "reason": "Not run by this driver: tests can invoke ensure_runner, and the stale-runner regression explicitly rebuilds the existing mission_runner binary.",
+      "tests": [
+        {
+          "name": "test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe",
+          "reason": "The test intentionally rebuilds/overwrites the existing mission_runner binary."
+        }
+      ]
+    }
+  ],
+  "evidence_semantics": "This run identifies current source bytes by SHA-256. It does not establish historical authorship, staging, or a valid Git revision.",
+  "source_hashes_after": {
+    "demo/backend/server.py": {
+      "size_bytes": 28853,
+      "sha256": "500dc271191f430a16691b1aa98e1fa89a268d7311c37869ac6f4820727154ac"
+    },
+    "demo/backend/planning_state.py": {
+      "size_bytes": 11407,
+      "sha256": "0c589e1833064e7c2afd703b71ca69ea491c27940fbd6d384f09b233e32e3e10"
+    },
+    "demo/backend/mission_runner.cpp": {
+      "size_bytes": 35806,
+      "sha256": "f55f96a9088dbcc91a5946b374429d78d3d7fe2606d605676b02564ae51a0262"
+    },
+    "demo/frontend/app.js": {
+      "size_bytes": 26152,
+      "sha256": "0712304f1f28305c996f196d9d17633e9b31ac397a00161efa817bad5a15dd88"
+    },
+    "demo/frontend/index.html": {
+      "size_bytes": 9368,
+      "sha256": "a11993d236f4192678dff3f0eb16558bdbc6a8bf58feabbf725fa81ffd6b887e"
+    },
+    "demo/tests/test_pipeline.py": {
+      "size_bytes": 46405,
+      "sha256": "9eca7667c72b4cf19158e07f4ad05dc505947d0ac042293197ce66ce356120e7"
+    },
+    "demo/tests/frontend_startup.test.js": {
+      "size_bytes": 18088,
+      "sha256": "28f4335e28ddc3a846097841d78e1af1e4ffc55f48d70564480583bea343011b"
+    },
+    "demo/tests/test_frontend.js": {
+      "size_bytes": 10379,
+      "sha256": "33424536e80a2097c596a9e57be7647c7c531d140bf398bc8a8ffb7d5a88c185"
+    },
+    "demo/scripts/run_w3_4_24_verification.py": {
+      "size_bytes": 14795,
+      "sha256": "32bde64211fe42444404f74018943b6fc60c52b9df93c5b979bec76e7af06fce"
+    },
+    "demo/tests/test_verification_evidence.py": {
+      "size_bytes": 2891,
+      "sha256": "5a3454181ea16091719429458ed0603047e21785293529c49536046b26f6445b"
+    },
+    "CFR-Validator-main/include/cfr_validator/trajectory_generator.hpp": {
+      "size_bytes": 7206,
+      "sha256": "054292cad17d8dfb87e055f92d96e0a752714887b9e8ed8844753f782d62c924"
+    },
+    "CFR-Validator-main/src/trajectory_generator.cpp": {
+      "size_bytes": 46054,
+      "sha256": "033f147f009194c0a905fd0932c92bc8f6b2c9882598b9b6fab8e81387e41a39"
+    },
+    "CFR-Validator-main/tests/unit/test_layer3_acceptance.cpp": {
+      "size_bytes": 42898,
+      "sha256": "9b8f69cac74ac23ddcecb7fb9f5486c5938af711682bf7200764b27993b18263"
+    },
+    "CFR-Validator-main/src/validator.cpp": {
+      "size_bytes": 31071,
+      "sha256": "68eeaffe2302186146f44e6d911b21f075fa5b93efd17d1df7f88a038561f373"
+    },
+    "CFR-Validator-main/tests/unit/test_layer2_acceptance.cpp": {
+      "size_bytes": 19220,
+      "sha256": "559b74fbbc6d48d8f1aebc6ba659fa2b1fb3c7995bdefff62448001c7da3dec7"
+    },
+    "CFR-Validator-main/schemas/tcs.schema.json": {
+      "size_bytes": 6153,
+      "sha256": "80f5016288b1e29fe78b395156118de2dd1f8ab14b2840c551f31bdb1aff8907"
+    }
+  },
+  "source_state_unchanged": true,
+  "completed_utc": "2026-10-29T02:02:05.507909+00:00"
+}

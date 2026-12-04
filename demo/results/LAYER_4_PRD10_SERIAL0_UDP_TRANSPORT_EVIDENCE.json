@@ -1,0 +1,1381 @@
+{
+  "schema": "prd10-serial0-udp-transport-evidence-v1",
+  "test_started_at": "2026-11-01T22:07:40.880300+05:30",
+  "test_duration_limit_seconds": 12.0,
+  "packet_limit": 256,
+  "outcome": "FAIL",
+  "preconditions": {
+    "build_define_compile_commands": {
+      "AP_RCProtocol.cpp": true,
+      "AP_RCProtocol_UDP.cpp": true
+    },
+    "namespace_creation_supported": true,
+    "conflicting_processes_observed_before_test": false,
+    "custom_binary_present": true,
+    "original_binary_fingerprint_recorded": true,
+    "prd4_verifier_sha256_before": "6c5551719c4c13a2bc555c520dfceeb855c0985de54a2b866c9e97e20a939f12",
+    "prd4_verifier_sha256_after": "6c5551719c4c13a2bc555c520dfceeb855c0985de54a2b866c9e97e20a939f12",
+    "prd4_verifier_unchanged": true
+  },
+  "binary": {
+    "/tmp/fyp-prd8-sitl-build/sitl/bin/arducopter": {
+      "size_bytes": 5830488,
+      "mtime_ns": 1793467015112085422,
+      "inode": 74019,
+      "sha256": "10adc5cb1b37420052b43cb68ff6a919d18d44ad66961c0c63c44d3f2b9c9576"
+    },
+    "/home/shreevidya-n/ardupilot/build/sitl/bin/arducopter": {
+      "size_bytes": 5831072,
+      "mtime_ns": 1793242162988418664,
+      "inode": 1745358,
+      "sha256": "6960bff24f6a9ba5b84bd7f49befa15c32f7b2228af19f74dd88df1550344dfd"
+    }
+  },
+  "runtime": {
+    "namespace_id_runner": "net:[4026532768]",
+    "receiver_network_namespace": "net:[4026532768]",
+    "sitl_command": [
+      "/tmp/fyp-prd8-sitl-build/sitl/bin/arducopter",
+      "--model",
+      "+",
+      "--speedup",
+      "1",
+      "--slave",
+      "0",
+      "--sim-address=127.0.0.1",
+      "-I0",
+      "--serial0=udpclient:127.0.0.1:14541",
+      "--serial1=none:",
+      "--serial2=none:"
+    ],
+    "sitl_working_directory": "/tmp/fyp-prd10-state-l4dzpl3z/sitl-state",
+    "sitl_pid": 708393,
+    "sitl_network_namespace": "net:[4026532768]",
+    "sitl_process_name": "arducopter",
+    "observation_duration_seconds": 12.002,
+    "expected_system_id": 1,
+    "expected_component_id": 1,
+    "observed_heartbeat_system_ids": [
+      1
+    ],
+    "observed_heartbeat_component_ids": [
+      1
+    ]
+  },
+  "network": {
+    "interfaces": "lo               UNKNOWN        127.0.0.1/8 ::1/128",
+    "ipv4_routes": "",
+    "ipv6_routes": ""
+  },
+  "socket_inventory": {
+    "snapshots": [
+      {
+        "elapsed_seconds": 0.112,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 0.565,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 1.112,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 1.566,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 2.063,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 2.555,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 3.05,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 3.557,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 4.049,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 4.592,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 5.096,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 5.602,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 6.045,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 6.588,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 7.089,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 7.587,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 8.079,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 8.584,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 9.082,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 9.578,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 10.089,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 10.602,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 11.049,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      },
+      {
+        "elapsed_seconds": 11.551,
+        "sockets": [
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "14541",
+            "peer": "0.0.0.0:*",
+            "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+            "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+          },
+          {
+            "protocol": "udp",
+            "local_address": "127.0.0.1",
+            "local_port": "43612",
+            "peer": "127.0.0.1:14541",
+            "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+            "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+          }
+        ],
+        "tables": {
+          "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+          "ipv6": "",
+          "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+          "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+          "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+        },
+        "violations": []
+      }
+    ],
+    "receiver_only": {
+      "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541 0.0.0.0:* users:((\"python3\",pid=708389,fd=3))",
+      "ipv4": "udp UNCONN 0      0      127.0.0.1:14541 0.0.0.0:* users:((\"python3\",pid=708389,fd=3))",
+      "ipv6": "",
+      "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+      "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+      "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0",
+      "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+    },
+    "final": {
+      "sockets": [
+        {
+          "protocol": "udp",
+          "local_address": "127.0.0.1",
+          "local_port": "14541",
+          "peer": "0.0.0.0:*",
+          "owner": "users:((\"python3\",pid=708389,fd=3))    ",
+          "raw": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    "
+        },
+        {
+          "protocol": "udp",
+          "local_address": "127.0.0.1",
+          "local_port": "43612",
+          "peer": "127.0.0.1:14541",
+          "owner": "users:((\"arducopter\",pid=708393,fd=10))",
+          "raw": "udp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))"
+        }
+      ],
+      "tables": {
+        "all_ipv4_ipv6": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+        "ipv4": "udp UNCONN 0      0      127.0.0.1:14541   0.0.0.0:*     users:((\"python3\",pid=708389,fd=3))    \nudp ESTAB  0      0      127.0.0.1:43612 127.0.0.1:14541 users:((\"arducopter\",pid=708393,fd=10))",
+        "ipv6": "",
+        "proc_tcp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+        "proc_tcp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode",
+        "proc_udp": "sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops            \n  801: 0100007F:38CD 00000000:0000 07 00000000:00000000 00:00000000 00000000     0        0 3723533 2 0000000000000000 0       \n 1200: 0100007F:AA5C 0100007F:38CD 01 00000000:00000000 00:00000000 00000000     0        0 3723658 2 0000000000000000 0",
+        "proc_udp6": "sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode ref pointer drops"
+      },
+      "violations": []
+    }
+  },
+  "receiver": {
+    "implementation": "import base64, datetime as dt, json, os, signal, socket, sys, time\ncapture_path, result_path = sys.argv[1:3]\nstopping = False\ndef stop(signum, frame):\n    global stopping\n    stopping = True\nsignal.signal(signal.SIGTERM, stop)\nsock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nsock.bind((\"127.0.0.1\", 14541))\nstarted = time.monotonic()\nprint(json.dumps({\"ready\": True, \"pid\": os.getpid(), \"bound_address\": \"127.0.0.1\", \"bound_port\": 14541}), flush=True)\ncount = 0\nwith open(capture_path, \"w\", encoding=\"utf-8\") as capture:\n    while not stopping and count < 256:\n        sock.settimeout(0.25)\n        try:\n            data, source = sock.recvfrom(65535)\n        except socket.timeout:\n            continue\n        capture.write(json.dumps({\n            \"timestamp\": dt.datetime.now().astimezone().isoformat(),\n            \"source_address\": source[0],\n            \"source_port\": source[1],\n            \"packet_size_bytes\": len(data),\n            \"payload_base64\": base64.b64encode(data).decode(\"ascii\")\n        }) + \"\\n\")\n        capture.flush()\n        count += 1\nsock.close()\nwith open(result_path, \"w\", encoding=\"utf-8\") as result:\n    json.dump({\"packet_count\": count, \"observation_duration_s\": time.monotonic() - started}, result)\n",
+    "bind_address": "127.0.0.1",
+    "bind_port": 14541,
+    "transmit_syscall_trace": "--- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=708380, si_uid=0} ---\n",
+    "transmit_syscalls_observed": 0,
+    "packets": [
+      {
+        "timestamp": "2026-11-01T22:07:41.107303+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 111,
+        "payload_base64": "CgpJbml0IEFyZHVDb3B0ZXIgVjQuOC4wLWRldiAoZjYyZmQ4MWMpCgpGcmVlIFJBTTogNTI0Mjg4CkJvb3RpbmcgMC8wCkZpcm13YXJlIGNoYW5nZTogZXJhc2luZyBFRVBST00uLi4KZG9uZS4K",
+        "offline_mavlink": {
+          "valid_frame_count": 0,
+          "non_mavlink_bytes": 111
+        },
+        "classification": "non-MAVLink ASCII console output",
+        "ascii_payload": "\n\nInit ArduCopter V4.8.0-dev (f62fd81c)\n\nFree RAM: 524288\nBooting 0/0\nFirmware change: erasing EEPROM...\ndone.\n"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:41.111766+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 2,
+        "payload_base64": "MCA=",
+        "offline_mavlink": {
+          "valid_frame_count": 0,
+          "non_mavlink_bytes": 2
+        },
+        "classification": "non-MAVLink ASCII console output",
+        "ascii_payload": "0 "
+      },
+      {
+        "timestamp": "2026-11-01T22:07:41.116136+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 2,
+        "payload_base64": "MCA=",
+        "offline_mavlink": {
+          "valid_frame_count": 0,
+          "non_mavlink_bytes": 2
+        },
+        "classification": "non-MAVLink ASCII console output",
+        "ascii_payload": "0 "
+      },
+      {
+        "timestamp": "2026-11-01T22:07:41.116323+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 2,
+        "payload_base64": "MCA=",
+        "offline_mavlink": {
+          "valid_frame_count": 0,
+          "non_mavlink_bytes": 2
+        },
+        "classification": "non-MAVLink ASCII console output",
+        "ascii_payload": "0 "
+      },
+      {
+        "timestamp": "2026-11-01T22:07:41.120641+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 35,
+        "payload_base64": "QVBfTG9nZ2VyX0ZpbGU6IGJ1ZmZlciBzaXplPTIwNDgwMAo=",
+        "offline_mavlink": {
+          "valid_frame_count": 0,
+          "non_mavlink_bytes": 35
+        },
+        "classification": "non-MAVLink ASCII console output",
+        "ascii_payload": "AP_Logger_File: buffer size=204800\n"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:42.106993+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAABAQAAAAAAAAACA1kBA4LC",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:42.147907+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAEBAQAAAAAAAAACA1kBA5JM",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:43.117440+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAIBAQAAAAAAAAACA1kBA7PW",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:43.134659+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAMBAQAAAAAAAAACA1kBA6NY",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:44.123011+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAQBAQAAAAAAAAACA1kBA+Dq",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:44.146026+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAUBAQAAAAAAAAACA1kBA/Bk",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:44.857576+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 9,
+        "payload_base64": "SW5pdCBHeXJv",
+        "offline_mavlink": {
+          "valid_frame_count": 0,
+          "non_mavlink_bytes": 9
+        },
+        "classification": "non-MAVLink ASCII console output",
+        "ascii_payload": "Init Gyro"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:44.880904+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 1,
+        "payload_base64": "Kg==",
+        "offline_mavlink": {
+          "valid_frame_count": 0,
+          "non_mavlink_bytes": 1
+        },
+        "classification": "non-MAVLink ASCII console output",
+        "ascii_payload": "*"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:45.114131+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAYBAQAAAAAAAAACA1kBA9H+",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:45.137308+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 1,
+        "payload_base64": "Kg==",
+        "offline_mavlink": {
+          "valid_frame_count": 0,
+          "non_mavlink_bytes": 1
+        },
+        "classification": "non-MAVLink ASCII console output",
+        "ascii_payload": "*"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:45.143212+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAcBAQAAAAAAAAACA1kBA8Fw",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:45.383774+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 1,
+        "payload_base64": "Cg==",
+        "offline_mavlink": {
+          "valid_frame_count": 0,
+          "non_mavlink_bytes": 1
+        },
+        "classification": "non-MAVLink ASCII console output",
+        "ascii_payload": "\n"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:46.138177+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAgBAQAAAAAAAAACA1EDAybC",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:47.137927+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAkBAQAAAAAAAAACA1EDAzZM",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:48.137725+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAoBAQAAAAAAAAACA1EDAxfW",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:49.135784+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAsBAQAAAAAAAAACA1EDAwdY",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:50.140341+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAAwBAQAAAAAAAAACA1EDA0Tq",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:51.104654+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 25,
+        "payload_base64": "/Q0AAA0BAW8AAAAAAAAAAAAAWdQnVAKT3Q==",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:51.139328+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAA4BAQAAAAAAAAACA1EDA3X+",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      },
+      {
+        "timestamp": "2026-11-01T22:07:52.140743+05:30",
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "packet_size_bytes": 21,
+        "payload_base64": "/QkAAA8BAQAAAAAAAAACA1EDA2Vw",
+        "offline_mavlink": {
+          "valid_frame_count": 1,
+          "non_mavlink_bytes": 0
+        }
+      }
+    ],
+    "command": [
+      "/usr/bin/strace",
+      "-qq",
+      "-e",
+      "trace=sendto,sendmsg,sendmmsg",
+      "-o",
+      "/tmp/fyp-prd10-state-l4dzpl3z/receiver-send-syscalls.log",
+      "python3",
+      "-u",
+      "-c",
+      "import base64, datetime as dt, json, os, signal, socket, sys, time\ncapture_path, result_path = sys.argv[1:3]\nstopping = False\ndef stop(signum, frame):\n    global stopping\n    stopping = True\nsignal.signal(signal.SIGTERM, stop)\nsock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nsock.bind((\"127.0.0.1\", 14541))\nstarted = time.monotonic()\nprint(json.dumps({\"ready\": True, \"pid\": os.getpid(), \"bound_address\": \"127.0.0.1\", \"bound_port\": 14541}), flush=True)\ncount = 0\nwith open(capture_path, \"w\", encoding=\"utf-8\") as capture:\n    while not stopping and count < 256:\n        sock.settimeout(0.25)\n        try:\n            data, source = sock.recvfrom(65535)\n        except socket.timeout:\n            continue\n        capture.write(json.dumps({\n            \"timestamp\": dt.datetime.now().astimezone().isoformat(),\n            \"source_address\": source[0],\n            \"source_port\": source[1],\n            \"packet_size_bytes\": len(data),\n            \"payload_base64\": base64.b64encode(data).decode(\"ascii\")\n        }) + \"\\n\")\n        capture.flush()\n        count += 1\nsock.close()\nwith open(result_path, \"w\", encoding=\"utf-8\") as result:\n    json.dump({\"packet_count\": count, \"observation_duration_s\": time.monotonic() - started}, result)\n",
+      "/tmp/fyp-prd10-state-l4dzpl3z/packets.jsonl",
+      "/tmp/fyp-prd10-state-l4dzpl3z/receiver-result.json"
+    ],
+    "pid": 708389,
+    "bind_evidence": {
+      "ready": true,
+      "pid": 708389,
+      "bound_address": "127.0.0.1",
+      "bound_port": 14541
+    },
+    "stdout_tail": "",
+    "exit_status": 0,
+    "summary": {
+      "packet_count": 25,
+      "observation_duration_s": 12.146202861040365
+    },
+    "transmit_syscalls": []
+  },
+  "offline_mavlink_validation": {
+    "dialect": "pymavlink.dialects.v20.ardupilotmega",
+    "valid_frame_count": 16,
+    "non_mavlink_datagram_count": 9,
+    "non_mavlink_bytes": 164,
+    "non_mavlink_console_datagrams": [
+      {
+        "timestamp": "2026-11-01T22:07:41.107303+05:30",
+        "packet_size_bytes": 111,
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "ascii_payload": "\n\nInit ArduCopter V4.8.0-dev (f62fd81c)\n\nFree RAM: 524288\nBooting 0/0\nFirmware change: erasing EEPROM...\ndone.\n",
+        "classification": "non-MAVLink ASCII console output"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:41.111766+05:30",
+        "packet_size_bytes": 2,
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "ascii_payload": "0 ",
+        "classification": "non-MAVLink ASCII console output"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:41.116136+05:30",
+        "packet_size_bytes": 2,
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "ascii_payload": "0 ",
+        "classification": "non-MAVLink ASCII console output"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:41.116323+05:30",
+        "packet_size_bytes": 2,
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "ascii_payload": "0 ",
+        "classification": "non-MAVLink ASCII console output"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:41.120641+05:30",
+        "packet_size_bytes": 35,
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "ascii_payload": "AP_Logger_File: buffer size=204800\n",
+        "classification": "non-MAVLink ASCII console output"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:44.857576+05:30",
+        "packet_size_bytes": 9,
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "ascii_payload": "Init Gyro",
+        "classification": "non-MAVLink ASCII console output"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:44.880904+05:30",
+        "packet_size_bytes": 1,
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "ascii_payload": "*",
+        "classification": "non-MAVLink ASCII console output"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:45.137308+05:30",
+        "packet_size_bytes": 1,
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "ascii_payload": "*",
+        "classification": "non-MAVLink ASCII console output"
+      },
+      {
+        "timestamp": "2026-11-01T22:07:45.383774+05:30",
+        "packet_size_bytes": 1,
+        "source_address": "127.0.0.1",
+        "source_port": 43612,
+        "ascii_payload": "\n",
+        "classification": "non-MAVLink ASCII console output"
+      }
+    ],
+    "unknown_payload_datagrams": [],
+    "messages": {
+      "HEARTBEAT": 15,
+      "TIMESYNC": 1
+    },
+    "heartbeats": [
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:42.106993+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:42.147907+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:43.117440+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:43.134659+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:44.123011+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:44.146026+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:45.114131+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:45.143212+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:46.138177+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:47.137927+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:48.137725+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:49.135784+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:50.140341+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:51.139328+05:30"
+      },
+      {
+        "system_id": 1,
+        "component_id": 1,
+        "packet_timestamp": "2026-11-01T22:07:52.140743+05:30"
+      }
+    ],
+    "packets_with_valid_frames": 16
+  },
+  "command_producing_peer_started": false,
+  "prohibited_commands_sent": false,
+  "cleanup": {
+    "sitl_exit_status": 0,
+    "receiver_exit_status": 0,
+    "temporary_state_directory": "/tmp/fyp-prd10-state-l4dzpl3z/sitl-state",
+    "temporary_run_directory_removed": true,
+    "sitl_log": "Setting SIM_SPEEDUP=1.000000\nSuggested EK3_DRAG_BCOEF_* = 17.209, EK3_DRAG_MCOEF = 0.209\nStarting sketch 'ArduCopter'\nStarting SITL input\nUsing Irlock at port : 9005\nUsing \\clock topic for DDS timing: disabled\nUDP connection 127.0.0.1:14541\nLoaded defaults from @ROMFS/default_params/copter.parm\nHome: -35.363262 149.165237 alt=584.000000m hdg=353.000000\nSmoothing reset at 0.001\nSkipping port (null)\nSkipping port (null)\nLoaded defaults from @ROMFS/default_params/copter.parm\nvalidate_structures:539: Validating structures\nWaiting for internal clock bits to be set (current=0x00)\nLoaded defaults from @ROMFS/default_params/copter.parm\nLoaded defaults from @ROMFS/default_params/copter.parm\nSkipping port (null)\nSkipping port (null)\nLoaded defaults from @ROMFS/default_params/copter.parm\nSkipping port (null)\nSkipping port (null)\nLoaded defaults from @ROMFS/default_params/copter.parm\nLoaded defaults from @ROMFS/default_params/copter.parm\nLoaded defaults from @ROMFS/default_params/copter.parm\nExitting\n"
+  },
+  "prior_attempts": [
+    {
+      "attempt": 1,
+      "outcome": "BLOCKED",
+      "reason": "Harness attempted to read /proc/self/ns/net as a regular file; it is a namespace symlink. SITL was not started.",
+      "packets_received": 0
+    },
+    {
+      "attempt": 2,
+      "outcome": "FAIL",
+      "reason": "Test captured 25 packets over the bounded interval, but the receiver's independent 12-second timeout expired before the final socket snapshot. The final checker then incorrectly expected the stopped receiver socket. Runtime snapshots themselves showed only the expected loopback sockets.",
+      "packets_received": 25,
+      "valid_mavlink_frames": 16,
+      "valid_heartbeats": 15,
+      "valid_timesync_messages": 1,
+      "known_non_mavlink_startup_console_datagrams": 9
+    }
+  ],
+  "errors": [
+    "Strict PRD10 acceptance is not met: captured datagrams included non-MAVLink startup console output"
+  ],
+  "test_finished_at": "2026-11-01T22:07:53.159618+05:30"
+}

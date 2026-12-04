@@ -1,0 +1,183 @@
+{
+  "assessment": "Five-layer integration readiness",
+  "verdict": "NOT_READY",
+  "distinction": {
+    "layer5_standalone_implementation": "Implemented for the documented simulation-only fault assessment and scalar allocation scope.",
+    "layer5_offline_component_verification": "PASS",
+    "offline_layer1_to_layer4_regressions": "PASS",
+    "five_layer_runtime_integration": "NOT DEMONSTRATED",
+    "full_system_acceptance": "NOT ESTABLISHED"
+  },
+  "documentation_basis": [
+    {
+      "path": "demo/results/LAYER_5_IMPLEMENTATION_REPORT.md",
+      "date": "2026-11-04",
+      "finding": "Describes current standalone Layer 5 module and documents runtime integration, durable history, physical actuator feedback, and flight fallback as limitations/future work."
+    },
+    {
+      "path": "demo/results/LAYER_5_IMPLEMENTATION_AUDIT.md",
+      "date": "2026-11-03",
+      "finding": "Predates implementation report; records Layer 5 absent and lists remaining system acceptance gaps."
+    },
+    {
+      "path": "PHASE_7A_HANDOFF.md",
+      "finding": "Older handoff identifies Layer 5 as later work."
+    }
+  ],
+  "layer5": {
+    "public_interface": "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp",
+    "implementation": "CFR-Validator-main/src/layer5/fault_recovery.cpp",
+    "independent_unit_tests": "CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp",
+    "aircraft_state_tests": "CFR-Validator-main/tests/unit/test_layer5_aircraft_state_integration.cpp",
+    "input_contract": {
+      "typed_signals_and_actuators": true,
+      "timestamp_freshness_and_provenance_fields": true,
+      "aircraft_state_adapter_calls_validate": true,
+      "duplicate_or_empty_ids_rejected": true,
+      "non_finite_and_invalid_bounds_rejected": true,
+      "effectiveness_range_validated": true,
+      "invalid_arguments_throw": true,
+      "canonical_source_and_value_contradictions_rejected_by_aircraft_state_validation": true
+    },
+    "output_contract": {
+      "typed_health_assessment": true,
+      "serialized_output_schema_or_validator": false,
+      "simulation_only_flag": true,
+      "actuator_commands_are_suggestions_only": true,
+      "persistent_event_history": false,
+      "event_history_process_local_and_unbounded": true
+    },
+    "observed_behavior": [
+      "Missing required, unavailable required, invalid, non-finite, stale, future-dated, and out-of-range observations are classified.",
+      "Unavailable optional measurements remain explicitly unavailable.",
+      "Unavailable, missing-effectiveness, stale, and failed actuators receive no allocation.",
+      "Infeasible requested effort produces RECOVERY_UNAVAILABLE.",
+      "Critical faults produce CRITICAL and do not claim recovery.",
+      "Fault resolution and state-transition events are recorded in in-memory history.",
+      "Allocation is bounded to configured command limits for tested scalar cases."
+    ],
+    "documented_limitations": [
+      "Simulation/demo module, not real-aircraft fault detection or actuator control.",
+      "Effectiveness is supplied by caller; no estimator or measured command-response loop.",
+      "Allocation is independent per scalar function, not a coupled airframe allocator.",
+      "No flight fallback, safe landing, RTL, or Layer 4 command execution.",
+      "Sensor disagreement is not inferred.",
+      "Thresholds are demonstration policy, not safety-certified.",
+      "No runtime integration with mission execution."
+    ],
+    "test_evidence_limit": "The two AircraftState integration tests construct a legacy state fixture and call the Layer 5 adapter; they do not execute Layer 2 validation to produce the state."
+  },
+  "pipeline_integration": {
+    "layer1_to_layer2": {
+      "existing_offline_python_regression_passed": true,
+      "layer5_handoff_tested": false
+    },
+    "layer2_to_layer3": {
+      "existing_cpp_canonical_and_layer3_suites_passed": true,
+      "layer5_handoff_tested": false
+    },
+    "layer3_to_layer4": {
+      "existing_layer4_and_runner_surfaces_inspected": true,
+      "layer5_handoff_tested": false
+    },
+    "layer4_to_layer5": {
+      "production_adapter_or_handoff": false,
+      "layer4_readiness_or_execution_consumed_by_layer5": false,
+      "actuator_health_mapping_defined": false
+    },
+    "mission_runner": {
+      "includes_or_calls_layer5": false,
+      "links_cfr_layer5": false,
+      "links_layers2_3_4": true
+    },
+    "build_graph": {
+      "cfr_layer5_dependency": "cfr_validator_impl (Layer 2 core) only",
+      "cfr_layer5_linked_into_mission_runner": false
+    },
+    "health_result_gates_production_layer4_or_mission_submission": false,
+    "integration_gap": "No actual Layer 1 -> Layer 2 -> Layer 3 -> Layer 4 -> Layer 5 production data flow is implemented or exercised by existing tests."
+  },
+  "tests": {
+    "build_directory": "/tmp/five-layer-acceptance-20261111",
+    "configure": {
+      "command": "cmake -S /home/shreevidya-n/fyp/CFR-Validator-main -B /tmp/five-layer-acceptance-20261111 -DBUILD_TESTS=ON -DBUILD_INTEGRATION_TESTS=ON",
+      "result": "PASS"
+    },
+    "build": {
+      "commands": [
+        "cmake --build /tmp/five-layer-acceptance-20261111 --target layer5_fault_recovery_tests layer5_aircraft_state_integration_tests cfr_integration_tests layer3_acceptance_tests layer4_adapter_tests ardupilot_adapter_tests -j2",
+        "cmake --build /tmp/five-layer-acceptance-20261111 --target cfr_validator_tests webots_adapter_tests -j2",
+        "cmake --build /tmp/five-layer-acceptance-20261111 --target layer5_fault_recovery_tests -j2"
+      ],
+      "result": "PASS"
+    },
+    "full_cpp_ctest": {
+      "command": "ctest --test-dir /tmp/five-layer-acceptance-20261111 --output-on-failure",
+      "registered_suites": 8,
+      "passed": 8,
+      "failed": 0,
+      "result": "PASS",
+      "layer5_test_case_counts": {
+        "Layer5FaultRecoveryTests": 13,
+        "Layer5AircraftStateIntegrationTests": 2
+      }
+    },
+    "python_pipeline": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider demo/tests/test_pipeline.py demo/tests/test_layer1_to_layer4.py",
+      "passed": 41,
+      "subtests_passed": 10,
+      "failed": 0,
+      "result": "PASS",
+      "layer5_handoff_exercised": false
+    }
+  },
+  "changes": {
+    "production_code_changed": false,
+    "test_code_changed": true,
+    "test_file": "CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp",
+    "test_change": "Strengthened HealthyInputsRemainNormalAndAllocateDeterministically to compare state and allocation outputs from two independent monitor runs with identical input.",
+    "reason": "The current documentation defines Layer 5 as standalone and does not specify the runtime policy, data mapping, or gating contract needed to integrate it without inventing requirements.",
+    "created_files": [
+      "demo/results/FIVE_LAYER_INTEGRATION_READINESS_REPORT.md",
+      "demo/results/FIVE_LAYER_INTEGRATION_READINESS_EVIDENCE.json"
+    ],
+    "historical_evidence_overwritten": false,
+    "TCS_v2_0_modified": false,
+    "Layer3_contract_modified": false,
+    "PRD24_verifier_modified": false,
+    "files_staged_or_committed": false
+  },
+  "remaining_acceptance_work": [
+    "Specify authoritative runtime handoff for canonical aircraft state and Layer 4 readiness/execution evidence, including identity, freshness, and provenance.",
+    "Specify allowed effects of Layer 5 outcomes on the pipeline and explicitly preserve the no-dispatch boundary for simulated allocations.",
+    "Define the source and semantics of actuator-health/effectiveness observations.",
+    "Specify output schema, persistence/retention, fault clear/recovery qualification, and handling of disagreement/intermittency.",
+    "Add offline tests that execute the actual production handoff across Layers 1-5 and prove rejection/fault outcomes cannot bypass Layer 4 safety gates.",
+    "Define and pass the project-approved system-level acceptance process; this offline task establishes no physical-aircraft safety or live system acceptance."
+  ],
+  "safety": {
+    "sitl_started": false,
+    "live_mavlink": false,
+    "mission_upload_readback_activation_or_clear": false,
+    "arming_mode_flight_or_actuator_command": false
+  },
+  "worktree": {
+    "starting_status_entries": 1133,
+    "starting_status_sha256": "23ba2b6c9699523403fb76c538be27ca5a9586e64b720e794a7b71132e31d5a5",
+    "starting_status_snapshot": "/tmp/five-layer-readiness-start-status.txt",
+    "final_status_entries": 1135,
+    "final_status_sha256": "6d768c5de6a8e4436a80ada90cb4f9035d227a6e925fa8565002f0e7477ca48b",
+    "final_status_snapshot": "/tmp/five-layer-readiness-final-status.txt",
+    "baseline_status_entries_after_excluding_new_deliverables": 1133,
+    "baseline_status_sha256_after_excluding_new_deliverables": "23ba2b6c9699523403fb76c538be27ca5a9586e64b720e794a7b71132e31d5a5",
+    "starting_staged_path_count": 295,
+    "starting_unstaged_tracked_path_count": 107,
+    "final_staged_path_count": 295,
+    "final_unstaged_tracked_path_count": 107,
+    "unstaged_git_diff_check": "PASS",
+    "staged_git_diff_check": "FAIL: 212 pre-existing whitespace diagnostics in staged files; no such files were modified or staged by this task.",
+    "deliverable_trailing_whitespace_scan": "PASS",
+    "preexisting_test_file_status": "The Layer 5 unit-test source was already untracked; Git status cannot distinguish its content modification.",
+    "staged_or_committed_by_this_task": false
+  }
+}

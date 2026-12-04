@@ -1,0 +1,573 @@
+{
+  "document": "FIVE_LAYER_RUNTIME_INTEGRATION_IMPLEMENTATION_PLAN_20261111",
+  "scope": "Planning only. No production implementation, runtime integration, SITL or live MAVLink activity is authorized.",
+  "planning_status": "PLAN_COMPLETE",
+  "implementation_readiness": "NOT_READY",
+  "system_acceptance": "NOT_ESTABLISHED",
+  "executive_summary": {
+    "current_status": "Layer 5 is a standalone fault-assessment and simulated allocation library. It is not linked or called by mission_runner, and no production Layer 4-to-Layer 5 handoff exists.",
+    "proposed_target": "Advisory-only, non-mutating Layer 5 side path consuming validated Layer 4 canonical-state evidence and emitting derived assessments, scalar allocation recommendations, and bounded audit history.",
+    "authorization": "All D1-D6 decisions remain pending and implementation authorization is not granted. No pending decision is implemented.",
+    "frozen_boundaries": [
+      "TCS v2.0",
+      "Layer 2 contracts",
+      "Layer 3 contracts",
+      "Layer 4 contracts",
+      "PRD24 isolation verifier"
+    ],
+    "prohibitions": [
+      "No mission authorization or override of Layers 2-4.",
+      "No actuator commands or flight-control output modification.",
+      "No assumption that measured actuator feedback exists.",
+      "No automatic UNKNOWN-to-HEALTHY or UNKNOWN-to-VERIFIED promotion.",
+      "No live mission upload/read-back, arming, activation, mode change, flight, or actuator command."
+    ]
+  },
+  "architecture": {
+    "current_data_flow": [
+      "Layer 1 CFR construction",
+      "Layer 2 validation",
+      "Layer 3 adaptation and trajectory generation",
+      "TCS v2.0, maximum Layer 3 horizon 300 seconds",
+      "Layer 4 adapter, readiness/safety checks and execution boundary",
+      "Layer 4 telemetry producer emits canonical_aircraft_state.v2 separately; runner may read canonical state as planning input",
+      "Layer 5 separately built/tested; no production call"
+    ],
+    "proposed_advisory_data_flow": [
+      "Validated Layer 4 telemetry and immutable canonical v2 evidence/envelope",
+      "Layer 5 intake with identity/provenance-preserving health-signal mapping",
+      "Fault and recovery assessment under owner-approved policy",
+      "Scalar allocation recommendation with evidence limitations, never an executable command",
+      "Bounded audit history with explicit missing/lost/truncated status"
+    ],
+    "independence_rule": "The proposed Layer 5 side path must not alter, reorder, override or gate the Layer 1-to-Layer 4 production path."
+  },
+  "confirmed_current_behavior": [
+    "mission_runner target links Layer 3, Layer 4, Webots, ArduPilot and canonical-state handoff libraries; it does not link cfr_layer5.",
+    "cfr_layer5 is a separate target depending on the aircraft-state core.",
+    "HealthInput::from_aircraft_state preserves field-level evidence but does not receive the complete canonical source envelope.",
+    "Canonical NOT_APPLICABLE currently maps to Layer 5 UNAVAILABLE.",
+    "Canonical v2 uses 3000 ms field freshness and 1000 ms required-field maximum skew; Layer 5 now_ms has no encoded clock domain.",
+    "Layer 5 accepts empty HealthInput; default assessment can remain NORMAL and recovery_established=true.",
+    "Sensor criticality defaults false and caller controls it; requiredness is separate.",
+    "A stale-state test confirms DEGRADED can coexist with recovery_established=true.",
+    "Actuator effectiveness is caller-supplied; inspected ArduPilot telemetry has no measured actuator feedback acquisition path.",
+    "Allocation currently emits normalized simulated per-actuator suggestions, documented never to be sent to a controller.",
+    "Fault history is an unbounded process-local vector with no persistence/retention contract.",
+    "Layer 5 AircraftState tests use direct legacy fixtures and do not establish Layer 2-to-Layer 4-to-Layer 5 integration."
+  ],
+  "historical_test_evidence_caveat": "The integration-readiness report records full CTest 8/8, while the Layer 5 implementation report records an older full-suite run with 9 ArduPilot adapter failures out of 100. Phase 7 requires a fresh isolated baseline and explicit reconciliation; neither historical result alone is current acceptance evidence.",
+  "mandatory_architectural_restrictions": [
+    "TCS v2.0 and Layer 2-4 contracts remain frozen.",
+    "Layer 5 remains advisory-only as proposed by D1.",
+    "Layer 5 has no direct actuator command or flight-control output path.",
+    "Do not assume measured actuator feedback exists.",
+    "Do not promote UNKNOWN or unavailable evidence to HEALTHY or VERIFIED.",
+    "Do not bypass or alter PRD24 isolation verification.",
+    "No live mission upload/read-back, arming, activation, flight, mode change or actuator command.",
+    "No implementation phase begins while required decisions are pending or implementation authorization is absent."
+  ],
+  "phases": [
+    {
+      "phase": 0,
+      "name": "Owner-decision approval and requirement freeze",
+      "scope": "Resolve D1-D6, exact D4 signal criticality mapping, D5 evidence boundary, D6 retention/storage semantics; freeze requirements and separately authorize implementation.",
+      "likely_files_or_modules": [
+        "demo/results/FIVE_LAYER_PROJECT_OWNER_DECISIONS_20261111.md",
+        "demo/results/FIVE_LAYER_PROJECT_OWNER_DECISIONS_20261111.json",
+        "Owner-approved requirements record"
+      ],
+      "dependencies": [],
+      "deliverables": [
+        "Approved D1-D6 record",
+        "Versioned requirement freeze",
+        "Separate implementation authorization and named reviewers"
+      ],
+      "acceptance_criteria": [
+        "Every decision has an explicit owner disposition.",
+        "D3 and D4 semantics do not conflict.",
+        "D5 does not assume unobserved actuator feedback.",
+        "D6 defines bounded retention and history-loss semantics.",
+        "D1 confirms the advisory-only boundary unless changed through a separate approved process."
+      ],
+      "safety_restrictions": [
+        "No production code, runtime wiring, SITL, MAVLink, mission traffic or flight-control action."
+      ],
+      "exit_conditions": [
+        "All required decisions approved and implementation authorization granted for the next scoped phase; otherwise stop with implementation NOT_AUTHORIZED."
+      ]
+    },
+    {
+      "phase": 1,
+      "name": "Runtime interface and data-contract design",
+      "scope": "Design a Layer 5-only typed boundary for immutable input evidence, derived-vs-observed labeling, explicit status/errors, scalar advisory recommendation and history records.",
+      "likely_files_or_modules": [
+        "New Layer 5 header/source/schema/docs",
+        "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp only if approved",
+        "Layer 5 CMake/test registration"
+      ],
+      "dependencies": [
+        0
+      ],
+      "deliverables": [
+        "Versioned Layer 5 API/schema specification",
+        "Signal mapping and error model",
+        "Serialization plan",
+        "Safety review"
+      ],
+      "acceptance_criteria": [
+        "Observed telemetry, inferred health, unknown evidence and advisory output are distinct.",
+        "Output is not command-shaped or executable.",
+        "Provenance and clock-domain rules are explicit.",
+        "No Layer 2-4 or TCS contract change.",
+        "Errors are not success-shaped fallbacks."
+      ],
+      "safety_restrictions": [
+        "Design only until implementation authorization.",
+        "No mission-runner or actuator path.",
+        "No assumed actuator telemetry source."
+      ],
+      "exit_conditions": [
+        "Owner and independent review accept the contract and frozen-boundary compatibility."
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Canonical aircraft-state handoff",
+      "scope": "Implement a non-mutating Layer 5 intake preserving the complete validated canonical v2 evidence and identity envelope, including field availability/value/units/reference/time/freshness/reason/provenance.",
+      "likely_files_or_modules": [
+        "New Layer 5 handoff adapter under CFR-Validator-main/include/cfr_validator/layer5/",
+        "New Layer 5 source under CFR-Validator-main/src/layer5/",
+        "Canonical handoff read/API reuse only if approved",
+        "Focused handoff tests"
+      ],
+      "dependencies": [
+        0,
+        1
+      ],
+      "deliverables": [
+        "Immutable Layer 5 input envelope",
+        "Explicit conversion errors",
+        "Field mapping table",
+        "Input validation tests"
+      ],
+      "acceptance_criteria": [
+        "Contract and source identity are bound to evidence.",
+        "No defaults replace unavailable values.",
+        "Canonical freshness/skew semantics remain consistent.",
+        "NOT_APPLICABLE remains distinct or is rejected as specified by approval.",
+        "Layer 5 cannot mutate canonical aircraft state."
+      ],
+      "safety_restrictions": [
+        "No telemetry acquisition changes.",
+        "No Layer 4 contract changes.",
+        "No runtime effect."
+      ],
+      "exit_conditions": [
+        "All mapping and invalid-envelope tests pass; reviewers confirm identity/provenance preservation."
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Health assessment and fault classification",
+      "scope": "Implement approved signal registry, explicit per-signal criticality, requiredness separation and D3 handling of empty, incomplete, stale, invalid, unavailable, mixed-quality and unknown-provenance evidence.",
+      "likely_files_or_modules": [
+        "CFR-Validator-main/include/cfr_validator/layer5/fault_recovery.hpp",
+        "CFR-Validator-main/src/layer5/fault_recovery.cpp",
+        "New Layer 5 signal-policy module if approved",
+        "CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp",
+        "CFR-Validator-main/tests/unit/test_layer5_aircraft_state_integration.cpp"
+      ],
+      "dependencies": [
+        0,
+        1,
+        2
+      ],
+      "deliverables": [
+        "Approved signal registry/policy",
+        "Explicit assessment states and rejection reasons",
+        "Deterministic evidence-quality tests"
+      ],
+      "acceptance_criteria": [
+        "Empty input cannot produce NORMAL.",
+        "Missing required signals are reported.",
+        "Stale data is not current healthy evidence.",
+        "Invalid evidence is rejected with reason.",
+        "Mixed signal-quality distinctions are preserved.",
+        "Criticality cannot silently default or be arbitrarily caller-overridden.",
+        "Unknown signals cannot silently be healthy.",
+        "Recovery status is recomputed under approved D3 policy."
+      ],
+      "safety_restrictions": [
+        "Advisory classification only.",
+        "No mission gate, flight fallback or command.",
+        "No unapproved sensor disagreement behavior."
+      ],
+      "exit_conditions": [
+        "Approved deterministic test matrix passes and transitions match owner policy."
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Recovery assessment and allocation recommendations",
+      "scope": "Implement advisory recovery semantics and scalar allocation recommendations with attached evidence limitations; simulated effectiveness remains clearly simulation-only unless real measured evidence is separately approved and available.",
+      "likely_files_or_modules": [
+        "Layer 5 assessment/allocation API and implementation",
+        "Layer 5 tests",
+        "Layer 5 output schema/documentation"
+      ],
+      "dependencies": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deliverables": [
+        "Advisory recovery assessment",
+        "Scalar recommendation format",
+        "Evidence coverage and limitation fields"
+      ],
+      "acceptance_criteria": [
+        "Recommendations are deterministic for equivalent inputs.",
+        "Recommendation cannot be converted into a command through the API.",
+        "No per-actuator command reaches production.",
+        "Unavailable/stale/invalid feedback is not used as healthy evidence.",
+        "Feasibility is not described as physical recovery or aircraft safety."
+      ],
+      "safety_restrictions": [
+        "No actuator command, controller integration, flight-control output change or control authority.",
+        "No measured feedback claim without evidence."
+      ],
+      "exit_conditions": [
+        "Tests prove advisory non-executable output and evidence limits; independent review accepts semantics."
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "Fault-history persistence and auditability",
+      "scope": "Implement bounded audit history according to D6-approved requirements for assessments, classification/severity, available source evidence, recovery transitions, scalar recommendations and explicit history-loss reporting.",
+      "likely_files_or_modules": [
+        "New Layer 5 history interface/serializer/storage adapter",
+        "Layer 5 monitor integration if approved",
+        "Persistence and audit tests"
+      ],
+      "dependencies": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "deliverables": [
+        "Versioned history records",
+        "Bounded retention implementation",
+        "Integrity and history-loss reporting",
+        "Deterministic persistence tests"
+      ],
+      "acceptance_criteria": [
+        "Ordering, persistence/reload, retention, loss/truncation and unavailable-record behavior meet approved rules.",
+        "Missing records never imply healthy operation.",
+        "Identity/provenance are preserved where available.",
+        "Resource use is bounded."
+      ],
+      "safety_restrictions": [
+        "No unbounded growth or silent storage fallback.",
+        "Do not choose storage technology or retention duration before owner approval."
+      ],
+      "exit_conditions": [
+        "Persistence, retention, ordering and history-loss tests pass; restart/loss is never success-shaped."
+      ]
+    },
+    {
+      "phase": 6,
+      "name": "Mission-runner integration",
+      "scope": "Add an advisory-only non-mutating observation path after canonical source validation without reordering or bypassing Layer 2, Layer 3 or Layer 4 checks. Emit a distinct advisory result that cannot change pipeline status or dispatch.",
+      "likely_files_or_modules": [
+        "demo/backend/mission_runner.cpp",
+        "CFR-Validator-main/CMakeLists.txt",
+        "Dedicated Layer 5 runner adapter and result serializer if approved"
+      ],
+      "dependencies": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "deliverables": [
+        "Runner advisory integration",
+        "Explicit source/evidence identity",
+        "Separate advisory result object",
+        "Production-path integration tests"
+      ],
+      "acceptance_criteria": [
+        "Canonical evidence reaches Layer 5 with identity/provenance.",
+        "Layer 5 cannot change existing success/rejection or dispatch.",
+        "Errors/unavailability do not become healthy or authorize execution.",
+        "TCS and Layer 2-4 outputs remain unchanged.",
+        "No actuator endpoint exists."
+      ],
+      "safety_restrictions": [
+        "No mission authorization, mode change, arm, activation, flight, upload, read-back or actuator command.",
+        "PRD24 verifier remains unchanged and is not bypassed."
+      ],
+      "exit_conditions": [
+        "End-to-end offline tests prove read-only side path and gate independence; independent review approves before any demonstration."
+      ]
+    },
+    {
+      "phase": 7,
+      "name": "Offline integration and regression testing",
+      "scope": "Verify Layer 5 unit behavior, canonical handoff, production runner integration, provenance, failure propagation, determinism, persistence, and unchanged Layer 2-4 contracts.",
+      "likely_files_or_modules": [
+        "CFR-Validator-main/tests/",
+        "Layer 5 tests",
+        "demo/tests/test_pipeline.py",
+        "demo/tests/test_layer1_to_layer4.py"
+      ],
+      "dependencies": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "deliverables": [
+        "Reproducible offline test results",
+        "Failure-injection matrix",
+        "Contract compatibility evidence",
+        "Review-ready acceptance report"
+      ],
+      "acceptance_criteria": [
+        "Focused Layer 5, relevant C++ CTest, Python pipeline and true production-path tests pass.",
+        "Historical test discrepancy is reconciled against a fresh isolated baseline.",
+        "TCS v2.0 and Layer 2-4 tests pass unchanged.",
+        "No UNKNOWN-to-HEALTHY or UNKNOWN-to-VERIFIED promotion."
+      ],
+      "safety_restrictions": [
+        "Offline only; no SITL or live MAVLink.",
+        "Use established targeted suites; do not run unrestricted tests to inflate counts."
+      ],
+      "exit_conditions": [
+        "All required offline suites pass or reviewed limitation is accepted; no unexplained regression remains; reviewer signs off."
+      ]
+    },
+    {
+      "phase": 8,
+      "name": "Isolated SITL verification subject to separate authorization",
+      "scope": "Future read-only isolated SITL observation of advisory output, telemetry/evidence path, process identity, endpoints and readiness only. No mission transaction.",
+      "likely_files_or_modules": [
+        "Unchanged PRD24 isolation verifier",
+        "Approved runner invocation",
+        "New uniquely named evidence/log files"
+      ],
+      "dependencies": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "deliverables": [
+        "Separate run manifest",
+        "Before/after isolation evidence",
+        "Canonical/advisory output",
+        "Verifier evidence",
+        "SITL shutdown proof"
+      ],
+      "acceptance_criteria": [
+        "Separate run authorization is explicit and bounded.",
+        "Unchanged PRD24 verifier passes before observation.",
+        "Only approved disposable SITL runs in isolated namespace with no external route/endpoint.",
+        "Telemetry provenance is verified; unknown remains unknown.",
+        "Advisory output does not affect execution.",
+        "Verifier passes after as required and no SITL process remains."
+      ],
+      "safety_restrictions": [
+        "No upload, read-back, clear, arm, activation, mode change, flight or actuator command.",
+        "Any later mission transaction requires a separate authorization and plan.",
+        "No live activity is authorized by this plan."
+      ],
+      "exit_conditions": [
+        "All read-only evidence and provenance checks complete, verifier requirements satisfied, and SITL shutdown verified; any failed gate stops."
+      ]
+    },
+    {
+      "phase": 9,
+      "name": "Full-system acceptance",
+      "scope": "Independent acceptance of the approved advisory integration and end-to-end evidence chain for a specifically stated non-flight scope.",
+      "likely_files_or_modules": [
+        "Final acceptance report",
+        "Requirements-to-test traceability",
+        "Reviewed implementation and test artifacts"
+      ],
+      "dependencies": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "deliverables": [
+        "Signed traceability package",
+        "Known-limitations register",
+        "Reproducible offline evidence",
+        "Acceptance decision"
+      ],
+      "acceptance_criteria": [
+        "Approved D1-D6 requirements trace to implementation and passing tests.",
+        "Layer 2-4 and TCS v2.0 gates remain unchanged.",
+        "Advisory output cannot authorize or command.",
+        "Unknown, provenance and history-loss limitations are explicit.",
+        "No open safety-critical issue remains within stated scope."
+      ],
+      "safety_restrictions": [
+        "No operational flight or mission execution is implied.",
+        "No flight or actuator behavior is accepted by this plan."
+      ],
+      "exit_conditions": [
+        "Formal owner and independent reviewer acceptance for advisory-only scope; broader authority requires new decisions, safety case and plan."
+      ]
+    }
+  ],
+  "dependency_matrix": {
+    "phase_0": [],
+    "phase_1": ["phase_0"],
+    "phase_2": ["phase_0", "phase_1"],
+    "phase_3": ["phase_0", "phase_1", "phase_2"],
+    "phase_4": ["phase_0", "phase_1", "phase_2", "phase_3"],
+    "phase_5": ["phase_0", "phase_1", "phase_2", "phase_3", "phase_4"],
+    "phase_6": ["phase_0", "phase_1", "phase_2", "phase_3", "phase_4", "phase_5"],
+    "phase_7": ["phase_1", "phase_2", "phase_3", "phase_4", "phase_5", "phase_6"],
+    "phase_8": ["phase_0", "phase_1", "phase_2", "phase_3", "phase_4", "phase_5", "phase_6", "phase_7"],
+    "phase_9": ["phase_0", "phase_1", "phase_2", "phase_3", "phase_4", "phase_5", "phase_6", "phase_7", "phase_8"]
+  },
+  "safety_risk_register": [
+    {
+      "risk": "Empty input appears healthy",
+      "evidence": "Current assessment defaults NORMAL/recovery established and accepts empty HealthInput.",
+      "mitigation": "D3 approval, empty-input tests, no implementation before authorization."
+    },
+    {
+      "risk": "Criticality silently warning",
+      "evidence": "Signal critical defaults false and is caller-controlled.",
+      "mitigation": "D4 owner-reviewed mapping and non-overridable policy tests."
+    },
+    {
+      "risk": "Identity/provenance loss",
+      "evidence": "Layer 5 converter takes AircraftState rather than full canonical envelope.",
+      "mitigation": "Immutable envelope preservation in Layer 5-only handoff."
+    },
+    {
+      "risk": "Unknown actuator treated healthy",
+      "evidence": "No measured actuator feedback acquisition found; effectiveness is caller-supplied.",
+      "mitigation": "No measured-source assumption; unknown remains unknown under D5."
+    },
+    {
+      "risk": "Recommendation mistaken for command or authorization",
+      "evidence": "Current allocation emits simulated per-actuator suggestions.",
+      "mitigation": "Non-executable scalar advisory output; no command path."
+    },
+    {
+      "risk": "Recovery flag overstates safety",
+      "evidence": "Existing stale-state test permits DEGRADED with recovery_established true.",
+      "mitigation": "D3-approved semantics distinguish computational feasibility from physical recovery."
+    },
+    {
+      "risk": "History loss is misread as health",
+      "evidence": "Current history is unbounded process-local memory.",
+      "mitigation": "D6 bounded records explicitly report missing/lost/truncated history."
+    },
+    {
+      "risk": "Layer 5 bypasses Layer 2-4",
+      "evidence": "No Layer 5 path exists in runner today.",
+      "mitigation": "Side-channel only and tests assert no gate/status/TCS mutation."
+    },
+    {
+      "risk": "Isolation or verifier bypass",
+      "evidence": "PRD24 verifier governs separate isolated testing.",
+      "mitigation": "Keep verifier unchanged and require it in any separately authorized Phase 8."
+    },
+    {
+      "risk": "Regression baseline ambiguity",
+      "evidence": "Historical reports disagree on full ArduPilot adapter suite outcomes.",
+      "mitigation": "Fresh isolated build and targeted baseline reconciliation in Phase 7."
+    }
+  ],
+  "owner_decisions": [
+    {
+      "decision_id": "D1",
+      "proposed_decision": "ADVISORY_ONLY",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED",
+      "blocker": "Runtime authority and prohibition on gates, mission authorization, actuator commands and flight-control output."
+    },
+    {
+      "decision_id": "D2",
+      "proposed_decision": "LAYER4_OBSERVATION_LAYER5_FAULT_ASSESSMENT",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED",
+      "blocker": "Approved observation/assessment split and immutable provenance boundary."
+    },
+    {
+      "decision_id": "D3",
+      "proposed_decision": "FAIL_SAFE_HEALTH_ASSESSMENT",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED",
+      "blocker": "Empty, incomplete, stale, invalid, mixed-quality and recovery-state semantics."
+    },
+    {
+      "decision_id": "D4",
+      "proposed_decision": "EXPLICIT_PER_SIGNAL_CRITICALITY",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED",
+      "blocker": "Exact signal-to-criticality mapping requires owner review."
+    },
+    {
+      "decision_id": "D5",
+      "proposed_decision": "MEASURED_FEEDBACK_REQUIRED_ADVISORY_ALLOCATION",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED",
+      "blocker": "No measured actuator feedback path found; recommendations must communicate limitations."
+    },
+    {
+      "decision_id": "D6",
+      "proposed_decision": "BOUNDED_AUDITABLE_FAULT_HISTORY",
+      "owner_approval": "PENDING",
+      "implementation_authorization": "NOT_GRANTED",
+      "blocker": "Retention duration and storage technology require owner review."
+    }
+  ],
+  "acceptance_criteria": [
+    "Implementation begins only after owner approval and separate implementation authorization.",
+    "Canonical identity, field validity, timestamps, units/reference, availability and provenance remain bound to each derived assessment.",
+    "Observed telemetry and inferred fault classifications remain distinct.",
+    "Approved D3/D4 policies cover empty, incomplete, stale, invalid, unavailable and unknown evidence without silent healthy/verified promotion.",
+    "Fault/recovery results and scalar recommendations are advisory and evidence-limited, not mission authorization or actuator commands.",
+    "Actuator health is not inferred from requested/commanded effort and no measured source is assumed.",
+    "History is bounded under approved policy and loss never implies health.",
+    "Layer 2-4, TCS v2.0 and PRD24 verifier remain unchanged and effective.",
+    "Production-path offline tests prove actual data handoff and gate independence.",
+    "Any separately authorized Phase 8 is read-only and does not include mission transaction or flight action."
+  ],
+  "verification_scope": {
+    "planning_only": true,
+    "production_code_changed": false,
+    "tests_changed": false,
+    "tcs_or_layer2_layer3_layer4_contracts_changed": false,
+    "prd24_verifier_changed_or_bypassed": false,
+    "sitl_started": false,
+    "live_mavlink_activity": false,
+    "mission_upload_readback_or_flight_action": false,
+    "files_staged_or_committed": false
+  }
+}

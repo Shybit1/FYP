@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mission Console</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/navigation.css">
+  <link rel="stylesheet" href="/execution.css">
+  <link rel="stylesheet" href="/latency.css">
+  <link rel="stylesheet" href="/observability.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <p class="kicker">INTEGRATED FLIGHT SOFTWARE</p>
+        <h1>Mission Console</h1>
+      </div>
+      <div class="runtime-chip"><span class="live-dot"></span> SIMULATION CONTEXT</div>
+      <nav class="app-nav" aria-label="Demo navigation">
+        <a href="/">Mission console</a>
+        <a href="/dashboard#telemetry-section">Telemetry evidence</a>
+        <a href="/dashboard#history-section">Run history and reports</a>
+      </nav>
+    </header>
+
+    <section class="command-panel">
+      <div class="panel-heading">
+        <div><span class="eyebrow">OPERATOR INPUT</span><h2>Translate intent into a mission</h2></div>
+        <span class="micro-copy">Raw command passes unchanged to Layer 1</span>
+      </div>
+      <div class="adapter-mode-row">
+        <label for="adapter-mode">Flight adapter</label>
+        <select id="adapter-mode">
+          <option value="webots_simple">Webots simple</option>
+          <option value="ardupilot_sitl">ArduPilot SITL</option>
+          <option value="demo_synthetic">Synthetic demo (no live telemetry)</option>
+          <option value="offline_software">Offline software mission (mock Layer 4; no sockets)</option>
+        </select>
+        <span id="selected-mode-label">kinematic simulation, no flight dynamics</span>
+      </div>
+        <section id="scenario-lab" class="scenario-lab" hidden aria-labelledby="scenario-lab-heading">
+          <div class="panel-heading compact">
+            <div><span class="eyebrow">OFFLINE SCENARIO LAB</span><h2 id="scenario-lab-heading">Run the production path with in-memory evidence</h2></div>
+          </div>
+          <div class="scenario-controls">
+            <label for="offline-scenario">Scenario
+              <select id="offline-scenario">
+                <option value="healthy">Healthy Layer 4 evidence</option>
+                <option value="constraint_violation">Constraint violation · Layer 2 rejection</option>
+                <option value="trajectory_adaptation">Trajectory adaptation · actual Layer 3/TCS output</option>
+                <option value="layer4_critical_missing">Layer 4 input · critical signal missing (fail closed)</option>
+                <option value="layer4_critical_stale">Layer 4 input · critical signal stale (fail closed)</option>
+                <option value="layer4_critical_invalid_value">Layer 4 input · critical value invalid (fail closed)</option>
+                <option value="layer4_warning_missing">Layer 4 input · optional warning missing</option>
+                <option value="layer4_warning_stale">Layer 4 input · optional warning stale</option>
+                <option value="layer4_warning_invalid_value">Layer 4 input · optional warning invalid (fail closed)</option>
+                <option value="critical_missing">Layer 5 copy · critical signal missing</option>
+                <option value="critical_stale">Layer 5 copy · critical signal stale</option>
+                <option value="critical_invalid">Layer 5 copy · invalid evidence metadata</option>
+                <option value="critical_invalid_value">Layer 5 copy · invalid signal value</option>
+                <option value="critical_unavailable">Layer 5 copy · critical signal unavailable</option>
+                <option value="warning_missing">Layer 5 copy · optional warning missing</option>
+                <option value="warning_stale">Layer 5 copy · optional warning stale</option>
+                <option value="warning_invalid">Layer 5 copy · optional warning invalid</option>
+                <option value="warning_valid">Layer 5 copy · optional warning observed</option>
+                <option value="warning_unavailable">Layer 5 copy · optional warning unavailable</option>
+                <option value="mixed">Layer 5 copy · mixed evidence quality</option>
+                <option value="recovery">Layer 5 copy · recovery sequence</option>
+                <option value="non_interference">Non-interference comparison</option>
+                <option value="invalid_input">Legacy constraint rejection scenario</option>
+              </select>
+            </label>
+            <label for="scenario-signal">Signal
+              <select id="scenario-signal">
+                <option value="latitude_deg">latitude_deg</option>
+                <option value="longitude_deg">longitude_deg</option>
+                <option value="altitude_amsl_m">altitude_amsl_m</option>
+                <option value="velocity_north_mps">velocity_north_mps</option>
+                <option value="velocity_east_mps">velocity_east_mps</option>
+                <option value="velocity_down_mps">velocity_down_mps</option>
+                <option value="heading_deg_true_north">heading_deg_true_north</option>
+                <option value="heading_deg">heading_deg</option>
+                <option value="pitch_deg">pitch_deg</option>
+                <option value="roll_deg">roll_deg</option>
+                <option value="altitude_agl_m">altitude_agl_m</option>
+                <option value="airspeed_mps">airspeed_mps</option>
+                <option value="fuel_remaining_percent">fuel_remaining_percent</option>
+                <option value="energy_state">energy_state</option>
+              </select>
+            </label>
+            <button id="run-offline-scenario" type="button">Run selected scenario</button>
+          </div>
+          <p id="scenario-boundary-note" class="micro-copy" role="note">Healthy evidence is produced by the Layer 4 adapter. Layer 4 input scenarios use the in-memory transport boundary; required evidence fails closed, while optional missing or stale fields remain explicitly unavailable in canonical state.</p>
+        </section>
+        <details class="geographic-input">
+          <summary>Geographic mission inputs</summary>
+          <div class="scenario-controls">
+            <label for="target-name">Waypoint name
+              <input id="target-name" value="ALPHA" autocomplete="off">
+            </label>
+            <label for="target-latitude">Latitude (degrees)
+              <input id="target-latitude" inputmode="decimal" placeholder="37.0001">
+            </label>
+            <label for="target-longitude">Longitude (degrees)
+              <input id="target-longitude" inputmode="decimal" placeholder="-121.9999">
+            </label>
+            <label for="target-altitude">Target altitude (metres)
+              <input id="target-altitude" inputmode="decimal" placeholder="150">
+            </label>
+            <label for="target-altitude-reference">Altitude reference
+              <select id="target-altitude-reference">
+                <option value="">Select reference</option>
+                <option value="AMSL">AMSL</option>
+                <option value="AGL">AGL</option>
+              </select>
+            </label>
+          </div>
+          <label for="geographic-zones">Geographic no-fly zones (JSON array; altitude bands in AMSL metres)</label>
+          <textarea id="geographic-zones" rows="5" spellcheck="false"
+            placeholder='[{"name":"restricted-area","shape":"CIRCLE","coordinate_reference":"WGS84","center_latitude_deg":37.0,"center_longitude_deg":-122.0,"radius_m":25,"min_altitude_amsl_m":100,"max_altitude_amsl_m":200,"margin_m":5}]'></textarea>
+          <p class="micro-copy" role="note">A target position is optional for legacy missions. To use geographic zones, provide explicit target coordinates and altitude reference. Geographic clearance supports AMSL only; AGL/unknown references fail closed. No terrain conversion is inferred.</p>
+        </details>
+        <form id="command-form">
+        <label class="sr-only" for="command-input">Operator command</label>
+        <input id="command-input" autocomplete="off" value="GO TO WAYPOINT ALPHA" placeholder="Enter operator command...">
+        <button type="submit" class="execute-button"><span>Execute</span><span class="button-arrow">&#8594;</span></button>
+      </form>
+      <div class="preset-row" id="presets"></div>
+      <div class="readiness-grid" aria-label="Pipeline and live-state readiness">
+        <article class="readiness-item"><span>Pipeline readiness</span><strong id="pipeline-readiness">READY · SYNTHETIC DEMO STATE</strong></article>
+        <article class="readiness-item"><span>Webots telemetry</span><strong id="telemetry-readiness">CHECKING</strong></article>
+        <article class="readiness-item"><span>Live planning</span><strong id="planning-readiness">CHECKING</strong></article>
+        <article class="readiness-item"><span>Execution authorization</span><strong id="execution-readiness">DISABLED</strong></article>
+      </div>
+      <dl class="provider-detail" id="provider-detail">
+        <div><dt>Status</dt><dd id="provider-status">Unknown</dd></div>
+        <div><dt>Run / session</dt><dd id="provider-identity">--</dd></div>
+        <div><dt>Telemetry age</dt><dd id="telemetry-age">--</dd></div>
+        <div><dt>Planning reason</dt><dd id="planning-reason">Checking required fields</dd></div>
+      </dl>
+      <p id="startup-status" class="micro-copy" role="status" aria-live="polite"></p>
+      <p class="micro-copy" role="note">Demo boundary: Layer 2 and Layer 3 use deterministic synthetic aircraft state. Plots show generated TCS trajectories, not live telemetry. Adapter lifecycle status alone does not prove physical flight or real-controller execution.</p>
+    </section>
+
+    <section class="pipeline-section">
+      <div class="section-label"><span class="eyebrow">PIPELINE TRACE</span><span id="execution-label">Awaiting execution</span></div>
+      <p id="geographic-safety-result" class="micro-copy" role="status" aria-live="polite">Geographic safety: not evaluated</p>
+      <div class="pipeline" id="pipeline">
+        <article class="stage-card" data-stage="layer1"><div class="stage-number">01</div><div class="stage-body"><span class="stage-kicker">LAYER 1</span><h3>Semantic interpretation</h3><strong class="stage-status">IDLE</strong><small class="stage-duration">Duration unavailable</small></div></article>
+        <div class="flow-arrow">&#8594;</div>
+        <article class="stage-card" data-stage="layer2"><div class="stage-number">02</div><div class="stage-body"><span class="stage-kicker">LAYER 2</span><h3>Constraint validation</h3><strong class="stage-status">IDLE</strong><small class="stage-duration">Duration unavailable</small></div></article>
+        <div class="flow-arrow">&#8594;</div>
+        <article class="stage-card" data-stage="layer3"><div class="stage-number">03</div><div class="stage-body"><span class="stage-kicker">LAYER 3</span><h3>Mission generation</h3><strong class="stage-status">IDLE</strong><small class="stage-duration">Duration unavailable</small></div></article>
+        <div class="flow-arrow">&#8594;</div>
+        <article class="stage-card" data-stage="layer4"><div class="stage-number">04</div><div class="stage-body"><span class="stage-kicker">LAYER 4</span><h3>Aircraft integration</h3><strong class="stage-status">IDLE</strong><small class="stage-duration">Duration unavailable</small></div></article>
+        <div class="flow-arrow">&#8594;</div>
+        <article class="stage-card" data-stage="layer5"><div class="stage-number">05</div><div class="stage-body"><span class="stage-kicker">LAYER 5</span><h3>Runtime advisory</h3><strong class="stage-status">IDLE</strong><small class="stage-duration">Duration unavailable</small></div></article>
+      </div>
+    </section>
+
+    <section class="execution-section">
+      <div class="section-label"><span class="eyebrow">LAYER 4 · MISSION LIFECYCLE</span><span id="adapter-mode-label">kinematic simulation, no flight dynamics</span></div>
+      <div class="execution-stages" id="flight-stages">
+        <article class="execution-stage" data-flight-stage="generated"><span>01 · GENERATED</span><strong class="execution-status">IDLE</strong><small class="execution-time">--</small></article>
+        <article class="execution-stage" data-flight-stage="submitted"><span>02 · SUBMITTED</span><strong class="execution-status">IDLE</strong><small class="execution-time">--</small></article>
+        <article class="execution-stage" data-flight-stage="acknowledged"><span>03 · ACKNOWLEDGED</span><strong class="execution-status">IDLE</strong><small class="execution-time">--</small></article>
+        <article class="execution-stage" data-flight-stage="executing"><span>04 · EXECUTING</span><strong class="execution-status">IDLE</strong><small class="execution-time">--</small></article>
+        <article class="execution-stage" data-flight-stage="outcome"><span>05 · OUTCOME</span><strong class="execution-status">IDLE</strong><small class="execution-time">--</small></article>
+      </div>
+      <p id="execution-reason" class="execution-reason" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="observability-grid" aria-label="Layer 4 and Layer 5 evidence">
+      <article class="panel observability-panel">
+        <div class="panel-heading compact">
+          <div><span class="eyebrow">LAYER 4 · ACTUAL BACKEND EVIDENCE</span><h2>Aircraft integration and canonical state</h2></div>
+          <strong id="layer4-status" class="evidence-status">UNKNOWN</strong>
+        </div>
+        <p id="layer4-source-note" class="observability-note">No Layer 4 result received.</p>
+        <details open>
+          <summary>Adapter lifecycle and transport</summary>
+          <dl class="evidence-grid">
+            <div><dt>Adapter</dt><dd id="layer4-adapter">UNKNOWN</dd></div>
+            <div><dt>Transport</dt><dd id="layer4-transport">UNKNOWN</dd></div>
+            <div><dt>Transport configuration</dt><dd id="layer4-transport-config">Not exposed</dd></div>
+            <div><dt>Canonical-state status</dt><dd id="canonical-state-status">UNKNOWN</dd></div>
+            <div><dt>Canonical contract</dt><dd id="canonical-state-contract">UNKNOWN</dd></div>
+            <div><dt>TCS point count</dt><dd id="layer4-mission-items">UNKNOWN</dd></div>
+            <div><dt>Home reference</dt><dd id="layer4-home-reference">UNKNOWN</dd></div>
+          </dl>
+          <div class="table-wrap">
+            <table><thead><tr><th>Lifecycle stage</th><th>Status</th><th>Time</th><th>Reason</th></tr></thead><tbody id="layer4-lifecycle-rows"></tbody></table>
+          </div>
+          <p id="layer4-lifecycle-note" class="observability-note"></p>
+        </details>
+        <details open>
+          <summary>Telemetry signals, quality and provenance</summary>
+          <div class="table-wrap">
+            <table><thead><tr><th>Signal</th><th>Value</th><th>Validity</th><th>Availability</th><th>Freshness</th><th>Source</th><th>Provenance</th></tr></thead><tbody id="layer4-telemetry-rows"></tbody></table>
+          </div>
+          <p id="layer4-telemetry-note" class="observability-note"></p>
+        </details>
+        <details>
+          <summary>Canonical aircraft state (actual backend document)</summary>
+          <pre id="canonical-state-document">No canonical state emitted.</pre>
+        </details>
+        <details>
+          <summary>Layer 4 diagnostics</summary>
+          <pre id="layer4-diagnostics">No Layer 4 diagnostics emitted.</pre>
+        </details>
+      </article>
+
+      <article class="panel observability-panel">
+        <div class="panel-heading compact">
+          <div><span class="eyebrow">LAYER 5 · PRODUCTION RUNTIME ADVISORY</span><h2>Health, faults and recovery</h2></div>
+          <strong id="layer5-status" class="evidence-status">UNKNOWN</strong>
+        </div>
+        <p class="advisory-boundary">ADVISORY ONLY · NO ACTUATOR, MISSION, ARMING OR MODE-CHANGE AUTHORITY</p>
+        <dl class="evidence-grid">
+          <div><dt>Overall state</dt><dd id="layer5-state">UNKNOWN</dd></div>
+          <div><dt>Run / scenario / correlation</dt><dd id="layer5-correlation">Not emitted</dd></div>
+          <div><dt>Assessment time</dt><dd id="layer5-timestamp">Not emitted</dd></div>
+          <div><dt>Evidence complete</dt><dd id="layer5-evidence-complete">UNKNOWN</dd></div>
+          <div><dt>Evidence classified</dt><dd id="layer5-evidence-classified">UNKNOWN</dd></div>
+          <div><dt>Recovery eligibility</dt><dd id="layer5-recovery-eligibility">UNKNOWN</dd></div>
+          <div><dt>Recovery established</dt><dd id="layer5-recovery">UNKNOWN</dd></div>
+          <div><dt>Recovery decision</dt><dd id="layer5-recovery-decision">Not emitted</dd></div>
+          <div><dt>Assessment sequence</dt><dd id="layer5-assessment-sequence">Not emitted</dd></div>
+        </dl>
+        <p id="layer5-reason" class="observability-note"></p>
+        <details open>
+          <summary>Per-signal assessment (registry values from runtime)</summary>
+          <div class="table-wrap">
+            <table><thead><tr><th>Signal</th><th>Value</th><th>Health</th><th>Validity</th><th>Availability</th><th>Required</th><th>Criticality</th><th>Freshness</th><th>Reason / provenance</th></tr></thead><tbody id="layer5-signal-rows"></tbody></table>
+          </div>
+          <p id="layer5-signal-note" class="observability-note"></p>
+        </details>
+        <details open>
+          <summary>Detected faults</summary>
+          <div class="table-wrap">
+            <table><thead><tr><th>Fault ID</th><th>Classification</th><th>Severity</th><th>Affected component</th><th>Detected</th><th>Status</th><th>Description</th><th>Provenance</th></tr></thead><tbody id="layer5-fault-rows"></tbody></table>
+          </div>
+          <p id="layer5-fault-note" class="observability-note"></p>
+        </details>
+        <details open>
+          <summary>Advisory allocation (non-executable)</summary>
+          <pre id="layer5-allocation">No allocation assessment emitted.</pre>
+        </details>
+        <details open>
+          <summary>Bounded fault and recovery history</summary>
+          <p id="layer5-history-state" class="observability-note">History availability unknown.</p>
+          <div class="table-wrap">
+            <table><thead><tr><th>Timestamp</th><th>Event</th><th>Evidence / transition</th></tr></thead><tbody id="layer5-history-rows"></tbody></table>
+          </div>
+        </details>
+        <details>
+          <summary>Complete Layer 5 runtime output</summary>
+          <pre id="layer5-diagnostics">No Layer 5 advisory output emitted.</pre>
+        </details>
+      </article>
+    </section>
+
+    <section class="latency-section" aria-labelledby="latency-heading">
+      <div class="section-label"><span class="eyebrow">LATENCY BASELINE</span><span id="latency-total">Awaiting measurement</span></div>
+      <div class="latency-table-wrap">
+        <table class="latency-table">
+          <thead><tr><th id="latency-heading">Stage</th><th>Duration</th><th>Status</th><th>Measurement type</th></tr></thead>
+          <tbody id="latency-rows"><tr><td colspan="4">No timing record</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <div class="visual-panel panel">
+        <div class="panel-heading compact"><div><span class="eyebrow">MISSION VIEW</span><h2>Actual trajectory output</h2></div><span id="point-count" class="stat-pill">0 points</span></div>
+        <div class="map-wrap">
+          <svg id="trajectory-map" viewBox="0 0 700 410" role="img" aria-label="Trajectory visualization"></svg>
+          <div class="map-empty" id="map-empty"><span class="crosshair">+</span><span>Execute a command to render TCS points</span></div>
+          <div class="map-legend"><span><i class="legend-dot start"></i>START</span><span><i class="legend-dot end"></i>END</span></div>
+        </div>
+        <div class="altitude-panel">
+          <div class="panel-heading compact"><div><span class="eyebrow">ALTITUDE PROFILE</span><h2>Derived from TCS points</h2></div><span id="altitude-range" class="stat-pill">0 m</span></div>
+          <svg id="altitude-chart" viewBox="0 0 700 200" role="img" aria-label="Altitude vs time profile from actual TCS points"></svg>
+          <div class="chart-empty" id="chart-empty"><span class="crosshair">+</span><span>Execute a command to render the altitude profile</span></div>
+        </div>
+        <details class="trajectory-details">
+          <summary>Generated trajectory points and timing</summary>
+          <div class="table-wrap">
+            <table><thead><tr><th>Point</th><th>Latitude</th><th>Longitude</th><th>Altitude</th><th>Altitude frame</th><th>Velocity N/E/D</th><th>Heading</th><th>Time from start</th></tr></thead><tbody id="trajectory-rows"></tbody></table>
+          </div>
+        </details>
+      </div>
+      <aside class="summary-panel panel">
+        <div class="panel-heading compact"><div><span class="eyebrow">MISSION READOUT</span><h2>Semantic continuity</h2></div></div>
+        <div class="identity-block"><span class="identity-label">COMMAND ID</span><code id="command-id">--</code><span id="identity-state" class="identity-state">Awaiting pipeline</span></div>
+        <div class="readout-list"><div><span>Intent</span><strong id="intent">--</strong></div><div><span>Validity</span><strong id="validity">--</strong></div><div><span>Target</span><strong id="target">--</strong></div><div><span>Parameters</span><strong id="parameters">--</strong></div></div>
+        <div class="constraint-box"><div class="eyebrow">CONSTRAINTS</div><div id="constraints" class="constraint-list"><span class="muted">No results yet</span></div></div>
+      </aside>
+    </section>
+
+    <section class="lower-grid">
+      <div class="inspector panel"><div class="panel-heading compact"><div><span class="eyebrow">ARTIFACT INSPECTOR</span><h2>Inspect the actual representations</h2></div></div><div class="tabs" id="artifact-tabs"><button class="active" data-artifact="cfr">CFR</button><button data-artifact="vmp">VMP</button><button data-artifact="mission">L3 MISSION</button><button data-artifact="tcs">TCS</button></div><pre id="artifact-view">Run a command to inspect its artifacts.</pre><details class="processing-details"><summary>Layer 1–3 decisions, constraint results and errors</summary><pre id="pipeline-diagnostics">Run a command to inspect processing details.</pre></details></div>
+      <div class="event-panel panel">
+        <div class="panel-heading compact">
+          <div><span class="eyebrow">EXECUTION HISTORY</span><h2>Recent runs</h2></div>
+          <div class="history-export">
+            <button id="export-console-history-json" type="button">Export JSON</button>
+            <button id="export-console-history-markdown" type="button">Export Markdown</button>
+          </div>
+        </div>
+        <p id="history-retention" class="micro-copy" role="note">Run history is held in this page only (last 8 runs); it is not persisted and clears on refresh.</p>
+        <div id="history" class="history"><div class="history-empty">Your execution trail will appear here.</div></div>
+      </div>
+    </section>
+    <footer><span>Software pipeline demonstration</span><span>Layer 1 / Layer 2 / Layer 3 / Layer 4 / Layer 5</span><span>Execution outcome requires adapter evidence; Layer 5 is advisory only</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

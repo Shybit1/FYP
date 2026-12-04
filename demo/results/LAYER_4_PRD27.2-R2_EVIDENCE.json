@@ -1,0 +1,100 @@
+{
+  "task": "PRD27.2-R2 Reproducible SITL Isolation Baseline",
+  "overall_result": "PASS",
+  "completion_status": "PASS — REPRODUCIBLE LOOPBACK-ONLY SITL ISOLATION BASELINE VERIFIED",
+  "scope": "Network isolation baseline only; mission correctness is not established.",
+  "evidence_inventory": {
+    "r2_artifacts_previously_present_in_demo_results": false,
+    "r1_reconciliation_report_reviewed": true,
+    "r1_evidence_json_reviewed": true,
+    "r2_runtime_evidence_directory": "/tmp/fyp-prd272-r2-run",
+    "r2_binary_build_directory": "/tmp/fyp-prd272-sitl-no-udp",
+    "older_pre_correction_gtest_log_present": true,
+    "older_pre_correction_gtest_log_result": "FAILED on the old empty-socket assertion; not the corrected test result"
+  },
+  "binary": {
+    "path": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+    "exists": true,
+    "executable": true,
+    "expected_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+    "observed_sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+    "identity": "VERIFIED",
+    "build_option": "AP_RCPROTOCOL_UDP_ENABLED=0",
+    "build_option_status": "VERIFIED",
+    "build_evidence": {
+      "config_log": "/tmp/fyp-prd272-sitl-no-udp/config.log",
+      "config_command_recorded": "/home/shreevidya-n/ardupilot/modules/waf/waf-light configure --board sitl --out=/tmp/fyp-prd272-sitl-no-udp --define=AP_RCPROTOCOL_UDP_ENABLED=0",
+      "compile_commands": "/tmp/fyp-prd272-sitl-no-udp/sitl/compile_commands.json",
+      "compile_flag_observed": "-DAP_RCPROTOCOL_UDP_ENABLED=0"
+    }
+  },
+  "live_prd24_verifier": {
+    "result": "PASS",
+    "verified": true,
+    "evidence_file": "/tmp/fyp-prd272-r2-run/verification.json",
+    "harness_path": "/tmp/fyp-prd272-live-check",
+    "harness_sha256": "76cfe7b07e8a8820ea2b47f2e67bf2609b9aaa801e2dd3955b1dfa50b7f5a959",
+    "network_namespace": "net:[4026533543]",
+    "runner_network_namespace": "net:[4026533543]",
+    "interfaces": [
+      "lo"
+    ],
+    "ipv4_routes": [],
+    "ipv6_routes": {
+      "status": "OBSERVED",
+      "count": 3,
+      "description": "Expected local IPv6 loopback/reject route records; exact records are in verification.json."
+    },
+    "socket_bindings": [
+      {
+        "protocol": "udp",
+        "local_address": "127.0.0.1",
+        "local_port": 52495,
+        "wildcard": false,
+        "source": "PRD24 verifier /proc evidence"
+      }
+    ],
+    "wildcard_listeners": "ABSENT"
+  },
+  "tests": {
+    "corrected_focused_test": {
+      "name": "ArduPilotAdapterTests.SitlNetworkSafetyValidatesFreshNamespaceProcEvidence",
+      "result": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "execution_environment": "Fresh loopback-only network namespace",
+      "launched_sitl": false,
+      "result_source": "Recorded test execution after the assertion correction"
+    },
+    "ordinary_ardupilot_adapter_suite": {
+      "result": "PASS",
+      "passed": 99,
+      "failed": 0,
+      "skipped": 1,
+      "skipped_test": "Opt-in real-namespace test; separately passed as the focused test",
+      "result_source": "Recorded ordinary suite execution after rebuilding ardupilot_adapter_tests"
+    }
+  },
+  "shutdown": {
+    "result": "CONFIRMED",
+    "recorded_shutdown": "SITL process was killed and waited for after verification",
+    "final_socket_table": "No remaining test-owned listener was reported",
+    "pid_checked": 102708,
+    "pid_present_at_closure_check": false
+  },
+  "safety_activity": {
+    "mission_protocol_exchange": "NOT_PERFORMED",
+    "mission_upload": "NOT_PERFORMED",
+    "mission_readback": "NOT_PERFORMED",
+    "mission_activation": "NOT_PERFORMED",
+    "flight_execution": "NOT_STARTED",
+    "arming": "NOT_PERFORMED",
+    "flight_mode_change": "NOT_PERFORMED",
+    "sitl_launched_during_documentation_closure": false
+  },
+  "unknown_or_unverified": {
+    "mission_upload_readback_integrity": "UNKNOWN — outside PRD27.2-R2 scope and not tested",
+    "flight_controller_mission_behavior": "UNKNOWN — outside PRD27.2-R2 scope and not tested",
+    "standalone_prd24_verifier_release_checksum": "UNKNOWN — verifier output is preserved; no separately released verifier checksum was specified"
+  }
+}

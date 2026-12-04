@@ -1,0 +1,176 @@
+{
+  "schema": "fyp_engineering_closure_matrix.v1",
+  "audit_date": "2026-12-02",
+  "overall_status": "OFFLINE_GUIDE_DEMO_READY_PRODUCTION_NOT_ACCEPTED",
+  "source_archive_sha256": "807572edab97a1d79d9b7b5a01357df0debfb79156afda63f9781bb6d09f7e11",
+  "completed_this_turn": [
+    {
+      "id": "D01",
+      "task": "Standalone offline guide server and explicit runner provenance",
+      "status": "DEMO_CLOSED",
+      "evidence": "demo/guide_demo.py"
+    },
+    {
+      "id": "D02",
+      "task": "Interactive visual five-layer trace, SVG generated route, health details, JSON and export",
+      "status": "DEMO_CLOSED",
+      "evidence": "demo/frontend/guide.html"
+    },
+    {
+      "id": "D03",
+      "task": "English/Kannada interface labels and rich mock success/rejection scenarios",
+      "status": "DEMO_CLOSED",
+      "evidence": "demo/frontend/guide.js"
+    },
+    {
+      "id": "D04",
+      "task": "Safe entry points without silent mock substitution",
+      "status": "DEMO_CLOSED",
+      "evidence": "demo/run_guide_demo.sh"
+    },
+    {
+      "id": "D05",
+      "task": "Repair Layer 1 missing optional cardinal-number package for supported integers",
+      "status": "DEMO_CLOSED_LIMITED_SCOPE",
+      "evidence": "CNL-Normalizer-main/normalizer/_numeric_fallback.py"
+    },
+    {
+      "id": "D06",
+      "task": "Harden original console optional form field parsing",
+      "status": "CLOSED",
+      "evidence": "demo/frontend/app.js"
+    },
+    {
+      "id": "D07",
+      "task": "Portable harness launcher diagnostics",
+      "status": "CLOSED_FAIL_CLOSED",
+      "evidence": "demo/run_offline_demo.sh"
+    },
+    {
+      "id": "D08",
+      "task": "Offline guide tests and repeatable demonstration acceptance",
+      "status": "DEMO_CLOSED",
+      "evidence": "demo/results/guide_acceptance/acceptance.json"
+    },
+    {
+      "id": "D09",
+      "task": "Read-only historical evidence dashboard access",
+      "status": "DEMO_CLOSED",
+      "evidence": "demo/backend/dashboard_server.py"
+    }
+  ],
+  "not_complete": [
+    {
+      "id": "B01",
+      "task": "Fresh complete C++ build",
+      "status": "BLOCKED_REAL_JSON_HEADER",
+      "reason": "CMake standalone source target configures without GoogleTest; archived MAVLink headers explicitly supported; full source compilation still awaits actual nlohmann/json.hpp."
+    },
+    {
+      "id": "B02",
+      "task": "Rebuild and execute the in-memory production ArduPilot Layer4\u21925 functional harness",
+      "status": "PARTIAL_WIRING_FIXED_NOT_COMPILED",
+      "reason": "In-memory production harness target and portable builder wired; 12 archived ArduPilot, 4 canonical and 8 Layer5 tests pass separately, plus archived mock guide. Genuine harness not compiled/executed."
+    },
+    {
+      "id": "B03",
+      "task": "ArduPilot SITL mission and closed-loop acceptance",
+      "status": "NOT_TESTED",
+      "reason": "No SITL setup or independent controller execution evidence in current environment"
+    },
+    {
+      "id": "B04",
+      "task": "INDI active stabilization and disturbance rejection",
+      "status": "NOT_ESTABLISHED",
+      "reason": "Adapter integration code is not proof of a new active controller"
+    },
+    {
+      "id": "B05",
+      "task": "Bi-LSTM 100Hz actuator diagnosis and CEM control reallocation",
+      "status": "NOT_ESTABLISHED",
+      "reason": "Current Layer 5 advisory and scalar allocation recommendations do not establish a trained actuator-control implementation"
+    },
+    {
+      "id": "B06",
+      "task": "Representation-aware safety checks on authoritative actual mission read-back",
+      "status": "NOT_INTEGRATED",
+      "reason": "Research component evidence not promoted to production flight authority"
+    },
+    {
+      "id": "B07",
+      "task": "Full original browser/harness regression suite",
+      "status": "NOT_PASSED",
+      "reason": "29/35 legacy Node tests pass; six tests depend on missing production harness or test environment"
+    },
+    {
+      "id": "B08",
+      "task": "Significant algorithmic originality",
+      "status": "NO_GO",
+      "reason": "Prior N6.15\u2013N6.16 decision; no novel method claim made"
+    }
+  ],
+  "acceptance": {
+    "guide_unittest": {
+      "passed": 11,
+      "failed": 0
+    },
+    "numeric_fallback_unittest": {
+      "passed": 2,
+      "failed": 0
+    },
+    "existing_selected_python_tests": {
+      "passed": 19,
+      "failed": 0
+    },
+    "guided_offline_trials": {
+      "passed": 38,
+      "failed": 0
+    },
+    "layer5_archived_cpp_tests": {
+      "passed": 8,
+      "failed": 0
+    },
+    "canonical_archived_cpp_tests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "legacy_frontend_node": {
+      "passed": 29,
+      "failed": 6
+    },
+    "optional_browser_dom_qa": {
+      "desktop": "PASS",
+      "mobile": "PASS",
+      "network": "INJECTED_REAL_RECORDS_NO_HTTP",
+      "page_errors": 0
+    },
+    "live_sitl_tests": 0,
+    "physical_flight_tests": 0
+  },
+  "harness_repair_date": "2026-12-02",
+  "harness_recovery_status": "CMAKE_CONFIGURED_COMPONENT_REGRESSIONS_PASS_REAL_HARNESS_NOT_COMPILED",
+  "harness_recovery_evidence": "HARNESS_RECOVERY_REPORT.md",
+  "harness_recovery_acceptance": {
+    "cmake_target_configuration": "PASS_WITH_TEMP_NONFUNCTIONAL_JSON_FIND_PATH_ONLY",
+    "real_harness_compilation": "NOT_RUN_DEPENDENCY_MISSING",
+    "real_harness_execution": "NOT_RUN",
+    "ardupilot_adapter_archived_tests": {
+      "passed": 12,
+      "failed": 0
+    },
+    "canonical_integration_archived_tests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "layer5_archived_tests": {
+      "passed": 8,
+      "failed": 0
+    },
+    "mock_guide_smoke": "PASS",
+    "new_harness_wiring_unit_tests": {
+      "passed": 4,
+      "failed": 0
+    },
+    "production_sitl": "NOT_RUN"
+  }
+}

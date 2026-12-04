@@ -1,0 +1,15 @@
+PRD27.3 live-run regression results
+
+Temporary build directory: /tmp/prd273-sitl-build.o2fQDn
+
+Command:
+ctest --test-dir /tmp/prd273-sitl-build.o2fQDn --output-on-failure -R '^(CanonicalCfrIntegrationTests|Layer4AdapterTests|ArduPilotAdapterTests)$'
+Result: 3/3 tests passed, 0 failed.
+
+Command:
+cd /home/shreevidya-n/fyp && python3 -m pytest -q demo/tests/test_layer1_to_layer4.py demo/tests/test_pipeline.py
+Result: 41 passed, 10 subtests passed, 0 failed.
+
+Build targets for the temporary CTest build:
+cmake --build /tmp/prd273-sitl-build.o2fQDn --target cfr_integration_tests layer4_adapter_tests ardupilot_adapter_tests -j2
+Result: all three targets built successfully; only generated MAVLink header warnings were emitted.

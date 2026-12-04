@@ -1,0 +1,3853 @@
+........................................................................ [ 22%]
+........................................................................ [ 44%]
+........................................................................ [ 66%]
+.....................FF......EEEF.....F.FF..FFF.F....FFF.F.FF. [ 85%]
+..FF.F.F.........................................           [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of Layer1ToLayer4IntegrationTests.test_production_runner_canonical_layer5_is_advisory_and_exception_isolated _
+
+cls = <class 'test_layer1_to_layer4.Layer1ToLayer4IntegrationTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        configured_runner = os.environ.get("MISSION_RUNNER_BINARY")
+        if configured_runner:
+            cls.runner = Path(configured_runner).resolve()
+            if not cls.runner.is_file():
+                raise RuntimeError(f"Configured mission runner does not exist: {cls.runner}")
+            cls._temporary_directory = None
+            return
+    
+        cls._temporary_directory = tempfile.TemporaryDirectory(prefix="layers1-4-integration-")
+        cls.build_directory = Path(cls._temporary_directory.name) / "build"
+        configure = subprocess.run(
+            [
+                "cmake",
+                "-S",
+                str(ROOT / "CFR-Validator-main"),
+                "-B",
+                str(cls.build_directory),
+                "-DBUILD_TESTS=ON",
+                "-DBUILD_INTEGRATION_TESTS=OFF",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=180,
+            check=False,
+        )
+        if configure.returncode != 0:
+>           raise RuntimeError(f"Isolated CMake configuration failed:\n{configure.stdout}\n{configure.stderr}")
+E           RuntimeError: Isolated CMake configuration failed:
+E           -- The CXX compiler identification is GNU 15.2.0
+E           -- Detecting CXX compiler ABI info
+E           -- Detecting CXX compiler ABI info - done
+E           -- Check for working CXX compiler: /usr/bin/c++ - skipped
+E           -- Detecting CXX compile features
+E           -- Detecting CXX compile features - done
+E           -- Configuring incomplete, errors occurred!
+E           
+E           CMake Error at /usr/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
+E             Could NOT find GTest (missing: GTEST_LIBRARY GTEST_INCLUDE_DIR
+E             GTEST_MAIN_LIBRARY)
+E           Call Stack (most recent call first):
+E             /usr/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake:654 (_FPHSA_FAILURE_MESSAGE)
+E             /usr/share/cmake-4.2/Modules/FindGTest.cmake:421 (find_package_handle_standard_args)
+E             CMakeLists.txt:42 (find_package)
+
+demo/tests/test_layer1_to_layer4.py:101: RuntimeError
+_ ERROR at setup of Layer1ToLayer4IntegrationTests.test_real_layer1_to_layer3_and_generic_layer4_mock_lifecycle _
+
+cls = <class 'test_layer1_to_layer4.Layer1ToLayer4IntegrationTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        configured_runner = os.environ.get("MISSION_RUNNER_BINARY")
+        if configured_runner:
+            cls.runner = Path(configured_runner).resolve()
+            if not cls.runner.is_file():
+                raise RuntimeError(f"Configured mission runner does not exist: {cls.runner}")
+            cls._temporary_directory = None
+            return
+    
+        cls._temporary_directory = tempfile.TemporaryDirectory(prefix="layers1-4-integration-")
+        cls.build_directory = Path(cls._temporary_directory.name) / "build"
+        configure = subprocess.run(
+            [
+                "cmake",
+                "-S",
+                str(ROOT / "CFR-Validator-main"),
+                "-B",
+                str(cls.build_directory),
+                "-DBUILD_TESTS=ON",
+                "-DBUILD_INTEGRATION_TESTS=OFF",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=180,
+            check=False,
+        )
+        if configure.returncode != 0:
+>           raise RuntimeError(f"Isolated CMake configuration failed:\n{configure.stdout}\n{configure.stderr}")
+E           RuntimeError: Isolated CMake configuration failed:
+E           -- The CXX compiler identification is GNU 15.2.0
+E           -- Detecting CXX compiler ABI info
+E           -- Detecting CXX compiler ABI info - done
+E           -- Check for working CXX compiler: /usr/bin/c++ - skipped
+E           -- Detecting CXX compile features
+E           -- Detecting CXX compile features - done
+E           -- Configuring incomplete, errors occurred!
+E           
+E           CMake Error at /usr/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
+E             Could NOT find GTest (missing: GTEST_LIBRARY GTEST_INCLUDE_DIR
+E             GTEST_MAIN_LIBRARY)
+E           Call Stack (most recent call first):
+E             /usr/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake:654 (_FPHSA_FAILURE_MESSAGE)
+E             /usr/share/cmake-4.2/Modules/FindGTest.cmake:421 (find_package_handle_standard_args)
+E             CMakeLists.txt:42 (find_package)
+
+demo/tests/test_layer1_to_layer4.py:101: RuntimeError
+_ ERROR at setup of Layer1ToLayer4IntegrationTests.test_software_pipeline_mode_is_disabled_without_test_hooks _
+
+cls = <class 'test_layer1_to_layer4.Layer1ToLayer4IntegrationTests'>
+
+    @classmethod
+    def setUpClass(cls):
+        configured_runner = os.environ.get("MISSION_RUNNER_BINARY")
+        if configured_runner:
+            cls.runner = Path(configured_runner).resolve()
+            if not cls.runner.is_file():
+                raise RuntimeError(f"Configured mission runner does not exist: {cls.runner}")
+            cls._temporary_directory = None
+            return
+    
+        cls._temporary_directory = tempfile.TemporaryDirectory(prefix="layers1-4-integration-")
+        cls.build_directory = Path(cls._temporary_directory.name) / "build"
+        configure = subprocess.run(
+            [
+                "cmake",
+                "-S",
+                str(ROOT / "CFR-Validator-main"),
+                "-B",
+                str(cls.build_directory),
+                "-DBUILD_TESTS=ON",
+                "-DBUILD_INTEGRATION_TESTS=OFF",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=180,
+            check=False,
+        )
+        if configure.returncode != 0:
+>           raise RuntimeError(f"Isolated CMake configuration failed:\n{configure.stdout}\n{configure.stderr}")
+E           RuntimeError: Isolated CMake configuration failed:
+E           -- The CXX compiler identification is GNU 15.2.0
+E           -- Detecting CXX compiler ABI info
+E           -- Detecting CXX compiler ABI info - done
+E           -- Check for working CXX compiler: /usr/bin/c++ - skipped
+E           -- Detecting CXX compile features
+E           -- Detecting CXX compile features - done
+E           -- Configuring incomplete, errors occurred!
+E           
+E           CMake Error at /usr/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake:290 (message):
+E             Could NOT find GTest (missing: GTEST_LIBRARY GTEST_INCLUDE_DIR
+E             GTEST_MAIN_LIBRARY)
+E           Call Stack (most recent call first):
+E             /usr/share/cmake-4.2/Modules/FindPackageHandleStandardArgs.cmake:654 (_FPHSA_FAILURE_MESSAGE)
+E             /usr/share/cmake-4.2/Modules/FindGTest.cmake:421 (find_package_handle_standard_args)
+E             CMakeLists.txt:42 (find_package)
+
+demo/tests/test_layer1_to_layer4.py:101: RuntimeError
+=================================== FAILURES ===================================
+_ FiveLayerFunctionalIntegrationTests.test_complete_pipeline_quality_recovery_and_non_interference _
+
+self = <test_five_layer_functional_integration.FiveLayerFunctionalIntegrationTests testMethod=test_complete_pipeline_quality_recovery_and_non_interference>
+
+    def test_complete_pipeline_quality_recovery_and_non_interference(self):
+>       self.assertTrue(HARNESS.is_file(), f"Integration harness not built: {HARNESS}")
+E       AssertionError: False is not true : Integration harness not built: /tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness
+
+demo/tests/test_five_layer_functional_integration.py:86: AssertionError
+_ FiveLayerFunctionalIntegrationTests.test_scenario_laboratory_constraint_rejection_and_trajectory_adaptation _
+
+self = <test_five_layer_functional_integration.FiveLayerFunctionalIntegrationTests testMethod=test_scenario_laboratory_constraint_rejection_and_trajectory_adaptation>
+
+    def test_scenario_laboratory_constraint_rejection_and_trajectory_adaptation(self):
+>       self.assertTrue(HARNESS.is_file(), f"Integration harness not built: {HARNESS}")
+E       AssertionError: False is not true : Integration harness not built: /tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness
+
+demo/tests/test_five_layer_functional_integration.py:377: AssertionError
+_________ DemoPipelineTests.test_ardupilot_mode_rejects_as_unsupported _________
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_ardupilot_mode_rejects_as_unsupported>
+
+    def test_ardupilot_mode_rejects_as_unsupported(self):
+>       value = run_cfr(
+            cfr("WAYPOINT_NAVIGATION", {"target": {"kind": "WAYPOINT", "name": "ALPHA"}}),
+            adapter_mode="ardupilot_sitl",
+        )
+
+demo/tests/test_pipeline.py:1051: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'ardupilot_sitl', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+_ DemoPipelineTests.test_canonical_planning_state_is_consumed_by_mission_runner _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_canonical_planning_state_is_consumed_by_mission_runner>
+
+    def test_canonical_planning_state_is_consumed_by_mission_runner(self):
+        canonical = {
+            "contract": "canonical_aircraft_state.v1",
+            "state": {
+                "position": {"latitude": 37.0001, "longitude": -122.0001, "altitude": 130.0},
+                "velocity": {"east": 0.871557427, "north": 9.961946981, "down": 0.0},
+                "heading": 95.0,
+                "pitch": 2.0,
+                "roll": -3.0,
+                "airspeed": 10.0,
+                "altitude_agl": 50.0,
+                "altitude_amsl": 130.0,
+                "vertical_velocity": 0.0,
+                "fuel_remaining_percent": 80.0,
+                "energy_state": 0.9,
+                "is_valid": True,
+                "position_valid": True,
+                "velocity_valid": True,
+                "airspeed_valid": True,
+                "timestamp_ms": int(time.time() * 1000),
+            },
+            "planning_state": {"contract": "planning_aircraft_state.v1"},
+        }
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".json") as source:
+            json.dump(canonical, source)
+            source.flush()
+>           value = run_cfr(
+                cfr("WAYPOINT_NAVIGATION", {"target": {"kind": "WAYPOINT", "name": "ALPHA"}}),
+                canonical_state_file=source.name,
+            )
+
+demo/tests/test_pipeline.py:222: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--canonical-state-file=/tmp/tmpbzvj5ps7.json']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 12
+p2cwrite = 13, c2pread = 14, c2pwrite = 15, errread = 16, errwrite = 17
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+_ DemoPipelineTests.test_configured_canonical_planning_state_reaches_direct_runner _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_configured_canonical_planning_state_reaches_direct_runner>
+
+    def test_configured_canonical_planning_state_reaches_direct_runner(self):
+        now = time.time()
+        snapshot = {
+            "provider_status": "AVAILABLE_TELEMETRY",
+            "available": True,
+            "deployment_id": "dep-1",
+            "vehicle_id": "veh-1",
+            "bridge_run_id": "run-1",
+            "provider_session_id": "session-1",
+            "provider_receive_epoch_s": now,
+            "frame": {
+                "world_frame_id": "world",
+                "local_frame_id": "local",
+                "origin_id": "origin:run-1",
+                "axis_convention": "NED",
+                "geodetic_anchor_id": "anchor-1",
+                "transform_version": "DEMO_PLANAR_NED_TO_WGS84_V1",
+                "north_alignment_id": "north-1",
+            },
+            "fields": {
+                name: {
+                    "value": value,
+                    "unit": "m",
+                    "validity": "VALID",
+                    "provenance": {"kind": source, "backend": "test", "source_id": name},
+                }
+                for name, value, source in (
+                    ("north_m", 1113.2, "simulator_world"),
+                    ("east_m", 1113.2, "simulator_world"),
+                    ("down_m", -100.0, "simulator_world"),
+                    ("velocity_north_mps", 10.0, "simulator_world"),
+                    ("velocity_east_mps", 0.0, "simulator_world"),
+                    ("velocity_down_mps", 0.0, "simulator_world"),
+                    ("heading_deg", 90.0, "simulator_world"),
+                    ("world_height_m", 200.0, "simulator_world"),
+                    ("airspeed_mps", 10.0, "sensor_derived"),
+                    ("pitch_deg", 2.0, "sensor_derived"),
+                    ("roll_deg", -3.0, "sensor_derived"),
+                    ("fuel_remaining_percent", 80.0, "sensor_derived"),
+                    ("energy_state", 0.9, "sensor_derived"),
+                )
+            },
+        }
+        config = {
+            "anchor_latitude_deg": 37.0,
+            "anchor_longitude_deg": -122.0,
+            "north_alignment_deg": 5.0,
+            "terrain_height_m": 100.0,
+            "mean_sea_level_offset_m": 30.0,
+            "deployment_id": "dep-1",
+            "vehicle_id": "veh-1",
+            "bridge_run_id": "run-1",
+            "provider_session_id": "session-1",
+            "origin_id": "origin",
+            "geodetic_anchor_id": "anchor-1",
+            "north_alignment_id": "north-1",
+            "terrain_reference_id": "terrain-1",
+            "vertical_datum_id": "datum-1",
+            "max_state_age_ms": 5000,
+        }
+        provider = __import__("unittest").mock.Mock()
+        provider.snapshot.side_effect = [
+            snapshot,
+            {**snapshot, "provider_session_id": "session-that-must-not-be-used"},
+        ]
+        with patch.object(server, "DIAGNOSTIC_PROVIDER", provider), patch.dict(
+            os.environ, {"MISSION_CONSOLE_PLANNING_STATE_CONFIG": json.dumps(config)}
+        ):
+            value = server.execute_command("GO TO WAYPOINT ALPHA")
+    
+>       self.assertEqual(value["layer2"]["status"], "SUCCESS")
+E       AssertionError: 'ERROR' != 'SUCCESS'
+E       - ERROR
+E       + SUCCESS
+
+demo/tests/test_pipeline.py:580: AssertionError
+_______ DemoPipelineTests.test_constraints_are_preserved_in_l3_artifacts _______
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_constraints_are_preserved_in_l3_artifacts>
+
+    def test_constraints_are_preserved_in_l3_artifacts(self):
+        constraints = [{
+            "constraint_id": "c1",
+            "kind": "MAX_SPEED",
+            "operator": "LE",
+            "operand": {"value": 20, "unit": "MPS"},
+        }]
+>       value = run_cfr(cfr("ALTITUDE_CHANGE", {
+            "direction": "UP",
+            "target_altitude": {"value": 100, "unit": "METERS", "reference_frame": "AGL"},
+        }, constraints))
+
+demo/tests/test_pipeline.py:1083: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+______ DemoPipelineTests.test_failed_prepare_timing_and_unreached_submit _______
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_failed_prepare_timing_and_unreached_submit>
+
+    def test_failed_prepare_timing_and_unreached_submit(self):
+        with patch.object(server, "TEST_HOOKS_ENABLED", True):
+            value = execute_demo_command("GO TO WAYPOINT ALPHA", test_only={"max_speed_violation": True})
+        stages = value["latency"]["runner_timings"]["stages"]
+>       self.assertEqual(value["flight_execution"]["status"], "FAILED")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'flight_execution'
+
+demo/tests/test_pipeline.py:911: KeyError
+__ DemoPipelineTests.test_five_second_hold_is_preserved_and_tcs_schema_valid ___
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_five_second_hold_is_preserved_and_tcs_schema_valid>
+
+    def test_five_second_hold_is_preserved_and_tcs_schema_valid(self):
+        value = execute_demo_command("HOLD POSITION FOR 5 SECONDS")
+        self.assertEqual(value["layer1"]["status"], "SUCCESS")
+        self.assertEqual(value["layer1"]["cfr"]["parameters"]["duration"], {
+            "value": 5.0,
+            "unit": "SECONDS",
+        })
+>       self.assertEqual(value["layer2"]["status"], "SUCCESS")
+E       AssertionError: 'ERROR' != 'SUCCESS'
+E       - ERROR
+E       + SUCCESS
+
+demo/tests/test_pipeline.py:859: AssertionError
+_ DemoPipelineTests.test_generated_unsupported_altitude_is_not_reported_as_success _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_generated_unsupported_altitude_is_not_reported_as_success>
+
+    def test_generated_unsupported_altitude_is_not_reported_as_success(self):
+>       value = run_cfr(cfr("ALTITUDE_CHANGE", {
+            "direction": "UP",
+            "target_altitude": {"value": 100, "unit": "METERS", "reference_frame": "AGL"},
+        }))
+
+demo/tests/test_pipeline.py:1003: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+________ DemoPipelineTests.test_latency_fields_are_valid_and_correlated ________
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_latency_fields_are_valid_and_correlated>
+
+    def test_latency_fields_are_valid_and_correlated(self):
+        value = execute_demo_command("GO TO WAYPOINT ALPHA")
+        latency = value["latency"]
+        self.assertEqual(latency["execution_id"], value["execution_id"])
+>       self.assertEqual(latency["adapter_execution_id"], value["flight_execution"]["execution_id"])
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'flight_execution'
+
+demo/tests/test_pipeline.py:762: KeyError
+_ DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4 (duration=None) _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_layer2_rejects_external_hold_without_duration_before_layer4>
+
+    def test_layer2_rejects_external_hold_without_duration_before_layer4(self):
+        invalid_durations = (
+            (None, "duration"),
+            ({"value": 0, "unit": "SECONDS"}, "positive"),
+            ({"value": -5, "unit": "SECONDS"}, "positive"),
+            ({"value": 30}, "unit"),
+            ({"unit": "SECONDS"}, "value"),
+            ({"value": "NaN", "unit": "SECONDS"}, "duration"),
+            ({"value": 5, "unit": "DAYS"}, "duration"),
+        )
+        for duration, error_text in invalid_durations:
+            with self.subTest(duration=duration):
+                parameters = {"mode": "LOITER", "hold_position": True}
+                if duration is not None:
+                    parameters["duration"] = duration
+>               value = run_cfr(cfr("HOLD_LOITER", parameters))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+demo/tests/test_pipeline.py:842: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+_ DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4 (duration={'value': 0, 'unit': 'SECONDS'}) _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_layer2_rejects_external_hold_without_duration_before_layer4>
+
+    def test_layer2_rejects_external_hold_without_duration_before_layer4(self):
+        invalid_durations = (
+            (None, "duration"),
+            ({"value": 0, "unit": "SECONDS"}, "positive"),
+            ({"value": -5, "unit": "SECONDS"}, "positive"),
+            ({"value": 30}, "unit"),
+            ({"unit": "SECONDS"}, "value"),
+            ({"value": "NaN", "unit": "SECONDS"}, "duration"),
+            ({"value": 5, "unit": "DAYS"}, "duration"),
+        )
+        for duration, error_text in invalid_durations:
+            with self.subTest(duration=duration):
+                parameters = {"mode": "LOITER", "hold_position": True}
+                if duration is not None:
+                    parameters["duration"] = duration
+>               value = run_cfr(cfr("HOLD_LOITER", parameters))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+demo/tests/test_pipeline.py:842: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+_ DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4 (duration={'value': -5, 'unit': 'SECONDS'}) _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_layer2_rejects_external_hold_without_duration_before_layer4>
+
+    def test_layer2_rejects_external_hold_without_duration_before_layer4(self):
+        invalid_durations = (
+            (None, "duration"),
+            ({"value": 0, "unit": "SECONDS"}, "positive"),
+            ({"value": -5, "unit": "SECONDS"}, "positive"),
+            ({"value": 30}, "unit"),
+            ({"unit": "SECONDS"}, "value"),
+            ({"value": "NaN", "unit": "SECONDS"}, "duration"),
+            ({"value": 5, "unit": "DAYS"}, "duration"),
+        )
+        for duration, error_text in invalid_durations:
+            with self.subTest(duration=duration):
+                parameters = {"mode": "LOITER", "hold_position": True}
+                if duration is not None:
+                    parameters["duration"] = duration
+>               value = run_cfr(cfr("HOLD_LOITER", parameters))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+demo/tests/test_pipeline.py:842: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+_ DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4 (duration={'value': 30}) _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_layer2_rejects_external_hold_without_duration_before_layer4>
+
+    def test_layer2_rejects_external_hold_without_duration_before_layer4(self):
+        invalid_durations = (
+            (None, "duration"),
+            ({"value": 0, "unit": "SECONDS"}, "positive"),
+            ({"value": -5, "unit": "SECONDS"}, "positive"),
+            ({"value": 30}, "unit"),
+            ({"unit": "SECONDS"}, "value"),
+            ({"value": "NaN", "unit": "SECONDS"}, "duration"),
+            ({"value": 5, "unit": "DAYS"}, "duration"),
+        )
+        for duration, error_text in invalid_durations:
+            with self.subTest(duration=duration):
+                parameters = {"mode": "LOITER", "hold_position": True}
+                if duration is not None:
+                    parameters["duration"] = duration
+>               value = run_cfr(cfr("HOLD_LOITER", parameters))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+demo/tests/test_pipeline.py:842: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+_ DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4 (duration={'unit': 'SECONDS'}) _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_layer2_rejects_external_hold_without_duration_before_layer4>
+
+    def test_layer2_rejects_external_hold_without_duration_before_layer4(self):
+        invalid_durations = (
+            (None, "duration"),
+            ({"value": 0, "unit": "SECONDS"}, "positive"),
+            ({"value": -5, "unit": "SECONDS"}, "positive"),
+            ({"value": 30}, "unit"),
+            ({"unit": "SECONDS"}, "value"),
+            ({"value": "NaN", "unit": "SECONDS"}, "duration"),
+            ({"value": 5, "unit": "DAYS"}, "duration"),
+        )
+        for duration, error_text in invalid_durations:
+            with self.subTest(duration=duration):
+                parameters = {"mode": "LOITER", "hold_position": True}
+                if duration is not None:
+                    parameters["duration"] = duration
+>               value = run_cfr(cfr("HOLD_LOITER", parameters))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+demo/tests/test_pipeline.py:842: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+_ DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4 (duration={'value': 'NaN', 'unit': 'SECONDS'}) _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_layer2_rejects_external_hold_without_duration_before_layer4>
+
+    def test_layer2_rejects_external_hold_without_duration_before_layer4(self):
+        invalid_durations = (
+            (None, "duration"),
+            ({"value": 0, "unit": "SECONDS"}, "positive"),
+            ({"value": -5, "unit": "SECONDS"}, "positive"),
+            ({"value": 30}, "unit"),
+            ({"unit": "SECONDS"}, "value"),
+            ({"value": "NaN", "unit": "SECONDS"}, "duration"),
+            ({"value": 5, "unit": "DAYS"}, "duration"),
+        )
+        for duration, error_text in invalid_durations:
+            with self.subTest(duration=duration):
+                parameters = {"mode": "LOITER", "hold_position": True}
+                if duration is not None:
+                    parameters["duration"] = duration
+>               value = run_cfr(cfr("HOLD_LOITER", parameters))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+demo/tests/test_pipeline.py:842: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+_ DemoPipelineTests.test_layer2_rejects_external_hold_without_duration_before_layer4 (duration={'value': 5, 'unit': 'DAYS'}) _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_layer2_rejects_external_hold_without_duration_before_layer4>
+
+    def test_layer2_rejects_external_hold_without_duration_before_layer4(self):
+        invalid_durations = (
+            (None, "duration"),
+            ({"value": 0, "unit": "SECONDS"}, "positive"),
+            ({"value": -5, "unit": "SECONDS"}, "positive"),
+            ({"value": 30}, "unit"),
+            ({"unit": "SECONDS"}, "value"),
+            ({"value": "NaN", "unit": "SECONDS"}, "duration"),
+            ({"value": 5, "unit": "DAYS"}, "duration"),
+        )
+        for duration, error_text in invalid_durations:
+            with self.subTest(duration=duration):
+                parameters = {"mode": "LOITER", "hold_position": True}
+                if duration is not None:
+                    parameters["duration"] = duration
+>               value = run_cfr(cfr("HOLD_LOITER", parameters))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+demo/tests/test_pipeline.py:842: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+______ DemoPipelineTests.test_layer3_failure_timing_and_unreached_adapter ______
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_layer3_failure_timing_and_unreached_adapter>
+
+    def test_layer3_failure_timing_and_unreached_adapter(self):
+        value = execute_demo_command("FORMATION WEDGE")
+        stages = value["latency"]["runner_timings"]["stages"]
+>       self.assertEqual(value["layer3"]["status"], "REJECTED")
+E       AssertionError: 'NOT_EXECUTED' != 'REJECTED'
+E       - NOT_EXECUTED
+E       + REJECTED
+
+demo/tests/test_pipeline.py:920: AssertionError
+_______ DemoPipelineTests.test_layer_2_rejection_short_circuits_layer_3 ________
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_layer_2_rejection_short_circuits_layer_3>
+
+    def test_layer_2_rejection_short_circuits_layer_3(self):
+>       value = run_cfr(cfr("ALTITUDE_CHANGE", {
+            "direction": "UP",
+            "target_altitude": {"value": 100, "unit": "METERS"},
+        }))
+
+demo/tests/test_pipeline.py:1061: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+_________ DemoPipelineTests.test_layer_3_capability_rejection_is_real __________
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_layer_3_capability_rejection_is_real>
+
+    def test_layer_3_capability_rejection_is_real(self):
+>       value = run_cfr(cfr("FORMATION_CHANGE", {"formation": {"type": "WEDGE"}}))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+demo/tests/test_pipeline.py:1070: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+_ DemoPipelineTests.test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe __
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe>
+
+    def test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe(self):
+        runner = RUNNER
+        original_stat = runner.stat()
+        try:
+            stale_time = RUNNER_SOURCE.stat().st_mtime - 60
+            os.utime(runner, (stale_time, stale_time))
+>           value = run_cfr(cfr("WAYPOINT_NAVIGATION", {"target": {"kind": "WAYPOINT", "name": "ALPHA"}}))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+demo/tests/test_pipeline.py:960: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:33: in run_cfr
+    server.ensure_runner()
+demo/backend/server.py:113: in ensure_runner
+    subprocess.run(["bash", str(BUILD_SCRIPT)], check=True, cwd=ROOT)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = False, timeout = None, check = True
+popenargs = (['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh'],)
+kwargs = {'cwd': PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['bash', '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/build_runner.sh']' returned non-zero exit status 1.
+
+/usr/lib/python3.14/subprocess.py:578: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+CMake executable not found at /home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/.venv/bin/cmake
+_ DemoPipelineTests.test_sitl_read_only_verification_requires_runtime_isolation_before_request _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_sitl_read_only_verification_requires_runtime_isolation_before_request>
+
+    def test_sitl_read_only_verification_requires_runtime_isolation_before_request(self):
+        server.ensure_runner()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            now_ms = int(time.time() * 1000)
+            canonical_path = Path(tmpdir) / "canonical-state.json"
+            canonical_path.write_text(json.dumps(sitl_upload_canonical_state(now_ms)))
+            historical = json.loads(
+                (ROOT / "demo" / "results" / "LAYER_1_TO_4_PRD2_EVIDENCE.json").read_text()
+            )
+            tcs = historical["pipeline"]["layer3"]["tcs"]
+            prior_evidence = {
+                "tcs": tcs,
+                "vmp": {
+                    "original_cfr": historical["pipeline"]["layer1"]["cfr"],
+                },
+                "mission_upload": {
+                    "upload_acknowledged": True,
+                    "item_count": len(tcs["points"]),
+                    "submitted_at_ms": 1,
+                    "acknowledged_at_ms": 2,
+                },
+            }
+            evidence_path = Path(tmpdir) / "prior-upload-evidence.json"
+            evidence_path.write_text(json.dumps(prior_evidence))
+            environment = os.environ.copy()
+            environment.pop("MISSION_CONSOLE_SITL_PID", None)
+            environment["MISSION_CONSOLE_SITL_MISSION_TARGET_HOST"] = "127.0.0.1"
+            environment["MISSION_CONSOLE_SITL_MISSION_TARGET_PORT"] = "14550"
+            environment["MISSION_CONSOLE_SITL_MAVLINK_LISTEN_PORT"] = "14551"
+>           result = subprocess.run(
+                [
+                    str(RUNNER),
+                    "ardupilot_sitl",
+                    f"--canonical-state-file={canonical_path}",
+                    f"--upload-evidence-file={evidence_path}",
+                    "--verify-sitl-mission-only",
+                ],
+                input=json.dumps(tcs),
+                text=True,
+                capture_output=True,
+                check=False,
+                cwd=ROOT,
+                env=environment,
+                timeout=30,
+            )
+
+demo/tests/test_pipeline.py:414: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'ardupilot_sitl', '--can...onical-state.json', '--upload-evidence-file=/tmp/tmpc7lck9y5/prior-upload-evidence.json', '--verify-sitl-mission-only']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = {'SHELL': '/bin/bash', 'QT_ACCESSIBILITY': '1', 'SNAP_REVISION': '278', 'COLORTERM': 'truecolor', ...}
+startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+_ DemoPipelineTests.test_sitl_upload_requires_runtime_verified_network_isolation_before_connect _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_sitl_upload_requires_runtime_verified_network_isolation_before_connect>
+
+    def test_sitl_upload_requires_runtime_verified_network_isolation_before_connect(self):
+        server.ensure_runner()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            now_ms = int(time.time() * 1000)
+            canonical_path = Path(tmpdir) / "canonical-state.json"
+            canonical_path.write_text(json.dumps(sitl_upload_canonical_state(now_ms)))
+            pre_upload_path = Path(tmpdir) / "pre-upload-evidence.json"
+            environment = os.environ.copy()
+            environment.pop("MISSION_CONSOLE_SITL_PID", None)
+>           result = subprocess.run(
+                [
+                    str(RUNNER),
+                    "ardupilot_sitl",
+                    f"--canonical-state-file={canonical_path}",
+                    f"--pre-upload-evidence-file={pre_upload_path}",
+                    "--upload-sitl-mission-only",
+                ],
+                input=json.dumps(cfr(
+                    "WAYPOINT_NAVIGATION",
+                    {"target": {"kind": "WAYPOINT", "name": "ALPHA"}},
+                )),
+                text=True,
+                capture_output=True,
+                check=True,
+                cwd=ROOT,
+                env=environment,
+                timeout=30,
+            )
+
+demo/tests/test_pipeline.py:348: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'ardupilot_sitl', '--can...ical-state.json', '--pre-upload-evidence-file=/tmp/tmp520mb96r/pre-upload-evidence.json', '--upload-sitl-mission-only']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = {'SHELL': '/bin/bash', 'QT_ACCESSIBILITY': '1', 'SNAP_REVISION': '278', 'COLORTERM': 'truecolor', ...}
+startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+___ DemoPipelineTests.test_test_only_expired_tcs_reaches_adapter_validation ____
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_test_only_expired_tcs_reaches_adapter_validation>
+
+    def test_test_only_expired_tcs_reaches_adapter_validation(self):
+        with patch.object(server, "TEST_HOOKS_ENABLED", True):
+            value = execute_demo_command(
+                "GO TO WAYPOINT ALPHA",
+                test_only={"expired_tcs": True},
+            )
+>       self.assertEqual(value["flight_execution"]["status"], "FAILED")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'flight_execution'
+
+demo/tests/test_pipeline.py:949: KeyError
+_ DemoPipelineTests.test_test_only_hard_constraint_reaches_adapter_validation __
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_test_only_hard_constraint_reaches_adapter_validation>
+
+    def test_test_only_hard_constraint_reaches_adapter_validation(self):
+        with patch.object(server, "TEST_HOOKS_ENABLED", True):
+            value = execute_demo_command(
+                "GO TO WAYPOINT ALPHA",
+                test_only={"max_speed_violation": True},
+            )
+>       self.assertEqual(value["flight_execution"]["status"], "FAILED")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'flight_execution'
+
+demo/tests/test_pipeline.py:938: KeyError
+_ DemoPipelineTests.test_three_hundred_second_hold_is_allowed_and_301_seconds_stops_before_layer4 _
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_three_hundred_second_hold_is_allowed_and_301_seconds_stops_before_layer4>
+
+    def test_three_hundred_second_hold_is_allowed_and_301_seconds_stops_before_layer4(self):
+        accepted = execute_demo_command("HOLD POSITION FOR 300 SECONDS")
+        self.assertEqual(accepted["layer1"]["status"], "SUCCESS")
+>       self.assertEqual(accepted["layer2"]["status"], "SUCCESS")
+E       AssertionError: 'ERROR' != 'SUCCESS'
+E       - ERROR
+E       + SUCCESS
+
+demo/tests/test_pipeline.py:874: AssertionError
+______ DemoPipelineTests.test_webots_mode_emits_separate_lifecycle_stages ______
+
+self = <test_pipeline.DemoPipelineTests testMethod=test_webots_mode_emits_separate_lifecycle_stages>
+
+    def test_webots_mode_emits_separate_lifecycle_stages(self):
+>       value = run_cfr(cfr("WAYPOINT_NAVIGATION", {"target": {"kind": "WAYPOINT", "name": "ALPHA"}}))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+demo/tests/test_pipeline.py:1021: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+demo/tests/test_pipeline.py:39: in run_cfr
+    result = subprocess.run(
+/usr/lib/python3.14/subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: 255 args: ['/home/shreevidya-n/Downloads/fyp_corrected_c...>
+args = ['/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner', 'webots_simple', '--demo-synthetic-state']
+executable = b'/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+preexec_fn = None, close_fds = True, pass_fds = ()
+cwd = PosixPath('/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test')
+env = None, startupinfo = None, creationflags = 0, shell = False, p2cread = 11
+p2cwrite = 12, c2pread = 13, c2pwrite = 14, errread = 15, errwrite = 16
+restore_signals = True, gid = None, gids = None, uid = None, umask = -1
+start_new_session = False, process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       restore_signals,
+                       gid, gids, uid, umask,
+                       start_new_session, process_group):
+        """Execute program (POSIX version)"""
+    
+        if isinstance(args, (str, bytes)):
+            args = [args]
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = [args]
+        else:
+            args = list(args)
+    
+        if shell:
+            # On Android the default shell is at '/system/bin/sh'.
+            unix_shell = ('/system/bin/sh' if
+                      hasattr(sys, 'getandroidapilevel') else '/bin/sh')
+            args = [unix_shell, "-c"] + args
+            if executable:
+                args[0] = executable
+    
+        if executable is None:
+            executable = args[0]
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        if (_USE_POSIX_SPAWN
+                and os.path.dirname(executable)
+                and preexec_fn is None
+                and (not close_fds or _HAVE_POSIX_SPAWN_CLOSEFROM)
+                and not pass_fds
+                and cwd is None
+                and (p2cread == -1 or p2cread > 2)
+                and (c2pwrite == -1 or c2pwrite > 2)
+                and (errwrite == -1 or errwrite > 2)
+                and not start_new_session
+                and process_group == -1
+                and gid is None
+                and gids is None
+                and uid is None
+                and umask < 0):
+            self._posix_spawn(args, executable, env, restore_signals, close_fds,
+                              p2cread, p2cwrite,
+                              c2pread, c2pwrite,
+                              errread, errwrite)
+            return
+    
+        orig_executable = executable
+    
+        # For transferring possible exec failure from child to parent.
+        # Data format: "exception name:hex errno:description"
+        # Pickle is not used; it is complex and involves memory allocation.
+        errpipe_read, errpipe_write = os.pipe()
+        # errpipe_write must not be in the standard io 0, 1, or 2 fd range.
+        low_fds_to_close = []
+        while errpipe_write < 3:
+            low_fds_to_close.append(errpipe_write)
+            errpipe_write = os.dup(errpipe_write)
+        for low_fd in low_fds_to_close:
+            os.close(low_fd)
+        try:
+            try:
+                # We must avoid complex work that could involve
+                # malloc or free in the child process to avoid
+                # potential deadlocks, thus we do all this here.
+                # and pass it to fork_exec()
+    
+                if env is not None:
+                    env_list = []
+                    for k, v in env.items():
+                        k = os.fsencode(k)
+                        if b'=' in k:
+                            raise ValueError("illegal environment variable name")
+                        env_list.append(k + b'=' + os.fsencode(v))
+                else:
+                    env_list = None  # Use execv instead of execve.
+                executable = os.fsencode(executable)
+                if os.path.dirname(executable):
+                    executable_list = (executable,)
+                else:
+                    # This matches the behavior of os._execvpe().
+                    executable_list = tuple(
+                        os.path.join(os.fsencode(dir), executable)
+                        for dir in os.get_exec_path(env))
+                fds_to_keep = set(pass_fds)
+                fds_to_keep.add(errpipe_write)
+                self.pid = _fork_exec(
+                        args, executable_list,
+                        close_fds, tuple(sorted(map(int, fds_to_keep))),
+                        cwd, env_list,
+                        p2cread, p2cwrite, c2pread, c2pwrite,
+                        errread, errwrite,
+                        errpipe_read, errpipe_write,
+                        restore_signals, start_new_session,
+                        process_group, gid, gids, uid, umask,
+                        preexec_fn)
+                self._child_created = True
+            finally:
+                # be sure the FD is closed no matter what
+                os.close(errpipe_write)
+    
+            self._close_pipe_fds(p2cread, p2cwrite,
+                                 c2pread, c2pwrite,
+                                 errread, errwrite)
+    
+            # Wait for exec to fail or succeed; possibly raising an
+            # exception (limited in size)
+            errpipe_data = bytearray()
+            while True:
+                part = os.read(errpipe_read, 50000)
+                errpipe_data += part
+                if not part or len(errpipe_data) > 50000:
+                    break
+        finally:
+            # be sure the FD is closed no matter what
+            os.close(errpipe_read)
+    
+        if errpipe_data:
+            try:
+                pid, sts = os.waitpid(self.pid, 0)
+                if pid == self.pid:
+                    self._handle_exitstatus(sts)
+                else:
+                    self.returncode = sys.maxsize
+            except ChildProcessError:
+                pass
+    
+            try:
+                exception_name, hex_errno, err_msg = (
+                        errpipe_data.split(b':', 2))
+                # The encoding here should match the encoding
+                # written in by the subprocess implementations
+                # like _posixsubprocess
+                err_msg = err_msg.decode()
+            except ValueError:
+                exception_name = b'SubprocessError'
+                hex_errno = b'0'
+                err_msg = 'Bad exception data from child: {!r}'.format(
+                              bytes(errpipe_data))
+            child_exception_type = getattr(
+                    builtins, exception_name.decode('ascii'),
+                    SubprocessError)
+            if issubclass(child_exception_type, OSError) and hex_errno:
+                errno_num = int(hex_errno, 16)
+                if err_msg == "noexec:chdir":
+                    err_msg = ""
+                    # The error must be from chdir(cwd).
+                    err_filename = cwd
+                elif err_msg == "noexec":
+                    err_msg = ""
+                    err_filename = None
+                else:
+                    err_filename = orig_executable
+                if errno_num != 0:
+                    err_msg = os.strerror(errno_num)
+                if err_filename is not None:
+>                   raise child_exception_type(errno_num, err_msg, err_filename)
+E                   PermissionError: [Errno 13] Permission denied: '/home/shreevidya-n/Downloads/fyp_corrected_candidate/fyp_test/demo/backend/mission_runner'
+
+/usr/lib/python3.14/subprocess.py:1990: PermissionError
+=============================== warnings summary ===============================
+test_webots_diagnostic.py::test_config
+  /home/shreevidya-n/venv-ardupilot/lib/python3.14/site-packages/_pytest/python.py:171: PytestReturnNotNoneWarning: Test functions should return None, but test_webots_diagnostic.py::test_config returned <class 'diagnostic_protocol.DiagnosticConfig'>.
+  Did you mean to use `assert` instead of `return`?
+  See https://docs.pytest.org/en/stable/how-to/assert.html#return-not-none for more information.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED CNL-Normalizer-main/grammar_parser/test_five_layer_functional_integration.py::FiveLayerFunctionalIntegrationTests::test_complete_pipeline_quality_recovery_and_non_interference
+FAILED CNL-Normalizer-main/grammar_parser/test_five_layer_functional_integration.py::FiveLayerFunctionalIntegrationTests::test_scenario_laboratory_constraint_rejection_and_trajectory_adaptation
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_ardupilot_mode_rejects_as_unsupported
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_canonical_planning_state_is_consumed_by_mission_runner
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_configured_canonical_planning_state_reaches_direct_runner
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_constraints_are_preserved_in_l3_artifacts
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_failed_prepare_timing_and_unreached_submit
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_five_second_hold_is_preserved_and_tcs_schema_valid
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_generated_unsupported_altitude_is_not_reported_as_success
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_latency_fields_are_valid_and_correlated
+SUBFAILED(duration=None) CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_layer2_rejects_external_hold_without_duration_before_layer4
+SUBFAILED(duration={'value': 0, 'unit': 'SECONDS'}) CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_layer2_rejects_external_hold_without_duration_before_layer4
+SUBFAILED(duration={'value': -5, 'unit': 'SECONDS'}) CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_layer2_rejects_external_hold_without_duration_before_layer4
+SUBFAILED(duration={'value': 30}) CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_layer2_rejects_external_hold_without_duration_before_layer4
+SUBFAILED(duration={'unit': 'SECONDS'}) CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_layer2_rejects_external_hold_without_duration_before_layer4
+SUBFAILED(duration={'value': 'NaN', 'unit': 'SECONDS'}) CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_layer2_rejects_external_hold_without_duration_before_layer4
+SUBFAILED(duration={'value': 5, 'unit': 'DAYS'}) CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_layer2_rejects_external_hold_without_duration_before_layer4
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_layer3_failure_timing_and_unreached_adapter
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_layer_2_rejection_short_circuits_layer_3
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_layer_3_capability_rejection_is_real
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_run_cfr_rebuilds_stale_runner_before_lifecycle_probe
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_sitl_read_only_verification_requires_runtime_isolation_before_request
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_sitl_upload_requires_runtime_verified_network_isolation_before_connect
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_test_only_expired_tcs_reaches_adapter_validation
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_test_only_hard_constraint_reaches_adapter_validation
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_three_hundred_second_hold_is_allowed_and_301_seconds_stops_before_layer4
+FAILED CNL-Normalizer-main/grammar_parser/test_pipeline.py::DemoPipelineTests::test_webots_mode_emits_separate_lifecycle_stages
+ERROR CNL-Normalizer-main/grammar_parser/test_layer1_to_layer4.py::Layer1ToLayer4IntegrationTests::test_production_runner_canonical_layer5_is_advisory_and_exception_isolated
+ERROR CNL-Normalizer-main/grammar_parser/test_layer1_to_layer4.py::Layer1ToLayer4IntegrationTests::test_real_layer1_to_layer3_and_generic_layer4_mock_lifecycle
+ERROR CNL-Normalizer-main/grammar_parser/test_layer1_to_layer4.py::Layer1ToLayer4IntegrationTests::test_software_pipeline_mode_is_disabled_without_test_hooks
+27 failed, 304 passed, 1 warning, 3 errors, 16 subtests passed in 4.84s

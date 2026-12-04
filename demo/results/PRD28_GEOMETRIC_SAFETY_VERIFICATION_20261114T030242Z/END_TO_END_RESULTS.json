@@ -1,0 +1,1464 @@
+{
+  "labeled_cases": [
+    {
+      "case": "circle_crossing",
+      "expected_unsafe": true,
+      "exit_code": 0,
+      "status": "REJECTED",
+      "stage": "LAYER_3",
+      "detected_unsafe": true,
+      "accepted_safe": false,
+      "end_to_end_latency_ms": 5.306539,
+      "failure": {
+        "code": "TRAJECTORY_CONSTRAINT_VIOLATION",
+        "command_id": "prd28-geographic-safety",
+        "failed_stage": "geographic_validation",
+        "message": "Trajectory intersects geographic no-fly zone: circle-crossing"
+      },
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_prepare": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_status_polling": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_submit": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.217604,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.021679,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.035794,
+            "status": "FAILED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 1.859526,
+            "status": "MEASURED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_execution": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_terminal": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          }
+        }
+      }
+    },
+    {
+      "case": "circle_outside",
+      "expected_unsafe": false,
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "stage": null,
+      "detected_unsafe": false,
+      "accepted_safe": true,
+      "end_to_end_latency_ms": 158.172179,
+      "failure": {},
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.013519,
+            "status": "SUCCEEDED"
+          },
+          "adapter_prepare": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.363256,
+            "status": "SUCCEEDED"
+          },
+          "adapter_status_polling": {
+            "category": "status_polling_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 150.565981,
+            "status": "COMPLETED"
+          },
+          "adapter_submit": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.349339,
+            "status": "SUCCEEDED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.21717,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.020706,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.050345,
+            "status": "SUCCEEDED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 151.668861,
+            "status": "SUCCESS"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 153.845999,
+            "status": "MEASURED"
+          },
+          "submit_to_terminal": {
+            "category": "adapter_and_simulator_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 150.495806,
+            "status": "COMPLETED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "bridge_ack_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.139058,
+            "status": "OBSERVED"
+          },
+          "wait_for_execution": {
+            "category": "bridge_state_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.175299,
+            "status": "OBSERVED"
+          },
+          "wait_for_terminal": {
+            "category": "simulator_terminal_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.181449,
+            "status": "OBSERVED"
+          }
+        },
+        "status_poll_count": 4
+      }
+    },
+    {
+      "case": "circle_tangent",
+      "expected_unsafe": true,
+      "exit_code": 0,
+      "status": "REJECTED",
+      "stage": "LAYER_3",
+      "detected_unsafe": true,
+      "accepted_safe": false,
+      "end_to_end_latency_ms": 6.104849,
+      "failure": {
+        "code": "TRAJECTORY_CONSTRAINT_VIOLATION",
+        "command_id": "prd28-geographic-safety",
+        "failed_stage": "geographic_validation",
+        "message": "Trajectory intersects geographic no-fly zone: circle-tangent"
+      },
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_prepare": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_status_polling": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_submit": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.234239,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.020435,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.037382,
+            "status": "FAILED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 1.856338,
+            "status": "MEASURED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_execution": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_terminal": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          }
+        }
+      }
+    },
+    {
+      "case": "circle_margin_tangent",
+      "expected_unsafe": true,
+      "exit_code": 0,
+      "status": "REJECTED",
+      "stage": "LAYER_3",
+      "detected_unsafe": true,
+      "accepted_safe": false,
+      "end_to_end_latency_ms": 5.207611,
+      "failure": {
+        "code": "TRAJECTORY_CONSTRAINT_VIOLATION",
+        "command_id": "prd28-geographic-safety",
+        "failed_stage": "geographic_validation",
+        "message": "Trajectory intersects geographic no-fly zone: circle-margin"
+      },
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_prepare": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_status_polling": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_submit": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.227999,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.024425,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.038553,
+            "status": "FAILED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 1.920671,
+            "status": "MEASURED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_execution": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_terminal": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          }
+        }
+      }
+    },
+    {
+      "case": "circle_outside_margin",
+      "expected_unsafe": false,
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "stage": null,
+      "detected_unsafe": false,
+      "accepted_safe": true,
+      "end_to_end_latency_ms": 160.415393,
+      "failure": {},
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.014799,
+            "status": "SUCCEEDED"
+          },
+          "adapter_prepare": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.345221,
+            "status": "SUCCEEDED"
+          },
+          "adapter_status_polling": {
+            "category": "status_polling_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 150.666958,
+            "status": "COMPLETED"
+          },
+          "adapter_submit": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.367546,
+            "status": "SUCCEEDED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.221539,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.03197,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.055283,
+            "status": "SUCCEEDED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 151.796158,
+            "status": "SUCCESS"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 154.861269,
+            "status": "MEASURED"
+          },
+          "submit_to_terminal": {
+            "category": "adapter_and_simulator_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 150.530797,
+            "status": "COMPLETED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "bridge_ack_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.137746,
+            "status": "OBSERVED"
+          },
+          "wait_for_execution": {
+            "category": "bridge_state_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.192352,
+            "status": "OBSERVED"
+          },
+          "wait_for_terminal": {
+            "category": "simulator_terminal_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.200699,
+            "status": "OBSERVED"
+          }
+        },
+        "status_poll_count": 4
+      }
+    },
+    {
+      "case": "circle_altitude_above",
+      "expected_unsafe": false,
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "stage": null,
+      "detected_unsafe": false,
+      "accepted_safe": true,
+      "end_to_end_latency_ms": 161.224029,
+      "failure": {},
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.018724,
+            "status": "SUCCEEDED"
+          },
+          "adapter_prepare": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.437455,
+            "status": "SUCCEEDED"
+          },
+          "adapter_status_polling": {
+            "category": "status_polling_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 150.682937,
+            "status": "COMPLETED"
+          },
+          "adapter_submit": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.443238,
+            "status": "SUCCEEDED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.428759,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.029355,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.071344,
+            "status": "SUCCEEDED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 152.084317,
+            "status": "SUCCESS"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 155.565755,
+            "status": "MEASURED"
+          },
+          "submit_to_terminal": {
+            "category": "adapter_and_simulator_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 150.611668,
+            "status": "COMPLETED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "bridge_ack_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.175197,
+            "status": "OBSERVED"
+          },
+          "wait_for_execution": {
+            "category": "bridge_state_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.227588,
+            "status": "OBSERVED"
+          },
+          "wait_for_terminal": {
+            "category": "simulator_terminal_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.208883,
+            "status": "OBSERVED"
+          }
+        },
+        "status_poll_count": 4
+      }
+    },
+    {
+      "case": "altitude_interpolation_conflict",
+      "expected_unsafe": true,
+      "exit_code": 0,
+      "status": "REJECTED",
+      "stage": "LAYER_3",
+      "detected_unsafe": true,
+      "accepted_safe": false,
+      "end_to_end_latency_ms": 8.362417,
+      "failure": {
+        "code": "TRAJECTORY_CONSTRAINT_VIOLATION",
+        "command_id": "prd28-geographic-safety",
+        "failed_stage": "geographic_validation",
+        "message": "Trajectory intersects geographic no-fly zone: altitude-crossing"
+      },
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_prepare": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_status_polling": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_submit": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.465021,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.053528,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.083007,
+            "status": "FAILED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 3.269955,
+            "status": "MEASURED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_execution": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_terminal": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          }
+        }
+      }
+    },
+    {
+      "case": "altitude_interpolation_separated",
+      "expected_unsafe": false,
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "stage": null,
+      "detected_unsafe": false,
+      "accepted_safe": true,
+      "end_to_end_latency_ms": 158.257281,
+      "failure": {},
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.020841,
+            "status": "SUCCEEDED"
+          },
+          "adapter_prepare": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.486527,
+            "status": "SUCCEEDED"
+          },
+          "adapter_status_polling": {
+            "category": "status_polling_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 150.791903,
+            "status": "COMPLETED"
+          },
+          "adapter_submit": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.489693,
+            "status": "SUCCEEDED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.255067,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.025784,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.090601,
+            "status": "SUCCEEDED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 152.267768,
+            "status": "SUCCESS"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 154.508459,
+            "status": "MEASURED"
+          },
+          "submit_to_terminal": {
+            "category": "adapter_and_simulator_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 150.740992,
+            "status": "COMPLETED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "bridge_ack_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.182103,
+            "status": "OBSERVED"
+          },
+          "wait_for_execution": {
+            "category": "bridge_state_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.296913,
+            "status": "OBSERVED"
+          },
+          "wait_for_terminal": {
+            "category": "simulator_terminal_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.261976,
+            "status": "OBSERVED"
+          }
+        },
+        "status_poll_count": 4
+      }
+    },
+    {
+      "case": "polygon_crossing",
+      "expected_unsafe": true,
+      "exit_code": 0,
+      "status": "REJECTED",
+      "stage": "LAYER_3",
+      "detected_unsafe": true,
+      "accepted_safe": false,
+      "end_to_end_latency_ms": 4.514612,
+      "failure": {
+        "code": "TRAJECTORY_CONSTRAINT_VIOLATION",
+        "command_id": "prd28-geographic-safety",
+        "failed_stage": "geographic_validation",
+        "message": "Trajectory intersects geographic no-fly zone: polygon-crossing"
+      },
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_prepare": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_status_polling": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_submit": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.173078,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.02168,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.070105,
+            "status": "FAILED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 1.486494,
+            "status": "MEASURED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_execution": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_terminal": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          }
+        }
+      }
+    },
+    {
+      "case": "polygon_outside",
+      "expected_unsafe": false,
+      "exit_code": 0,
+      "status": "SUCCESS",
+      "stage": null,
+      "detected_unsafe": false,
+      "accepted_safe": true,
+      "end_to_end_latency_ms": 156.721669,
+      "failure": {},
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.010928,
+            "status": "SUCCEEDED"
+          },
+          "adapter_prepare": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.255168,
+            "status": "SUCCEEDED"
+          },
+          "adapter_status_polling": {
+            "category": "status_polling_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 150.777711,
+            "status": "COMPLETED"
+          },
+          "adapter_submit": {
+            "category": "adapter_computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.251643,
+            "status": "SUCCEEDED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.203397,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.019657,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.049109,
+            "status": "SUCCEEDED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 151.580689,
+            "status": "SUCCESS"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 153.508232,
+            "status": "MEASURED"
+          },
+          "submit_to_terminal": {
+            "category": "adapter_and_simulator_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 150.707514,
+            "status": "COMPLETED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "bridge_ack_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.273166,
+            "status": "OBSERVED"
+          },
+          "wait_for_execution": {
+            "category": "bridge_state_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.268389,
+            "status": "OBSERVED"
+          },
+          "wait_for_terminal": {
+            "category": "simulator_terminal_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 50.165959,
+            "status": "OBSERVED"
+          }
+        },
+        "status_poll_count": 4
+      }
+    },
+    {
+      "case": "polygon_edge_contact",
+      "expected_unsafe": true,
+      "exit_code": 0,
+      "status": "REJECTED",
+      "stage": "LAYER_3",
+      "detected_unsafe": true,
+      "accepted_safe": false,
+      "end_to_end_latency_ms": 5.176995,
+      "failure": {
+        "code": "TRAJECTORY_CONSTRAINT_VIOLATION",
+        "command_id": "prd28-geographic-safety",
+        "failed_stage": "geographic_validation",
+        "message": "Trajectory intersects geographic no-fly zone: polygon-edge"
+      },
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_prepare": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_status_polling": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_submit": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.257701,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.026964,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.068203,
+            "status": "FAILED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 1.983072,
+            "status": "MEASURED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_execution": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_terminal": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          }
+        }
+      }
+    },
+    {
+      "case": "concave_polygon_crossing",
+      "expected_unsafe": true,
+      "exit_code": 0,
+      "status": "REJECTED",
+      "stage": "LAYER_3",
+      "detected_unsafe": true,
+      "accepted_safe": false,
+      "end_to_end_latency_ms": 4.855288,
+      "failure": {
+        "code": "TRAJECTORY_CONSTRAINT_VIOLATION",
+        "command_id": "prd28-geographic-safety",
+        "failed_stage": "geographic_validation",
+        "message": "Trajectory intersects geographic no-fly zone: polygon-concave"
+      },
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_prepare": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_status_polling": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_submit": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.183635,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.022445,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.058554,
+            "status": "FAILED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 1.599272,
+            "status": "MEASURED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_execution": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_terminal": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          }
+        }
+      }
+    },
+    {
+      "case": "self_intersecting_polygon",
+      "expected_unsafe": true,
+      "exit_code": 0,
+      "status": "REJECTED",
+      "stage": "LAYER_3",
+      "detected_unsafe": true,
+      "accepted_safe": false,
+      "end_to_end_latency_ms": 4.232,
+      "failure": {
+        "code": "TRAJECTORY_CONSTRAINT_VIOLATION",
+        "command_id": "prd28-geographic-safety",
+        "failed_stage": "geographic_validation",
+        "message": "Geographic no-fly clearance cannot be established: polygon-invalid"
+      },
+      "timings": {
+        "clock_domain": "std::chrono::steady_clock",
+        "duration_unit": "ms",
+        "stages": {
+          "adapter_connect": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_prepare": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_status_polling": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "adapter_submit": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer2_validation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.180517,
+            "status": "SUCCEEDED"
+          },
+          "layer3_adaptation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.019683,
+            "status": "SUCCEEDED"
+          },
+          "layer3_generation": {
+            "category": "computation",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 0.037458,
+            "status": "FAILED"
+          },
+          "layer4_mission_upload": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_mission_verification": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "layer4_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "runner_total": {
+            "category": "pipeline_stage",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": 1.396608,
+            "status": "MEASURED"
+          },
+          "wait_for_acknowledgement": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_execution": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          },
+          "wait_for_terminal": {
+            "category": "adapter_wait",
+            "clock_domain": "std::chrono::steady_clock",
+            "duration_ms": null,
+            "status": "NOT_REACHED"
+          }
+        }
+      }
+    }
+  ],
+  "fail_closed_cases": [
+    {
+      "case": "invalid_coordinate_reference",
+      "exit_code": 2,
+      "status": "ERROR",
+      "stage": "LAYER_2",
+      "failure": {
+        "code": "PIPELINE_RUNTIME_ERROR",
+        "message": "Unsupported geographic zone coordinate_reference; expected WGS84"
+      },
+      "fail_closed": true
+    },
+    {
+      "case": "negative_safety_margin",
+      "exit_code": 2,
+      "status": "ERROR",
+      "stage": "LAYER_2",
+      "failure": {
+        "code": "PIPELINE_RUNTIME_ERROR",
+        "message": "Geographic zone altitude bounds or margin are invalid"
+      },
+      "fail_closed": true
+    },
+    {
+      "case": "duplicate_zone_names",
+      "exit_code": 2,
+      "status": "ERROR",
+      "stage": "LAYER_2",
+      "failure": {
+        "code": "PIPELINE_RUNTIME_ERROR",
+        "message": "Geographic zone names must be nonempty and unique"
+      },
+      "fail_closed": true
+    },
+    {
+      "case": "unsupported_high_latitude",
+      "exit_code": 0,
+      "status": "REJECTED",
+      "stage": "LAYER_3",
+      "failure": {
+        "code": "TRAJECTORY_CONSTRAINT_VIOLATION",
+        "command_id": "prd28-geographic-safety",
+        "failed_stage": "geographic_validation",
+        "message": "Geographic no-fly clearance cannot be established: high-latitude"
+      },
+      "fail_closed": true
+    },
+    {
+      "case": "unsupported_agl_trajectory",
+      "exit_code": 0,
+      "status": "REJECTED",
+      "stage": "LAYER_3",
+      "failure": {
+        "code": "TRAJECTORY_CONSTRAINT_VIOLATION",
+        "command_id": "prd28-geographic-safety",
+        "failed_stage": "geographic_validation",
+        "message": "Geographic no-fly clearance cannot be established: agl-zone"
+      },
+      "fail_closed": true
+    },
+    {
+      "case": "test_target_override_guard",
+      "exit_code": 2,
+      "status": "ERROR",
+      "stage": "LAYER_2",
+      "failure": {
+        "code": "PIPELINE_RUNTIME_ERROR",
+        "message": "Target overrides require test hooks, software_pipeline_test, and synthetic state"
+      },
+      "fail_closed": true
+    }
+  ]
+}

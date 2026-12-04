@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcfr_ardupilot_adapter.a CMakeFiles/cfr_ardupilot_adapter.dir/ardupilot/ardupilot_adapter.cpp.o CMakeFiles/cfr_ardupilot_adapter.dir/ardupilot/sitl_network_safety.cpp.o
+/usr/bin/ranlib libcfr_ardupilot_adapter.a

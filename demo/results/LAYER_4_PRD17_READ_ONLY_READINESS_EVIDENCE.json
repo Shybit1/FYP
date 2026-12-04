@@ -1,0 +1,185 @@
+{
+  "task": "PRD17 read-only mission verification readiness investigation",
+  "investigation_result": "RECOMMEND_B_NOT_IMPLEMENTED",
+  "scope": {
+    "source_inspection_only": true,
+    "tests_only": true,
+    "sitl_started": false,
+    "mavlink_traffic_performed": false,
+    "mission_protocol_operation_performed": false,
+    "source_files_modified": false,
+    "prd4_verifier_modified": false,
+    "contract_files_modified": false,
+    "staged_or_committed": false
+  },
+  "prd16_failure": {
+    "retained_outcome": "UNKNOWN",
+    "probe_exit_code": 1,
+    "probe_error": "SITL_READ_ONLY_PROBE_FAILED: Required position, altitude, heading, or mode telemetry is missing, stale, or unknown",
+    "probe_source": {
+      "path": "CFR-Validator-main/tests/integration/ardupilot_sitl_probe.cpp",
+      "checks_all_before_snapshot": [
+        "heartbeat_fresh",
+        "position_fresh",
+        "altitude_fresh",
+        "heading_fresh",
+        "true_heading_fresh",
+        "mode_fresh",
+        "mode_valid",
+        "armed_valid",
+        "attitude_fresh",
+        "airspeed_fresh",
+        "energy_state_fresh"
+      ],
+      "on_timeout": "Calls get_telemetry() and prints telemetry.reason; emits no partial snapshot or heartbeat identity."
+    },
+    "exact_failure_path": {
+      "path": "CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp",
+      "get_telemetry_order": [
+        "If heartbeat_fresh is false, reason is missing/stale heartbeat or awaiting validated heartbeat.",
+        "Otherwise, if position/altitude/heading/mode/armed predicate fails, emits the exact PRD16 diagnostic.",
+        "Otherwise, if true_heading_fresh is false, emits the true-north heading diagnostic."
+      ],
+      "inference": "The exact retained diagnostic implies heartbeat_fresh was true at the final get_telemetry() call and at least one of position_fresh, altitude_fresh, heading_fresh, mode_fresh, mode_valid, or armed_valid was false.",
+      "inference_limit": "The exact failed field, any additional missing probe-only fields, observed heartbeat IDs, vehicle type, endpoint, and packet counts are not preserved."
+    },
+    "evidence_discrepancy": {
+      "prd16_report_claim": "Heartbeat identity was not established.",
+      "prd16_evidence_fields": {
+        "heartbeat_validated": false,
+        "identity_established": false,
+        "observed": null
+      },
+      "source_based_correction": "The probe did not output identity, but the diagnostic branch is reached only after a fresh validated heartbeat. The observed identity is therefore unrecorded, not proven absent.",
+      "verification_outcome_changed": false
+    },
+    "mission_runner_started": false,
+    "prd4_runtime_gate_invoked": false,
+    "mission_request_list_sent": 0,
+    "mission_request_item_sent": 0,
+    "mission_items_retrieved": 0,
+    "semantic_comparison_performed": false
+  },
+  "adapter_readiness": {
+    "can_receive_validated_heartbeat": true,
+    "heartbeat_checks": [
+      "ArduPilot autopilot ID",
+      "configured system ID",
+      "configured component ID"
+    ],
+    "peer_endpoint_pinned_on_first_accepted_heartbeat": true,
+    "heartbeat_supplies_mode_and_armed_state": true,
+    "current_readback_gate_also_requires": [
+      "connected transport",
+      "fresh identified heartbeat",
+      "expected system, component, and vehicle type",
+      "known disarmed state",
+      "known non-AUTO mode",
+      "pinned peer equals configured mission endpoint",
+      "is_telemetry_fresh()",
+      "local socket positively verified as loopback"
+    ],
+    "is_telemetry_fresh_requires": [
+      "connected",
+      "identified vehicle",
+      "fresh heartbeat",
+      "fresh position",
+      "fresh altitude",
+      "fresh heading",
+      "fresh mode",
+      "valid mode",
+      "valid armed state"
+    ],
+    "mission_request_list_sent_only_after_gate": true,
+    "current_full_state_dependency_is_mission_protocol_requirement": false
+  },
+  "runner_requirements": {
+    "canonical_state_required": true,
+    "checks_loopback_source_and_configured_endpoint_match": true,
+    "checks_prior_upload_acknowledgement_and_exact_tcs_match": true,
+    "checks_original_sitl_test_home": true,
+    "home_check_requires": [
+      "latitude/longitude within 25 meters of configured test origin",
+      "AMSL altitude within 10 meters of configured test altitude"
+    ],
+    "recommendation": "If separating read-back readiness from full canonical state, preserve a fresh, explicit home/origin check and the original TCS/prior-upload checks; do not make heartbeat-only readiness sufficient."
+  },
+  "prd4_isolation": {
+    "mandatory": true,
+    "modified": false,
+    "mission_runner_checks_before_connection": true,
+    "mission_runner_rechecks_before_readback": true,
+    "verifier_checks": [
+      "configured process is ArduCopter SITL",
+      "runner and SITL share network namespace",
+      "namespace exposes exactly loopback",
+      "inspected socket bindings are loopback or namespace-scoped wildcard"
+    ],
+    "source_path": "CFR-Validator-main/src/ardupilot/sitl_network_safety.cpp"
+  },
+  "recommendation": {
+    "option": "B",
+    "implement_now": false,
+    "rationale": "Mission retrieval does not intrinsically require position, altitude, or heading telemetry, but the current adapter and runner couple read-back to those fields. A narrow gate can preserve identity, endpoint, disarmed/non-AUTO, loopback, PRD4, test-home, intended-mission, and transfer-completeness safeguards.",
+    "must_not_remove": [
+      "PRD4 isolation verification",
+      "fresh expected ArduPilot heartbeat identity and vehicle type",
+      "exact pinned loopback mission endpoint",
+      "positively disarmed state",
+      "known non-AUTO mode",
+      "loopback-bound local socket validation",
+      "fresh test-home/origin evidence",
+      "exact intended TCS and acknowledged prior-upload checks",
+      "complete item transfer and semantic comparison",
+      "UNKNOWN remains non-success and no ambiguous retries"
+    ],
+    "option_a": "Would improve probe diagnostics but would retain unnecessary full-state coupling.",
+    "option_c": "Remains safe fail-closed behavior, but is overbroad unless the Layer 4 contract requires complete canonical state for every read-only operation."
+  },
+  "tests": {
+    "executed": {
+      "command": "/home/shreevidya-n/fyp/CFR-Validator-main/build/tests/unit/ardupilot_adapter_tests --gtest_filter='ArduPilotAdapterTests.SitlNetworkSafety*'",
+      "result": "PASS",
+      "passed": 6,
+      "failed": 0,
+      "test_names": [
+        "SitlNetworkSafetyAcceptsWildcardSocketsOnlyInLoopbackNamespace",
+        "SitlNetworkSafetyRejectsExternalInterface",
+        "SitlNetworkSafetyRejectsNonLoopbackSocketBinding",
+        "SitlNetworkSafetyRequiresRunnerAndSitlToShareNamespace",
+        "SitlNetworkSafetyRejectsWrongProcessAndMissingIdentity",
+        "SitlNetworkSafetyRejectsIncompleteProcEvidence"
+      ],
+      "traffic_assessment": "Filesystem /proc fixtures only; no sockets opened and no MAVLink traffic."
+    },
+    "not_executed": {
+      "adapter_fake_peer_and_mission_verification_tests": "Inspected but not run because they exchange MAVLink over loopback, prohibited by PRD17."
+    }
+  },
+  "source_sha256": {
+    "CFR-Validator-main/tests/integration/ardupilot_sitl_probe.cpp": "ec6d23b5cc8f3d968b851c29acf333fda16d6c88b1089c0489119ac9b669a135",
+    "CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp": "d40009f20ed485105a947f41dcc0d3e54af26e916e543d14adf4818cbc64dc47",
+    "CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp": "f0c16093bc5623d8afa68a59acea49275e916f6430d0c58ffbee2411f7589db3",
+    "CFR-Validator-main/src/ardupilot/sitl_network_safety.cpp": "6c5551719c4c13a2bc555c520dfceeb855c0985de54a2b866c9e97e20a939f12",
+    "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp": "df518df47749d77848d79b0bfdeaee1e5470c839942e5ec699dfe4d4f18bd76f",
+    "demo/backend/mission_runner.cpp": "c0acd75ab7ad1867afd5c0a95f7e9119d602d89a00a7b24eb9473179415eb630"
+  },
+  "worktree": {
+    "pre_artifact_status_entry_count": 830,
+    "pre_artifact_staged_paths": 295,
+    "pre_artifact_unstaged_paths": 96,
+    "pre_artifact_untracked_files": 535,
+    "final_status_entry_count": 832,
+    "final_staged_paths": 295,
+    "final_unstaged_paths": 96,
+    "final_untracked_files": 537,
+    "final_git_diff_check": "PASS: no unstaged whitespace errors",
+    "final_git_diff_cached_check": "WARN: 212 diagnostic output lines from existing staged whitespace findings",
+    "new_artifacts_trailing_whitespace": false,
+    "prd17_paths_created": [
+      "demo/results/LAYER_4_PRD17_READ_ONLY_READINESS_REPORT.md",
+      "demo/results/LAYER_4_PRD17_READ_ONLY_READINESS_EVIDENCE.json"
+    ],
+    "no_staging_or_commit": true
+  }
+}

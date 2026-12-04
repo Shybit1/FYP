@@ -1,0 +1,174 @@
+{
+  "schema": "fyp_demo_baseline_readiness_report.v1",
+  "verdict": "NOT_READY_BLOCKED",
+  "execution_mode": "OFFLINE_ONLY",
+  "repository": {
+    "root": "/home/shreevidya-n/fyp",
+    "branch": "main",
+    "head": null,
+    "head_status": "No commits exist on current branch; HEAD does not resolve",
+    "baseline_status_snapshot": "/home/shreevidya-n/.copilot/session-state/94ae5e2b-d931-4fc2-aa53-42802256bed9/files/fyp-demo-baseline-20261112.initial-status",
+    "baseline_status_paths": 1167,
+    "baseline_staged_summary": "295 files changed, 25659 insertions",
+    "baseline_unstaged_summary": "108 files changed, 16628 insertions, 573 deletions",
+    "baseline_untracked_paths": 872
+  },
+  "demo_execution": {
+    "documented_entry_point": "./demo/run_demo.sh",
+    "entry_point_documentation": "demo/README.md",
+    "exact_command_executed": null,
+    "exit_status": null,
+    "result": "NOT_RUN",
+    "reason": [
+      "demo/backend/build_runner.sh unconditionally builds and copies over a pre-existing untracked demo/backend/mission_runner binary.",
+      "The existing runner predates its C++ source and core library; server.ensure_runner would trigger the same rebuild.",
+      "demo_synthetic is translated to webots_simple, whose production WebotsAdapter creates UDP sockets and sends commands; that path is outside the authorized no-network demonstration boundary."
+    ],
+    "expected_demo_request_not_sent": {
+      "method": "POST",
+      "path": "/command",
+      "payload": {
+        "command": "GO TO WAYPOINT ALPHA",
+        "adapter_mode": "demo_synthetic"
+      }
+    },
+    "outputs_checked": false,
+    "generated_demo_artifacts": [],
+    "reproducibility": "Not established by a run in this stabilization task."
+  },
+  "execution_map": [
+    {
+      "layer": 1,
+      "component": "cfr_builder.pipeline.build_cfr_from_command",
+      "dashboard_path": "demo/backend/server.py",
+      "result": "HISTORICAL_PASS",
+      "evidence": "Prior five-layer integration harness and mission-runner tests; not rerun."
+    },
+    {
+      "layer": 2,
+      "component": "validate_canonical_cfr_json",
+      "dashboard_path": "demo/backend/mission_runner.cpp",
+      "result": "HISTORICAL_PASS",
+      "evidence": "Prior five-layer harness and selected offline CTest regressions; not rerun."
+    },
+    {
+      "layer": 3,
+      "components": [
+        "L2ToL3Adapter",
+        "TrajectoryGenerator"
+      ],
+      "dashboard_path": "demo/backend/mission_runner.cpp",
+      "result": "HISTORICAL_PASS",
+      "evidence": "Prior integration and offline tests verified mission/TCS v2.0 output; not rerun."
+    },
+    {
+      "layer": 4,
+      "dashboard_path": "demo_synthetic -> webots_simple -> WebotsAdapter -> UDP transport",
+      "result": "NOT_RUN",
+      "evidence": "Source inspection confirms socket creation/bind and sendto path. Prior offline harness exercised ArduPilotAdapter with an in-memory transport, which is not the dashboard path."
+    },
+    {
+      "layer": 5,
+      "component": "RuntimeAdvisoryAdapter",
+      "synthetic_state_behavior": "NOT_ASSESSED because synthetic state is not canonical Layer 4 evidence",
+      "result": "HISTORICAL_PASS_FOR_CANONICAL_TEST_PATH",
+      "evidence": "Prior Layer 5 integration and mission-runner tests; not rerun."
+    }
+  ],
+  "defects_and_corrections": {
+    "source_changes": [],
+    "fixes_made": false,
+    "demonstration_blockers": [
+      "Launcher overwrites an existing untracked runner binary after building.",
+      "The advertised synthetic request routes through a production UDP Webots adapter rather than remaining a network-free L1-L3 path."
+    ],
+    "fix_deferred_reason": "Changing the user-facing adapter path or adding an offline transport seam would alter existing integration architecture and needs explicit approval."
+  },
+  "tests_executed_this_run": [],
+  "historical_evidence_not_rerun": [
+    {
+      "command": "cmake --build /tmp/l5-hardening-build-20261112 --target five_layer_functional_harness layer5_fault_recovery_tests layer5_aircraft_state_integration_tests mission_runner -j2",
+      "exit_code": 0,
+      "result": "Targets built successfully at the prior milestone."
+    },
+    {
+      "command": "ctest --test-dir /tmp/l5-hardening-build-20261112 --output-on-failure -R '^(CFRValidatorUnitTests|Layer3AcceptanceTests|Layer4AdapterTests|Layer5FaultRecoveryTests|Layer5AircraftStateIntegrationTests)$'",
+      "exit_code": 0,
+      "result": "5/5 selected CTest targets passed sequentially."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 /home/shreevidya-n/fyp/.venv/bin/python -m unittest demo.tests.test_five_layer_functional_integration",
+      "exit_code": 0,
+      "result": "1 unittest passed; 69 scenario invocations passed sequentially."
+    },
+    {
+      "command": "MISSION_RUNNER_BINARY=/tmp/l5-hardening-build-20261112/mission_runner PYTHONDONTWRITEBYTECODE=1 /home/shreevidya-n/fyp/.venv/bin/python -m unittest demo.tests.test_layer1_to_layer4",
+      "exit_code": 0,
+      "result": "3/3 tests passed through the production mission-runner software-only test path."
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 /home/shreevidya-n/fyp/.venv/bin/python -m unittest demo.tests.test_planning_state.PlanningStateTests.test_sitl_snapshot_maps_only_declared_units_and_references demo.tests.test_planning_state.PlanningStateTests.test_sitl_snapshot_reports_unavailable_fuel_without_substitution demo.tests.test_planning_state.PlanningStateTests.test_sitl_snapshot_requires_mandatory_position_velocity_and_amsl demo.tests.test_planning_state.PlanningStateTests.test_complete_inputs_create_truthful_projection_and_metadata demo.tests.test_planning_state.PlanningStateTests.test_canonical_adapter_maps_only_explicit_complete_values demo.tests.test_planning_state.PlanningStateTests.test_canonical_adapter_rejects_missing_authoritative_fields",
+      "exit_code": 0,
+      "result": "6/6 selected offline tests passed."
+    }
+  ],
+  "resource_safety": {
+    "initial_memory_gib": 6.9,
+    "initial_memory_used_gib": 4.6,
+    "initial_memory_free_mib": 948,
+    "initial_memory_available_gib": 2.3,
+    "initial_swap_gib": 8.0,
+    "initial_swap_used_gib": 1.2,
+    "initial_load_average": [0.8, 1.13, 1.18],
+    "reused_build_directory_inspected": "/tmp/l5-hardening-build-20261112",
+    "builds_started": 0,
+    "tests_started": 0,
+    "parallelism": 0,
+    "background_processes_started": 0,
+    "resource_interruptions": 0,
+    "processes_terminated": 0
+  },
+  "acceptance": {
+    "A1_baseline_recorded": "PASS",
+    "A2_repository_preservation": "PASS_STATUS_LEVEL_CONTENT_NOT_VERIFIED",
+    "A3_demo_entry_identified": "PASS",
+    "A4_layer_paths_documented": "PASS",
+    "A5_production_components": "PASS_HISTORICAL_TEST_EVIDENCE_DASHBOARD_NOT_VERIFIED",
+    "A6_complete_offline_demo": "NOT_VERIFIED",
+    "A7_demo_output_checked": "NOT_VERIFIED",
+    "A8_demo_blocking_fixes": "PASS_NO_CHANGES_MADE",
+    "A9_relevant_regressions": "PASS_HISTORICAL_EVIDENCE",
+    "A10_layer5_advisory_only": "PASS_HISTORICAL_EVIDENCE",
+    "A11_protected_contracts": "PASS_NO_SOURCE_CHANGES",
+    "A12_safety_boundaries": "PASS",
+    "A13_resource_restrictions": "PASS",
+    "A14_worktree_compared": "PASS_STATUS_LEVEL",
+    "A15_report_generated": "PASS"
+  },
+  "worktree": {
+    "baseline_status_paths": 1167,
+    "final_status_paths": 1169,
+    "missing_baseline_paths": 0,
+    "baseline_status_code_changes": 0,
+    "new_paths": [
+      "demo/results/FYP_DEMO_BASELINE_READINESS_REPORT_20261112.md",
+      "demo/results/FYP_DEMO_BASELINE_READINESS_REPORT_20261112.json"
+    ],
+    "source_files_changed_this_run": 0,
+    "staged_or_committed_this_run": false,
+    "content_preservation_proven": false,
+    "head_relative_diff_available": false
+  },
+  "remaining_limitations": {
+    "offline_vs_live_layer4": "The previous in-memory integration harness is distinct from the dashboard's UDP Webots path.",
+    "offline_vs_sitl_acceptance": "No SITL or live acceptance was performed.",
+    "advisory_vs_actuator_feedback": "Layer 5 has no trustworthy measured actuator feedback source (D5 remains).",
+    "history": "Layer 5 history is bounded/in-process; durable history is not established (D6 remains).",
+    "demo_vs_flight_readiness": "No flight readiness claim is made."
+  },
+  "phase_b_recommendation": {
+    "proceed": false,
+    "reason": "First obtain an owner-approved preservation-safe offline demo path or authorize the necessary simulator/transport activity.",
+    "phase_b_started": false
+  }
+}

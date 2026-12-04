@@ -1,0 +1,41 @@
+{
+  "result": "PASS",
+  "source": "offline production five-layer harness output",
+  "production_source_sha256": "68268b5e06cf8e5aa28ce8a858bba881eb883ef235e5db0be2cbc8d4a31a3ae7",
+  "formula": "WGS84 local-tangent EN displacement at start latitude divided by rounded route duration; down=(start_altitude-target_altitude)/duration",
+  "wgs84": {
+    "semi_major_axis_m": 6378137.0,
+    "eccentricity_squared": 0.00669437999014
+  },
+  "start_position": {
+    "latitude": 37.0,
+    "longitude": -122.0
+  },
+  "target_position": {
+    "latitude": 37.0001,
+    "longitude": -121.9999
+  },
+  "duration_s": 2,
+  "east_displacement_m": 8.90116717307081,
+  "north_displacement_m": 11.097764223656773,
+  "horizontal_distance_m": 14.22642428043075,
+  "configured_cruise_speed_mps": 10.0,
+  "expected_velocity_mps": {
+    "east": 4.450583586535405,
+    "north": 5.548882111828386,
+    "down": 72.0
+  },
+  "production_velocity_mps": {
+    "down": 72.0,
+    "east": 4.450583586535404,
+    "north": 5.5488821118283855
+  },
+  "absolute_error_mps": {
+    "east": 8.881784197001252e-16,
+    "north": 8.881784197001252e-16,
+    "down": 0.0
+  },
+  "horizontal_speed_mps": 7.113212140215374,
+  "three_dimensional_speed_mps": 72.350520294962,
+  "note": "The endpoint is stationary; the first point reflects displacement over the two-second rounded duration. No physical output was issued."
+}

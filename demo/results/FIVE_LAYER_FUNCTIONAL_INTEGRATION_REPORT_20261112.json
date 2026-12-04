@@ -1,0 +1,195 @@
+{
+  "schema": "five_layer_functional_integration_report.v1",
+  "completion_verdict": "PASS_WITH_DOCUMENTED_LIMITATIONS",
+  "execution": "OFFLINE_ONLY",
+  "system_acceptance": "NOT_VERIFIED",
+  "live_five_layer_acceptance": "UNVERIFIED",
+  "build_directory": "/tmp/l5-hardening-build-20261112",
+  "production_path": {
+    "layer1": "cfr_builder.pipeline.build_cfr_from_command",
+    "layer2": "validate_canonical_cfr_json",
+    "layer3": [
+      "TrajectoryGenerator::adapt_vmp_to_l3",
+      "production trajectory generation"
+    ],
+    "layer4": [
+      "ArduPilotAdapter",
+      "in-memory IArduPilotTransport fake",
+      "canonical_state_from_telemetry",
+      "parse_canonical_state"
+    ],
+    "layer5": "RuntimeAdvisoryAdapter",
+    "production_mission_runner_test_path": "Existing software mock path, tested separately"
+  },
+  "identity_and_provenance": {
+    "mission_identity_preserved_layers_1_to_3": true,
+    "tcs_contract_version": "2.0",
+    "canonical_schema": "canonical_aircraft_state.v2",
+    "planning_state_schema": "planning_aircraft_state.v2",
+    "layer4_layer5_evidence_matches": true,
+    "source_system_id": 1,
+    "source_component_id": 1,
+    "source_host": "127.0.0.1",
+    "planning_timestamp_matches_state_timestamp": true,
+    "required_field_source_identity_freshness_and_mavlink_provenance_checked": true,
+    "snapshot_skew_enforced": true,
+    "malformed_provenance_rejected": true
+  },
+  "scenarios": {
+    "A_healthy_required_evidence": {
+      "result": "PASS_WITH_LIMITATION",
+      "required_signals_healthy_and_fresh": true,
+      "recovery_established": true,
+      "overall_advisory_state": "DEGRADED",
+      "reason": "Production canonical-v2 output omits optional heading_deg; other six emitted warning signals are OBSERVED."
+    },
+    "B_missing_critical_each": {
+      "result": "PASS",
+      "signals_tested": 7,
+      "statuses": ["MISSING", "UNAVAILABLE"],
+      "assessment": "CRITICAL",
+      "method": "Test-only evidence mutation after a genuine Layer 4 canonical baseline."
+    },
+    "C_stale_critical_each": {
+      "result": "PASS",
+      "signals_tested": 7,
+      "status": "STALE",
+      "assessment": "CRITICAL",
+      "recovery_established": false
+    },
+    "D_invalid_critical_each": {
+      "result": "PASS",
+      "signals_tested": 7,
+      "invalid_provenance_result": "INVALID_INPUT",
+      "numeric_range_cases": ["latitude_deg", "longitude_deg", "heading_deg_true_north"],
+      "numeric_range_result": "INVALID_INPUT"
+    },
+    "E_optional_warning_signals": {
+      "result": "PASS",
+      "signals_tested": 7,
+      "statuses_tested": ["MISSING", "UNAVAILABLE", "STALE", "INVALID_INPUT", "OBSERVED"],
+      "required": false,
+      "criticality": "WARNING",
+      "heading_deg_test_seam": "Supplemented in-memory because production canonical handoff omits it."
+    },
+    "F_mixed_quality": {
+      "result": "PASS",
+      "assessment": "CRITICAL",
+      "asserted_statuses": {
+        "latitude_deg": "MISSING",
+        "longitude_deg": "STALE",
+        "velocity_east_mps": "UNAVAILABLE",
+        "altitude_agl_m": "OUT_OF_RANGE"
+      }
+    },
+    "G_recovery": {
+      "result": "PASS",
+      "sequence": ["healthy", "degraded", "continued_degraded", "restored"],
+      "current_evidence_controls_recovery": true,
+      "bounded_history_truncated": false
+    },
+    "H_layer5_failure_isolation": {
+      "result": "PASS",
+      "forced_error_reported_as_advisory_error": true,
+      "authoritative_signatures_enabled_disabled_forced_error_equal": true,
+      "primary_result_changed": false,
+      "actuator_or_flight_control_output": false
+    }
+  },
+  "integration_driver": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/shreevidya-n/fyp/.venv/bin/python -m unittest demo.tests.test_five_layer_functional_integration",
+    "exit_code": 0,
+    "unittest_count": 1,
+    "scenario_invocations": 69,
+    "execution_order": "SEQUENTIAL"
+  },
+  "non_interference": {
+    "layer5_enabled_disabled_forced_error_authoritative_signatures_equal": true,
+    "layer2_validation_unchanged": true,
+    "layer3_adaptation_and_tcs_points_unchanged": true,
+    "layer4_mock_execution_result_unchanged": true,
+    "public_layer2_layer4_contracts_changed": false,
+    "actuator_commands_or_flight_control_outputs": false
+  },
+  "build_and_tests": [
+    {
+      "command": "cmake --build /tmp/l5-hardening-build-20261112 --target five_layer_functional_harness layer5_fault_recovery_tests layer5_aircraft_state_integration_tests mission_runner -j2",
+      "exit_code": 0,
+      "result": "All requested targets built successfully."
+    },
+    {
+      "command": "ctest --test-dir /tmp/l5-hardening-build-20261112 --output-on-failure -R '^(CFRValidatorUnitTests|Layer3AcceptanceTests|Layer4AdapterTests|Layer5FaultRecoveryTests|Layer5AircraftStateIntegrationTests)$'",
+      "exit_code": 0,
+      "passed": 5,
+      "selected": 5,
+      "execution": "SEQUENTIAL"
+    },
+    {
+      "command": "MISSION_RUNNER_BINARY=/tmp/l5-hardening-build-20261112/mission_runner PYTHONDONTWRITEBYTECODE=1 /home/shreevidya-n/fyp/.venv/bin/python -m unittest demo.tests.test_layer1_to_layer4",
+      "exit_code": 0,
+      "passed": 3,
+      "selected": 3
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 /home/shreevidya-n/fyp/.venv/bin/python -m unittest demo.tests.test_planning_state.PlanningStateTests.test_sitl_snapshot_maps_only_declared_units_and_references demo.tests.test_planning_state.PlanningStateTests.test_sitl_snapshot_reports_unavailable_fuel_without_substitution demo.tests.test_planning_state.PlanningStateTests.test_sitl_snapshot_requires_mandatory_position_velocity_and_amsl demo.tests.test_planning_state.PlanningStateTests.test_complete_inputs_create_truthful_projection_and_metadata demo.tests.test_planning_state.PlanningStateTests.test_canonical_adapter_maps_only_explicit_complete_values demo.tests.test_planning_state.PlanningStateTests.test_canonical_adapter_rejects_missing_authoritative_fields",
+      "exit_code": 0,
+      "passed": 6,
+      "selected": 6
+    }
+  ],
+  "limitations": {
+    "production_layer4_missing_required_evidence": "Canonical builder fails closed; Layer 5 fault cases use test-only handoff mutation and do not claim Layer 4 emits partial required evidence.",
+    "heading_deg": "Optional legacy warning omitted by production canonical handoff.",
+    "numeric_invalidity": "Explicit value bounds tested for latitude, longitude, and true-north heading; other required registry signals have no numeric range bounds and were tested with invalid provenance.",
+    "D5": "No trustworthy measured actuator-feedback source; commanded effort is not measured feedback.",
+    "D6": "Fault history is bounded and in-process; durable persistence and crash recovery are unverified.",
+    "live_system": "Live telemetry, live execution, SITL, and full five-layer acceptance are unverified."
+  },
+  "worktree_preservation": {
+    "baseline_snapshot": "/home/shreevidya-n/.copilot/session-state/94ae5e2b-d931-4fc2-aa53-42802256bed9/files/l5-prd04.initial-status",
+    "baseline_entries": 1163,
+    "pre_report_entries": 1165,
+    "final_entries": 1167,
+    "original_status_paths_missing": 0,
+    "original_status_codes_changed": 0,
+    "new_paths": [
+      "CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp",
+      "demo/tests/test_five_layer_functional_integration.py",
+      "demo/results/FIVE_LAYER_FUNCTIONAL_INTEGRATION_REPORT_20261112.md",
+      "demo/results/FIVE_LAYER_FUNCTIONAL_INTEGRATION_REPORT_20261112.json"
+    ],
+    "preexisting_dirty_paths_not_attributable_from_git": [
+      "CFR-Validator-main/src/layer5/runtime_advisory.cpp",
+      "CFR-Validator-main/tests/unit/CMakeLists.txt",
+      "demo/tests/test_layer1_to_layer4.py"
+    ],
+    "final_git_status_entries": 1167,
+    "staged_paths": 295,
+    "unstaged_tracked_paths": 108,
+    "unstaged_diff_summary": "108 files changed, 16628 insertions(+), 573 deletions(-)",
+    "staged_diff_summary": "295 files changed, 25659 insertions(+)",
+    "unstaged_git_diff_check": {
+      "exit_code": 0,
+      "diagnostics": 0
+    },
+    "new_file_trailing_whitespace_check": "PASS",
+    "staged_git_diff_check": {
+      "exit_code": 2,
+      "preexisting_whitespace_diagnostics": 118,
+      "trailing_whitespace": 90,
+      "blank_line_at_eof": 28,
+      "milestone_staged_changes": false
+    },
+    "staged_or_committed": false,
+    "build_directory_in_repository": false,
+    "content_preservation_conclusive": false
+  },
+  "safety": {
+    "network_or_socket_activity": false,
+    "sitl_or_simulator": false,
+    "mavlink_runtime_communication": false,
+    "mission_upload_or_readback": false,
+    "arming_mode_change_flight_or_actuator_activity": false
+  },
+  "latency_optimization": "DEFERRED_TO_PRD_L5_05"
+}

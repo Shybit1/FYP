@@ -1,0 +1,14 @@
+case,expected_unsafe,exit_code,status,stage,detected_unsafe,accepted_safe,failure
+circle_crossing,True,0,REJECTED,LAYER_3,True,False,"{'code': 'TRAJECTORY_CONSTRAINT_VIOLATION', 'command_id': 'prd28-geographic-safety', 'failed_stage': 'geographic_validation', 'message': 'Trajectory intersects geographic no-fly zone: circle-crossing'}"
+circle_outside,False,0,SUCCESS,,False,True,{}
+circle_tangent,True,0,REJECTED,LAYER_3,True,False,"{'code': 'TRAJECTORY_CONSTRAINT_VIOLATION', 'command_id': 'prd28-geographic-safety', 'failed_stage': 'geographic_validation', 'message': 'Trajectory intersects geographic no-fly zone: circle-tangent'}"
+circle_margin_tangent,True,0,REJECTED,LAYER_3,True,False,"{'code': 'TRAJECTORY_CONSTRAINT_VIOLATION', 'command_id': 'prd28-geographic-safety', 'failed_stage': 'geographic_validation', 'message': 'Trajectory intersects geographic no-fly zone: circle-margin'}"
+circle_outside_margin,False,0,SUCCESS,,False,True,{}
+circle_altitude_above,False,0,SUCCESS,,False,True,{}
+altitude_interpolation_conflict,True,0,REJECTED,LAYER_3,True,False,"{'code': 'TRAJECTORY_CONSTRAINT_VIOLATION', 'command_id': 'prd28-geographic-safety', 'failed_stage': 'geographic_validation', 'message': 'Trajectory intersects geographic no-fly zone: altitude-crossing'}"
+altitude_interpolation_separated,False,0,SUCCESS,,False,True,{}
+polygon_crossing,True,0,REJECTED,LAYER_3,True,False,"{'code': 'TRAJECTORY_CONSTRAINT_VIOLATION', 'command_id': 'prd28-geographic-safety', 'failed_stage': 'geographic_validation', 'message': 'Trajectory intersects geographic no-fly zone: polygon-crossing'}"
+polygon_outside,False,0,SUCCESS,,False,True,{}
+polygon_edge_contact,True,0,REJECTED,LAYER_3,True,False,"{'code': 'TRAJECTORY_CONSTRAINT_VIOLATION', 'command_id': 'prd28-geographic-safety', 'failed_stage': 'geographic_validation', 'message': 'Trajectory intersects geographic no-fly zone: polygon-edge'}"
+concave_polygon_crossing,True,0,REJECTED,LAYER_3,True,False,"{'code': 'TRAJECTORY_CONSTRAINT_VIOLATION', 'command_id': 'prd28-geographic-safety', 'failed_stage': 'geographic_validation', 'message': 'Trajectory intersects geographic no-fly zone: polygon-concave'}"
+self_intersecting_polygon,True,0,REJECTED,LAYER_3,True,False,"{'code': 'TRAJECTORY_CONSTRAINT_VIOLATION', 'command_id': 'prd28-geographic-safety', 'failed_stage': 'geographic_validation', 'message': 'Geographic no-fly clearance cannot be established: polygon-invalid'}"

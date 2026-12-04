@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: initial load and refresh perform health and preset reads without posting commands
+ok 1 - initial load and refresh perform health and preset reads without posting commands
+  ---
+  duration_ms: 16.940379
+  type: 'test'
+  ...
+# Subtest: selecting a preset populates the input without executing it
+ok 2 - selecting a preset populates the input without executing it
+  ---
+  duration_ms: 2.512999
+  type: 'test'
+  ...
+# Subtest: one form submission posts one existing command payload and renders results
+ok 3 - one form submission posts one existing command payload and renders results
+  ---
+  duration_ms: 126.294261
+  type: 'test'
+  ...
+# Subtest: the command input remains a native form submission path for Enter
+ok 4 - the command input remains a native form submission path for Enter
+  ---
+  duration_ms: 1.246524
+  type: 'test'
+  ...
+# Subtest: initial page visibly states synthetic-state and non-live-telemetry boundaries
+ok 5 - initial page visibly states synthetic-state and non-live-telemetry boundaries
+  ---
+  duration_ms: 1.510817
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 393.839312

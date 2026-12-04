@@ -1,0 +1,133 @@
+{
+  "document": "FIVE_LAYER_OWNER_APPROVAL_CONSOLIDATION_20261112",
+  "scope": "Offline owner-approval consolidation for initial Layer 5 implementation scope. No implementation authorized.",
+  "approval_result": "ALL_SIX_POLICIES_APPROVED_INITIAL_IMPLEMENTATION_SCOPE",
+  "implementation_authorization": "NOT_GRANTED",
+  "decisions": [
+    {
+      "decision_id": "D1",
+      "approved_policy": "ADVISORY_ONLY",
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D2",
+      "approved_policy": "LAYER4_OBSERVATION_LAYER5_FAULT_ASSESSMENT",
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D3",
+      "approved_policy": "FAIL_SAFE_HEALTH_ASSESSMENT",
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D4",
+      "approved_policy": "EXPLICIT_PER_SIGNAL_CRITICALITY",
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D5",
+      "approved_policy": "MEASURED_FEEDBACK_REQUIRED_ADVISORY_ALLOCATION",
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    },
+    {
+      "decision_id": "D6",
+      "approved_policy": "BOUNDED_AUDITABLE_FAULT_HISTORY",
+      "owner_approval": "APPROVED",
+      "approval_scope": "Initial Layer 5 implementation only.",
+      "implementation_status": "NOT_AUTHORIZED",
+      "implementation_authorization": "NOT_GRANTED"
+    }
+  ],
+  "technical_reservations": [
+    {
+      "decision_id": "D2",
+      "reservation": "A Layer 5-only identity/provenance-preserving wrapper and clock/freshness binding need design; no Layer 4 contract change is approved."
+    },
+    {
+      "decision_id": "D3",
+      "reservation": "Implement approved behavior without inventing undocumented signal thresholds or validity rules."
+    },
+    {
+      "decision_id": "D4",
+      "reservation": "Exact signal-to-criticality mapping and registry remain unapproved and require explicit owner review."
+    },
+    {
+      "decision_id": "D5",
+      "reservation": "No trustworthy measured actuator-feedback acquisition interface was found; do not invent telemetry or claim measured feedback exists."
+    },
+    {
+      "decision_id": "D6",
+      "reservation": "Storage technology, capacity, retention duration, persistence/recovery semantics, and loss-reporting detail remain unresolved."
+    }
+  ],
+  "verification": {
+    "decision_register_markdown_json_agree": true,
+    "all_policies_approved_for_initial_scope": true,
+    "all_implementation_statuses_not_authorized": true,
+    "all_implementation_authorizations_not_granted": true,
+    "production_implementation_performed": false,
+    "sitl_or_mavlink_activity": false,
+    "udp_tcp_or_external_endpoint_activity": false,
+    "mission_transaction_flight_or_actuator_activity": false,
+    "task_staged_or_committed": false,
+    "offline_commands": [
+      {
+        "command": "cmake --build /tmp/five-layer-acceptance-20261111 --target layer5_fault_recovery_tests layer5_aircraft_state_integration_tests -j2",
+        "result": "PASS"
+      },
+      {
+        "command": "ctest --test-dir /tmp/five-layer-acceptance-20261111 -R '^Layer5(FaultRecovery|AircraftStateIntegration)Tests$' --output-on-failure",
+        "result": "PASS: 2/2 CTest targets"
+      }
+    ]
+  },
+  "worktree": {
+    "initial_status_entries": 1143,
+    "initial_status_sha256": "67bf4ec9702726480acd08e249bbf25f6a97e565ae541971aca9649cd0adea26",
+    "initial_staged_tracked_files": 295,
+    "initial_staged_insertions": 25659,
+    "initial_staged_deletions": 0,
+    "initial_unstaged_tracked_files": 107,
+    "initial_unstaged_insertions": 14521,
+    "initial_unstaged_deletions": 695,
+    "initial_untracked_paths": 848,
+    "final_staged_tracked_files": 295,
+    "final_staged_insertions": 25659,
+    "final_staged_deletions": 0,
+    "final_unstaged_tracked_files": 107,
+    "final_unstaged_insertions": 14521,
+    "final_unstaged_deletions": 695,
+    "final_untracked_paths": 852,
+    "final_status_entries": 1147,
+    "final_status_sha256": "214f828b52dcc250201b7386882a74385a3297ba9b4797241b55bd0813d28237",
+    "initial_status_reproduced_after_removing_only_four_new_deliverables": true,
+    "filtered_final_status_entries": 1143,
+    "filtered_final_status_sha256": "67bf4ec9702726480acd08e249bbf25f6a97e565ae541971aca9649cd0adea26",
+    "authorized_paths": [
+      "demo/results/FIVE_LAYER_PROJECT_OWNER_DECISIONS_20261111.md",
+      "demo/results/FIVE_LAYER_PROJECT_OWNER_DECISIONS_20261111.json",
+      "demo/results/FIVE_LAYER_OWNER_APPROVAL_CONSOLIDATION_20261112.md",
+      "demo/results/FIVE_LAYER_OWNER_APPROVAL_CONSOLIDATION_20261112.json",
+      "demo/results/FIVE_LAYER_REQUIREMENTS_TRACEABILITY_AUDIT_20261112.md",
+      "demo/results/FIVE_LAYER_REQUIREMENTS_TRACEABILITY_AUDIT_20261112.json"
+    ],
+    "production_paths_changed": false,
+    "task_staged_or_committed": false,
+    "preexisting_staged_changes_preserved": true
+  }
+}

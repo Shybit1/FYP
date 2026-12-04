@@ -1,0 +1,7 @@
+{
+  "end_to_end_cases_passed": 10,
+  "end_to_end_cases_total": 12,
+  "invalid_geometry_rejected": true,
+  "benchmark_exit_code": 0,
+  "status": "FAIL"
+}

@@ -1,0 +1,135 @@
+{
+  "task": "PRD21_HISTORICAL_MISSION_REFERENCE_RECOVERY_AND_OFFLINE_SEMANTIC_COMPARISON",
+  "final_outcome": "MISMATCH",
+  "final_reason": "The live SITL read-back returned a single home/default waypoint in the -35.36/+149.17 region, while the authoritative historical mission reference is a 3-item TCS waypoint mission in the 37.0/-122.0 region.",
+  "execution_mode": "offline_only",
+  "search_locations": [
+    {
+      "path": "demo/results/LAYER_1_TO_4_PRD2_EVIDENCE.json",
+      "classification": "authoritative historical mission reference",
+      "evidence_summary": "Recorded successful TCS v2.0 upload and item-by-item comparison with a 3-item mission, verified as stored mission count and every item match the original TCS."
+    },
+    {
+      "path": "demo/results/LAYER_4_PRD20_VERIFICATION_EVIDENCE.json",
+      "classification": "live read-back evidence",
+      "evidence_summary": "Captured a single-item mission read-back from the isolated SITL endpoint."
+    }
+  ],
+  "recovered_intended_reference": {
+    "source_file": "demo/results/LAYER_1_TO_4_PRD2_EVIDENCE.json",
+    "status": "recovered_and_authenticated",
+    "mission_item_count": 3,
+    "verification_outcome": "VERIFIED",
+    "items": [
+      {
+        "sequence": 0,
+        "command": 16,
+        "frame": 5,
+        "frame_semantics": "GLOBAL (normalized from GLOBAL_INT)",
+        "latitude_deg": 36.9999999,
+        "longitude_deg": -121.9999999,
+        "altitude_amsl_m": 100.08999633789062,
+        "autocontinue": 1,
+        "current": 0,
+        "mission_type": 0
+      },
+      {
+        "sequence": 1,
+        "command": 16,
+        "frame": 5,
+        "frame_semantics": "GLOBAL (normalized from GLOBAL_INT)",
+        "latitude_deg": 37.00005,
+        "longitude_deg": -121.99995,
+        "altitude_amsl_m": 100.04499816894531,
+        "autocontinue": 1,
+        "current": 0,
+        "mission_type": 0
+      },
+      {
+        "sequence": 2,
+        "command": 16,
+        "frame": 5,
+        "frame_semantics": "GLOBAL (normalized from GLOBAL_INT)",
+        "latitude_deg": 37.0001,
+        "longitude_deg": -121.9999,
+        "altitude_amsl_m": 100.0,
+        "autocontinue": 1,
+        "current": 0,
+        "mission_type": 0
+      }
+    ],
+    "source_evidence_excerpt": {
+      "readback_completed": true,
+      "stored_item_count": 3,
+      "outcome": "VERIFIED",
+      "reason": "Stored mission count and every item match the original TCS"
+    }
+  },
+  "prd20_readback": {
+    "source_file": "demo/results/LAYER_4_PRD20_VERIFICATION_EVIDENCE.json",
+    "received_item_count": 1,
+    "items": [
+      {
+        "seq": 0,
+        "frame": 0,
+        "command": 16,
+        "x": -353632621,
+        "y": 1491652374,
+        "z": 584.0899658203125,
+        "autocontinue": 1,
+        "current": 0,
+        "mission_type": 0,
+        "decoded_latitude_deg": -35.3632621,
+        "decoded_longitude_deg": 149.1652374,
+        "decoded_altitude_m": 584.0899658203125
+      }
+    ],
+    "mission_count": 1,
+    "system_id": 1,
+    "component_id": 1
+  },
+  "comparison": {
+    "item_count_match": false,
+    "item_count_expected": 3,
+    "item_count_actual": 1,
+    "sequence_match": false,
+    "expected_sequences": [0, 1, 2],
+    "actual_sequences": [0],
+    "command_match": true,
+    "commands_expected": [16, 16, 16],
+    "commands_actual": [16],
+    "coordinate_match": false,
+    "expected_region": {
+      "latitude_deg_range": [36.9999999, 37.0001],
+      "longitude_deg_range": [-121.9999999, -121.9999]
+    },
+    "actual_region": {
+      "latitude_deg": -35.3632621,
+      "longitude_deg": 149.1652374
+    },
+    "altitude_match": false,
+    "expected_altitudes_m": [100.08999633789062, 100.04499816894531, 100.0],
+    "actual_altitudes_m": [584.0899658203125],
+    "frame_semantics_match": false,
+    "normalizations_applied": [
+      "GLOBAL_INT normalized to equivalent GLOBAL frame",
+      "sequence-zero home position differs within the documented 1 m tolerance"
+    ],
+    "comparison_result": "MISMATCH",
+    "reason": "A single default home/waypoint item in the southern hemisphere does not match the recovered 3-item TCS mission in the northern hemisphere."
+  },
+  "safety_and_scope": {
+    "no_live_sitl_contacted": true,
+    "no_physical_endpoint_contacted": true,
+    "no_mission_upload_or_modification": true,
+    "no_mission_execution": true,
+    "offline_only": true,
+    "git_state_preserved": true,
+    "staging_or_commits_performed": false
+  },
+  "git_status": {
+    "before": "Repository already dirty before PRD21; pre-existing staged/unstaged work preserved.",
+    "after": "New PRD21 evidence files were added under demo/results/ without staging or committing.",
+    "diff_check": "git diff --check produced no output."
+  }
+}

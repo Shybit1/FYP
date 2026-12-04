@@ -1,0 +1,6 @@
+SITL process: NOT STARTED
+Reason: PRD24 verifier SHA-256 mismatch was detected before SITL launch.
+Approved executable: /tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter
+Approved executable SHA-256: 53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e
+Preflight process check: no existing process named arducopter
+No PID, command line, or live process namespace exists for this attempt.

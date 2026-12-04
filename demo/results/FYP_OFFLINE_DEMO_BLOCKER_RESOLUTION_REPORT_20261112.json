@@ -1,0 +1,236 @@
+{
+  "schema": "fyp_offline_demo_blocker_resolution_report.v1",
+  "verdict": "OFFLINE_DEMO_READY_WITH_LIMITATIONS",
+  "project": "Ballistic Mushroom - FYP",
+  "execution_mode": "OFFLINE_ONLY",
+  "phase_a_offline_demo_complete": true,
+  "demo_command": "./demo/run_offline_demo.sh",
+  "final_run": {
+    "run_id": "20261112T091748Z-ed1c879b",
+    "run_directory": "demo/results/offline_demo_runs/20261112T091748Z-ed1c879b",
+    "exit_code": 0,
+    "transport": "explicit_in_memory_fake",
+    "build_directory": "/tmp/l5-hardening-build-20261112",
+    "build_target": "five_layer_functional_harness",
+    "build_parallelism": 1,
+    "result": "PASS",
+    "repeatability": {
+      "result": "PASS",
+      "normal_runs_compared": 2,
+      "stable_authoritative_projection_equal": true,
+      "wall_clock_freshness_values_excluded": true
+    },
+    "external_transport_rejection": {
+      "requested_transport": "udp",
+      "result": "REJECTED_BEFORE_ADAPTER_CONSTRUCTION",
+      "exit_code": 1
+    },
+    "scenarios": [
+      {
+        "name": "normal_processing",
+        "result": "SUCCESS",
+        "layer1": "SUCCESS",
+        "layer2": "VALIDATED",
+        "layer3": "GENERATED",
+        "layer4": "COMPLETED",
+        "layer5": "ASSESSED",
+        "layer5_state": "DEGRADED",
+        "recovery_established": true,
+        "canonical_schema": "canonical_aircraft_state.v2",
+        "adapter": "ArduPilotAdapter",
+        "transport": "in-memory fake; no sockets",
+        "limitation": "Optional heading_deg is absent from production canonical output."
+      },
+      {
+        "name": "invalid_input",
+        "result": "EXPECTED_REJECTION",
+        "layer1": "SUCCESS",
+        "layer2": "REJECTED",
+        "layer2_reason_code": "CONSTRAINT_VIOLATION",
+        "invalid_fixture": "Deliberately infeasible hard MIN_SPEED constraint",
+        "layer3": "NOT_EXECUTED",
+        "layer4": "CANONICAL_READY_EXECUTION_NOT_SUBMITTED",
+        "layer5": "NOT_ASSESSED",
+        "no_actuator_or_flight_control_output": true
+      },
+      {
+        "name": "degraded_telemetry",
+        "result": "SUCCESS",
+        "layer1": "SUCCESS",
+        "layer2": "VALIDATED",
+        "layer3": "GENERATED",
+        "layer4": "COMPLETED",
+        "layer5": "ASSESSED",
+        "layer5_state": "CRITICAL",
+        "signal_id": "latitude_deg",
+        "signal_status": "MISSING",
+        "criticality": "CRITICAL",
+        "recovery_established": false
+      },
+      {
+        "name": "layer5_non_interference",
+        "result": "SUCCESS",
+        "layer1": "SUCCESS",
+        "layer2": "VALIDATED",
+        "layer3": "GENERATED",
+        "layer4": "COMPLETED",
+        "layer5": "ASSESSED",
+        "authoritative_signature_full_outputs_equal_before_after": true,
+        "enabled_disabled_forced_error_equal": true,
+        "forced_error_advisory_status": "ERROR",
+        "no_actuator_or_flight_control_output": true
+      }
+    ]
+  },
+  "blockers": {
+    "runner_overwrite": {
+      "root_cause": "Existing build_runner.sh unconditionally copies its build result over demo/backend/mission_runner.",
+      "resolution": "Offline entry point builds only the existing out-of-tree five-layer harness and never invokes the runner build script."
+    },
+    "synthetic_path_uses_udp": {
+      "root_cause": "Dashboard maps demo_synthetic to webots_simple, whose WebotsAdapter transport communicates over UDP.",
+      "resolution": "Dedicated offline path uses the existing production ArduPilotAdapter with an in-memory IArduPilotTransport fake and rejects other transport values."
+    }
+  },
+  "preservation": {
+    "runner_path": "demo/backend/mission_runner",
+    "runner_initial_size": 4169328,
+    "runner_final_size": 4169328,
+    "runner_initial_mtime_epoch": 1794402925,
+    "runner_final_mtime_epoch": 1794402925,
+    "runner_initial_sha256": "c9b9bd2140352cb133bb9aabb65bc4285e8fad60dfa8b0b4d327bbd65dad316f",
+    "runner_final_sha256": "c9b9bd2140352cb133bb9aabb65bc4285e8fad60dfa8b0b4d327bbd65dad316f",
+    "runner_byte_for_byte_preserved": true,
+    "build_script_sha256_initial": "f3cdad56798f757629740edd62cba38bfe741cae1781c361a21feb0611cf7989",
+    "build_script_sha256_final": "f3cdad56798f757629740edd62cba38bfe741cae1781c361a21feb0611cf7989",
+    "historical_five_layer_report_overwritten": false
+  },
+  "production_components": {
+    "layer1": "cfr_builder.pipeline.build_cfr_from_command",
+    "layer2": "validate_canonical_cfr_json",
+    "layer3": [
+      "TrajectoryGenerator::adapt_vmp_to_l3",
+      "TrajectoryGenerator::generate"
+    ],
+    "layer4": [
+      "ArduPilotAdapter",
+      "InMemoryArduPilotTransport implementing IArduPilotTransport",
+      "canonical_state_from_telemetry",
+      "parse_canonical_state"
+    ],
+    "layer5": "RuntimeAdvisoryAdapter using the approved central 14-signal registry",
+    "test_harness_reused": true,
+    "layer4_canonical_handoff_exercised": true
+  },
+  "network_isolation": {
+    "offline_selection_required": true,
+    "non_in_memory_transport_rejected_before_adapter_construction": true,
+    "offline_launcher_or_driver_socket_calls": false,
+    "webots_adapter_constructed": false,
+    "mavlink_network_transport_constructed": false,
+    "internet_or_external_endpoint": false,
+    "sitl_or_webots_runtime": false,
+    "mission_upload_or_readback": false,
+    "arming_mode_flight_actuator_or_flight_control_activity": false
+  },
+  "tests": [
+    {
+      "command": "bash -n demo/run_offline_demo.sh",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python syntax compilation of demo/scripts/offline_five_layer_demo.py",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "command": "cmake --build /tmp/l5-hardening-build-20261112 --target five_layer_functional_harness -j1",
+      "exit_code": 0,
+      "result": "PASS",
+      "reused_existing_out_of_tree_build": true
+    },
+    {
+      "command": "./demo/run_offline_demo.sh",
+      "exit_code": 0,
+      "result": "PASS",
+      "successful_scenarios": 4,
+      "additional_normal_repeat": 1,
+      "external_transport_negative_check": 1
+    },
+    {
+      "command": "MISSION_RUNNER_BINARY=/tmp/l5-hardening-build-20261112/mission_runner PYTHONDONTWRITEBYTECODE=1 /home/shreevidya-n/fyp/.venv/bin/python -m unittest demo.tests.test_layer1_to_layer4",
+      "exit_code": 0,
+      "result": "3/3 passed"
+    }
+  ],
+  "intermediate_build_attempts": [
+    {
+      "result": "FAILED_THEN_CORRECTED",
+      "cause": "Harness referenced serializer helper functions not defined in that source."
+    },
+    {
+      "result": "FAILED_THEN_CORRECTED",
+      "cause": "Identifier conflict between signature factory lambda and its JSON result."
+    }
+  ],
+  "resources": {
+    "initial_ram_total_gib": 6.9,
+    "initial_ram_available_gib": 2.9,
+    "initial_swap_total_gib": 8.0,
+    "initial_swap_used_gib": 1.8,
+    "initial_load_average": [1.39, 1.21, 1.06],
+    "build_parallelism": 1,
+    "test_parallelism": 1,
+    "out_of_tree_build_reused": true,
+    "additional_build_directory_created": false,
+    "resource_safety_stops": 0,
+    "unrelated_processes_terminated": false
+  },
+  "repository": {
+    "root": "/home/shreevidya-n/fyp",
+    "branch": "main",
+    "head": null,
+    "initial_status_snapshot": "/home/shreevidya-n/.copilot/session-state/94ae5e2b-d931-4fc2-aa53-42802256bed9/files/fyp-offline-demo-blocker-resolution.initial-status",
+    "initial_status_paths": 1169,
+    "final_status_snapshot": "/home/shreevidya-n/.copilot/session-state/94ae5e2b-d931-4fc2-aa53-42802256bed9/files/fyp-offline-demo-blocker-resolution.final-status",
+    "final_status_paths": 1179,
+    "new_paths": [
+      "demo/run_offline_demo.sh",
+      "demo/scripts/offline_five_layer_demo.py",
+      "demo/results/offline_demo_runs/20261112T082839Z-36c02f6d/summary.json",
+      "demo/results/offline_demo_runs/20261112T082839Z-36c02f6d/summary.md",
+      "demo/results/offline_demo_runs/20261112T091656Z-52732597/summary.json",
+      "demo/results/offline_demo_runs/20261112T091656Z-52732597/summary.md",
+      "demo/results/offline_demo_runs/20261112T091748Z-ed1c879b/summary.json",
+      "demo/results/offline_demo_runs/20261112T091748Z-ed1c879b/summary.md",
+      "demo/results/FYP_OFFLINE_DEMO_BLOCKER_RESOLUTION_REPORT_20261112.md",
+      "demo/results/FYP_OFFLINE_DEMO_BLOCKER_RESOLUTION_REPORT_20261112.json"
+    ],
+    "baseline_paths_missing": 0,
+    "baseline_status_codes_changed": 0,
+    "staged_paths": 295,
+    "unstaged_tracked_paths": 108,
+    "staged_summary": "295 files changed, 25659 insertions",
+    "unstaged_summary": "108 files changed, 16628 insertions, 573 deletions",
+    "git_diff_check": {
+      "exit_code": 0,
+      "unstaged_tracked_changes": "PASS",
+      "new_and_modified_text_file_whitespace": "PASS"
+    },
+    "staged_or_committed": false,
+    "content_preservation_claim_scope": "Runner and builder script were SHA-256 checked; other dirty files are preserved by non-destructive edits but not content-baselined."
+  },
+  "limitations": [
+    "Controlled in-memory telemetry is not live Layer 4 telemetry.",
+    "The production canonical handoff omits optional heading_deg; normal assessment can be DEGRADED while required evidence supports recovery.",
+    "The Layer 2 invalid case injects an infeasible constraint into a valid Layer 1 CFR to exercise authoritative rejection.",
+    "The degraded-evidence case is injected at the harness Layer 4-to-Layer 5 boundary after a valid canonical baseline; it does not prove Layer 4 publishes incomplete required telemetry.",
+    "D5 measured actuator feedback remains unavailable.",
+    "D6 durable fault history remains unverified; history is bounded and in-process.",
+    "The original dashboard launcher was not executed, so runtime regression behavior for the existing dashboard path was not verified.",
+    "No live SITL acceptance or flight readiness is established."
+  ],
+  "phase_a_recommendation": "COMPLETE_FOR_OFFLINE_SOFTWARE_DEMONSTRATION_WITH_LIMITATIONS",
+  "phase_b_started": false
+}

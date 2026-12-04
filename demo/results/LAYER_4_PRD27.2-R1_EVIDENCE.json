@@ -1,0 +1,55 @@
+{
+  "task": "PRD27.2-R1 Isolation Evidence Reconciliation",
+  "status": "INCONCLUSIVE",
+  "facts": {
+    "preserved_successful_binary": {
+      "path": "/tmp/fyp-prd272-sitl-no-udp/sitl/bin/arducopter",
+      "sha256": "53ab8186728da1c64779c664dc83d626295768cc9839c27851eb743d731dec4e",
+      "build_command": "/home/shreevidya-n/ardupilot/modules/waf/waf-light configure --board sitl --out=/tmp/fyp-prd272-sitl-no-udp --define=AP_RCPROTOCOL_UDP_ENABLED=0",
+      "compile_define": "AP_RCPROTOCOL_UDP_ENABLED=0",
+      "source_verification": "compile_commands.json and config.log confirm the define was applied"
+    },
+    "default_workspace_binary": {
+      "path": "/home/shreevidya-n/ardupilot/build/sitl/bin/arducopter",
+      "sha256": "6960bff24f6a9ba5b84bd7f49befa15c32f7b2228af19f74dd88df1550344dfd",
+      "different_from_preserved_successful_binary": true,
+      "note": "This is the default workspace build and is not the no-UDP binary tied to the preserved successful-isolation evidence"
+    },
+    "preserved_runtime_network": {
+      "interfaces": ["lo"],
+      "ipv4_routes": [],
+      "ipv6_routes": [
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+        "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+      ],
+      "observed_socket_bindings": [
+        "127.0.0.1:14540 udp",
+        "127.0.0.1:56254 udp"
+      ],
+      "wildcard_listener_present": false,
+      "verified": true
+    },
+    "blocked_transcript_claim": {
+      "wildcard_listener": "0.0.0.0:5501",
+      "pr24_reject": true,
+      "evidence_present": false,
+      "note": "The transcript-only claim is not backed by preserved binary or socket artifacts in this workspace or /tmp"
+    }
+  },
+  "inferences": {
+    "likely_root_cause": "Different binary or different launch configuration; not the same verified run",
+    "confidence": "moderate",
+    "reason": "The preserved successful-isolation evidence is tied to a no-UDP binary built with AP_RCPROTOCOL_UDP_ENABLED=0, while no matching binary or launch evidence exists for the blocked transcript. The wildcard socket described in the blocked transcript is not present in any preserved on-disk network evidence."
+  },
+  "final_status": {
+    "binary_identity": "VERIFIED for preserved successful run; UNKNOWN for blocked transcript",
+    "launch_configuration": "DIFFERENT or UNKNOWN",
+    "network_isolation_evidence": "VERIFIED for preserved successful run; UNKNOWN for blocked transcript",
+    "pr24_verifier_equivalence": "UNKNOWN",
+    "discrepancy_root_cause": "INCONCLUSIVE",
+    "mission_protocol_activity": "NOT_PERFORMED",
+    "flight_execution": "NOT_STARTED",
+    "overall_result": "INCONCLUSIVE"
+  }
+}

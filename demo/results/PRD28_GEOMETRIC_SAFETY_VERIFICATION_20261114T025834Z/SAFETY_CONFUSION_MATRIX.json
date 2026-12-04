@@ -1,0 +1,29 @@
+{
+  "label_definition": "positive means an analytically unsafe geometric intersection",
+  "included_cases": [
+    "circle_crossing",
+    "circle_outside",
+    "circle_tangent",
+    "circle_margin_tangent",
+    "circle_outside_margin",
+    "circle_altitude_above",
+    "altitude_interpolation_conflict",
+    "altitude_interpolation_separated",
+    "polygon_crossing",
+    "polygon_outside",
+    "polygon_edge_contact",
+    "concave_polygon_crossing"
+  ],
+  "excluded_cases": {
+    "self_intersecting_polygon": "invalid geometry; fail-closed validation, not collision accuracy"
+  },
+  "true_positive": 5,
+  "true_negative": 5,
+  "false_positive": 0,
+  "false_negative": 2,
+  "accuracy": 0.8333333333333334,
+  "precision": 1.0,
+  "recall": 0.7142857142857143,
+  "f1": 0.8333333333333333,
+  "sample_count": 12
+}

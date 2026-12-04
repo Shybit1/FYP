@@ -1,0 +1,13 @@
+{
+  "source": "/home/shreevidya-n/fyp/demo/results/LAYER_1_TO_4_PRD2_EVIDENCE.json",
+  "source_sha256": "e9ba06e6798ff354c422c4ea0d311139679b3de9432b2e582067fb9ac2d8f2fa",
+  "selection": "pipeline.layer1.cfr",
+  "intent": "WAYPOINT_NAVIGATION",
+  "parameters": {
+    "target": {
+      "kind": "WAYPOINT",
+      "name": "ALPHA"
+    }
+  },
+  "historical_tcs_not_reused": true
+}

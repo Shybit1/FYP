@@ -1,0 +1,454 @@
+{
+  "schema": "guide_mock_acceptance.v1",
+  "created_utc": "2026-12-02T00:47:12.209996+00:00",
+  "sample_count": 38,
+  "passed": 38,
+  "failed": 0,
+  "median_wall_ms": 162.25,
+  "max_wall_ms": 929.2,
+  "min_wall_ms": 0.08,
+  "runner_sha256": "1695901970cc1e86a62560140698c3af81ef0778f64b354e02b995c5211be4d5",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "execution_boundary": "Layer1 source + archived runner for L2/L3/L5 + mock L4 + rebased archived canonical telemetry. NO production Layer4 adapter, no SITL, no hardware.",
+  "cases": [
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "normal",
+      "repetition": 1,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 929.2,
+      "points": 3,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "normal",
+      "repetition": 2,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 161.48,
+      "points": 3,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "normal",
+      "repetition": 3,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 161.79,
+      "points": 3,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "normal",
+      "repetition": 4,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 165.25,
+      "points": 3,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "CLIMB TO 250 METERS AGL",
+      "scenario": "normal",
+      "repetition": 1,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 162.2,
+      "points": 11,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "CLIMB TO 250 METERS AGL",
+      "scenario": "normal",
+      "repetition": 2,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 162.35,
+      "points": 11,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "CLIMB TO 250 METERS AGL",
+      "scenario": "normal",
+      "repetition": 3,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 161.71,
+      "points": 11,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "CLIMB TO 250 METERS AGL",
+      "scenario": "normal",
+      "repetition": 4,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 162.98,
+      "points": 11,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "DESCEND TO 50 METERS AGL",
+      "scenario": "normal",
+      "repetition": 1,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 167.44,
+      "points": 31,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "DESCEND TO 50 METERS AGL",
+      "scenario": "normal",
+      "repetition": 2,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 172.54,
+      "points": 31,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "DESCEND TO 50 METERS AGL",
+      "scenario": "normal",
+      "repetition": 3,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 184.3,
+      "points": 31,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "DESCEND TO 50 METERS AGL",
+      "scenario": "normal",
+      "repetition": 4,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 165.57,
+      "points": 31,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "LOITER FOR 30 SECONDS AT 100 METERS AGL",
+      "scenario": "normal",
+      "repetition": 1,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 168.05,
+      "points": 31,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "LOITER FOR 30 SECONDS AT 100 METERS AGL",
+      "scenario": "normal",
+      "repetition": 2,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 164.95,
+      "points": 31,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "LOITER FOR 30 SECONDS AT 100 METERS AGL",
+      "scenario": "normal",
+      "repetition": 3,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 164.34,
+      "points": 31,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "LOITER FOR 30 SECONDS AT 100 METERS AGL",
+      "scenario": "normal",
+      "repetition": 4,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 164.7,
+      "points": 31,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "ABORT MISSION",
+      "scenario": "normal",
+      "repetition": 1,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 163.57,
+      "points": 21,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "ABORT MISSION",
+      "scenario": "normal",
+      "repetition": 2,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 169.25,
+      "points": 21,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "ABORT MISSION",
+      "scenario": "normal",
+      "repetition": 3,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 164.61,
+      "points": 21,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "ABORT MISSION",
+      "scenario": "normal",
+      "repetition": 4,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS",
+      "passed": true,
+      "elapsed_ms": 162.4,
+      "points": 21,
+      "layer5_state": "DEGRADED"
+    },
+    {
+      "command": "CLIMB TO 100 METERS",
+      "scenario": "normal",
+      "repetition": 1,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 0.25,
+      "failure": null
+    },
+    {
+      "command": "CLIMB TO 100 METERS",
+      "scenario": "normal",
+      "repetition": 2,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 0.08,
+      "failure": null
+    },
+    {
+      "command": "FORMATION WEDGE",
+      "scenario": "normal",
+      "repetition": 1,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 9.9,
+      "failure": {
+        "code": "UNSUPPORTED_EXECUTION_CAPABILITY",
+        "command_id": "cmd-120e141a8729453abf1aa129d84d3af9",
+        "failed_stage": "execution_capability",
+        "message": "Formation execution capability is unavailable"
+      }
+    },
+    {
+      "command": "FORMATION WEDGE",
+      "scenario": "normal",
+      "repetition": 2,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 8.25,
+      "failure": {
+        "code": "UNSUPPORTED_EXECUTION_CAPABILITY",
+        "command_id": "cmd-f7a954fab9e64650a3f75e1eec68630c",
+        "failed_stage": "execution_capability",
+        "message": "Formation execution capability is unavailable"
+      }
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "critical_missing",
+      "repetition": 1,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 4.35,
+      "failure": {
+        "code": "PIPELINE_RUNTIME_ERROR",
+        "message": "Required canonical field is unavailable: latitude_deg"
+      }
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "critical_missing",
+      "repetition": 2,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 4.06,
+      "failure": {
+        "code": "PIPELINE_RUNTIME_ERROR",
+        "message": "Required canonical field is unavailable: latitude_deg"
+      }
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "critical_stale",
+      "repetition": 1,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 4.48,
+      "failure": {
+        "code": "PIPELINE_RUNTIME_ERROR",
+        "message": "Canonical field exceeds snapshot freshness: latitude_deg"
+      }
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "critical_stale",
+      "repetition": 2,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 4.3,
+      "failure": {
+        "code": "PIPELINE_RUNTIME_ERROR",
+        "message": "Canonical field exceeds snapshot freshness: latitude_deg"
+      }
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "source_mismatch",
+      "repetition": 1,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 4.26,
+      "failure": {
+        "code": "PIPELINE_RUNTIME_ERROR",
+        "message": "Canonical v2 source identity is not the configured SITL"
+      }
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "source_mismatch",
+      "repetition": 2,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 3.95,
+      "failure": {
+        "code": "PIPELINE_RUNTIME_ERROR",
+        "message": "Canonical v2 source identity is not the configured SITL"
+      }
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "validation_rejection",
+      "repetition": 1,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 6.8,
+      "failure": {
+        "code": "SCHEMA_FAILURE",
+        "command_id": "cmd-edfe14294c0e46608acb46fdce869ccc",
+        "failed_stage": "schema_validation",
+        "message": "Unsupported CFR schema version"
+      }
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "validation_rejection",
+      "repetition": 2,
+      "observed": "REJECTED",
+      "expected": "REJECTED",
+      "passed": true,
+      "elapsed_ms": 7.8,
+      "failure": {
+        "code": "SCHEMA_FAILURE",
+        "command_id": "cmd-75a52e5eef1140cdbaeb052561b2acb1",
+        "failed_stage": "schema_validation",
+        "message": "Unsupported CFR schema version"
+      }
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "warning_missing",
+      "repetition": 1,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS_WITH_WARNING",
+      "passed": true,
+      "elapsed_ms": 162.16,
+      "pitch_status": "UNAVAILABLE"
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "warning_missing",
+      "repetition": 2,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS_WITH_WARNING",
+      "passed": true,
+      "elapsed_ms": 165.06,
+      "pitch_status": "UNAVAILABLE"
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "warning_missing",
+      "repetition": 3,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS_WITH_WARNING",
+      "passed": true,
+      "elapsed_ms": 170.3,
+      "pitch_status": "UNAVAILABLE"
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "warning_stale",
+      "repetition": 1,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS_WITH_WARNING",
+      "passed": true,
+      "elapsed_ms": 162.3,
+      "pitch_status": "UNAVAILABLE"
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "warning_stale",
+      "repetition": 2,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS_WITH_WARNING",
+      "passed": true,
+      "elapsed_ms": 161.11,
+      "pitch_status": "UNAVAILABLE"
+    },
+    {
+      "command": "GO TO WAYPOINT ALPHA",
+      "scenario": "warning_stale",
+      "repetition": 3,
+      "observed": "SUCCESS",
+      "expected": "SUCCESS_WITH_WARNING",
+      "passed": true,
+      "elapsed_ms": 160.88,
+      "pitch_status": "UNAVAILABLE"
+    }
+  ]
+}

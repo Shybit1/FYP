@@ -1,0 +1,4 @@
+# Hashes of file build rules.
+56f742fff646b8f565de632a4a717c11 src/CMakeFiles/cfr_ardupilot_mavlink_headers
+9c44c5653a7c249ff421f48d0f4490c2 src/generated/mavlink/ardupilotmega/mavlink.h
+a46b913cd1d658faf28833838ecb3e3f src/generated/mavlink/common/mavlink.h

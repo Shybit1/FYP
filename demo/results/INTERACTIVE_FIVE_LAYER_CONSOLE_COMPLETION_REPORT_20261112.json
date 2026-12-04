@@ -1,0 +1,173 @@
+{
+  "schema": "interactive_five_layer_console_completion_report.v1",
+  "date": "2026-11-12",
+  "verdict": "CONSOLE_COMPLETE_WITH_LIMITATIONS",
+  "baseline": {
+    "git_branch": "main",
+    "head_resolvable": false,
+    "status_paths": 1217,
+    "staged_paths": 295,
+    "unstaged_tracked_entries": 108,
+    "untracked_paths": 922,
+    "selected_hashes": {
+      "demo/backend/mission_runner": "1695901970cc1e86a62560140698c3af81ef0778f64b354e02b995c5211be4d5",
+      "demo/backend/server.py": "eaecb6ef106bcd1584baf2effafa1c2d28cce811a31c5275688c6316498a4d38",
+      "demo/frontend/index.html": "a11993d236f4192678dff3f0eb16558bdbc6a8bf58feabbf725fa81ffd6b887e",
+      "demo/frontend/app.js": "0712304f1f28305c996f196d9d17633e9b31ac397a00161efa817bad5a15dd88",
+      "demo/backend/mission_runner.cpp": "c4bb7bc5212559bc771074f008f1c17c51d54eef74b3b2f9d12449ae8a4008df",
+      "demo/backend/planning_state.py": "fe59c8bd979ad9e96d7576a640ec353abaf3cee2aba989994122b5f9e8ed2644"
+    },
+    "resources": {
+      "available_memory": "2.5 GiB",
+      "swap_used": "1.7 GiB",
+      "root_free_space": "4.5 GiB"
+    }
+  },
+  "root_causes": {
+    "layer4": "The backend built/passed canonical state and received runner lifecycle data but dropped the canonical state and returned only the limited pipeline payload; the frontend presented only a partial lifecycle.",
+    "layer5": "The C++ runner emitted layer5_advisory, but execute_command did not forward it in its interactive API response; the frontend had no Layer 5 renderer."
+  },
+  "production_interfaces": [
+    "CNL-Normalizer-main/cfr_builder/pipeline.py",
+    "CFR-Validator-main/src/layer5/runtime_advisory.cpp: RuntimeAdvisoryAdapter::assess and serialization",
+    "CFR-Validator-main/include/cfr_validator/layer5/runtime_advisory.hpp: run_advisory_safely",
+    "CFR-Validator-main/include/cfr_validator/ardupilot/canonical_state_handoff.hpp",
+    "demo/backend/planning_state.py",
+    "demo/backend/mission_runner.cpp",
+    "demo/backend/server.py::execute_command",
+    "demo/frontend/app.js"
+  ],
+  "field_mapping": {
+    "layer1": "Actual CFR/failure -> artifact inspector, run identity, expandable processing details.",
+    "layer2": "Actual VMP/constraint results/failure -> VMP tab, constraint actual/limit/margin, diagnostics.",
+    "layer3": "Actual mission/TCS/points -> mission/TCS tabs, map/profile, trajectory point table.",
+    "layer4": "Canonical planning-state document, actual runner execution stages/transitions/timing -> telemetry/provenance table, canonical document, lifecycle panel; unavailable adapter internals are UNKNOWN.",
+    "layer5": "Runner layer5_advisory -> actual assessment state/signals/faults/recovery/allocation/monitor events and bounded history metadata.",
+    "identity": "Backend run_id=execution_id and correlation_id=CFR command_id."
+  },
+  "changes": [
+    "demo/backend/server.py",
+    "demo/frontend/index.html",
+    "demo/frontend/app.js",
+    "demo/frontend/observability.css",
+    "demo/tests/test_frontend.js",
+    "demo/tests/test_interactive_console_observability.py",
+    "demo/README.md"
+  ],
+  "tests": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s demo/tests -p 'test_interactive_console_observability.py' -v",
+      "exit_code": 0,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "command": "node --check demo/frontend/app.js",
+      "exit_code": 0
+    },
+    {
+      "command": "node --test demo/tests/test_frontend.js demo/tests/frontend_startup.test.js",
+      "exit_code": 0,
+      "passed": 27,
+      "failed": 0
+    },
+    {
+      "command": "ctest --test-dir /tmp/l5-hardening-build-20261112 -R 'Layer5(FaultRecovery|AircraftStateIntegration)Tests' --output-on-failure -j1",
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "command": "MISSION_RUNNER_BINARY=/tmp/l5-hardening-build-20261112/mission_runner PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s demo/tests -p 'test_layer1_to_layer4.py' -v",
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 ./demo/run_offline_demo.sh --summary",
+      "exit_code": 0,
+      "result": "PASS",
+      "run_id": "20261112T111331Z-74a69e7f",
+      "scenario_count": 4
+    },
+    {
+      "command": "Browser verification at http://127.0.0.1:18080/",
+      "exit_code": 0,
+      "result": "Page opened and five layers rendered; command response was intercepted by a synthetic fixture; temporary server stopped."
+    },
+    {
+      "command": "FIVE_LAYER_HARNESS=/tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest discover -s demo/tests -p 'test_five_layer_functional_integration.py' -v",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 1,
+      "failure": "Existing assertion expected resolved target has_geometry=true; actual harness output provides a geometry object. Test stopped before remaining scenarios."
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "browser_verification": {
+    "page_opened": true,
+    "existing_local_console": true,
+    "command_submission_workflow": "Submitted through the browser with /command and /status intercepted using a clearly synthetic representative fixture to avoid invoking the protected runner build path.",
+    "five_layer_overview_rendered": true,
+    "layer4_canonical_unavailable_rendered": true,
+    "layer5_not_assessed_rendered": true,
+    "trajectory_rendered": true,
+    "actual_production_command_posted": false,
+    "live_system_used": false
+  },
+  "safety": {
+    "runner_binary_modified": false,
+    "runner_source_modified": false,
+    "tcs_v2_modified": false,
+    "layer1_to_layer3_authoritative_behavior_modified": false,
+    "layer4_transport_or_execution_semantics_modified": false,
+    "layer5_authority_modified": false,
+    "prd24_verifier_modified": false,
+    "run_demo_sh_modified": false,
+    "sitl_webots_mavlink_or_external_endpoint_used": false,
+    "upload_readback_arming_mode_change_or_actuator_operation": false,
+    "staged_or_committed": false,
+    "original_mission_runner_sha256": "1695901970cc1e86a62560140698c3af81ef0778f64b354e02b995c5211be4d5"
+  },
+  "final_worktree_before_reports": {
+    "status_paths": 1225,
+    "staged_paths": 295,
+    "unstaged_tracked_entries": 108,
+    "untracked_paths": 930
+  },
+  "final_expected_after_reports": {
+    "status_paths": 1227,
+    "staged_paths": 295,
+    "unstaged_tracked_entries": 108,
+    "untracked_paths": 932
+  },
+  "preservation_limitation": "No resolvable HEAD and no complete kickoff path-by-path status listing; counts and selected hashes match except for the eight new untracked paths before reports, so exact preservation of every historical path/status code cannot be conclusively proven.",
+  "remaining_limitations": [
+    "Browser command response was synthetic/intercepted; production runner command was not submitted from browser.",
+    "Transport internals, home reference, mission read-back and verification are not emitted by this execution path and display UNKNOWN/unavailable.",
+    "Recovery eligibility is not a separate runtime field; fault provenance is not emitted.",
+    "Layer 5 history is bounded in-process and non-durable.",
+    "Existing five-layer integration test currently fails at its resolved-target representation assertion.",
+    "No live SITL, Webots, telemetry endpoint, hardware, or flight acceptance is claimed."
+  ],
+  "changed_paths": [
+    "demo/backend/server.py",
+    "demo/frontend/index.html",
+    "demo/frontend/app.js",
+    "demo/frontend/observability.css",
+    "demo/tests/test_frontend.js",
+    "demo/tests/test_interactive_console_observability.py",
+    "demo/README.md",
+    "demo/results/offline_demo_runs/20261112T111331Z-74a69e7f/health_assessment.json",
+    "demo/results/offline_demo_runs/20261112T111331Z-74a69e7f/layer_events.json",
+    "demo/results/offline_demo_runs/20261112T111331Z-74a69e7f/scenario_outputs.json",
+    "demo/results/offline_demo_runs/20261112T111331Z-74a69e7f/summary.json",
+    "demo/results/offline_demo_runs/20261112T111331Z-74a69e7f/summary.md",
+    "demo/results/offline_demo_runs/20261112T111331Z-74a69e7f/telemetry_snapshot.json",
+    "demo/results/INTERACTIVE_FIVE_LAYER_CONSOLE_COMPLETION_REPORT_20261112.md",
+    "demo/results/INTERACTIVE_FIVE_LAYER_CONSOLE_COMPLETION_REPORT_20261112.json"
+  ]
+}

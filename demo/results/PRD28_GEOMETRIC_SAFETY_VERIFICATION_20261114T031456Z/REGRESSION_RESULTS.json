@@ -1,0 +1,54 @@
+{
+  "native_build": {
+    "status": "PASS",
+    "command": "cmake --build /tmp/fyp-copybuild-gptGUL/build -j2",
+    "log": "logs/cpp_build.log"
+  },
+  "ctest": {
+    "status": "PASS",
+    "passed": 8,
+    "failed": 0,
+    "total": 8,
+    "log": "logs/ctest.stdout.log",
+    "exit_code_file": "logs/ctest.exit_code.txt"
+  },
+  "focused_layer3_geographic_and_vertical_rate": {
+    "status": "PASS",
+    "covered_by": "Layer3AcceptanceTests",
+    "log": "logs/ctest.stdout.log"
+  },
+  "five_layer_python_integration": {
+    "status": "PASS",
+    "passed": 2,
+    "failed": 0,
+    "log": "logs/five_layer_integration.stderr.log",
+    "exit_code_file": "logs/five_layer_integration.exit_code.txt"
+  },
+  "offline_five_layer_demo": {
+    "status": "PASS",
+    "summary": "normal, expected rejection, degraded telemetry, and Layer 5 non-interference all completed; external transport rejected before adapter construction; no physical outputs",
+    "log": "logs/offline_demo.stdout.log",
+    "exit_code_file": "logs/offline_demo.exit_code.txt"
+  },
+  "demo_pipeline_python_suite": {
+    "status": "FAIL",
+    "passed": 14,
+    "failed": 4,
+    "errors": 21,
+    "total": 39,
+    "blocker": "The project build helper requires the absent .venv/bin/cmake. Runner-rebuild cases consequently fail/error; unrelated dashboard/UI failures were not repaired.",
+    "log": "logs/python_pipeline_full.log"
+  },
+  "geographic_end_to_end": {
+    "status": "PASS",
+    "labeled_cases": 12,
+    "invalid_or_unsupported_fail_closed_cases": 6,
+    "log": "END_TO_END_RESULTS.json"
+  },
+  "benchmark": {
+    "status": "MEASURED",
+    "samples_per_workload": 200,
+    "raw": "GEOMETRIC_BENCHMARK_RAW.csv",
+    "summary": "GEOMETRIC_BENCHMARK_SUMMARY.json"
+  }
+}

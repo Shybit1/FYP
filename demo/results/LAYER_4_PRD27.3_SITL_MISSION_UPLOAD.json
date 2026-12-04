@@ -1,0 +1,6 @@
+{
+  "status": "NOT_RUN",
+  "mission_upload_invocations": 0,
+  "upload_acknowledged": false,
+  "reason": "Preflight stopped before SITL startup because the PRD24 verifier SHA-256 did not match the approved value."
+}

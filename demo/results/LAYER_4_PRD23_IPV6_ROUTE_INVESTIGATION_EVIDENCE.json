@@ -1,0 +1,386 @@
+{
+  "task": "PRD23_IPV6_NAMESPACE_ROUTE_EVIDENCE_INVESTIGATION",
+  "created_at": "2026-11-03T07:16:26+05:30",
+  "investigation_mode": "source_inspection_and_bounded_read_only_namespace_diagnostics",
+  "final_recommendation": "B",
+  "recommendation_summary": "Propose a narrowly scoped exact-match verifier amendment for the observed reject/no-next-hop rows; do not implement it in PRD23.",
+  "prd22_context": {
+    "source_report": "demo/results/LAYER_4_PRD22_MISSION_UPLOAD_VERIFICATION_REPORT.md",
+    "source_evidence": "demo/results/LAYER_4_PRD22_MISSION_UPLOAD_VERIFICATION_EVIDENCE.json",
+    "final_outcome": "REJECTED",
+    "stop_reason": "Two ::/0 /proc/net/ipv6_route rows were outside the PRD19 ::1/128 allowlist.",
+    "sitl_started": false,
+    "live_verifier_invoked_against_sitl": false,
+    "mavlink_connection_or_packets": false,
+    "mission_packets": false,
+    "prd22_raw_ipv6_rows": [
+      "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+      "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+      "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+    ]
+  },
+  "diagnostics": {
+    "command_class": "unshare --user --map-root-user --net --fork; read-only ip/proc/sysctl/socket inspection; ip link set lo up for before/after comparison",
+    "latest_fresh_namespace": {
+      "network_namespace": "net:[4026533983]",
+      "user_namespace": "user:[4026533982]",
+      "privileged_commands": false,
+      "interfaces_before_loopback_initialization": [
+        {
+          "ifindex": 1,
+          "name": "lo",
+          "state": "DOWN",
+          "flags": [
+            "LOOPBACK"
+          ]
+        }
+      ],
+      "interfaces_after_loopback_initialization": [
+        {
+          "ifindex": 1,
+          "name": "lo",
+          "state": "UP",
+          "flags": [
+            "LOOPBACK",
+            "UP",
+            "LOWER_UP"
+          ]
+        }
+      ],
+      "addresses_before": {
+        "ipv4": [],
+        "ipv6": []
+      },
+      "addresses_after": {
+        "ipv4": [
+          "127.0.0.1/8 scope host lo"
+        ],
+        "ipv6": [
+          "::1/128 scope host"
+        ]
+      },
+      "ip_route_views_before": {
+        "ipv4_table_all": [],
+        "ipv6_main": [],
+        "ipv6_table_all": []
+      },
+      "ip_route_views_after": {
+        "ipv4_table_all": [
+          "local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1",
+          "local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1",
+          "broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1"
+        ],
+        "ipv6_main": [],
+        "ipv6_table_all": [
+          "local ::1 dev lo table local proto kernel metric 0 pref medium"
+        ]
+      },
+      "proc_ipv4_route_before": [],
+      "proc_ipv4_route_after": [
+        "Iface Destination Gateway Flags RefCnt Use Metric Mask MTU Window IRTT"
+      ],
+      "proc_ipv6_route_before": [
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+      ],
+      "proc_ipv6_route_after": [
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo",
+        "00000000000000000000000000000001 80 00000000000000000000000000000000 00 00000000000000000000000000000000 00000000 00000002 00000000 80200001       lo",
+        "00000000000000000000000000000000 00 00000000000000000000000000000000 00 00000000000000000000000000000000 ffffffff 00000001 00000000 00200200       lo"
+      ],
+      "ipv4_forwarding": 0,
+      "ipv6_forwarding": {
+        "all": 0,
+        "default": 0,
+        "lo": 0
+      },
+      "route_lookup": {
+        "target": "2001:db8::1",
+        "command": "ip -6 route get 2001:db8::1",
+        "result": "RTNETLINK answers: Network is unreachable",
+        "packet_or_connection_sent": false
+      },
+      "tcp_udp_socket_inventory": [],
+      "external_interfaces_observed": false,
+      "external_routes_in_ip_views": false,
+      "route_or_firewall_configuration_changed": false
+    },
+    "corroborating_prior_namespace": {
+      "network_namespace": "net:[4026533814]",
+      "user_namespace": "user:[4026533813]",
+      "observation": "The two ::/0 procfs rows existed before loopback initialization and remained after it; the same rows were recorded by PRD22.",
+      "duplicate_origin_or_table": "Unresolved; the procfs format has no table identifier and the exact registration source was not established."
+    }
+  },
+  "decoded_routes": [
+    {
+      "observed_row": 1,
+      "destination_hex": "00000000000000000000000000000000",
+      "destination": "::",
+      "destination_prefix_hex": "00",
+      "destination_prefix_length": 0,
+      "source_hex": "00000000000000000000000000000000",
+      "source": "::",
+      "source_prefix_hex": "00",
+      "source_prefix_length": 0,
+      "next_hop_hex": "00000000000000000000000000000000",
+      "next_hop": "::",
+      "metric_hex": "ffffffff",
+      "metric_unsigned": 4294967295,
+      "reference_count_hex": "00000001",
+      "reference_count": 1,
+      "use_count_hex": "00000000",
+      "use_count": 0,
+      "flags_hex": "00200200",
+      "flags_set": [
+        {
+          "name": "RTF_NONEXTHOP",
+          "value": "0x00200000",
+          "meaning": "route with no nexthop"
+        },
+        {
+          "name": "RTF_REJECT",
+          "value": "0x00000200",
+          "meaning": "reject route"
+        }
+      ],
+      "interface": "lo",
+      "ifindex": 1,
+      "classification": "reject/no-next-hop record; no usable external route observed"
+    },
+    {
+      "observed_row": 2,
+      "destination_hex": "00000000000000000000000000000000",
+      "destination": "::",
+      "destination_prefix_hex": "00",
+      "destination_prefix_length": 0,
+      "source_hex": "00000000000000000000000000000000",
+      "source": "::",
+      "source_prefix_hex": "00",
+      "source_prefix_length": 0,
+      "next_hop_hex": "00000000000000000000000000000000",
+      "next_hop": "::",
+      "metric_hex": "ffffffff",
+      "metric_unsigned": 4294967295,
+      "reference_count_hex": "00000001",
+      "reference_count": 1,
+      "use_count_hex": "00000000",
+      "use_count": 0,
+      "flags_hex": "00200200",
+      "flags_set": [
+        {
+          "name": "RTF_NONEXTHOP",
+          "value": "0x00200000",
+          "meaning": "route with no nexthop"
+        },
+        {
+          "name": "RTF_REJECT",
+          "value": "0x00000200",
+          "meaning": "reject route"
+        }
+      ],
+      "interface": "lo",
+      "ifindex": 1,
+      "classification": "duplicate reject/no-next-hop record; duplicate provenance unresolved"
+    },
+    {
+      "observed_row": 3,
+      "destination_hex": "00000000000000000000000000000001",
+      "destination": "::1",
+      "destination_prefix_hex": "80",
+      "destination_prefix_length": 128,
+      "source_hex": "00000000000000000000000000000000",
+      "source": "::",
+      "source_prefix_hex": "00",
+      "source_prefix_length": 0,
+      "next_hop_hex": "00000000000000000000000000000000",
+      "next_hop": "::",
+      "metric_hex": "00000000",
+      "metric_unsigned": 0,
+      "reference_count_hex": "00000002",
+      "reference_count": 2,
+      "use_count_hex": "00000000",
+      "use_count": 0,
+      "flags_hex": "80200001",
+      "flags_set": [
+        {
+          "name": "RTF_LOCAL",
+          "value": "0x80000000"
+        },
+        {
+          "name": "RTF_NONEXTHOP",
+          "value": "0x00200000"
+        },
+        {
+          "name": "RTF_UP",
+          "value": "0x00000001",
+          "meaning": "route usable"
+        }
+      ],
+      "interface": "lo",
+      "ifindex": 1,
+      "classification": "local IPv6 loopback route added after lo initialization"
+    }
+  ],
+  "uapi_sources": {
+    "kernel": "7.0.0-38-generic",
+    "iproute2": "6.19.0",
+    "ipv6_route_header": "/usr/src/linux-headers-7.0.0-38-generic/include/uapi/linux/ipv6_route.h",
+    "route_header": "/usr/src/linux-headers-7.0.0-38-generic/include/uapi/linux/route.h",
+    "constants": {
+      "RTF_NONEXTHOP": "0x00200000",
+      "RTF_REJECT": "0x00000200",
+      "RTF_LOCAL": "0x80000000",
+      "RTF_UP": "0x00000001"
+    }
+  },
+  "verifier_findings": {
+    "source": "CFR-Validator-main/src/ardupilot/sitl_network_safety.cpp:188-237",
+    "header": "CFR-Validator-main/include/cfr_validator/ardupilot/sitl_network_safety.hpp",
+    "ipv6_allowlist": "Only reviewed ::1/128 destination encoding, destination prefix 80, source prefix 00, and interface lo; source and next-hop addresses must be zero.",
+    "prd22_rejection_condition": "Destination :: and destination prefix 00 do not match the reviewed ::1/128 destination/prefix predicate.",
+    "fields_syntax_checked": [
+      "destination length and hex syntax",
+      "source length and zero value",
+      "next-hop length and zero value",
+      "destination prefix hex syntax",
+      "source prefix hex syntax",
+      "metric hex syntax",
+      "reference count hex syntax",
+      "use count hex syntax",
+      "flags hex syntax",
+      "interface field presence"
+    ],
+    "fields_semantically_checked": [
+      "destination",
+      "destination prefix",
+      "source prefix",
+      "source zero value",
+      "next-hop zero value",
+      "interface equals lo"
+    ],
+    "not_semantically_checked": [
+      "metric value",
+      "reference count value",
+      "use count value",
+      "route flags value or RTF_REJECT semantics"
+    ],
+    "unreadable_file": "Fails closed with an explicit unable-to-inspect error.",
+    "malformed_or_incomplete_rows": "Fail closed.",
+    "empty_ipv6_route_file": "Accepted.",
+    "distinguishes_reject_default_from_usable_default": false
+  },
+  "regression_test_review": {
+    "source": "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp",
+    "prd19_historical_focused_test_result": "12 passed, 0 failed, as recorded in PRD19 evidence; not rerun for this source-inspection-only PRD.",
+    "coverage": {
+      "ipv4_default_route": "explicit reject test",
+      "ipv6_default_route": "explicit reject test",
+      "loopback_routes": "accepted IPv4 and IPv6 fixtures",
+      "link_local_ipv6_route": "no dedicated fixture found",
+      "unspecified_zero_gateway": "present in allowed loopback fixtures; no dedicated gateway case",
+      "nonzero_ipv6_gateway": "source rejects it; no focused regression fixture found",
+      "malformed_ipv6_gateway": "general malformed IPv6 row covered; no gateway-specific malformed fixture found",
+      "unknown_interface": "route/interface checks reject; no dedicated IPv6 loopback-destination route on unknown interface fixture found",
+      "missing_route_file": "explicit IPv4 and IPv6 tests",
+      "permission_denied_route_file": "no dedicated test; source open failure returns false",
+      "namespace_identity_mismatch": "explicit test",
+      "malformed_route_row": "explicit test",
+      "wildcard_tcp_udp_and_external_sockets": "covered",
+      "route_flags_metric_ref_use_semantics": "not tested semantically"
+    }
+  },
+  "threat_model": {
+    "case_a_observed_namespace": {
+      "only_loopback_interface": true,
+      "usable_external_gateway": false,
+      "usable_external_route_observed": false,
+      "forwarding_enabled": false,
+      "tcp_udp_sockets_observed": false,
+      "representative_external_route_lookup": "unreachable",
+      "classification": "The exact observed ::/0 rows are reject/no-next-hop state and did not provide usable external IPv6 routing in the inspected namespace."
+    },
+    "case_b_rejection_conditions": [
+        "non-loopback interface",
+        "nonzero gateway",
+        "usable or otherwise unreviewed route",
+        "forwarding path",
+        "unexpected relay/proxy or wildcard/non-loopback socket",
+        "successful external route lookup",
+        "missing, malformed, or ambiguous evidence"
+    ],
+    "limitations": [
+      "No exhaustive inspection of separate policy-routing rules or firewall state.",
+      "No generalization beyond the observed kernel and namespace.",
+      "Duplicate route provenance/table origin remains unresolved."
+    ]
+  },
+  "proposed_amendment_not_implemented": {
+    "scope": "exactly two identical ::/0 records, alongside the existing reviewed ::1/128 row",
+    "required_fields": {
+      "destination": "::",
+      "destination_prefix_hex": "00",
+      "source": "::",
+      "source_prefix_hex": "00",
+      "next_hop": "::",
+      "metric_hex": "ffffffff",
+      "reference_count_hex": "00000001",
+      "use_count_hex": "00000000",
+      "flags_hex": "00200200",
+      "interface": "lo"
+    },
+    "safety_constraints": [
+      "No blanket ::/0 exception.",
+      "Reject any differing field, unexpected row, or cardinality.",
+      "Preserve fail-closed behavior for unreadable/malformed/ambiguous evidence.",
+      "Add positive and negative tests for each field and duplicate cardinality.",
+      "Separately confirm supported-kernel stability before relying on the exception."
+    ]
+  },
+  "safety_boundaries": {
+    "sitl_started": false,
+    "mavproxy_started": false,
+    "mission_runner_started": false,
+    "mavlink_connection_or_packet": false,
+    "physical_endpoint_contacted": false,
+    "mission_operation_performed": false,
+    "verifier_or_tcs_modified": false,
+    "network_routes_or_firewall_changed": false,
+    "git_staged_or_committed": false,
+    "reset_or_clean_used": false
+  },
+  "source_integrity": {
+    "sha256_after": {
+      "CFR-Validator-main/src/ardupilot/sitl_network_safety.cpp": "7d81e64093c6c176aefcafa0cab32c690bfd9f58f924ed987347364a0041419f",
+      "CFR-Validator-main/include/cfr_validator/ardupilot/sitl_network_safety.hpp": "0154d96f2164c5d0e7f7b9f6fa6e549ffa86fdce32d5e364b337fd57d7e995ef",
+      "CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp": "be32f3a5543a19d70c5a5c0f7b8dfa8370bebf9469d1ad0646628e8a10e7c9da"
+    },
+    "matching_preinvestigation_hashes_recorded": true
+  },
+  "git": {
+    "before_deliverable_creation": {
+      "staged_paths": 295,
+      "unstaged_tracked_paths": 96,
+      "untracked_files": 548
+    },
+    "after_deliverable_creation": {
+      "staged_paths": 295,
+      "unstaged_tracked_paths": 96,
+      "untracked_files": 550
+    },
+    "prd23_paths_created": [
+      "demo/results/LAYER_4_PRD23_IPV6_ROUTE_INVESTIGATION_REPORT.md",
+      "demo/results/LAYER_4_PRD23_IPV6_ROUTE_INVESTIGATION_EVIDENCE.json"
+    ],
+    "staged_or_committed": false,
+    "diff_check_before_artifacts": "PASS",
+    "final_tracked_diff_check": "PASS",
+    "new_deliverables_trailing_whitespace_check": "PASS"
+  },
+  "tests_run_for_prd23": [],
+  "tests_not_run_reason": "Investigation and documentation only; no code was changed. Existing PRD19 test results were reviewed from historical evidence.",
+  "deliverables": {
+    "report": "demo/results/LAYER_4_PRD23_IPV6_ROUTE_INVESTIGATION_REPORT.md",
+    "evidence": "demo/results/LAYER_4_PRD23_IPV6_ROUTE_INVESTIGATION_EVIDENCE.json"
+  }
+}

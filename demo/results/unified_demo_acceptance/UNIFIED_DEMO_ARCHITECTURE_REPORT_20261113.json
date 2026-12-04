@@ -1,0 +1,279 @@
+{
+  "schema": "unified_demo_architecture_audit.v1",
+  "document_id": "BM-MASTER-PRD-01",
+  "stage": 0,
+  "date": "2026-11-13",
+  "status": "STAGE_0_AUDIT_WITH_IMPLEMENTATION_FOLLOW_UP",
+  "verdict": "IMPLEMENTATION_IN_PROGRESS",
+  "source_changes": [
+    "demo/backend/server.py",
+    "demo/frontend/index.html",
+    "demo/frontend/app.js",
+    "demo/frontend/dashboard.html",
+    "demo/frontend/dashboard.js",
+    "demo/frontend/navigation.css",
+    "CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp",
+    "demo/tests/test_interactive_console_observability.py",
+    "demo/tests/test_frontend.js",
+    "demo/tests/test_five_layer_functional_integration.py",
+    "demo/README.md"
+  ],
+  "new_deliverables": [
+    "demo/results/unified_demo_acceptance/UNIFIED_DEMO_ARCHITECTURE_REPORT_20261113.md",
+    "demo/results/unified_demo_acceptance/UNIFIED_DEMO_ARCHITECTURE_REPORT_20261113.json"
+  ],
+  "worktree_baseline": {
+    "branch": "main",
+    "porcelain_v1_uall_entries": 1234,
+    "staged_entries": 295,
+    "unstaged_entries": 108,
+    "untracked_entries": 939,
+    "unstaged_diff_files": 108,
+    "unstaged_insertions": 16628,
+    "unstaged_deletions": 573,
+    "staged_diff_files": 295,
+    "staged_insertions": 25659,
+    "demo_paths_are_already_untracked": true,
+    "authorship_of_untracked_implementation_is_conclusive": false,
+    "staged_or_committed_by_audit": false,
+    "destructive_git_command_used": false
+  },
+  "final_worktree_status": {
+    "porcelain_v1_uall_entries": 1243,
+    "staged_entries": 295,
+    "unstaged_entries": 108,
+    "untracked_entries": 948,
+    "untracked_delta_from_previous_follow_up": 2,
+    "delta_authorship_conclusive": false,
+    "git_diff_check": "PASS",
+    "git_diff_cached_check": "PREEXISTING_WHITESPACE_FINDINGS",
+    "cached_findings_examples": [
+      "CFR-Validator-main/README.md",
+      "CFR-Validator-main/build/CMakeCache.txt",
+      "CFR-Validator-main/build/CMakeFiles/CMakeConfigureLog.yaml"
+    ],
+    "cached_findings_modified": false
+  },
+  "protected_hashes_sha256": {
+    "demo/backend/mission_runner": "1695901970cc1e86a62560140698c3af81ef0778f64b354e02b995c5211be4d5",
+    "demo/backend/server.py": "eb4387abea3cd365303c2012dbee24c1e55f47ffee0473498ca88250ec3c58d1",
+    "demo/frontend/index.html": "f1c3aee5cd679224e5d643ee3f25eb713ca0b820c1b636c045c05a19849aa506",
+    "demo/frontend/app.js": "6592de257f7c1888ba26e29b004c55c1241078e8aea9f19a235de3d061eef3f3",
+    "CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp": "92d800b3e0ef7f350880564e4de3d32adeee03689156c5a464f12c7cead233d5",
+    "CFR-Validator-main/src/layer5/runtime_advisory.cpp": "b601f7df11e6645975c5da0ee39cefe3052ae7f6adefa3d419eeb40d3613c5f5"
+  },
+  "execution_paths": {
+    "interactive": {
+      "launcher": "demo/run_demo.sh",
+      "backend": "demo/backend/server.py",
+      "frontend": "demo/frontend/index.html",
+      "frontend_logic": "demo/frontend/app.js",
+      "request": "POST /command",
+      "layer1": "CNL-Normalizer-main/cfr_builder/pipeline.py",
+      "normal_pipeline_runner": "demo/backend/mission_runner",
+      "offline_in_memory_mode": "in_memory_acceptance",
+      "offline_mode_gate": "MISSION_CONSOLE_ENABLE_TEST_HOOKS=1",
+      "ordinary_interactive_offline_five_layer_mode": false
+    },
+    "offline_saved_evidence": {
+      "launcher": "demo/run_offline_demo.sh",
+      "driver": "demo/scripts/offline_five_layer_demo.py",
+      "existing_out_of_tree_build": "/tmp/l5-hardening-build-20261112",
+      "build_target": "five_layer_functional_harness",
+      "build_parallelism": 1,
+      "dashboard_server": "demo/backend/dashboard_server.py",
+      "dashboard_frontend": [
+        "demo/frontend/dashboard.html",
+        "demo/frontend/dashboard.js"
+      ],
+      "read_only": true,
+      "separate_from_interactive_console": true
+    }
+  },
+  "production_handoff": {
+    "transport": "test-only InMemoryArduPilotTransport implementing IArduPilotTransport",
+    "adapter": "ArduPilotAdapter",
+    "canonical_producer": "canonical_state_from_telemetry",
+    "consumer": "RuntimeAdvisoryAdapter",
+    "happy_path_provenance_match": true,
+    "fault_scenario_injection_boundary": "copy of Layer 4 canonical document after construction",
+    "layer4_input_faults_currently_proven": false,
+    "no_network_or_external_transport_in_offline_harness": true
+  },
+  "gaps": [
+    {
+      "id": "GAP-01",
+      "title": "No unified application shell",
+      "status": "OPEN",
+      "evidence": "Interactive console and read-only evidence dashboard use separate pages and server processes."
+    },
+    {
+      "id": "GAP-02",
+      "title": "No ordinary interactive production in-memory mode",
+      "status": "OPEN",
+      "evidence": "The existing in_memory_acceptance mode is gated by test hooks."
+    },
+    {
+      "id": "GAP-03",
+      "title": "Telemetry faults are injected after canonical handoff",
+      "status": "OPEN",
+      "evidence": "The harness creates healthy telemetry and canonical state before scenario-quality mutations."
+    },
+    {
+      "id": "GAP-04",
+      "title": "Required critical telemetry cannot currently produce unavailable canonical v2 evidence",
+      "status": "CONTRACT_CONSTRAINED",
+      "evidence": "canonical_state_from_telemetry rejects missing or stale required fields; canonical parsing and Layer 5 enforce state/evidence consistency."
+    },
+    {
+      "id": "GAP-05",
+      "title": "Scenario laboratory is not interactive",
+      "status": "OPEN",
+      "evidence": "The offline driver and integration tests run scenarios; the UI has no scenario catalog/execution workflow."
+    },
+    {
+      "id": "GAP-06",
+      "title": "Run history and exports are not unified with the console",
+      "status": "OPEN",
+      "evidence": "Dashboard browses saved offline runs; interactive console history is bounded in-page state."
+    },
+    {
+      "id": "GAP-07",
+      "title": "Geometry assertion expects obsolete shape",
+      "status": "RESOLVED_TEST_EXPECTATION",
+      "evidence": "The test now checks the actual deterministic geometry object; the focused integration test passes. Historical origin remains indeterminate."
+    }
+  ],
+  "test_results": [
+    {
+      "command": "python -m pytest demo/tests/test_layer1_to_layer4.py -q",
+      "exit_code": 0,
+      "result": "3 passed in 47.06s"
+    },
+    {
+      "command": "node demo/tests/test_frontend.js",
+      "exit_code": 0,
+      "result": "10 passed, 0 failed"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 FIVE_LAYER_HARNESS=/tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness PYTHONPATH=CNL-Normalizer-main .venv/bin/python -m unittest demo.tests.test_five_layer_functional_integration.FiveLayerFunctionalIntegrationTests.test_complete_pipeline_quality_recovery_and_non_interference",
+      "exit_code": 1,
+      "result": "Failed at the has_geometry assertion; actual target has geometry object."
+    }
+  ],
+  "resource_snapshot": {
+    "memory_available": "approximately 3.7 GiB",
+    "tmp_available": "approximately 3.2 GiB",
+    "repository_filesystem_available": "approximately 4.3 GiB",
+    "repository_filesystem_usage_percent": 93,
+    "build_run_during_stage_0": false,
+    "mission_runner_rebuilt": false
+  },
+  "safety": {
+    "sitl_started": false,
+    "webots_started": false,
+    "mavlink_runtime_used": false,
+    "external_endpoint_contacted": false,
+    "mission_upload_performed": false,
+    "actuator_or_flight_control_output_generated": false
+  },
+  "follow_up": {
+    "current_status": "IMPLEMENTATION_IN_PROGRESS",
+    "ordinary_interactive_offline_mode": "offline_in_memory",
+    "interactive_request_path": "frontend POST /command -> server.py -> production Layer 1-4 pipeline with in-memory Layer 4 transport -> canonical-v2 state -> production Layer 5 RuntimeAdvisoryAdapter -> serialized backend response -> frontend rendering",
+    "dashboard_mount": "/dashboard with separately namespaced /dashboard-api/",
+    "layer4_input_fault_evidence": {
+      "critical_signal_count": 7,
+      "qualities_tested": ["missing", "stale", "invalid"],
+      "scenario_count": 21,
+      "result": "Required evidence faults are rejected by the production adapter or canonical producer before a valid canonical state reaches Layer 5; backend reports Layer 5 NOT_ASSESSED and submission NOT_REACHED.",
+      "stale_true_heading_rejection_stage": "canonical_state_from_telemetry",
+      "other_required_stale_signal_rejection_stage": "ArduPilotAdapter::get_vehicle_state",
+      "production_contracts_changed": false
+    },
+    "optional_warning_input_evidence": {
+      "signal_count": 7,
+      "qualities_tested": ["missing", "stale", "invalid"],
+      "scenario_count": 21,
+      "actual_layer4_to_layer5_missing_stale_handoff_signals": [
+        "pitch_deg",
+        "roll_deg",
+        "airspeed_mps",
+        "fuel_remaining_percent",
+        "energy_state"
+      ],
+      "canonical_unavailable_reason_values": [
+        "SOURCE_FIELD_NOT_PUBLISHED",
+        "STALE_AT_SNAPSHOT"
+      ],
+      "non_finite_values_on_emitted_optional_fields": "Rejected by canonical construction; Layer 5 NOT_ASSESSED.",
+      "heading_deg_limitation": "Not emitted by canonical-v2. Injected missing/stale/invalid compass heading is visible as Layer 4 input quality; canonical field remains absent and Layer 5 reports MISSING, not the injected quality.",
+      "altitude_agl_m_limitation": "Missing/stale values become canonical UNAVAILABLE but prevent the tested AGL waypoint at Layer 3; Layer 5 is not reached."
+    },
+    "layer4_input_quality_is_rendered": "Interactive UI shows the injected signal, quality, canonical state production, field-emission status, and rejection stage where available.",
+    "healthy_handoff": "The interactive frontend acceptance test verifies Layer 5 observed fields equal the Layer 4 canonical document.",
+    "follow_up_tests": [
+      {
+        "command": "node demo/tests/test_frontend.js",
+        "exit_code": 0,
+        "result": "13 passed, including healthy real-backend interactive flow, required faults, optional warning faults, and visible Layer 3 blocks for missing/stale AGL."
+      },
+      {
+        "command": "python -m pytest demo/tests/test_interactive_console_observability.py demo/tests/test_dashboard_observability.py -q",
+        "exit_code": 0,
+        "result": "11 passed."
+      },
+      {
+        "command": "node --test demo/tests/frontend_startup.test.js",
+        "exit_code": 0,
+        "result": "18 passed."
+      },
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 FIVE_LAYER_HARNESS=/tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness PYTHONPATH=CNL-Normalizer-main .venv/bin/python -m unittest demo.tests.test_five_layer_functional_integration.FiveLayerFunctionalIntegrationTests.test_complete_pipeline_quality_recovery_and_non_interference",
+        "exit_code": 0,
+        "result": "1 passed; 90 deterministic harness invocations including critical and optional evidence cases."
+      },
+      {
+        "command": "cmake --build /tmp/l5-hardening-build-20261112 --target five_layer_functional_harness -j1",
+        "exit_code": 0,
+        "result": "Rebuilt the updated offline harness with -j1."
+      },
+      {
+        "command": "node --test --test-name-pattern='optional warning faults' demo/tests/test_frontend.js",
+        "exit_code": 0,
+        "result": "1 passed; the actual interactive backend and UI were exercised for Layer 4 optional-warning inputs."
+      },
+      {
+        "command": "git diff --check",
+        "exit_code": 0,
+        "result": "Passed."
+      }
+    ],
+    "geometry_discrepancy": {
+      "status": "RESOLVED_TEST_EXPECTATION",
+      "evidence": "The focused test was updated to check the actual deterministic geometry object and passes.",
+      "historical_origin": "INDETERMINATE because the relevant source/test files were untracked.",
+      "layer3_contract_or_production_change": false
+    },
+    "current_protected_hashes_sha256": {
+      "demo/backend/mission_runner": "1695901970cc1e86a62560140698c3af81ef0778f64b354e02b995c5211be4d5",
+      "CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp": "92d800b3e0ef7f350880564e4de3d32adeee03689156c5a464f12c7cead233d5",
+      "CFR-Validator-main/src/layer5/runtime_advisory.cpp": "b601f7df11e6645975c5da0ee39cefe3052ae7f6adefa3d419eeb40d3613c5f5"
+    },
+    "limitations": [
+      "Missing, stale, and invalid required critical signals do not reach Layer 5 as canonical-v2 evidence under existing producer/validator contracts; Layer 5 correctly remains NOT_ASSESSED.",
+      "Compass heading_deg is not represented in canonical-v2; its injected quality cannot be propagated beyond the Layer 4 input boundary.",
+      "Missing/stale altitude_agl_m prevents the selected AGL-referenced waypoint at Layer 3, so Layer 5 cannot be assessed for those end-to-end scenarios.",
+      "The geometry assertion is corrected, but its historical origin is not provable.",
+      "No full interactive five-layer acceptance verdict is established.",
+      "No live telemetry, SITL, Webots, MAVLink, or flight acceptance is established."
+    ],
+    "staged_or_committed": false,
+    "mission_runner_rebuilt": false
+  },
+  "limitations": [
+    "Current Stage 0 evidence does not establish full five-layer interactive acceptance.",
+    "Required missing/stale critical signals cannot reach Layer 5 as valid canonical v2 input under the current producer and validator behavior.",
+    "Historical origin of the geometry test mismatch is indeterminate because the relevant source files are untracked."
+  ]
+}
