@@ -1,0 +1,262 @@
+{
+ "delay_2ms": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 1.7044038287286258,
+   "peak_err_deg": 0.047448108862223295,
+   "IAE_3to6": 4.317356991563902
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 8.174093272649047,
+   "peak_err_deg": 0.027106210660852247,
+   "IAE_3to6": 4.396312138087319
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 2.630834374660541,
+   "peak_err_deg": 0.04312364889388825,
+   "IAE_3to6": 4.369160952439186
+  }
+ },
+ "delay_8ms": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 1.9485918182451845,
+   "peak_err_deg": 0.048121419175022474,
+   "IAE_3to6": 4.307319177077838
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 9.2351007480036,
+   "peak_err_deg": 0.029629849656998324,
+   "IAE_3to6": 4.4512645103015664
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 3.292044363079841,
+   "peak_err_deg": 0.20436086198586692,
+   "IAE_3to6": 4.8621619143156805
+  }
+ },
+ "delay_16ms": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 4.642137780361454,
+   "peak_err_deg": 0.0483915675114478,
+   "IAE_3to6": 4.352701485330321
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 12.428020816871193,
+   "peak_err_deg": 0.052242874723918684,
+   "IAE_3to6": 4.628417160627407
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 6.552821078445279,
+   "peak_err_deg": 0.3097808729638039,
+   "IAE_3to6": 4.870676225499559
+  }
+ },
+ "delay_24ms": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 8.546221261718086,
+   "peak_err_deg": 0.05142665376057241,
+   "IAE_3to6": 4.454449275263355
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 17.29357611264267,
+   "peak_err_deg": 0.5353967352432714,
+   "IAE_3to6": 5.379426942990652
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 7.528899900357688,
+   "peak_err_deg": 0.44627949747298895,
+   "IAE_3to6": 4.781811996055248
+  }
+ },
+ "delay_32ms": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 12.636557750867933,
+   "peak_err_deg": 0.3111650868283131,
+   "IAE_3to6": 4.5747798352916185
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 20.55787112235651,
+   "peak_err_deg": 0.8687382554572454,
+   "IAE_3to6": 5.307165070273502
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 11.626158851583336,
+   "peak_err_deg": 0.6114212406196227,
+   "IAE_3to6": 5.0374861084280385
+  }
+ },
+ "delay_40ms": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 17.225054912184124,
+   "peak_err_deg": 0.5876665196051639,
+   "IAE_3to6": 5.972386797403823
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 25.560556004624374,
+   "peak_err_deg": 1.2807318397792815,
+   "IAE_3to6": 7.809588022906266
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 15.237445354738103,
+   "peak_err_deg": 0.8002119285365371,
+   "IAE_3to6": 5.676901443458427
+  }
+ },
+ "eff_0.6": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 1.7044038287286258,
+   "peak_err_deg": 0.04883610867786828,
+   "IAE_3to6": 5.9360420838687995
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 8.174093272649047,
+   "peak_err_deg": 0.02794562343609186,
+   "IAE_3to6": 6.183148539849978
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 2.630834374660541,
+   "peak_err_deg": 0.04256481797056023,
+   "IAE_3to6": 6.103103179456022
+  }
+ },
+ "eff_0.4": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 1.7044038287286258,
+   "peak_err_deg": 0.051936733901691665,
+   "IAE_3to6": 8.10694191810508
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 8.174093272649047,
+   "peak_err_deg": 0.03288306478938037,
+   "IAE_3to6": 8.472701168689348
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 2.630834374660541,
+   "peak_err_deg": 0.04648581572452856,
+   "IAE_3to6": 8.575285254299194
+  }
+ },
+ "eff_0.25": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 1.7044038287286258,
+   "peak_err_deg": 0.05809754457646295,
+   "IAE_3to6": 12.026851947173759
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 8.174093272649047,
+   "peak_err_deg": 0.041744669778726894,
+   "IAE_3to6": 12.57237550174832
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 2.630834374660541,
+   "peak_err_deg": 0.05823341536260811,
+   "IAE_3to6": 13.676467179476708
+  }
+ },
+ "eff_0.15": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 1.7044038287286258,
+   "peak_err_deg": 0.06470706108771017,
+   "IAE_3to6": 18.72848854499234
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 8.174093272649047,
+   "peak_err_deg": 0.054290042037435,
+   "IAE_3to6": 19.074371808727882
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 2.630834374660541,
+   "peak_err_deg": 0.08506217963253873,
+   "IAE_3to6": 21.998064109547375
+  }
+ },
+ "gust_0.02Nm": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 1.7044038287286258,
+   "peak_err_deg": 0.3962696338678907,
+   "IAE_3to6": 4.463594800685664
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 8.174093272649047,
+   "peak_err_deg": 0.1586535655273884,
+   "IAE_3to6": 4.308570322106086
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 2.630834374660541,
+   "peak_err_deg": 0.09466275886190216,
+   "IAE_3to6": 4.176721592356704
+  }
+ },
+ "gust_0.05Nm": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 1.7044038287286258,
+   "peak_err_deg": 0.9352577642150409,
+   "IAE_3to6": 4.695842284142238
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 8.174093272649047,
+   "peak_err_deg": 0.4135305295654132,
+   "IAE_3to6": 4.189315007619824
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 2.630834374660541,
+   "peak_err_deg": 0.32615122589196566,
+   "IAE_3to6": 4.150888640503962
+  }
+ },
+ "gust_0.08Nm": {
+  "pid": {
+   "diverged": 0,
+   "overshoot_pct": 1.7044038287286258,
+   "peak_err_deg": 1.707768685180112,
+   "IAE_3to6": 5.031141492164588
+  },
+  "indi_act": {
+   "diverged": 0,
+   "overshoot_pct": 8.174093272649047,
+   "peak_err_deg": 1.5137225928691442,
+   "IAE_3to6": 4.380813849247609
+  },
+  "indi_cmd": {
+   "diverged": 0,
+   "overshoot_pct": 2.630834374660541,
+   "peak_err_deg": 1.5490609460468203,
+   "IAE_3to6": 4.3769777205360025
+  }
+ }
+}

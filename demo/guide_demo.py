@@ -284,6 +284,12 @@ class DemoHandler(BaseHTTPRequestHandler):
             body=json.loads(self.rfile.read(length))
             if not isinstance(body,dict):raise ValueError('Object required')
             record=perform(body.get('command'),body.get('scenario','normal'))
+            if body.get('research') is True:
+                try:
+                    from demo.research_extension import evaluate
+                    record['research_annex'] = evaluate(record)
+                except ImportError as exc:
+                    record['research_annex'] = {'status':'UNAVAILABLE','authority':False,'reason':str(exc)}
         except (ValueError,TypeError) as err:
             return self.send_json(400,{'error':str(err)})
         except Exception as err:
