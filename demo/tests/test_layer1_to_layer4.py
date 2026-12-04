@@ -81,6 +81,9 @@ class Layer1ToLayer4IntegrationTests(unittest.TestCase):
 
         cls._temporary_directory = tempfile.TemporaryDirectory(prefix="layers1-4-integration-")
         cls.build_directory = Path(cls._temporary_directory.name) / "build"
+        archived_headers = os.environ.get("USE_ARCHIVED_MAVLINK_HEADERS", "OFF")
+        if archived_headers not in ("ON", "OFF"):
+            raise ValueError("USE_ARCHIVED_MAVLINK_HEADERS must be ON or OFF")
         configure = subprocess.run(
             [
                 "cmake",
@@ -90,6 +93,7 @@ class Layer1ToLayer4IntegrationTests(unittest.TestCase):
                 str(cls.build_directory),
                 "-DBUILD_TESTS=ON",
                 "-DBUILD_INTEGRATION_TESTS=OFF",
+                f"-DUSE_ARCHIVED_MAVLINK_HEADERS={archived_headers}",
             ],
             cwd=ROOT,
             capture_output=True,

@@ -10,10 +10,14 @@ NORMALIZER = ROOT / "CNL-Normalizer-main"
 sys.path.insert(0, str(NORMALIZER))
 from cfr_builder.pipeline import build_cfr_from_command
 
+HARNESS_BUILD_DIR = Path(os.environ.get(
+    "FYP_OFFLINE_HARNESS_BUILD_DIR",
+    str(ROOT / "CFR-Validator-main" / "build" / "harness_offline"),
+))
 HARNESS = Path(os.environ.get(
     "FIVE_LAYER_HARNESS",
-    "/tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness",
-))
+    str(HARNESS_BUILD_DIR / "tests" / "unit" / "five_layer_functional_harness"),
+)).resolve()
 
 CRITICAL = (
     "latitude_deg",
