@@ -25,7 +25,7 @@ from diagnostic_protocol import (
 )
 
 
-def test_config(port=9102):
+def make_diagnostic_config(port=9102):
     return DiagnosticConfig(
         port=port,
         deployment_id="deployment-test",
@@ -188,7 +188,7 @@ class FramedTransportTests(unittest.TestCase):
 
 class ProviderValidationTests(unittest.TestCase):
     def setUp(self):
-        self.config = test_config()
+        self.config = make_diagnostic_config()
         self.provider = DiagnosticProviderClient(self.config)
         self.session = {
             "provider_session_id": "provider-session",
@@ -281,7 +281,7 @@ class ProviderValidationTests(unittest.TestCase):
         listener.bind(("127.0.0.1", 0))
         listener.listen(1)
         listener.settimeout(3)
-        config = test_config(listener.getsockname()[1])
+        config = make_diagnostic_config(listener.getsockname()[1])
         provider = DiagnosticProviderClient(config)
         errors = []
 
@@ -325,7 +325,7 @@ class ProviderValidationTests(unittest.TestCase):
         listener.bind(("127.0.0.1", 0))
         listener.listen(2)
         listener.settimeout(3)
-        config = test_config(listener.getsockname()[1])
+        config = make_diagnostic_config(listener.getsockname()[1])
         provider = DiagnosticProviderClient(config)
         first_session_closed = threading.Event()
         allow_second_session = threading.Event()

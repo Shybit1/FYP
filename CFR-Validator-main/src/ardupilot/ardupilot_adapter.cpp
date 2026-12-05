@@ -989,7 +989,11 @@ bool FakeArduPilotTransport::supports_cancellation() const {
 bool FakeArduPilotTransport::is_telemetry_fresh(std::uint64_t current_time_ms) const {
     if (!config_.telemetry_fresh) return false;
     const auto snapshot = get_telemetry();
-    return snapshot.connected && snapshot.observed_at_ms == 0 || (current_time_ms - snapshot.observed_at_ms) <= config_.telemetry_max_age_ms;
+    // The deterministic fake uses zero as its synthetic timestamp sentinel.
+    if (!snapshot.connected) return false;
+    if (snapshot.observed_at_ms == 0) return true;
+    if (snapshot.observed_at_ms > current_time_ms) return false;
+    return (current_time_ms - snapshot.observed_at_ms) <= config_.telemetry_max_age_ms;
 }
 
 bool FakeArduPilotTransport::send_command(

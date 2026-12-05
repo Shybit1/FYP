@@ -1,0 +1,22 @@
+{
+  "item3_original.zip": {
+    "sha256": "1e113da5f391f86be0126fa8306d2368c90b6e60e0ca1c3d39be6d6170b85b86",
+    "members": {
+      "README_item3.md": "66a7d513e7db8d993ab014eaa4c4894b44a46337f2f2afef752936b6ea66e1a7",
+      "item3_jitter_tradeoff.png": "ec45aaad4b84f0b18b3dafa218543c7a1dc7958af561d4c1b6b0f6306c9b91c1",
+      "item3.py": "356389501dae1853a9bc6620e0ecdb65cf59a9ca2bc755d62fdc88ae354c39bd",
+      "item3_summary.json": "2176a56f406bc10d55ddf8d0ccb65866e623d0e7f24b69c53e20ab6b5a04a484",
+      "gains_item3.json": "79590b45ce895176adee75f330819bb5c6fe3ca36b66fb7e6da1a938d768c53f"
+    }
+  },
+  "item3_dependencies_original.zip": {
+    "sha256": "fe80e32c2a36ce858582043a8f8beb81d4922a4f5e6fabb863fc3ba0074e340c",
+    "members": {
+      "item2.py": "f64846951c88f6966c1780d5df529860699ea84663fa56cc83e8c8dcc8824cb0",
+      "latency_analysis.py": "fb897a2b577d8d1d76c19d814ae5587b2cc3b91b043e4830e3af5f476f138988",
+      "gains_item2.json": "b674eed2a9387cbee8af341525f852f5be024c57f28ce43cfbddc11cd0bc4f99",
+      "item3_heldout.json": "41650868f9d771ca6c40755d2c4e714b98e9122a35ca7888b975d231ce5a4cde",
+      "item3_latency.json": "524492d42da820da015a7a3472587361c9a0db035e28dc1ec4d17c2041c0a099"
+    }
+  }
+}
