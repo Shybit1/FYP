@@ -1,0 +1,830 @@
+{
+  "cases": [
+    {
+      "assessment": {
+        "all_objectives_achievable": true,
+        "allocation_count": 0,
+        "dropped_history_records": 0,
+        "evidence_classified": true,
+        "evidence_complete": true,
+        "execution_commands_emitted": false,
+        "faults": [],
+        "history": [
+          {
+            "detail": "NORMAL: Normal operation; no active faults detected",
+            "timestamp_ms": 1000,
+            "type": "ASSESSMENT"
+          },
+          {
+            "detail": "Normal operation; no active faults detected",
+            "timestamp_ms": 1000,
+            "type": "RECOVERY_DECISION"
+          }
+        ],
+        "history_truncated": false,
+        "recovery_established": true,
+        "signals": [
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "latitude_deg",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 37.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "longitude_deg",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": -122.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "altitude_amsl_m",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 100.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_north_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_east_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_down_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "heading_deg_true_north",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 90.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "heading_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 90.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "pitch_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "roll_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "altitude_agl_m",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 60.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "airspeed_mps",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 20.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "fuel_remaining_percent",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 80.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "energy_state",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.9
+          }
+        ],
+        "simulation_only": true,
+        "state": "NORMAL",
+        "unavailable_signals": [],
+        "unresolved_conditions": []
+      },
+      "case": "complete_fixture",
+      "input_provenance": "offline_deterministic_fixture_only",
+      "status": "ASSESSED"
+    },
+    {
+      "assessment": {
+        "all_objectives_achievable": true,
+        "allocation_count": 0,
+        "dropped_history_records": 0,
+        "evidence_classified": true,
+        "evidence_complete": false,
+        "execution_commands_emitted": false,
+        "faults": [
+          {
+            "category": "SENSOR_MISSING",
+            "component": "latitude_deg",
+            "description": "Required sensor signal is missing",
+            "detected_at_ms": 1000,
+            "fault_id": "L5F-000001",
+            "severity": "CRITICAL",
+            "status": "ACTIVE"
+          }
+        ],
+        "history": [
+          {
+            "detail": "L5F-000001 SENSOR_MISSING latitude_deg CRITICAL Required sensor signal is missing",
+            "timestamp_ms": 1000,
+            "type": "FAULT_DETECTED"
+          },
+          {
+            "detail": "CRITICAL: Critical fault remains active; safe recovery is not established",
+            "timestamp_ms": 1000,
+            "type": "ASSESSMENT"
+          },
+          {
+            "detail": "Critical fault remains active; safe recovery is not established",
+            "timestamp_ms": 1000,
+            "type": "RECOVERY_DECISION"
+          }
+        ],
+        "history_truncated": false,
+        "recovery_established": false,
+        "signals": [
+          {
+            "availability": "UNAVAILABLE",
+            "freshness_limit_ms": 0,
+            "observed_at_ms": 0,
+            "provenance": "",
+            "reason": "Required signal is missing",
+            "signal_id": "latitude_deg",
+            "status": "MISSING",
+            "validity": "UNKNOWN",
+            "value": null
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "longitude_deg",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": -122.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "altitude_amsl_m",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 100.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_north_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_east_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_down_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "heading_deg_true_north",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 90.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "heading_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 90.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "pitch_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "roll_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "altitude_agl_m",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 60.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "airspeed_mps",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 20.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "fuel_remaining_percent",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 80.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "energy_state",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.9
+          }
+        ],
+        "simulation_only": true,
+        "state": "CRITICAL",
+        "unavailable_signals": [],
+        "unresolved_conditions": [
+          "latitude_deg: required signal is missing"
+        ]
+      },
+      "case": "missing_required_signal",
+      "input_provenance": "offline_deterministic_fixture_only",
+      "status": "ASSESSED"
+    },
+    {
+      "assessment": {
+        "all_objectives_achievable": true,
+        "allocation_count": 0,
+        "dropped_history_records": 0,
+        "evidence_classified": true,
+        "evidence_complete": false,
+        "execution_commands_emitted": false,
+        "faults": [
+          {
+            "category": "TELEMETRY_STALE",
+            "component": "altitude_amsl_m",
+            "description": "Sensor telemetry is missing a timestamp, future-dated, or stale",
+            "detected_at_ms": 1000,
+            "fault_id": "L5F-000001",
+            "severity": "CRITICAL",
+            "status": "ACTIVE"
+          }
+        ],
+        "history": [
+          {
+            "detail": "L5F-000001 TELEMETRY_STALE altitude_amsl_m CRITICAL Sensor telemetry is missing a timestamp, future-dated, or stale",
+            "timestamp_ms": 1000,
+            "type": "FAULT_DETECTED"
+          },
+          {
+            "detail": "CRITICAL: Critical fault remains active; safe recovery is not established",
+            "timestamp_ms": 1000,
+            "type": "ASSESSMENT"
+          },
+          {
+            "detail": "Critical fault remains active; safe recovery is not established",
+            "timestamp_ms": 1000,
+            "type": "RECOVERY_DECISION"
+          }
+        ],
+        "history_truncated": false,
+        "recovery_established": false,
+        "signals": [
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "latitude_deg",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 37.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "longitude_deg",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": -122.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 800,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "altitude_amsl_m",
+            "status": "STALE",
+            "validity": "VALID",
+            "value": 100.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_north_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_east_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_down_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "heading_deg_true_north",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 90.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "heading_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 90.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "pitch_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "roll_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "altitude_agl_m",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 60.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "airspeed_mps",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 20.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "fuel_remaining_percent",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 80.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "energy_state",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.9
+          }
+        ],
+        "simulation_only": true,
+        "state": "CRITICAL",
+        "unavailable_signals": [],
+        "unresolved_conditions": [
+          "altitude_amsl_m: telemetry is stale"
+        ]
+      },
+      "case": "stale_required_signal",
+      "input_provenance": "offline_deterministic_fixture_only",
+      "status": "ASSESSED"
+    },
+    {
+      "case": "malformed_duplicate_signal_id",
+      "execution_commands_emitted": false,
+      "input_provenance": "offline_deterministic_fixture_only",
+      "reason": "Signal identifiers must be unique and non-empty",
+      "status": "REJECTED"
+    },
+    {
+      "assessment": {
+        "all_objectives_achievable": true,
+        "allocation_count": 0,
+        "dropped_history_records": 0,
+        "evidence_classified": false,
+        "evidence_complete": true,
+        "execution_commands_emitted": false,
+        "faults": [
+          {
+            "category": "SIGNAL_UNCLASSIFIED",
+            "component": "vendor_private_signal",
+            "description": "Signal has no approved registry criticality",
+            "detected_at_ms": 1000,
+            "fault_id": "L5F-000001",
+            "severity": "UNCLASSIFIED",
+            "status": "ACTIVE"
+          }
+        ],
+        "history": [
+          {
+            "detail": "L5F-000001 SIGNAL_UNCLASSIFIED vendor_private_signal UNCLASSIFIED Signal has no approved registry criticality",
+            "timestamp_ms": 1000,
+            "type": "FAULT_DETECTED"
+          },
+          {
+            "detail": "DEGRADED: Current recovery is not established because evidence is incomplete, unreliable, or unclassified",
+            "timestamp_ms": 1000,
+            "type": "ASSESSMENT"
+          },
+          {
+            "detail": "Current recovery is not established because evidence is incomplete, unreliable, or unclassified",
+            "timestamp_ms": 1000,
+            "type": "RECOVERY_DECISION"
+          }
+        ],
+        "history_truncated": false,
+        "recovery_established": false,
+        "signals": [
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "latitude_deg",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 37.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "longitude_deg",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": -122.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "altitude_amsl_m",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 100.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_north_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_east_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "velocity_down_mps",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "heading_deg_true_north",
+            "status": "HEALTHY",
+            "validity": "VALID",
+            "value": 90.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "heading_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 90.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "pitch_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "roll_deg",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "altitude_agl_m",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 60.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "airspeed_mps",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 20.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "fuel_remaining_percent",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 80.0
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "energy_state",
+            "status": "OBSERVED",
+            "validity": "VALID",
+            "value": 0.9
+          },
+          {
+            "availability": "AVAILABLE",
+            "freshness_limit_ms": 100,
+            "observed_at_ms": 1000,
+            "provenance": "offline_deterministic_fixture_only",
+            "reason": "",
+            "signal_id": "vendor_private_signal",
+            "status": "UNCLASSIFIED",
+            "validity": "VALID",
+            "value": 1.0
+          }
+        ],
+        "simulation_only": true,
+        "state": "DEGRADED",
+        "unavailable_signals": [],
+        "unresolved_conditions": [
+          "vendor_private_signal: criticality is UNCLASSIFIED; signal is not approved for assessment"
+        ]
+      },
+      "case": "incompatible_unregistered_signal",
+      "input_provenance": "offline_deterministic_fixture_only",
+      "status": "ASSESSED"
+    }
+  ],
+  "control_requests_supplied": false,
+  "recorded_canonical_observation_assessed": false,
+  "recorded_canonical_observation_reason": "Package B replay cannot produce canonical state because GPS_RAW_INT yaw is zero and true-north heading is unavailable.",
+  "schema": "level3_health_assessment_fixture_metrics.v1",
+  "source": "existing deterministic Layer 5 FaultRecoveryMonitor"
+}

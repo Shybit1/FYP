@@ -1,0 +1,1 @@
+eec5389b01d21ecd955b8b6a278b1279cc660fb089b00fa50ed8459f1119d8d8  build/sitl/bin/arducopter

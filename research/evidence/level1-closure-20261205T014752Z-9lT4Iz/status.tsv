@@ -1,0 +1,10 @@
+stage	exit_code
+harness_build	0
+harness_execution	0
+trajectory	0
+runner_build	0
+python_regression	0
+frontend	0
+native_config	0
+native_build	0
+native_tests	0

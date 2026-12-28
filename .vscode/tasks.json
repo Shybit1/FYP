@@ -1,0 +1,26 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Assemble Level3 Package A evidence",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-lc",
+				"set -euo pipefail\ncd /workspaces/FYP\nmkdir -p research/evidence/level3_packageA/raw\nfor f in waf_configure.log waf_build.log waf_copter_target.log waf_copter_target.time.txt revision.txt build_storage.txt runtime_second_start.log; do cp -- \"/tmp/level3_packageA/$f\" research/evidence/level3_packageA/raw/\"$f\"; done\nif [ -f /workspaces/FYP/research/evidence/level3_packageA/python-freeze.txt ]; then cp -- /workspaces/FYP/research/evidence/level3_packageA/python-freeze.txt research/evidence/level3_packageA/raw/python-freeze.txt\nelif [ -f /tmp/level3_packageA/python-freeze.txt ]; then cp -- /tmp/level3_packageA/python-freeze.txt research/evidence/level3_packageA/raw/python-freeze.txt\nelse echo 'missing python-freeze.txt' >&2; exit 1; fi\ncat > research/evidence/level3_packageA/raw/pymavlink_passive_heartbeat.txt <<'EOF'\n{\"heartbeat\":{\"type\":2,\"autopilot\":3,\"base_mode\":81,\"custom_mode\":0,\"mavlink_version\":3,\"system_status\":3},\"summary\":{\"message_count\":2,\"types\":[\"HEARTBEAT\",\"TIMESYNC\"]}}\nEOF\ngit rev-parse HEAD > research/evidence/level3_packageA/raw/git_head.txt\ngit describe --tags --exact-match HEAD > research/evidence/level3_packageA/raw/git_describe_tag.txt\nmatches=$(pgrep -afi 'ardupilot|arducopter|/copter|copter' || true)\nif [ -n \"$matches\" ]; then printf '%s\\n' \"$matches\" | while IFS= read -r line; do pid=${line%% *}; case \"$pid\" in ''|*[!0-9]*) ;; *) kill \"$pid\" 2>/dev/null || true ;; esac; done; sleep 1; fi\nif pgrep -afi 'ardupilot|arducopter|/copter|copter' >/tmp/level3_ardupilot_check.txt; then echo 'ArduPilot process remains:' >&2; cat /tmp/level3_ardupilot_check.txt >&2; exit 1; fi\nrm -f /workspaces/FYP/FYP_Level3_PackageA_Evidence.zip\ncd /workspaces/FYP\nzip -r -q FYP_Level3_PackageA_Evidence.zip research/evidence/level3_packageA\nprintf 'HEAD='; cat research/evidence/level3_packageA/raw/git_head.txt\nprintf 'TAG='; cat research/evidence/level3_packageA/raw/git_describe_tag.txt\nprintf 'ARCHIVE='; sha256sum FYP_Level3_PackageA_Evidence.zip\nprintf 'SIZE='; stat -c '%s bytes' FYP_Level3_PackageA_Evidence.zip\nprintf 'RAW_REQUIRED:\\n'; ls -l research/evidence/level3_packageA/raw/{waf_configure.log,waf_build.log,waf_copter_target.log,waf_copter_target.time.txt,revision.txt,build_storage.txt,python-freeze.txt,runtime_second_start.log,pymavlink_passive_heartbeat.txt,git_head.txt,git_describe_tag.txt}\nprintf 'ZIP_ENTRIES='; unzip -Z1 FYP_Level3_PackageA_Evidence.zip | wc -l\n"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run Level3 Package assembly",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"/tmp/assemble_level3_packageA.sh"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

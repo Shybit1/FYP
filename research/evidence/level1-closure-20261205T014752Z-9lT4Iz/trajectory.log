@@ -1,0 +1,39 @@
+{
+  "scope": "recorded AGL waypoint fixture only; no general trajectory or flight certification",
+  "results": [
+    {
+      "scenario": "normal_processing",
+      "points": 30,
+      "duration_s": 29,
+      "max_descent_mps": 4.965517241379331,
+      "descent_limit_mps": 5.0,
+      "vertical_velocity_interval_mismatch_mps": 2.042810365310288e-14,
+      "max_reported_horizontal_speed_mps": 0.490566354497612,
+      "endpoint_matches_fixture": true,
+      "pass": true
+    },
+    {
+      "scenario": "degraded_telemetry",
+      "points": 30,
+      "duration_s": 29,
+      "max_descent_mps": 4.965517241379331,
+      "descent_limit_mps": 5.0,
+      "vertical_velocity_interval_mismatch_mps": 2.042810365310288e-14,
+      "max_reported_horizontal_speed_mps": 0.490566354497612,
+      "endpoint_matches_fixture": true,
+      "pass": true
+    },
+    {
+      "scenario": "layer5_non_interference",
+      "points": 30,
+      "duration_s": 29,
+      "max_descent_mps": 4.965517241379331,
+      "descent_limit_mps": 5.0,
+      "vertical_velocity_interval_mismatch_mps": 2.042810365310288e-14,
+      "max_reported_horizontal_speed_mps": 0.490566354497612,
+      "endpoint_matches_fixture": true,
+      "pass": true
+    }
+  ],
+  "pass": true
+}

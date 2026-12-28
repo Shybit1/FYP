@@ -1,0 +1,114 @@
+{
+  "assessment_date": "2026-12-06",
+  "constraints": {
+    "actuator_control": false,
+    "arming": false,
+    "fabricated_telemetry": false,
+    "flight_commands": false,
+    "health_advisory_only": true,
+    "mission_upload": false,
+    "mode_commands": false,
+    "network_namespace_isolation": true,
+    "physical_aircraft": false,
+    "public_endpoints": false,
+    "retraining": false
+  },
+  "deliverables": [
+    "00_EXECUTIVE_SUMMARY.md",
+    "01_HEADER_COMPATIBILITY.md",
+    "02_CANONICAL_STATE_REPLAY.md",
+    "03_DETERMINISTIC_HEALTH_VALIDATION.md",
+    "04_ML_COMPATIBILITY_VERDICT.md",
+    "05_RUNTIME_BENCHMARKS.md",
+    "06_REGRESSION_RESULTS.md",
+    "07_FINAL_SITL_LIMITATIONS.md",
+    "08_UPDATED_CLAIM_EVIDENCE_MATRIX.md",
+    "canonical_state_metrics.json",
+    "health_assessment_metrics.json",
+    "runtime_metrics.json",
+    "package_c_manifest.json"
+  ],
+  "firmware": {
+    "commit": "92b0cd788ec29406f26c6f9c31d5ceedbd1cc538",
+    "mavlink_commit": "bb87bc7390af7f21d9ad33a45c8be02997fecd24",
+    "pymavlink_commit": "8ba67079211a4315681bc84a44c37b383448d664",
+    "tag": "Copter-4.6.3"
+  },
+  "frozen_commit": "76f052586d107cf8c6e8a433f1678aeef453878c",
+  "frozen_tag": "v1.0.0-offline",
+  "original_capture": {
+    "path": "raw/passive_requested_mavlink.jsonl",
+    "records": 15703,
+    "sha256": "28d135f68d6d79ad3b67e3f3df4203e283296641bb005fbe929e46fb89cec383"
+  },
+  "package": "FYP_Level3_PackageC_Evidence",
+  "package_branch": "package-c-observability-20261206",
+  "raw_evidence": [
+    "00_EXECUTIVE_SUMMARY.md",
+    "01_HEADER_COMPATIBILITY.md",
+    "02_CANONICAL_STATE_REPLAY.md",
+    "03_DETERMINISTIC_HEALTH_VALIDATION.md",
+    "04_ML_COMPATIBILITY_VERDICT.md",
+    "05_RUNTIME_BENCHMARKS.md",
+    "06_REGRESSION_RESULTS.md",
+    "07_FINAL_SITL_LIMITATIONS.md",
+    "08_UPDATED_CLAIM_EVIDENCE_MATRIX.md",
+    "canonical_state_metrics.json",
+    "health_assessment_fixture_report.cpp",
+    "health_assessment_metrics.json",
+    "raw/git_branch.txt",
+    "raw/git_frozen_tag_commit.txt",
+    "raw/git_head.txt",
+    "raw/health_assessment_fixture_report.cpp",
+    "raw/implementation.diff",
+    "raw/offline_ctest.log",
+    "raw/offline_full_build.log",
+    "raw/original_capture.sha256",
+    "raw/passive_requested_mavlink.jsonl",
+    "raw/pinned_adapter_build.log",
+    "raw/pinned_configure.log",
+    "raw/pinned_full_build.log",
+    "raw/recorded_canonical_state_replay.cpp",
+    "raw/replay_output.json",
+    "raw/run_isolated_runtime_benchmark.py",
+    "raw/run_package_c_validation.sh",
+    "raw/runtime_capture.sha256",
+    "raw/runtime_dashboard.log",
+    "raw/runtime_metrics.json",
+    "raw/runtime_observed_mavlink.jsonl",
+    "raw/runtime_sitl.log",
+    "recorded_canonical_state_replay.cpp",
+    "run_isolated_runtime_benchmark.py",
+    "run_package_c_validation.sh",
+    "runtime_metrics.json"
+  ],
+  "repository": "Shybit1/FYP",
+  "tag_commit": "8fb5efe54e65f267da4ceeb6c402b826d5047a48",
+  "verification": {
+    "adapter_tests": {
+      "failed": 0,
+      "passed": 123,
+      "skipped": 1
+    },
+    "archived_registered_ctest": {
+      "failed": 0,
+      "integration_replay_enabled": true,
+      "passed": 9
+    },
+    "guide_acceptance": {
+      "guide_samples_failed": 0,
+      "guide_samples_passed": 38,
+      "pytest": 19,
+      "unittest": 11
+    },
+    "layer5_fault_recovery_tests": {
+      "failed": 0,
+      "passed": 25
+    },
+    "pinned_registered_ctest": {
+      "failed": 0,
+      "integration_replay_enabled": false,
+      "passed": 8
+    }
+  }
+}

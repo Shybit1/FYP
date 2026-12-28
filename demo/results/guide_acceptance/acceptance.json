@@ -1,15 +1,15 @@
 {
   "schema": "guide_mock_acceptance.v1",
-  "created_utc": "2026-12-02T00:47:12.209996+00:00",
+  "created_utc": "2026-12-06T18:44:10.812483+00:00",
   "sample_count": 38,
   "passed": 38,
   "failed": 0,
-  "median_wall_ms": 162.25,
-  "max_wall_ms": 929.2,
-  "min_wall_ms": 0.08,
-  "runner_sha256": "1695901970cc1e86a62560140698c3af81ef0778f64b354e02b995c5211be4d5",
-  "python": "3.13.5",
-  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "median_wall_ms": 165.04500000000002,
+  "max_wall_ms": 1434.32,
+  "min_wall_ms": 0.13,
+  "runner_sha256": "7404a0e8c3d849792e9fbe978883680013b0d8a845db0ff04b53c79d37f09aa7",
+  "python": "3.14.2",
+  "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39",
   "execution_boundary": "Layer1 source + archived runner for L2/L3/L5 + mock L4 + rebased archived canonical telemetry. NO production Layer4 adapter, no SITL, no hardware.",
   "cases": [
     {
@@ -19,8 +19,8 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 929.2,
-      "points": 3,
+      "elapsed_ms": 1434.32,
+      "points": 30,
       "layer5_state": "DEGRADED"
     },
     {
@@ -30,8 +30,8 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 161.48,
-      "points": 3,
+      "elapsed_ms": 167.38,
+      "points": 30,
       "layer5_state": "DEGRADED"
     },
     {
@@ -41,8 +41,8 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 161.79,
-      "points": 3,
+      "elapsed_ms": 166.15,
+      "points": 30,
       "layer5_state": "DEGRADED"
     },
     {
@@ -52,8 +52,8 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 165.25,
-      "points": 3,
+      "elapsed_ms": 166.05,
+      "points": 30,
       "layer5_state": "DEGRADED"
     },
     {
@@ -63,7 +63,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 162.2,
+      "elapsed_ms": 164.09,
       "points": 11,
       "layer5_state": "DEGRADED"
     },
@@ -74,7 +74,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 162.35,
+      "elapsed_ms": 163.61,
       "points": 11,
       "layer5_state": "DEGRADED"
     },
@@ -85,7 +85,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 161.71,
+      "elapsed_ms": 163.74,
       "points": 11,
       "layer5_state": "DEGRADED"
     },
@@ -96,7 +96,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 162.98,
+      "elapsed_ms": 163.42,
       "points": 11,
       "layer5_state": "DEGRADED"
     },
@@ -107,7 +107,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 167.44,
+      "elapsed_ms": 168.02,
       "points": 31,
       "layer5_state": "DEGRADED"
     },
@@ -118,7 +118,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 172.54,
+      "elapsed_ms": 166.34,
       "points": 31,
       "layer5_state": "DEGRADED"
     },
@@ -129,7 +129,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 184.3,
+      "elapsed_ms": 166.01,
       "points": 31,
       "layer5_state": "DEGRADED"
     },
@@ -140,7 +140,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 165.57,
+      "elapsed_ms": 168.13,
       "points": 31,
       "layer5_state": "DEGRADED"
     },
@@ -151,7 +151,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 168.05,
+      "elapsed_ms": 166.47,
       "points": 31,
       "layer5_state": "DEGRADED"
     },
@@ -162,7 +162,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 164.95,
+      "elapsed_ms": 166.23,
       "points": 31,
       "layer5_state": "DEGRADED"
     },
@@ -173,7 +173,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 164.34,
+      "elapsed_ms": 167.96,
       "points": 31,
       "layer5_state": "DEGRADED"
     },
@@ -184,7 +184,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 164.7,
+      "elapsed_ms": 166.43,
       "points": 31,
       "layer5_state": "DEGRADED"
     },
@@ -195,7 +195,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 163.57,
+      "elapsed_ms": 164.51,
       "points": 21,
       "layer5_state": "DEGRADED"
     },
@@ -206,7 +206,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 169.25,
+      "elapsed_ms": 164.63,
       "points": 21,
       "layer5_state": "DEGRADED"
     },
@@ -217,7 +217,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 164.61,
+      "elapsed_ms": 165.44,
       "points": 21,
       "layer5_state": "DEGRADED"
     },
@@ -228,7 +228,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS",
       "passed": true,
-      "elapsed_ms": 162.4,
+      "elapsed_ms": 164.65,
       "points": 21,
       "layer5_state": "DEGRADED"
     },
@@ -239,7 +239,7 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 0.25,
+      "elapsed_ms": 0.2,
       "failure": null
     },
     {
@@ -249,7 +249,7 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 0.08,
+      "elapsed_ms": 0.13,
       "failure": null
     },
     {
@@ -259,10 +259,10 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 9.9,
+      "elapsed_ms": 10.06,
       "failure": {
         "code": "UNSUPPORTED_EXECUTION_CAPABILITY",
-        "command_id": "cmd-120e141a8729453abf1aa129d84d3af9",
+        "command_id": "cmd-9df563ae60a24eb297a11545183794df",
         "failed_stage": "execution_capability",
         "message": "Formation execution capability is unavailable"
       }
@@ -274,10 +274,10 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 8.25,
+      "elapsed_ms": 11.16,
       "failure": {
         "code": "UNSUPPORTED_EXECUTION_CAPABILITY",
-        "command_id": "cmd-f7a954fab9e64650a3f75e1eec68630c",
+        "command_id": "cmd-deb102e6f6f0404bb6ea4e7315930fda",
         "failed_stage": "execution_capability",
         "message": "Formation execution capability is unavailable"
       }
@@ -289,7 +289,7 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 4.35,
+      "elapsed_ms": 5.26,
       "failure": {
         "code": "PIPELINE_RUNTIME_ERROR",
         "message": "Required canonical field is unavailable: latitude_deg"
@@ -302,7 +302,7 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 4.06,
+      "elapsed_ms": 5.07,
       "failure": {
         "code": "PIPELINE_RUNTIME_ERROR",
         "message": "Required canonical field is unavailable: latitude_deg"
@@ -315,7 +315,7 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 4.48,
+      "elapsed_ms": 4.93,
       "failure": {
         "code": "PIPELINE_RUNTIME_ERROR",
         "message": "Canonical field exceeds snapshot freshness: latitude_deg"
@@ -328,7 +328,7 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 4.3,
+      "elapsed_ms": 4.85,
       "failure": {
         "code": "PIPELINE_RUNTIME_ERROR",
         "message": "Canonical field exceeds snapshot freshness: latitude_deg"
@@ -341,7 +341,7 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 4.26,
+      "elapsed_ms": 4.64,
       "failure": {
         "code": "PIPELINE_RUNTIME_ERROR",
         "message": "Canonical v2 source identity is not the configured SITL"
@@ -354,7 +354,7 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 3.95,
+      "elapsed_ms": 4.55,
       "failure": {
         "code": "PIPELINE_RUNTIME_ERROR",
         "message": "Canonical v2 source identity is not the configured SITL"
@@ -367,10 +367,10 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 6.8,
+      "elapsed_ms": 8.74,
       "failure": {
         "code": "SCHEMA_FAILURE",
-        "command_id": "cmd-edfe14294c0e46608acb46fdce869ccc",
+        "command_id": "cmd-0fe271480f4e49c380a53e5b7e1b1120",
         "failed_stage": "schema_validation",
         "message": "Unsupported CFR schema version"
       }
@@ -382,10 +382,10 @@
       "observed": "REJECTED",
       "expected": "REJECTED",
       "passed": true,
-      "elapsed_ms": 7.8,
+      "elapsed_ms": 9.8,
       "failure": {
         "code": "SCHEMA_FAILURE",
-        "command_id": "cmd-75a52e5eef1140cdbaeb052561b2acb1",
+        "command_id": "cmd-ef8aff1233c84a9482c30588bd67f621",
         "failed_stage": "schema_validation",
         "message": "Unsupported CFR schema version"
       }
@@ -397,7 +397,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS_WITH_WARNING",
       "passed": true,
-      "elapsed_ms": 162.16,
+      "elapsed_ms": 165.88,
       "pitch_status": "UNAVAILABLE"
     },
     {
@@ -407,7 +407,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS_WITH_WARNING",
       "passed": true,
-      "elapsed_ms": 165.06,
+      "elapsed_ms": 166.3,
       "pitch_status": "UNAVAILABLE"
     },
     {
@@ -417,7 +417,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS_WITH_WARNING",
       "passed": true,
-      "elapsed_ms": 170.3,
+      "elapsed_ms": 166.35,
       "pitch_status": "UNAVAILABLE"
     },
     {
@@ -427,7 +427,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS_WITH_WARNING",
       "passed": true,
-      "elapsed_ms": 162.3,
+      "elapsed_ms": 167.39,
       "pitch_status": "UNAVAILABLE"
     },
     {
@@ -437,7 +437,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS_WITH_WARNING",
       "passed": true,
-      "elapsed_ms": 161.11,
+      "elapsed_ms": 166.13,
       "pitch_status": "UNAVAILABLE"
     },
     {
@@ -447,7 +447,7 @@
       "observed": "SUCCESS",
       "expected": "SUCCESS_WITH_WARNING",
       "passed": true,
-      "elapsed_ms": 160.88,
+      "elapsed_ms": 166.36,
       "pitch_status": "UNAVAILABLE"
     }
   ]

@@ -1,0 +1,13 @@
+{
+  "package":"FYP_Level3_PackageB_Evidence",
+  "assessment_date":"2026-12-05",
+  "repository":"Shybit1/FYP",
+  "frozen_tag":"v1.0.0-offline",
+  "frozen_commit":"76f052586d107cf8c6e8a433f1678aeef453878c",
+  "package_branch":"package-b-work-20261205",
+  "firmware":{"tag":"Copter-4.6.3","commit":"92b0cd788ec29406f26c6f9c31d5ceedbd1cc538","mavlink_submodule":"bb87bc7390af7f21d9ad33a45c8be02997fecd24"},
+  "python":{"python":"3.12.3","setuptools":"80.10.2","dronecan":"1.0.27","pymavlink":"2.4.50","pyserial":"3.5"},
+  "network_isolation":"namespace_loopback",
+  "constraints":{"physical_aircraft":false,"public_endpoints":false,"arming":false,"flight_commands":false,"mission_upload":false,"mode_commands":false,"retraining":false},
+  "acceptance":{"feasibility_established":true,"isolation_verified":true,"header_generation_verified":true,"actual_telemetry_measured":true,"ml_feature_compatibility":"rejected","hard_realtime_claim":false}
+}

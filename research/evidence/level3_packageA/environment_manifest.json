@@ -1,0 +1,61 @@
+{
+  "package": "FYP_Level3_PackageA",
+  "assessment_date": "2026-12-05",
+  "frozen_release": {
+    "repository": "Shybit1/FYP",
+    "tag": "v1.0.0-offline",
+    "commit": "76f052586d107cf8c6e8a433f1678aeef453878c",
+    "release_changed": false
+  },
+  "host": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "architecture": "x86_64",
+    "logical_cpus": 4,
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "memory_gib": 15,
+    "persistent_free_gib": 17,
+    "tmp_free_gib": 109,
+    "gcc": "13.3.0",
+    "gxx": "13.3.0",
+    "cmake": "3.28.3",
+    "default_python": "3.14.2",
+    "system_python": "3.12.3"
+  },
+  "firmware": {
+    "upstream": "ArduPilot/ardupilot",
+    "tag": "Copter-4.6.3",
+    "commit": "92b0cd788ec29406f26c6f9c31d5ceedbd1cc538",
+    "board": "sitl",
+    "target": "bin/arducopter",
+    "binary_size_bytes": 5451776
+  },
+  "python_isolation": {
+    "path": "/tmp/level3_packageA/sitl-venv",
+    "python": "3.12.3",
+    "empy": "3.3.4",
+    "pymavlink": "2.4.50",
+    "pyserial": "3.5",
+    "setuptools": "84.2.1",
+    "dronecan": "installed in repair step",
+    "system_default_changed": false
+  },
+  "native_dependencies_confirmed": [
+    "build-essential", "ccache", "gawk", "git", "make", "cmake",
+    "python3.12-dev", "python3.12-venv", "python3-pip",
+    "libtool", "libxml2-dev", "libxslt1-dev", "python3-lxml",
+    "python3-numpy", "python3-pexpect"
+  ],
+  "network_policy": {
+    "public_endpoints_exposed": false,
+    "physical_aircraft_used": false,
+    "arming_issued": false,
+    "flight_commands_issued": false,
+    "mission_upload_issued": false,
+    "default_listener_note": "Primary startup observed UDP 5501 and TCP 5762; strict loopback binding remains a required hardening change"
+  },
+  "prohibited_tools_used": {
+    "gazebo": false,
+    "webots": false,
+    "gpu": false
+  }
+}

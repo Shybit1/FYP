@@ -455,9 +455,11 @@ mavlink_message_t sys_status_packet(
     std::int8_t battery_remaining = 73
 ) {
     mavlink_message_t message{};
-    mavlink_msg_sys_status_pack(system_id, component_id, &message, 0, 0, 0,
-                                0, 12000, 100, battery_remaining, 0, 0,
-                                0, 0, 0, 0, 0, 0, 0);
+    mavlink_sys_status_t status{};
+    status.voltage_battery = 12000;
+    status.current_battery = 100;
+    status.battery_remaining = battery_remaining;
+    mavlink_msg_sys_status_encode(system_id, component_id, &message, &status);
     return message;
 }
 

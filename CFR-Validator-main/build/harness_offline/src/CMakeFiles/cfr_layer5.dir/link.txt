@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcfr_layer5.a CMakeFiles/cfr_layer5.dir/layer5/fault_recovery.cpp.o CMakeFiles/cfr_layer5.dir/layer5/runtime_advisory.cpp.o
+/usr/bin/ranlib libcfr_layer5.a

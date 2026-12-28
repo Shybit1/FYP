@@ -1,0 +1,3 @@
+HEAD=76f052586d107cf8c6e8a433f1678aeef453878c
+TAG=v1.0.0-offline
+BRANCH=package-b-work-20261205

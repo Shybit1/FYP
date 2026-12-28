@@ -1,0 +1,150 @@
+{
+  "dashboard_health_probes": {
+    "availability_ratio": 0.984375,
+    "errors": 1,
+    "latency_ms_max": 3.4122059996661847,
+    "latency_ms_mean": 1.1684994921331906,
+    "latency_ms_p95": 1.326851000158058,
+    "successful": 63
+  },
+  "duration_seconds_requested": 15.0,
+  "host_cpu_percent_at_last_sample": 8.5,
+  "instrumentation_limits": [
+    "CPU and RSS are sampled at 2 Hz; short peaks can be missed.",
+    "Dashboard probes target the documented read-only health endpoint; dashboard telemetry source is disabled.",
+    "Simulator and backend run in a Linux user/network namespace; results are host/container-specific.",
+    "This bounded observational run is not an embedded hard real-time guarantee."
+  ],
+  "missing_expected_streams": [],
+  "monotonic_progression_seconds": 15.084291338000185,
+  "network_isolation": {
+    "flight_or_mode_commands": false,
+    "mission_upload": false,
+    "namespace_interfaces": [
+      "lo"
+    ],
+    "physical_aircraft": false,
+    "routes": "",
+    "simulator_endpoint": "127.0.0.1:5760 inside isolated network namespace"
+  },
+  "observational_backend_processing_ms": {
+    "count": 3136,
+    "max": 0.36118500065640546,
+    "mean": 0.022514355223984702,
+    "p95": 0.04983300004823832
+  },
+  "process_resources": {
+    "dashboard": {
+      "mean_cpu_percent_one_core": 0.3448275862068966,
+      "peak_cpu_percent_one_core": 2.0,
+      "peak_rss_bytes": 25296896.0,
+      "sample_count": 29
+    },
+    "observational_backend": {
+      "mean_cpu_percent_one_core": 2.5413793103448277,
+      "peak_cpu_percent_one_core": 6.0,
+      "peak_rss_bytes": 61087744.0,
+      "sample_count": 29
+    },
+    "simulator": {
+      "mean_cpu_percent_one_core": 3.872413793103448,
+      "peak_cpu_percent_one_core": 6.0,
+      "peak_rss_bytes": 8564736.0,
+      "sample_count": 29
+    }
+  },
+  "simulator_clock_progression_ms": 12600,
+  "simulator_clock_samples": 381,
+  "telemetry_inter_arrival": {
+    "ATTITUDE": {
+      "count": 127,
+      "frequency_hz": 9.99823845639038,
+      "max_seconds": 0.10542816999986826,
+      "mean_seconds": 0.10001761853967879,
+      "min_seconds": 0.09801365900057135,
+      "stddev_seconds": 0.001969155405461719
+    },
+    "EKF_STATUS_REPORT": {
+      "count": 117,
+      "frequency_hz": 10.00044712516357,
+      "max_seconds": 0.10612625399971876,
+      "mean_seconds": 0.09999552894827628,
+      "min_seconds": 0.09640943500016874,
+      "stddev_seconds": 0.0021053028985585248
+    },
+    "ESC_TELEMETRY_1_TO_4": {
+      "count": 91,
+      "frequency_hz": 9.99800407622899,
+      "max_seconds": 0.1062231639998572,
+      "mean_seconds": 0.10001996322221708,
+      "min_seconds": 0.09635327999967558,
+      "stddev_seconds": 0.0021883766115984187
+    },
+    "GLOBAL_POSITION_INT": {
+      "count": 127,
+      "frequency_hz": 9.998253297213862,
+      "max_seconds": 0.10546522900040145,
+      "mean_seconds": 0.10001747007936501,
+      "min_seconds": 0.09796974700020655,
+      "stddev_seconds": 0.0019752811516684883
+    },
+    "GPS_RAW_INT": {
+      "count": 127,
+      "frequency_hz": 9.998360142767226,
+      "max_seconds": 0.10595684700001584,
+      "mean_seconds": 0.10001640126190053,
+      "min_seconds": 0.09659697499955655,
+      "stddev_seconds": 0.002094109451534174
+    },
+    "HEARTBEAT": {
+      "count": 17,
+      "frequency_hz": 1.145410491679795,
+      "max_seconds": 1.003871406000144,
+      "mean_seconds": 0.8730494501874659,
+      "min_seconds": 0.00019991299996036105,
+      "stddev_seconds": 0.3215810162946593
+    },
+    "SERVO_OUTPUT_RAW": {
+      "count": 127,
+      "frequency_hz": 9.998315637723925,
+      "max_seconds": 0.1056798190002155,
+      "mean_seconds": 0.10001684646031497,
+      "min_seconds": 0.09712362999925972,
+      "stddev_seconds": 0.0020344834723907625
+    }
+  },
+  "telemetry_message_counts": {
+    "AHRS": 128,
+    "AHRS2": 107,
+    "ATTITUDE": 127,
+    "BAD_DATA": 24,
+    "EKF_STATUS_REPORT": 117,
+    "ESC_TELEMETRY_1_TO_4": 91,
+    "GLOBAL_POSITION_INT": 127,
+    "GPS_RAW_INT": 127,
+    "HEARTBEAT": 17,
+    "MEMINFO": 127,
+    "MISSION_CURRENT": 127,
+    "NAV_CONTROLLER_OUTPUT": 127,
+    "PARAM_VALUE": 21,
+    "POWER_STATUS": 127,
+    "RAW_IMU": 127,
+    "RC_CHANNELS": 127,
+    "SCALED_IMU2": 127,
+    "SCALED_IMU3": 127,
+    "SCALED_PRESSURE": 127,
+    "SCALED_PRESSURE2": 127,
+    "SERVO_OUTPUT_RAW": 127,
+    "SIMSTATE": 127,
+    "STATUSTEXT": 13,
+    "SYSTEM_TIME": 127,
+    "SYS_STATUS": 127,
+    "TERRAIN_REPORT": 127,
+    "TERRAIN_REQUEST": 77,
+    "TIMESYNC": 1,
+    "VFR_HUD": 127,
+    "VIBRATION": 127
+  },
+  "timestamp_method": "receive wall and monotonic timestamps sampled immediately after recv_match returned",
+  "wall_clock_progression_seconds": 15.084291219711304
+}

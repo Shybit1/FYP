@@ -1,0 +1,307 @@
+{
+  "capture_monotonic_seconds": 65.063536322,
+  "capture_wall_seconds": 65.06353545188904,
+  "identities": {
+    "(0, 0, 'BAD_DATA')": 25,
+    "(1, 1, 'AHRS')": 628,
+    "(1, 1, 'AHRS2')": 607,
+    "(1, 1, 'ATTITUDE')": 627,
+    "(1, 1, 'EKF_STATUS_REPORT')": 617,
+    "(1, 1, 'ESC_TELEMETRY_1_TO_4')": 591,
+    "(1, 1, 'GLOBAL_POSITION_INT')": 627,
+    "(1, 1, 'GPS_GLOBAL_ORIGIN')": 1,
+    "(1, 1, 'GPS_RAW_INT')": 627,
+    "(1, 1, 'HEARTBEAT')": 67,
+    "(1, 1, 'HOME_POSITION')": 1,
+    "(1, 1, 'LOCAL_POSITION_NED')": 237,
+    "(1, 1, 'MEMINFO')": 627,
+    "(1, 1, 'MISSION_CURRENT')": 627,
+    "(1, 1, 'NAV_CONTROLLER_OUTPUT')": 627,
+    "(1, 1, 'PARAM_VALUE')": 25,
+    "(1, 1, 'POWER_STATUS')": 627,
+    "(1, 1, 'RAW_IMU')": 627,
+    "(1, 1, 'RC_CHANNELS')": 627,
+    "(1, 1, 'SCALED_IMU2')": 627,
+    "(1, 1, 'SCALED_IMU3')": 627,
+    "(1, 1, 'SCALED_PRESSURE')": 627,
+    "(1, 1, 'SCALED_PRESSURE2')": 627,
+    "(1, 1, 'SERVO_OUTPUT_RAW')": 627,
+    "(1, 1, 'SIMSTATE')": 627,
+    "(1, 1, 'STATUSTEXT')": 20,
+    "(1, 1, 'SYSTEM_TIME')": 627,
+    "(1, 1, 'SYS_STATUS')": 627,
+    "(1, 1, 'TERRAIN_REPORT')": 627,
+    "(1, 1, 'TERRAIN_REQUEST')": 101,
+    "(1, 1, 'TIMESYNC')": 6,
+    "(1, 1, 'VFR_HUD')": 627,
+    "(1, 1, 'VIBRATION')": 627,
+    "(1, 1, 'WIND')": 237
+  },
+  "inter_arrival_seconds": {
+    "AHRS": {
+      "count": 627,
+      "frequency_hz": 10.013871302369017,
+      "max": 0.19016430199997103,
+      "mean": 0.09986147912280703,
+      "min": 0.007781680999983109
+    },
+    "AHRS2": {
+      "count": 606,
+      "frequency_hz": 9.9994687064466,
+      "max": 0.10544672399998944,
+      "mean": 0.10000531321782186,
+      "min": 0.0932946279999669
+    },
+    "ATTITUDE": {
+      "count": 626,
+      "frequency_hz": 9.999842403122692,
+      "max": 0.10550510300004134,
+      "mean": 0.10000157599361024,
+      "min": 0.09328316599999198
+    },
+    "BAD_DATA": {
+      "count": 24,
+      "frequency_hz": 11.429772077143689,
+      "max": 1.8221719699999994,
+      "mean": 0.08749080849999775,
+      "min": 6.247599992548203e-05
+    },
+    "EKF_STATUS_REPORT": {
+      "count": 616,
+      "frequency_hz": 9.999697146672293,
+      "max": 0.10642193499995756,
+      "mean": 0.10000302862499998,
+      "min": 0.09274453000000449
+    },
+    "ESC_TELEMETRY_1_TO_4": {
+      "count": 590,
+      "frequency_hz": 10.000229038127076,
+      "max": 0.106540958000096,
+      "mean": 0.09999770967118651,
+      "min": 0.09270657000001847
+    },
+    "GLOBAL_POSITION_INT": {
+      "count": 626,
+      "frequency_hz": 9.999849316807314,
+      "max": 0.10554328500006704,
+      "mean": 0.10000150685463262,
+      "min": 0.09328956800004562
+    },
+    "GPS_RAW_INT": {
+      "count": 626,
+      "frequency_hz": 9.999944502384682,
+      "max": 0.10647552599994015,
+      "mean": 0.10000055497923317,
+      "min": 0.0929025760000286
+    },
+    "HEARTBEAT": {
+      "count": 66,
+      "frequency_hz": 1.017518275724607,
+      "max": 1.0531112220000978,
+      "mean": 0.9827833306363645,
+      "min": 0.05832536499997332
+    },
+    "LOCAL_POSITION_NED": {
+      "count": 236,
+      "frequency_hz": 10.000741159588713,
+      "max": 0.10655387200006317,
+      "mean": 0.09999258895338968,
+      "min": 0.0931217849999939
+    },
+    "MEMINFO": {
+      "count": 626,
+      "frequency_hz": 9.999881737660596,
+      "max": 0.10567450999997163,
+      "mean": 0.10000118263738018,
+      "min": 0.09318582499997774
+    },
+    "MISSION_CURRENT": {
+      "count": 626,
+      "frequency_hz": 9.999893713430017,
+      "max": 0.10572040499994273,
+      "mean": 0.10000106287699678,
+      "min": 0.09318465300009393
+    },
+    "NAV_CONTROLLER_OUTPUT": {
+      "count": 626,
+      "frequency_hz": 9.999888963373508,
+      "max": 0.10570604800000183,
+      "mean": 0.1000011103785942,
+      "min": 0.09318156599999838
+    },
+    "PARAM_VALUE": {
+      "count": 24,
+      "frequency_hz": 0.4037452712225868,
+      "max": 31.00466239499997,
+      "mean": 2.4768091945000017,
+      "min": 7.509100009883696e-05
+    },
+    "POWER_STATUS": {
+      "count": 626,
+      "frequency_hz": 9.999860972539924,
+      "max": 0.10568653199993605,
+      "mean": 0.10000139029392967,
+      "min": 0.09320348699998249
+    },
+    "RAW_IMU": {
+      "count": 626,
+      "frequency_hz": 9.999905357924478,
+      "max": 0.1058577219999961,
+      "mean": 0.10000094642971243,
+      "min": 0.09313618199996654
+    },
+    "RC_CHANNELS": {
+      "count": 626,
+      "frequency_hz": 9.999898818755407,
+      "max": 0.10582530199997109,
+      "mean": 0.10000101182268367,
+      "min": 0.0931835599999431
+    },
+    "SCALED_IMU2": {
+      "count": 626,
+      "frequency_hz": 9.999914931554345,
+      "max": 0.10589639399995576,
+      "mean": 0.10000085069169326,
+      "min": 0.09309715899996718
+    },
+    "SCALED_IMU3": {
+      "count": 626,
+      "frequency_hz": 9.999920683536457,
+      "max": 0.1063198150000062,
+      "mean": 0.10000079317092658,
+      "min": 0.09304587300005096
+    },
+    "SCALED_PRESSURE": {
+      "count": 626,
+      "frequency_hz": 9.999931942316211,
+      "max": 0.10641611400001239,
+      "mean": 0.10000068058146977,
+      "min": 0.09300006699993446
+    },
+    "SCALED_PRESSURE2": {
+      "count": 626,
+      "frequency_hz": 9.999938103897497,
+      "max": 0.10645369499991375,
+      "mean": 0.10000061896485618,
+      "min": 0.09293780100006188
+    },
+    "SERVO_OUTPUT_RAW": {
+      "count": 626,
+      "frequency_hz": 9.999896432542277,
+      "max": 0.10577954600000794,
+      "mean": 0.10000103568530357,
+      "min": 0.09318434200008596
+    },
+    "SIMSTATE": {
+      "count": 626,
+      "frequency_hz": 9.999954780236418,
+      "max": 0.10649564300001657,
+      "mean": 0.10000045219968065,
+      "min": 0.09283527000002323
+    },
+    "STATUSTEXT": {
+      "count": 19,
+      "frequency_hz": 0.3146030538112923,
+      "max": 19.886300817000006,
+      "mean": 3.178608687631583,
+      "min": 0.0001242020000518096
+    },
+    "SYSTEM_TIME": {
+      "count": 626,
+      "frequency_hz": 9.999949132367382,
+      "max": 0.10650047199999335,
+      "mean": 0.10000050867891372,
+      "min": 0.09286139799996818
+    },
+    "SYS_STATUS": {
+      "count": 626,
+      "frequency_hz": 9.999855649687564,
+      "max": 0.10561700199991719,
+      "mean": 0.10000144352396168,
+      "min": 0.09328266500006066
+    },
+    "TERRAIN_REPORT": {
+      "count": 626,
+      "frequency_hz": 9.999948661765163,
+      "max": 0.10641741699998875,
+      "mean": 0.10000051338498399,
+      "min": 0.09279712800002926
+    },
+    "TERRAIN_REQUEST": {
+      "count": 100,
+      "frequency_hz": 1.6338212715220157,
+      "max": 2.1051263630000676,
+      "mean": 0.6120620519700003,
+      "min": 0.09820893699998123
+    },
+    "TIMESYNC": {
+      "count": 5,
+      "frequency_hz": 0.09998695720936572,
+      "max": 10.004481676999944,
+      "mean": 10.001304449200006,
+      "min": 9.996078599000043
+    },
+    "VFR_HUD": {
+      "count": 626,
+      "frequency_hz": 9.999853397995876,
+      "max": 0.10557830999994167,
+      "mean": 0.10000146604153369,
+      "min": 0.09328904699998475
+    },
+    "VIBRATION": {
+      "count": 626,
+      "frequency_hz": 9.999923114488906,
+      "max": 0.10655601600001319,
+      "mean": 0.10000076886102235,
+      "min": 0.0927223790000653
+    },
+    "WIND": {
+      "count": 236,
+      "frequency_hz": 10.00073310924942,
+      "max": 0.10552026099992418,
+      "mean": 0.09999266944491557,
+      "min": 0.09314829499999178
+    }
+  },
+  "message_counts": {
+    "AHRS": 628,
+    "AHRS2": 607,
+    "ATTITUDE": 627,
+    "BAD_DATA": 25,
+    "EKF_STATUS_REPORT": 617,
+    "ESC_TELEMETRY_1_TO_4": 591,
+    "GLOBAL_POSITION_INT": 627,
+    "GPS_GLOBAL_ORIGIN": 1,
+    "GPS_RAW_INT": 627,
+    "HEARTBEAT": 67,
+    "HOME_POSITION": 1,
+    "LOCAL_POSITION_NED": 237,
+    "MEMINFO": 627,
+    "MISSION_CURRENT": 627,
+    "NAV_CONTROLLER_OUTPUT": 627,
+    "PARAM_VALUE": 25,
+    "POWER_STATUS": 627,
+    "RAW_IMU": 627,
+    "RC_CHANNELS": 627,
+    "SCALED_IMU2": 627,
+    "SCALED_IMU3": 627,
+    "SCALED_PRESSURE": 627,
+    "SCALED_PRESSURE2": 627,
+    "SERVO_OUTPUT_RAW": 627,
+    "SIMSTATE": 627,
+    "STATUSTEXT": 20,
+    "SYSTEM_TIME": 627,
+    "SYS_STATUS": 627,
+    "TERRAIN_REPORT": 627,
+    "TERRAIN_REQUEST": 101,
+    "TIMESYNC": 6,
+    "VFR_HUD": 627,
+    "VIBRATION": 627,
+    "WIND": 237
+  },
+  "stream_request": {
+    "data_stream": "ALL",
+    "interval_us": 200000,
+    "start": true
+  }
+}

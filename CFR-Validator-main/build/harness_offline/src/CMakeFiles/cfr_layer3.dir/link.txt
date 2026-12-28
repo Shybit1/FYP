@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcfr_layer3.a CMakeFiles/cfr_layer3.dir/trajectory_generator.cpp.o
+/usr/bin/ranlib libcfr_layer3.a

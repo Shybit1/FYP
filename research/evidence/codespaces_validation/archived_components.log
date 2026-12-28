@@ -1,0 +1,7 @@
+      ardupilot: PASS (1.993 s)
+         layer5: PASS (0.015 s)
+      canonical: PASS (0.76 s)
+     guide_mock: PASS (1.544 s)
+overall: PASS_COMPONENTS_ONLY
+evidence: /workspaces/FYP/demo/results/component_harness_acceptance.json
+NOTE: archived separate components and mock path; not the rebuilt production-component harness.

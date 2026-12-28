@@ -1,0 +1,1 @@
+{"heartbeat":{"type":2,"autopilot":3,"base_mode":81,"custom_mode":0,"mavlink_version":3,"system_status":3},"summary":{"message_count":2,"types":["HEARTBEAT","TIMESYNC"]}}

@@ -1,0 +1,772 @@
+===== GIT BASELINE =====
+a9f4fd51520d53b4ad48c0258506b6f488b7439d
+===== RUNNER BUILD SCRIPT =====
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+CORE="$ROOT/CFR-Validator-main"
+OUT="$ROOT/demo/backend/mission_runner"
+if [[ -n "${CMAKE_EXECUTABLE:-}" ]]; then
+  CMAKE="$CMAKE_EXECUTABLE"
+elif [[ -x "$ROOT/.venv/bin/cmake" ]]; then
+  CMAKE="$ROOT/.venv/bin/cmake"
+else
+  CMAKE="$(command -v cmake || true)"
+fi
+BUILD_DIR="${CFR_BUILD_DIR:-${TMPDIR:-/tmp}/fyp-mission-console-build}"
+BUILD_TESTS="${CFR_BUILD_TESTS:-OFF}"
+
+if [[ -z "$CMAKE" || ! -x "$CMAKE" ]]; then
+  echo "CMake executable not found; set CMAKE_EXECUTABLE or add cmake to PATH" >&2
+  exit 1
+fi
+if ! "$CMAKE" --version >/dev/null 2>&1; then
+  echo "Selected CMake executable is not runnable: $CMAKE" >&2
+  exit 1
+fi
+
+"$CMAKE" -S "$CORE" -B "$BUILD_DIR" -DBUILD_TESTS="$BUILD_TESTS"
+"$CMAKE" --build "$BUILD_DIR" --target mission_runner --parallel 1
+cp "$BUILD_DIR/mission_runner" "$OUT"
+
+echo "Built $OUT"
+===== ISOLATED TEST BUILD =====
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+NORMALIZER = ROOT / "CNL-Normalizer-main"
+DEMO = ROOT / "demo"
+sys.path.insert(0, str(NORMALIZER))
+sys.path.insert(0, str(DEMO))
+
+from cfr_builder.pipeline import build_cfr_from_command
+from backend.planning_state import build_sitl_canonical_planning_state
+
+
+def canonical_v2_test_state(now_ms):
+    source = {
+        "autopilot_id": 3,
+        "system_id": 1,
+        "component_id": 1,
+        "vehicle_type": 2,
+        "source_host": "127.0.0.1",
+        "source_port": 14550,
+    }
+    values = {
+        "latitude_deg": (37.0, "deg", "WGS84"),
+        "longitude_deg": (-122.0, "deg", "WGS84"),
+        "altitude_amsl_m": (300.0, "m", "AMSL"),
+        "altitude_agl_m": (200.0, "m", "AGL"),
+        "velocity_north_mps": (0.0, "m/s", "NED"),
+        "velocity_east_mps": (0.0, "m/s", "NED"),
+        "velocity_down_mps": (0.0, "m/s", "NED"),
+        "heading_deg_true_north": (90.0, "deg", "TRUE_NORTH"),
+        "pitch_deg": (0.0, "deg", "BODY_ATTITUDE"),
+        "roll_deg": (0.0, "deg", "BODY_ATTITUDE"),
+        "airspeed_mps": (20.0, "m/s", "AIRSPEED"),
+        "fuel_remaining_percent": (80.0, "%", "FUEL"),
+        "energy_state": (0.9, "ratio", "BATTERY_ENERGY"),
+    }
+    fields = {
+        name: {
+            "value": value,
+            "unit": unit,
+            "reference": reference,
+            "validity": "VALID",
+            "source_id": "1:1",
+            "received_at_epoch_ms": now_ms,
+        }
+        for name, (value, unit, reference) in values.items()
+    }
+    fields["heading_deg_true_north"]["provenance"] = {
+        "protocol": "MAVLink",
+        "message": "GPS_RAW_INT",
+        "field": "yaw",
+    }
+    snapshot = {
+        "provider_status": "AVAILABLE_TELEMETRY",
+        "source": source,
+        "sampled_at_epoch_ms": now_ms,
+        "fields": fields,
+    }
+    return build_sitl_canonical_planning_state(
+        snapshot, 1, 1, now_epoch_ms=now_ms
+    )
+
+
+class Layer1ToLayer4IntegrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        configured_runner = os.environ.get("MISSION_RUNNER_BINARY")
+        if configured_runner:
+            cls.runner = Path(configured_runner).resolve()
+            if not cls.runner.is_file():
+                raise RuntimeError(f"Configured mission runner does not exist: {cls.runner}")
+            cls._temporary_directory = None
+            return
+
+        cls._temporary_directory = tempfile.TemporaryDirectory(prefix="layers1-4-integration-")
+        cls.build_directory = Path(cls._temporary_directory.name) / "build"
+        configure = subprocess.run(
+            [
+                "cmake",
+                "-S",
+                str(ROOT / "CFR-Validator-main"),
+                "-B",
+                str(cls.build_directory),
+                "-DBUILD_TESTS=ON",
+                "-DBUILD_INTEGRATION_TESTS=OFF",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=180,
+            check=False,
+        )
+        if configure.returncode != 0:
+            raise RuntimeError(f"Isolated CMake configuration failed:\n{configure.stdout}\n{configure.stderr}")
+
+        build = subprocess.run(
+            ["cmake", "--build", str(cls.build_directory), "--target", "mission_runner", "-j2"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=300,
+            check=False,
+        )
+        if build.returncode != 0:
+            raise RuntimeError(f"Isolated mission_runner build failed:\n{build.stdout}\n{build.stderr}")
+        cls.runner = cls.build_directory / "mission_runner"
+
+    @classmethod
+    def tearDownClass(cls):
+        if cls._temporary_directory is not None:
+            cls._temporary_directory.cleanup()
+
+    def test_real_layer1_to_layer3_and_generic_layer4_mock_lifecycle(self):
+        cfr = build_cfr_from_command("GO TO WAYPOINT ALPHA")
+        environment = os.environ.copy()
+        environment["MISSION_CONSOLE_ENABLE_TEST_HOOKS"] = "1"
+        result = subprocess.run(
+            [
+                str(self.runner),
+                "software_pipeline_test",
+                "--demo-synthetic-state",
+            ],
+            input=json.dumps(cfr),
+            capture_output=True,
+            text=True,
+            cwd=ROOT,
+            env=environment,
+            timeout=5,
+            check=False,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr)
+        output = json.loads(result.stdout)
+        self.assertEqual(output["status"], "SUCCESS")
+        self.assertEqual(output["vmp"]["status"], "VALIDATED")
+        self.assertEqual(output["vmp"]["original_cfr"], cfr)
+        self.assertEqual(output["mission"]["command_id"], cfr["command_id"])
+        self.assertEqual(output["tcs"]["contract_version"], "2.0")
+        self.assertTrue(output["tcs"]["points"])
+        self.assertEqual(output["adapter_mode"], "software_pipeline_test")
+        self.assertEqual(output["layer5_advisory"]["status"], "NOT_ASSESSED")
+        self.assertIn("Synthetic demo state", output["layer5_advisory"]["reason"])
+
+===== FUNCTIONAL HARNESS TEST =====
+import json
+import os
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+NORMALIZER = ROOT / "CNL-Normalizer-main"
+sys.path.insert(0, str(NORMALIZER))
+from cfr_builder.pipeline import build_cfr_from_command
+
+HARNESS = Path(os.environ.get(
+    "FIVE_LAYER_HARNESS",
+    "/tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness",
+))
+
+CRITICAL = (
+    "latitude_deg",
+    "longitude_deg",
+    "altitude_amsl_m",
+    "velocity_north_mps",
+    "velocity_east_mps",
+    "velocity_down_mps",
+    "heading_deg_true_north",
+)
+WARNING = (
+    "heading_deg",
+    "pitch_deg",
+    "roll_deg",
+    "altitude_agl_m",
+    "airspeed_mps",
+    "fuel_remaining_percent",
+    "energy_state",
+)
+
+
+class FiveLayerFunctionalIntegrationTests(unittest.TestCase):
+    def run_scenario(self, cfr, scenario, signal_id=""):
+        request = {
+            "cfr": cfr,
+            "scenario": scenario,
+            "signal_id": signal_id,
+            "transport": "in_memory",
+        }
+        result = subprocess.run(
+            [str(HARNESS)],
+            input=json.dumps(request),
+            capture_output=True,
+            text=True,
+            cwd=ROOT,
+            timeout=10,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        output = json.loads(result.stdout)
+        self.assertEqual(output["status"], "SUCCESS")
+        self.assertEqual(output["integration_scenario"], scenario)
+        return output
+
+    @staticmethod
+    def signal(output, signal_id):
+        return next(
+            signal
+            for signal in output["layer5"]["scenario_assessment"]["assessment"]["signals"]
+            if signal["signal_id"] == signal_id
+        )
+
+    def assert_non_interference(self, output):
+        checks = output["non_interference"]
+        self.assertEqual(
+            checks["enabled_authoritative_signature"],
+            checks["disabled_authoritative_signature"],
+        )
+        self.assertEqual(
+            checks["enabled_authoritative_signature"],
+            checks["forced_error_authoritative_signature"],
+        )
+        self.assertTrue(checks["all_signatures_equal"])
+        self.assertTrue(checks["no_actuator_commands_or_flight_control_outputs"])
+        self.assertEqual(output["layer5"]["disabled"]["status"], "NOT_ASSESSED")
+        self.assertEqual(output["layer5"]["forced_error"]["status"], "ERROR")
+        self.assertEqual(output["status"], "SUCCESS")
+
+    def test_complete_pipeline_quality_recovery_and_non_interference(self):
+        self.assertTrue(HARNESS.is_file(), f"Integration harness not built: {HARNESS}")
+        cfr = build_cfr_from_command("GO TO WAYPOINT ALPHA")
+        runs = 0
+
+        healthy = self.run_scenario(cfr, "healthy")
+        runs += 1
+        self.assertEqual(healthy["layer1"]["status"], "SUCCESS")
+        self.assertEqual(healthy["layer2"]["status"], "VALIDATED")
+        self.assertEqual(healthy["layer3"]["status"], "GENERATED")
+        self.assertEqual(healthy["layer4"]["status"], "COMPLETED")
+        self.assertEqual(healthy["layer4"]["adapter"], "ArduPilotAdapter")
+        self.assertIn("in-memory fake", healthy["layer4"]["transport"])
+        self.assertEqual(healthy["layer3"]["tcs_contract_version"], "2.0")
+        self.assertEqual(healthy["layer1"]["cfr"]["command_id"], cfr["command_id"])
+        self.assertEqual(healthy["layer2"]["command_id"], cfr["command_id"])
+        self.assertEqual(healthy["layer3"]["command_id"], cfr["command_id"])
+        self.assertEqual(healthy["layer3"]["tcs_command_id"], cfr["command_id"])
+        self.assertTrue(healthy["layer5_assessment_provenance_matches_layer4"])
+        canonical = healthy["layer4"]["canonical_document"]
+        reported_source = healthy["layer5"]["enabled"]["observed_source"]
+        self.assertEqual(reported_source["identity"]["system_id"], 1)
+        self.assertEqual(reported_source["identity"]["component_id"], 1)
+        self.assertEqual(reported_source["identity"]["source_host"], "127.0.0.1")
+        self.assertEqual(reported_source["fields"], canonical["fields"])
+        self.assertEqual(canonical["contract"], "canonical_aircraft_state.v2")
+===== MAIN CMAKE =====
+cmake_minimum_required(VERSION 3.20)
+project(CFR-Validator
+    VERSION 2.0.0
+    LANGUAGES CXX
+    DESCRIPTION "Layer 2: Iterative Refinement & Constraint Validation"
+)
+
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
+
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wpedantic")
+
+option(BUILD_TESTS "Build unit tests" ON)
+option(BUILD_EXAMPLES "Build example executables" OFF)
+option(BUILD_INTEGRATION_TESTS "Build read-only simulator integration probes" OFF)
+option(BUILD_OFFLINE_HARNESS "Build the in-memory five-layer functional harness independently of GoogleTest" ON)
+
+find_package(nlohmann_json 3.2.0 REQUIRED)
+
+if(BUILD_TESTS)
+    enable_testing()
+    if(NOT TARGET GTest::gtest)
+        set(_gtest_candidates
+            "${CMAKE_CURRENT_SOURCE_DIR}/../ardupilot/modules/gtest/googletest"
+            "${CMAKE_CURRENT_SOURCE_DIR}/../../ardupilot/modules/gtest/googletest"
+        )
+        foreach(_gtest_vendor IN LISTS _gtest_candidates)
+            if(EXISTS "${_gtest_vendor}/CMakeLists.txt")
+                add_subdirectory("${_gtest_vendor}" "${CMAKE_BINARY_DIR}/googletest")
+                if(TARGET gtest AND NOT TARGET GTest::gtest)
+                    add_library(GTest::gtest ALIAS gtest)
+                endif()
+                if(TARGET gtest_main AND NOT TARGET GTest::gtest_main)
+                    add_library(GTest::gtest_main ALIAS gtest_main)
+                endif()
+                break()
+            endif()
+        endforeach()
+        if(NOT TARGET GTest::gtest)
+            find_package(GTest REQUIRED)
+        endif()
+    endif()
+endif()
+
+add_library(cfr_validator INTERFACE)
+target_include_directories(cfr_validator INTERFACE
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+)
+target_link_libraries(cfr_validator INTERFACE nlohmann_json::nlohmann_json)
+target_compile_features(cfr_validator INTERFACE cxx_std_20)
+
+add_subdirectory(src)
+
+add_executable(mission_runner
+    ${CMAKE_CURRENT_SOURCE_DIR}/../demo/backend/mission_runner.cpp
+)
+target_include_directories(mission_runner PRIVATE
+    "${CMAKE_BINARY_DIR}/src/generated/mavlink"
+)
+add_dependencies(mission_runner cfr_ardupilot_mavlink_headers)
+target_link_libraries(mission_runner PRIVATE
+    cfr_layer3
+    cfr_layer4
+    cfr_webots_adapter
+    cfr_ardupilot_adapter
+    cfr_canonical_state_handoff
+    cfr_layer5
+)
+target_compile_features(mission_runner PRIVATE cxx_std_20)
+
+# The production-component offline harness is a standalone executable, not a GTest.
+# It must remain buildable with BUILD_TESTS=OFF (GTest is not a prerequisite).
+if(BUILD_OFFLINE_HARNESS)
+    add_executable(five_layer_functional_harness
+        tests/integration/five_layer_functional_harness.cpp
+    )
+    target_link_libraries(five_layer_functional_harness PRIVATE
+        cfr_layer3
+        cfr_ardupilot_adapter
+        cfr_canonical_state_handoff
+        cfr_layer5
+    )
+    target_compile_features(five_layer_functional_harness PRIVATE cxx_std_20)
+    add_dependencies(five_layer_functional_harness cfr_ardupilot_mavlink_headers)
+    set_target_properties(five_layer_functional_harness PROPERTIES
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tests/unit"
+    )
+endif()
+
+if(BUILD_TESTS)
+    add_subdirectory(tests)
+    add_executable(cfr_validate_cli integration/cfr_validate_cli.cpp)
+    target_link_libraries(cfr_validate_cli PRIVATE cfr_validator_impl)
+    target_compile_features(cfr_validate_cli PRIVATE cxx_std_20)
+endif()
+
+install(DIRECTORY include/ DESTINATION include)
+===== SOURCE CMAKE =====
+add_library(cfr_validator_impl
+    types.cpp
+    clock.cpp
+    validator.cpp
+    simulator.cpp
+    constraint_engine.cpp
+    refinement_engine.cpp
+    aircraft_state_validator.cpp
+    vmp_builder.cpp
+    audit_logger.cpp
+    json_boundary.cpp
+)
+
+target_include_directories(cfr_validator_impl PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include
+)
+
+target_link_libraries(cfr_validator_impl PUBLIC
+    cfr_validator
+)
+
+target_compile_features(cfr_validator_impl PRIVATE cxx_std_20)
+
+add_library(cfr_layer3 trajectory_generator.cpp)
+target_include_directories(cfr_layer3 PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include
+)
+target_link_libraries(cfr_layer3 PUBLIC cfr_validator_impl)
+target_compile_features(cfr_layer3 PRIVATE cxx_std_20)
+
+add_library(cfr_layer4
+    flight_controller_adapter.cpp
+    mock_flight_controller_adapter.cpp
+)
+target_include_directories(cfr_layer4 PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include
+)
+target_link_libraries(cfr_layer4 PUBLIC cfr_layer3)
+target_compile_features(cfr_layer4 PRIVATE cxx_std_20)
+
+add_library(cfr_layer5
+    layer5/fault_recovery.cpp
+    layer5/runtime_advisory.cpp
+)
+target_include_directories(cfr_layer5 PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include
+)
+target_link_libraries(cfr_layer5 PUBLIC cfr_validator_impl)
+target_compile_features(cfr_layer5 PRIVATE cxx_std_20)
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+find_package(Threads REQUIRED)
+
+add_library(cfr_webots_adapter
+    webots/webots_adapter.cpp
+)
+target_include_directories(cfr_webots_adapter PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include
+)
+target_link_libraries(cfr_webots_adapter PUBLIC cfr_layer4 Threads::Threads)
+target_compile_features(cfr_webots_adapter PRIVATE cxx_std_20)
+
+set(_ardupilot_mavlink_root_candidates
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../ardupilot"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../../../ardupilot"
+    "${CMAKE_CURRENT_SOURCE_DIR}/../ardupilot"
+)
+set(_ardupilot_mavlink_xml "")
+set(_ardupilot_mavlink_gen "")
+foreach(_candidate IN LISTS _ardupilot_mavlink_root_candidates)
+    if(EXISTS "${_candidate}/modules/mavlink/message_definitions/v1.0/ardupilotmega.xml" AND EXISTS "${_candidate}/modules/mavlink/pymavlink/tools/mavgen.py")
+        set(_ardupilot_mavlink_xml "${_candidate}/modules/mavlink/message_definitions/v1.0/ardupilotmega.xml")
+        set(_ardupilot_mavlink_gen "${_candidate}/modules/mavlink/pymavlink/tools/mavgen.py")
+        break()
+    endif()
+endforeach()
+
+# The distribution contains the *previously generated* MAVLink C headers but
+# omits the ArduPilot XML/generator checkout. Using them must be explicit.
+option(USE_ARCHIVED_MAVLINK_HEADERS
+    "Reuse the distributed generated MAVLink headers (offline build only)" OFF)
+set(_mavlink_generated_dir "${CMAKE_CURRENT_BINARY_DIR}/generated/mavlink")
+if(_ardupilot_mavlink_xml AND _ardupilot_mavlink_gen)
+    add_custom_command(
+        OUTPUT "${_mavlink_generated_dir}/ardupilotmega/mavlink.h"
+        COMMAND ${Python3_EXECUTABLE} "${_ardupilot_mavlink_gen}"
+            --lang=C --wire-protocol=2.0 --output "${_mavlink_generated_dir}"
+            "${_ardupilot_mavlink_xml}"
+        DEPENDS "${_ardupilot_mavlink_gen}" "${_ardupilot_mavlink_xml}"
+        VERBATIM
+    )
+    add_custom_target(cfr_ardupilot_mavlink_headers
+        DEPENDS "${_mavlink_generated_dir}/ardupilotmega/mavlink.h")
+elseif(USE_ARCHIVED_MAVLINK_HEADERS)
+    set(_archived_mavlink_dir
+        "${CMAKE_CURRENT_SOURCE_DIR}/../build/src/generated/mavlink")
+    if(NOT EXISTS "${_archived_mavlink_dir}/ardupilotmega/mavlink.h")
+        message(FATAL_ERROR
+            "Explicit archived-header mode requested, but generated headers are absent: ${_archived_mavlink_dir}")
+    endif()
+    message(WARNING
+        "Using archived MAVLink headers; they are not regenerated from the ArduPilot XML in this build. This is for offline verification, NOT SITL/flight deployment.")
+    add_custom_target(cfr_ardupilot_mavlink_headers
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${_mavlink_generated_dir}"
+        COMMAND "${CMAKE_COMMAND}" -E copy_directory "${_archived_mavlink_dir}" "${_mavlink_generated_dir}"
+        COMMENT "Copying explicitly selected archived MAVLink headers"
+        VERBATIM
+    )
+else()
+    message(FATAL_ERROR
+        "MAVLink XML/generator missing. For the distributed offline archive, configure with -DUSE_ARCHIVED_MAVLINK_HEADERS=ON. Do NOT use this fallback for flight deployment.")
+endif()
+
+add_library(cfr_ardupilot_adapter
+    ardupilot/ardupilot_adapter.cpp
+    ardupilot/sitl_network_safety.cpp
+)
+target_include_directories(cfr_ardupilot_adapter PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include
+)
+target_include_directories(cfr_ardupilot_adapter PRIVATE ${_mavlink_generated_dir})
+target_link_libraries(cfr_ardupilot_adapter PUBLIC cfr_layer4 Threads::Threads)
+add_dependencies(cfr_ardupilot_adapter cfr_ardupilot_mavlink_headers)
+target_compile_features(cfr_ardupilot_adapter PRIVATE cxx_std_20)
+
+add_library(cfr_canonical_state_handoff
+    ardupilot/canonical_state_handoff.cpp
+)
+target_include_directories(cfr_canonical_state_handoff PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/../include
+)
+target_link_libraries(cfr_canonical_state_handoff PUBLIC
+    cfr_ardupilot_adapter
+    cfr_validator_impl
+)
+target_compile_features(cfr_canonical_state_handoff PRIVATE cxx_std_20)
+
+get_target_property(_layer3_links cfr_layer3 LINK_LIBRARIES)
+get_target_property(_layer2_links cfr_validator_impl LINK_LIBRARIES)
+get_target_property(_layer4_links cfr_layer4 LINK_LIBRARIES)
+if(NOT _layer3_links STREQUAL "cfr_validator_impl" OR "cfr_layer3" IN_LIST _layer2_links)
+    message(FATAL_ERROR "Layer 3 must depend on Layer 2 core, never the reverse")
+endif()
+if(NOT _layer4_links STREQUAL "cfr_layer3" OR "cfr_layer4" IN_LIST _layer3_links)
+    message(FATAL_ERROR "Layer 4 must depend on Layer 3, never the reverse")
+endif()
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/trajectory_generator.cpp" _layer3_source)
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/../include/cfr_validator/trajectory_generator.hpp" _layer3_header)
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/flight_controller_adapter.cpp" _layer4_source)
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/../include/cfr_validator/flight_controller_adapter.hpp" _layer4_header)
+string(TOUPPER "${_layer3_source}\n${_layer3_header}\n${_layer3_links}" _layer3_dependency_surface)
+string(TOUPPER "${_layer4_source}\n${_layer4_header}\n${_layer4_links}" _layer4_dependency_surface)
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/ardupilot/ardupilot_adapter.cpp" _ardupilot_source)
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/../include/cfr_validator/ardupilot/ardupilot_adapter.hpp" _ardupilot_header)
+string(TOUPPER "${_ardupilot_source}\n${_ardupilot_header}" _ardupilot_dependency_surface)
+foreach(_forbidden ARDUPILOT PX4 MAVLINK GAZEBO WEBOTS XPLANE ROS)
+    if("${_layer3_dependency_surface}" MATCHES "${_forbidden}")
+        message(FATAL_ERROR "Controller/simulator dependency leaked into Layer 3: ${_forbidden}")
+    endif()
+    if("${_layer4_dependency_surface}" MATCHES "${_forbidden}")
+        message(FATAL_ERROR "Controller/simulator dependency leaked into the generic Layer 4 interface: ${_forbidden}")
+    endif()
+    if("${_ardupilot_dependency_surface}" MATCHES "${_forbidden}")
+        message(STATUS "ArduPilot adapter surface intentionally includes controller-specific design markers: ${_forbidden}")
+    endif()
+endforeach()
+===== FAKE TELEMETRY FRESHNESS =====
+    snapshot.heading_fresh = connected_;
+    snapshot.mode_fresh = connected_;
+    snapshot.armed_valid = connected_;
+    snapshot.armed = true;
+    snapshot.has_position = true;
+    snapshot.has_altitude = true;
+    snapshot.has_heading = true;
+    snapshot.mode_valid = true;
+    snapshot.mode = ArduPilotMode::GUIDED;
+    snapshot.mode_name = "GUIDED";
+    snapshot.observed_at_ms = 0;
+    snapshot.reason = "Deterministic SITL telemetry";
+    return snapshot;
+}
+
+bool FakeArduPilotTransport::supports_intent(const std::string& intent) const {
+    return std::find(config_.supported_intents.begin(), config_.supported_intents.end(), intent) !=
+           config_.supported_intents.end();
+}
+
+bool FakeArduPilotTransport::supports_cancellation() const {
+    return config_.cancellation_supported;
+}
+
+bool FakeArduPilotTransport::is_telemetry_fresh(std::uint64_t current_time_ms) const {
+    if (!config_.telemetry_fresh) return false;
+    const auto snapshot = get_telemetry();
+    return snapshot.connected && snapshot.observed_at_ms == 0 || (current_time_ms - snapshot.observed_at_ms) <= config_.telemetry_max_age_ms;
+}
+
+bool FakeArduPilotTransport::send_command(
+    const cfr_validator::TrajectoryCommandSequence& trajectory,
+    const std::string& execution_id,
+    std::uint64_t current_time_ms
+) {
+    if (!connected_) return false;
+    execution_states_[execution_id] = layer4::ExecutionState::SUBMITTED;
+    return config_.execution_submission_succeeds && (!trajectory.command_id.empty());
+}
+
+bool FakeArduPilotTransport::acknowledge_command(const std::string& execution_id, std::uint64_t current_time_ms) {
+    if (!connected_) return false;
+    const auto found = execution_states_.find(execution_id);
+    if (found == execution_states_.end()) return false;
+    if (!config_.command_acknowledged) return false;
+    execution_states_[execution_id] = layer4::ExecutionState::ACKNOWLEDGED;
+===== MAVLINK TELEMETRY FRESHNESS =====
+               !snapshot.mode_fresh || !snapshot.mode_valid || !snapshot.armed_valid) {
+        snapshot.reason = "Required position, altitude, heading, or mode telemetry is missing, stale, or unknown";
+    } else if (!snapshot.true_heading_fresh) {
+        snapshot.reason = "True-north heading telemetry is missing or stale";
+    } else {
+        snapshot.reason = "Required ArduPilot telemetry is fresh";
+    }
+    return snapshot;
+}
+
+bool MavlinkArduPilotTransport::supports_intent(const std::string& intent) const {
+    static_cast<void>(intent);
+    return false;
+}
+
+bool MavlinkArduPilotTransport::supports_cancellation() const {
+    return false;
+}
+
+bool MavlinkArduPilotTransport::is_telemetry_fresh(std::uint64_t current_time_ms) const {
+    static_cast<void>(current_time_ms);
+    const auto telemetry = get_telemetry();
+    const bool true_heading_requirement_present =
+        telemetry.gps1_true_heading_received_at_ms != 0 ||
+        telemetry.gps2_true_heading_received_at_ms != 0;
+    return telemetry.connected && telemetry.vehicle_identified && telemetry.heartbeat_fresh &&
+            telemetry.position_fresh && telemetry.altitude_fresh && telemetry.heading_fresh &&
+            (!true_heading_requirement_present || telemetry.true_heading_fresh) &&
+            telemetry.mode_fresh && telemetry.mode_valid && telemetry.armed_valid;
+}
+
+void MavlinkArduPilotTransport::refresh_selected_true_heading() {
+    const bool primary_valid = telemetry_.gps1_fix_valid && telemetry_.gps1_heading_valid &&
+                               telemetry_.gps1_true_heading_received_at_ms != 0 &&
+                               is_fresh(telemetry_.gps1_true_heading_received_at_ms,
+                                        config_.heading_max_age_ms);
+    const bool secondary_valid = telemetry_.gps2_fix_valid && telemetry_.gps2_heading_valid &&
+                                 telemetry_.gps2_true_heading_received_at_ms != 0 &&
+                                 is_fresh(telemetry_.gps2_true_heading_received_at_ms,
+                                          config_.heading_max_age_ms);
+
+===== HEADING SCHEMA =====
+CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp:167:    std::optional<double> heading_deg;
+CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp:168:    std::optional<double> true_heading_deg;
+CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp:183:    std::optional<double> gps1_true_heading_deg;
+CFR-Validator-main/include/cfr_validator/ardupilot/ardupilot_adapter.hpp:184:    std::optional<double> gps2_true_heading_deg;
+CFR-Validator-main/include/cfr_validator/webots/webots_adapter.hpp:34:    double heading_deg = 0.0;
+CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:569:        {"heading_deg_true_north", item.param4},
+CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:1170:    snapshot.true_heading_deg.reset();
+CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:1176:        snapshot.true_heading_deg = snapshot.gps1_true_heading_deg;
+CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:1182:        snapshot.true_heading_deg = snapshot.gps2_true_heading_deg;
+CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:1252:        telemetry_.true_heading_deg = telemetry_.gps1_true_heading_deg;
+CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:1260:        telemetry_.true_heading_deg = telemetry_.gps2_true_heading_deg;
+CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:1268:    telemetry_.true_heading_deg.reset();
+CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:1941:                        telemetry_.heading_deg = static_cast<double>(position.hdg) / 100.0;
+CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:1946:                        telemetry_.heading_deg.reset();
+CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:1983:                            telemetry_.gps1_true_heading_deg = decode_true_north_yaw(gps.yaw);
+CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp:1999:                            telemetry_.gps2_true_heading_deg = decode_true_north_yaw(gps2.yaw);
+CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp:40:    if (!telemetry.true_heading_deg ||
+CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp:41:        !std::isfinite(*telemetry.true_heading_deg) ||
+CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp:42:        *telemetry.true_heading_deg < 0.0 ||
+CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp:43:        *telemetry.true_heading_deg >= 360.0 ||
+CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp:147:        {"heading_deg_true_north", field("heading_deg_true_north",
+CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp:148:            telemetry.true_heading_deg, telemetry.true_heading_received_at_ms,
+CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp:171:                             "velocity_down_mps", "heading_deg_true_north"}) {
+CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp:192:    const auto heading = *value_for("heading_deg_true_north");
+CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp:208:                "altitude_amsl_m", "heading_deg_true_north", "latitude_deg",
+CFR-Validator-main/src/ardupilot/canonical_state_handoff.cpp:355:        const auto heading = value.field_evidence.find("heading_deg_true_north");
+CFR-Validator-main/src/layer5/fault_recovery.cpp:55:        {"heading_deg_true_north", true, SignalCriticality::CRITICAL,
+CFR-Validator-main/src/layer5/fault_recovery.cpp:61:        {"heading_deg", false, SignalCriticality::WARNING,
+CFR-Validator-main/src/layer5/fault_recovery.cpp:262:            else if (name == "heading_deg_true_north") { signal.minimum = 0.0; signal.maximum = 359.999999999; }
+CFR-Validator-main/src/layer5/fault_recovery.cpp:292:    add("heading_deg", state.heading, 0.0, 359.999999999);
+CFR-Validator-main/src/layer5/runtime_advisory.cpp:229:        "heading_deg_true_north"
+CFR-Validator-main/src/layer5/runtime_advisory.cpp:258:        if (name == "heading_deg_true_north" &&
+CFR-Validator-main/src/layer5/runtime_advisory.cpp:313:    } else if (signal.signal_id == "heading_deg_true_north") {
+CFR-Validator-main/src/types.cpp:76:        if (name == "heading_deg_true_north") return {"deg", "TRUE_NORTH"};
+CFR-Validator-main/src/types.cpp:121:        "heading_deg_true_north",
+CFR-Validator-main/src/types.cpp:132:    const auto& true_heading = *field_evidence.at("heading_deg_true_north").value;
+CFR-Validator-main/src/webots/webots_adapter.cpp:26:           std::isfinite(state.heading_deg) && std::isfinite(state.vn) &&
+CFR-Validator-main/src/webots/webots_adapter.cpp:216:                        !read_number("heading_deg", state.heading_deg) ||
+CFR-Validator-main/src/webots/webots_adapter.cpp:406:            {"sequence_id", trajectory.sequence_id}, {"heading_deg", destination.heading}
+CFR-Validator-main/src/webots/webots_adapter.cpp:413:            {"heading_deg", destination.heading}, {"tolerance_m", config.completion_tolerance_m}
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:121:    telemetry.heading_deg = 90.0;
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:151:    telemetry.true_heading_deg = 90.0;
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:183:        "heading_deg_true_north"
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:186:        "heading_deg", "pitch_deg", "roll_deg", "altitude_agl_m",
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:220:    } else if (signal_id == "heading_deg_true_north") {
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:221:        value = &telemetry.true_heading_deg;
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:223:    } else if (signal_id == "heading_deg") {
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:224:        value = &telemetry.heading_deg;
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:466:    canonical["fields"]["heading_deg"] = {
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:488:        "heading_deg_true_north"
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:491:        "heading_deg", "pitch_deg", "roll_deg", "altitude_agl_m",
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:549:    if (signal_id == "heading_deg") add_legacy_heading_evidence(mutated);
+CFR-Validator-main/tests/integration/five_layer_functional_harness.cpp:585:        } else if (signal_id == "heading_deg_true_north") {
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2069:    EXPECT_DOUBLE_EQ(*telemetry.heading_deg, 123.45);
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2130:    ASSERT_TRUE(telemetry.heading_deg.has_value());
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2131:    ASSERT_TRUE(telemetry.true_heading_deg.has_value());
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2132:    EXPECT_DOUBLE_EQ(*telemetry.heading_deg, 90.0);
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2133:    EXPECT_DOUBLE_EQ(*telemetry.true_heading_deg, 0.0);
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2139:        return current.true_heading_deg && *current.true_heading_deg == 123.45;
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2143:    ASSERT_TRUE(telemetry.heading_deg.has_value());
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2144:    ASSERT_TRUE(telemetry.true_heading_deg.has_value());
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2145:    EXPECT_DOUBLE_EQ(*telemetry.heading_deg, 90.0);
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2146:    EXPECT_DOUBLE_EQ(*telemetry.true_heading_deg, 123.45);
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2154:    EXPECT_FALSE(telemetry.true_heading_deg.has_value());
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2160:        return current.true_heading_deg && *current.true_heading_deg == 180.0;
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2163:    ASSERT_TRUE(telemetry.true_heading_deg.has_value());
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2164:    EXPECT_DOUBLE_EQ(*telemetry.true_heading_deg, 180.0);
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2173:    EXPECT_DOUBLE_EQ(*telemetry.true_heading_deg, 180.0);
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2191:        return telemetry.true_heading_deg && *telemetry.true_heading_deg == 123.45;
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2205:        return current.true_heading_deg && *current.true_heading_deg == 180.0;
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2208:    ASSERT_TRUE(telemetry.true_heading_deg.has_value());
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2209:    EXPECT_DOUBLE_EQ(*telemetry.true_heading_deg, 180.0);
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2228:        return telemetry.true_heading_deg && *telemetry.true_heading_deg == 180.0;
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2233:        return telemetry.true_heading_deg && *telemetry.true_heading_deg == 123.45 &&
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2237:    ASSERT_TRUE(telemetry.true_heading_deg.has_value());
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2238:    EXPECT_DOUBLE_EQ(*telemetry.true_heading_deg, 123.45);
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2258:        return telemetry.true_heading_deg && *telemetry.true_heading_deg == 123.45;
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2266:               telemetry.true_heading_deg && *telemetry.true_heading_deg == 180.0;
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2273:    EXPECT_DOUBLE_EQ(*telemetry.true_heading_deg, 180.0);
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2292:        return telemetry.true_heading_deg && *telemetry.true_heading_deg == 180.0;
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2317:        return telemetry.true_heading_deg && *telemetry.true_heading_deg == 123.45;
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2331:        return telemetry.true_heading_deg && *telemetry.true_heading_deg == 180.0;
+CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:2379:        return telemetry.true_heading_deg && *telemetry.true_heading_deg == 180.0;
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:311:    const auto& gps1_record = gps1_json.at("fields").at("heading_deg_true_north");
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:312:    const auto& gps1_evidence = gps1_parsed.state.field_evidence.at("heading_deg_true_north");
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:337:    const auto& gps2_record = gps2_json.at("fields").at("heading_deg_true_north");
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:338:    const auto& gps2_evidence = gps2_parsed.state.field_evidence.at("heading_deg_true_north");
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:359:    ASSERT_DOUBLE_EQ(*telemetry.true_heading_deg, 234.56);
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:361:    EXPECT_EQ(restored_json.at("fields").at("heading_deg_true_north")
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:375:    ASSERT_TRUE(telemetry.heading_deg.has_value());
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:404:    compass_only.true_heading_deg.reset();
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:408:    EXPECT_TRUE(compass_only.heading_deg.has_value());
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:413:    invalid_json["fields"]["heading_deg_true_north"]["value"] = 360.0;
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:419:    invalid_json["fields"]["heading_deg_true_north"]["provenance"]["message"] =
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:421:    invalid_json["fields"]["heading_deg_true_north"]["provenance"]["field"] = "hdg";
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:426:    invalid_json["fields"]["heading_deg_true_north"]["observed_at_epoch_ms"] =
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:432:    invalid_json["fields"]["heading_deg_true_north"]["status"] = "UNAVAILABLE";
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:433:    invalid_json["fields"]["heading_deg_true_north"]["value"] = nullptr;
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:434:    invalid_json["fields"]["heading_deg_true_north"]["observed_at_epoch_ms"] = nullptr;
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:435:    invalid_json["fields"]["heading_deg_true_north"]["reason"] = "NO_GPS_YAW";
+CFR-Validator-main/tests/unit/test_cfr_integration.cpp:440:    invalid_json["fields"].erase("heading_deg_true_north");
+CFR-Validator-main/tests/unit/test_layer5_aircraft_state_integration.cpp:47:        evidence.provenance = name == "heading_deg_true_north"
+CFR-Validator-main/tests/unit/test_layer5_aircraft_state_integration.cpp:74:    add("heading_deg_true_north", "deg", "TRUE_NORTH", 90.0);
+CFR-Validator-main/tests/unit/test_layer5_aircraft_state_integration.cpp:95:                "altitude_amsl_m", "heading_deg_true_north", "latitude_deg",
+CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp:42:    } else if (signal.signal_id == "heading_deg_true_north") {
+CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp:72:        if (definition.signal_id == "heading_deg_true_north" ||
+CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp:73:            definition.signal_id == "heading_deg") value = 90.0;
+CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp:120:        {"heading_deg_true_north", {true, SignalCriticality::CRITICAL}},
+CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp:121:        {"heading_deg", {false, SignalCriticality::WARNING}},
+CFR-Validator-main/tests/unit/test_layer5_fault_recovery.cpp:462:    const auto* warning_status = find_signal_health(result, "heading_deg");
+CFR-Validator-main/tests/unit/test_types_validation.cpp:43:    add("heading_deg_true_north", "deg", "TRUE_NORTH", 90.0);
+CFR-Validator-main/tests/unit/test_webots_adapter.cpp:145:    result.heading_deg = 90.0;
+CFR-Validator-main/tests/unit/test_webots_adapter.cpp:432:        {"heading_deg", 0.0}, {"tolerance_m", 0.5}
+CFR-Validator-main/tests/unit/test_webots_adapter.cpp:465:        {"heading_deg", 90.0}, {"vn", 0.0}, {"ve", 0.0}, {"vd", 0.0},
+CFR-Validator-main/tests/unit/test_webots_adapter.cpp:481:    EXPECT_DOUBLE_EQ(parsed_state->heading_deg, 90.0);
+===== CMAKE CACHE OPTIONS =====
+CMAKE_BUILD_TYPE:STRING=Release
+USE_ARCHIVED_MAVLINK_HEADERS:BOOL=ON

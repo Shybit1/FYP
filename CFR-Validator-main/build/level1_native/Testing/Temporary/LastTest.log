@@ -1,0 +1,809 @@
+Start testing: Dec 05 01:54 UTC
+----------------------------------------------------------
+1/8 Testing: CFRValidatorUnitTests
+1/8 Test: CFRValidatorUnitTests
+Command: "/workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit/cfr_validator_tests"
+Directory: /workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit
+"CFRValidatorUnitTests" start time: Dec 05 01:54 UTC
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 52 tests from 5 test suites.
+[----------] Global test environment set-up.
+[----------] 20 tests from TypesValidation
+[ RUN      ] TypesValidation.PositionValidation_ValidPosition
+[       OK ] TypesValidation.PositionValidation_ValidPosition (0 ms)
+[ RUN      ] TypesValidation.PositionValidation_LatitudeOutOfRange
+[       OK ] TypesValidation.PositionValidation_LatitudeOutOfRange (0 ms)
+[ RUN      ] TypesValidation.PositionValidation_LongitudeOutOfRange
+[       OK ] TypesValidation.PositionValidation_LongitudeOutOfRange (0 ms)
+[ RUN      ] TypesValidation.PositionValidation_NaNLatitude
+[       OK ] TypesValidation.PositionValidation_NaNLatitude (0 ms)
+[ RUN      ] TypesValidation.VelocityValidation_ValidVelocity
+[       OK ] TypesValidation.VelocityValidation_ValidVelocity (0 ms)
+[ RUN      ] TypesValidation.VelocityValidation_NaNEast
+[       OK ] TypesValidation.VelocityValidation_NaNEast (0 ms)
+[ RUN      ] TypesValidation.VelocityGroundSpeed
+[       OK ] TypesValidation.VelocityGroundSpeed (0 ms)
+[ RUN      ] TypesValidation.AircraftStateValidation_ValidState
+[       OK ] TypesValidation.AircraftStateValidation_ValidState (0 ms)
+[ RUN      ] TypesValidation.CanonicalV2AllowsExplicitUnavailableConditionalFields
+[       OK ] TypesValidation.CanonicalV2AllowsExplicitUnavailableConditionalFields (0 ms)
+[ RUN      ] TypesValidation.CanonicalV2RejectsMissingMandatoryPositionEvidence
+[       OK ] TypesValidation.CanonicalV2RejectsMissingMandatoryPositionEvidence (0 ms)
+[ RUN      ] TypesValidation.CanonicalV2RejectsUnavailableMandatoryNedVelocity
+[       OK ] TypesValidation.CanonicalV2RejectsUnavailableMandatoryNedVelocity (0 ms)
+[ RUN      ] TypesValidation.CanonicalV2RejectsInvalidUnitsAndStaleEvidence
+[       OK ] TypesValidation.CanonicalV2RejectsInvalidUnitsAndStaleEvidence (0 ms)
+[ RUN      ] TypesValidation.AircraftStateValidation_InvalidFlag
+[       OK ] TypesValidation.AircraftStateValidation_InvalidFlag (0 ms)
+[ RUN      ] TypesValidation.CommandFlightRepresentation_ValidCFR
+[       OK ] TypesValidation.CommandFlightRepresentation_ValidCFR (0 ms)
+[ RUN      ] TypesValidation.CommandFlightRepresentation_LowConfidence
+[       OK ] TypesValidation.CommandFlightRepresentation_LowConfidence (0 ms)
+[ RUN      ] TypesValidation.CommandFlightRepresentation_ClarificationNeeded
+[       OK ] TypesValidation.CommandFlightRepresentation_ClarificationNeeded (0 ms)
+[ RUN      ] TypesValidation.Layer2Config_ValidConfiguration
+[       OK ] TypesValidation.Layer2Config_ValidConfiguration (0 ms)
+[ RUN      ] TypesValidation.Layer2Config_SimulationStepExceedsHorizon
+[       OK ] TypesValidation.Layer2Config_SimulationStepExceedsHorizon (0 ms)
+[ RUN      ] TypesValidation.ConstraintResult_PassedConstraint
+[       OK ] TypesValidation.ConstraintResult_PassedConstraint (0 ms)
+[ RUN      ] TypesValidation.ConstraintResult_FailedConstraint
+[       OK ] TypesValidation.ConstraintResult_FailedConstraint (0 ms)
+[----------] 20 tests from TypesValidation (0 ms total)
+
+[----------] 3 tests from StateValidation
+[ RUN      ] StateValidation.AircraftState_NegativeAirspeed
+[       OK ] StateValidation.AircraftState_NegativeAirspeed (0 ms)
+[ RUN      ] StateValidation.AircraftState_FuelOutOfRange_TooHigh
+[       OK ] StateValidation.AircraftState_FuelOutOfRange_TooHigh (0 ms)
+[ RUN      ] StateValidation.AircraftState_InfinityInAltitude
+[       OK ] StateValidation.AircraftState_InfinityInAltitude (0 ms)
+[----------] 3 tests from StateValidation (0 ms total)
+
+[----------] 4 tests from Clock
+[ RUN      ] Clock.TestClockInitial
+[       OK ] Clock.TestClockInitial (0 ms)
+[ RUN      ] Clock.TestClockAdvance
+[       OK ] Clock.TestClockAdvance (0 ms)
+[ RUN      ] Clock.TestClockSetTime
+[       OK ] Clock.TestClockSetTime (0 ms)
+[ RUN      ] Clock.ClockNowSeconds
+[       OK ] Clock.ClockNowSeconds (0 ms)
+[----------] 4 tests from Clock (0 ms total)
+
+[----------] 5 tests from Layer2Contract
+[ RUN      ] Layer2Contract.ValidCFRAndStatePassSchemaAndStateValidation
+[       OK ] Layer2Contract.ValidCFRAndStatePassSchemaAndStateValidation (0 ms)
+[ RUN      ] Layer2Contract.MissingAltitudeReferenceFrameIsRejected
+[       OK ] Layer2Contract.MissingAltitudeReferenceFrameIsRejected (0 ms)
+[ RUN      ] Layer2Contract.FiveIntentCoverage
+[       OK ] Layer2Contract.FiveIntentCoverage (0 ms)
+[ RUN      ] Layer2Contract.ConstraintMatrixExecutes
+[       OK ] Layer2Contract.ConstraintMatrixExecutes (0 ms)
+[ RUN      ] Layer2Contract.VmpExpiryIsTracked
+[       OK ] Layer2Contract.VmpExpiryIsTracked (0 ms)
+[----------] 5 tests from Layer2Contract (0 ms total)
+
+[----------] 20 tests from Layer2Acceptance
+[ RUN      ] Layer2Acceptance.EachIntentProducesSemanticallyPreservedVmp
+[       OK ] Layer2Acceptance.EachIntentProducesSemanticallyPreservedVmp (0 ms)
+[ RUN      ] Layer2Acceptance.IntentMissingRequiredFieldsAreRejected
+[       OK ] Layer2Acceptance.IntentMissingRequiredFieldsAreRejected (0 ms)
+[ RUN      ] Layer2Acceptance.HoldDurationIsRequiredAndMustBePositive
+[       OK ] Layer2Acceptance.HoldDurationIsRequiredAndMustBePositive (0 ms)
+[ RUN      ] Layer2Acceptance.CanonicalJsonBoundaryRequiresHoldDuration
+[       OK ] Layer2Acceptance.CanonicalJsonBoundaryRequiresHoldDuration (0 ms)
+[ RUN      ] Layer2Acceptance.SchemaRejectsMalformedRootValues
+[       OK ] Layer2Acceptance.SchemaRejectsMalformedRootValues (0 ms)
+[ RUN      ] Layer2Acceptance.SchemaRejectsUnknownAndMalformedParameterFields
+[       OK ] Layer2Acceptance.SchemaRejectsUnknownAndMalformedParameterFields (0 ms)
+[ RUN      ] Layer2Acceptance.EveryConstraintPassesWithCorrectUnits
+[       OK ] Layer2Acceptance.EveryConstraintPassesWithCorrectUnits (0 ms)
+[ RUN      ] Layer2Acceptance.ConstraintViolationsProduceTheRequiredRejection
+[       OK ] Layer2Acceptance.ConstraintViolationsProduceTheRequiredRejection (0 ms)
+[ RUN      ] Layer2Acceptance.NoFlyConflictFailsAndNeutralCasePasses
+[       OK ] Layer2Acceptance.NoFlyConflictFailsAndNeutralCasePasses (0 ms)
+[ RUN      ] Layer2Acceptance.AltitudeConstraintsRequireReferenceFrame
+[       OK ] Layer2Acceptance.AltitudeConstraintsRequireReferenceFrame (0 ms)
+[ RUN      ] Layer2Acceptance.UnknownConstraintFieldsRejectAndUnrelatedPassingConstraintsDoNot
+[       OK ] Layer2Acceptance.UnknownConstraintFieldsRejectAndUnrelatedPassingConstraintsDoNot (0 ms)
+[ RUN      ] Layer2Acceptance.StaleInvalidFutureAndBoundaryStatesAreRejectedOrAccepted
+[       OK ] Layer2Acceptance.StaleInvalidFutureAndBoundaryStatesAreRejectedOrAccepted (0 ms)
+[ RUN      ] Layer2Acceptance.AircraftCompatibilityRejectsIncompleteCeilingAndUnsafeAltitude
+[       OK ] Layer2Acceptance.AircraftCompatibilityRejectsIncompleteCeilingAndUnsafeAltitude (0 ms)
+[ RUN      ] Layer2Acceptance.SimulatorChecksFeasibilityAndGeneratesTrajectory
+[       OK ] Layer2Acceptance.SimulatorChecksFeasibilityAndGeneratesTrajectory (0 ms)
+[ RUN      ] Layer2Acceptance.SafetyPolicyProducesNoVmp
+[       OK ] Layer2Acceptance.SafetyPolicyProducesNoVmp (0 ms)
+[ RUN      ] Layer2Acceptance.MissingRequiredValidityIndicatorsProduceNoVmp
+[       OK ] Layer2Acceptance.MissingRequiredValidityIndicatorsProduceNoVmp (0 ms)
+[ RUN      ] Layer2Acceptance.RefinementPreservesImmutableSemantics
+[       OK ] Layer2Acceptance.RefinementPreservesImmutableSemantics (0 ms)
+[ RUN      ] Layer2Acceptance.RefinementBoundAndNoVmpInvariant
+[       OK ] Layer2Acceptance.RefinementBoundAndNoVmpInvariant (0 ms)
+[ RUN      ] Layer2Acceptance.VmpBuilderPreservesCfrAndExpiry
+[       OK ] Layer2Acceptance.VmpBuilderPreservesCfrAndExpiry (0 ms)
+[ RUN      ] Layer2Acceptance.RejectionMatrixPreservesCommandAndNeverReturnsVmp
+[       OK ] Layer2Acceptance.RejectionMatrixPreservesCommandAndNeverReturnsVmp (0 ms)
+[----------] 20 tests from Layer2Acceptance (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 52 tests from 5 test suites ran. (1 ms total)
+[  PASSED  ] 52 tests.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"CFRValidatorUnitTests" end time: Dec 05 01:54 UTC
+"CFRValidatorUnitTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/8 Testing: Layer3AcceptanceTests
+2/8 Test: Layer3AcceptanceTests
+Command: "/workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit/layer3_acceptance_tests"
+Directory: /workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit
+"Layer3AcceptanceTests" start time: Dec 05 01:54 UTC
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 44 tests from 3 test suites.
+[----------] Global test environment set-up.
+[----------] 39 tests from Layer3Acceptance
+[ RUN      ] Layer3Acceptance.VmpGateAcceptsOnlyFreshValidatedVmp
+[       OK ] Layer3Acceptance.VmpGateAcceptsOnlyFreshValidatedVmp (0 ms)
+[ RUN      ] Layer3Acceptance.AllFiveIntentsHaveExplicitGenerationPaths
+[       OK ] Layer3Acceptance.AllFiveIntentsHaveExplicitGenerationPaths (0 ms)
+[ RUN      ] Layer3Acceptance.CanonicalJsonTraversesLayer2AdapterAndTcsForAllFiveIntents
+[       OK ] Layer3Acceptance.CanonicalJsonTraversesLayer2AdapterAndTcsForAllFiveIntents (0 ms)
+[ RUN      ] Layer3Acceptance.AllFiveCanonicalConstraintsTraverseTheBoundary
+[       OK ] Layer3Acceptance.AllFiveCanonicalConstraintsTraverseTheBoundary (0 ms)
+[ RUN      ] Layer3Acceptance.AltitudeChangePreservesFrameAndInterpolatesClimb
+[       OK ] Layer3Acceptance.AltitudeChangePreservesFrameAndInterpolatesClimb (0 ms)
+[ RUN      ] Layer3Acceptance.AltitudeDirectionIsPreservedAndEnforced
+[       OK ] Layer3Acceptance.AltitudeDirectionIsPreservedAndEnforced (0 ms)
+[ RUN      ] Layer3Acceptance.AmslAltitudeReferenceIsNotReinterpreted
+[       OK ] Layer3Acceptance.AmslAltitudeReferenceIsNotReinterpreted (0 ms)
+[ RUN      ] Layer3Acceptance.HeadingIsAbsoluteVehicleYawAndHeldAcrossTheTrajectory
+[       OK ] Layer3Acceptance.HeadingIsAbsoluteVehicleYawAndHeldAcrossTheTrajectory (0 ms)
+[ RUN      ] Layer3Acceptance.FixedWgs84VelocityFrameIsAnchoredAtFirstPoint
+[       OK ] Layer3Acceptance.FixedWgs84VelocityFrameIsAnchoredAtFirstPoint (0 ms)
+[ RUN      ] Layer3Acceptance.ResolvedTargetAltitudeReferenceIsMandatory
+[       OK ] Layer3Acceptance.ResolvedTargetAltitudeReferenceIsMandatory (0 ms)
+[ RUN      ] Layer3Acceptance.WaypointContainsIntermediateRoutePointsAndPreservesTarget
+[       OK ] Layer3Acceptance.WaypointContainsIntermediateRoutePointsAndPreservesTarget (0 ms)
+[ RUN      ] Layer3Acceptance.SymbolicTargetsResolveOnlyFromRuntimeContext
+[       OK ] Layer3Acceptance.SymbolicTargetsResolveOnlyFromRuntimeContext (0 ms)
+[ RUN      ] Layer3Acceptance.AllEstablishedSymbolicTargetNamesResolveDeterministically
+[       OK ] Layer3Acceptance.AllEstablishedSymbolicTargetNamesResolveDeterministically (0 ms)
+[ RUN      ] Layer3Acceptance.HoldFormationAndRtlPreserveSemantics
+[       OK ] Layer3Acceptance.HoldFormationAndRtlPreserveSemantics (0 ms)
+[ RUN      ] Layer3Acceptance.HoldDurationIsRequiredPositiveAndBoundedByConfiguredHorizon
+[       OK ] Layer3Acceptance.HoldDurationIsRequiredPositiveAndBoundedByConfiguredHorizon (0 ms)
+[ RUN      ] Layer3Acceptance.ConfiguredAndGeneratedHorizonsNeverExceedThreeHundredSeconds
+[       OK ] Layer3Acceptance.ConfiguredAndGeneratedHorizonsNeverExceedThreeHundredSeconds (0 ms)
+[ RUN      ] Layer3Acceptance.InheritedConstraintsAreCopiedExactly
+[       OK ] Layer3Acceptance.InheritedConstraintsAreCopiedExactly (0 ms)
+[ RUN      ] Layer3Acceptance.VmpIdentityMismatchAndAltitudeFrameMismatchAreRejected
+[       OK ] Layer3Acceptance.VmpIdentityMismatchAndAltitudeFrameMismatchAreRejected (0 ms)
+[ RUN      ] Layer3Acceptance.GenerationIsAudited
+[       OK ] Layer3Acceptance.GenerationIsAudited (0 ms)
+[ RUN      ] Layer3Acceptance.ConstraintMatrixRejectsGeneratedViolations
+[       OK ] Layer3Acceptance.ConstraintMatrixRejectsGeneratedViolations (0 ms)
+[ RUN      ] Layer3Acceptance.NoFlyConflictFailsAndNeutralCasePasses
+[       OK ] Layer3Acceptance.NoFlyConflictFailsAndNeutralCasePasses (0 ms)
+[ RUN      ] Layer3Acceptance.GeographicNoFlyCircleChecksRouteAndAltitudeBand
+[       OK ] Layer3Acceptance.GeographicNoFlyCircleChecksRouteAndAltitudeBand (0 ms)
+[ RUN      ] Layer3Acceptance.GeographicNoFlyPolygonDetectsRouteIntersection
+[       OK ] Layer3Acceptance.GeographicNoFlyPolygonDetectsRouteIntersection (0 ms)
+[ RUN      ] Layer3Acceptance.TrajectoryIntegrityAndDeterminismAreChecked
+[       OK ] Layer3Acceptance.TrajectoryIntegrityAndDeterminismAreChecked (0 ms)
+[ RUN      ] Layer3Acceptance.TcsVersionFreshnessAndExpiryBoundaryAreEnforced
+[       OK ] Layer3Acceptance.TcsVersionFreshnessAndExpiryBoundaryAreEnforced (0 ms)
+[ RUN      ] Layer3Acceptance.TcsRejectsInvalidCoordinatesNumbersAltitudeAndOrdering
+[       OK ] Layer3Acceptance.TcsRejectsInvalidCoordinatesNumbersAltitudeAndOrdering (0 ms)
+[ RUN      ] Layer3Acceptance.MockAdapterPreservesIdentityAndRejectsUnsupportedCapabilities
+[       OK ] Layer3Acceptance.MockAdapterPreservesIdentityAndRejectsUnsupportedCapabilities (0 ms)
+[ RUN      ] Layer3Acceptance.FailureCategoriesNeverExposePartialTcs
+[       OK ] Layer3Acceptance.FailureCategoriesNeverExposePartialTcs (0 ms)
+[ RUN      ] Layer3Acceptance.HorizonAndMalformedTrajectoryAreRejected
+[       OK ] Layer3Acceptance.HorizonAndMalformedTrajectoryAreRejected (0 ms)
+[ RUN      ] Layer3Acceptance.CanonicalBoundaryPreservesCommandIdAndConstraintSemantics
+[       OK ] Layer3Acceptance.CanonicalBoundaryPreservesCommandIdAndConstraintSemantics (0 ms)
+[ RUN      ] Layer3Acceptance.CanonicalBoundaryPreservesTargetAndDurationSemantics
+[       OK ] Layer3Acceptance.CanonicalBoundaryPreservesTargetAndDurationSemantics (0 ms)
+[ RUN      ] Layer3Acceptance.EquivalentSupportedDurationUnitsProduceEquivalentSeconds
+[       OK ] Layer3Acceptance.EquivalentSupportedDurationUnitsProduceEquivalentSeconds (0 ms)
+[ RUN      ] Layer3Acceptance.HoldAltitudePreservesFrameAndConvertedValue
+[       OK ] Layer3Acceptance.HoldAltitudePreservesFrameAndConvertedValue (0 ms)
+[ RUN      ] Layer3Acceptance.HoldAltitudeRejectsVerticalRateViolation
+[       OK ] Layer3Acceptance.HoldAltitudeRejectsVerticalRateViolation (0 ms)
+[ RUN      ] Layer3Acceptance.NonRepresentableDurationsAreRejectedWithoutRounding
+[       OK ] Layer3Acceptance.NonRepresentableDurationsAreRejectedWithoutRounding (0 ms)
+[ RUN      ] Layer3Acceptance.CanonicalBoundaryRejectsUnresolvedTargetAndExpiredVmp
+[       OK ] Layer3Acceptance.CanonicalBoundaryRejectsUnresolvedTargetAndExpiredVmp (0 ms)
+[ RUN      ] Layer3Acceptance.AdapterRejectsUnsupportedTargetAndMalformedConstraint
+[       OK ] Layer3Acceptance.AdapterRejectsUnsupportedTargetAndMalformedConstraint (0 ms)
+[ RUN      ] Layer3Acceptance.AdapterRejectsInvalidCanonicalDuration
+[       OK ] Layer3Acceptance.AdapterRejectsInvalidCanonicalDuration (0 ms)
+[ RUN      ] Layer3Acceptance.TcsValidityNeverOutlivesVmp
+[       OK ] Layer3Acceptance.TcsValidityNeverOutlivesVmp (0 ms)
+[----------] 39 tests from Layer3Acceptance (3 ms total)
+
+[----------] 4 tests from GeographicNoFlyGeometry
+[ RUN      ] GeographicNoFlyGeometry.AltitudeAndHorizontalOccupancyMustOverlapInTime
+[       OK ] GeographicNoFlyGeometry.AltitudeAndHorizontalOccupancyMustOverlapInTime (0 ms)
+[ RUN      ] GeographicNoFlyGeometry.CircleBoundariesMarginsAndDegenerateSegments
+[       OK ] GeographicNoFlyGeometry.CircleBoundariesMarginsAndDegenerateSegments (0 ms)
+[ RUN      ] GeographicNoFlyGeometry.ProjectionLimitsInvalidCoordinatesAndLongitudeWrap
+[       OK ] GeographicNoFlyGeometry.ProjectionLimitsInvalidCoordinatesAndLongitudeWrap (0 ms)
+[ RUN      ] GeographicNoFlyGeometry.PolygonMarginAndMalformedGeometryFailSafely
+[       OK ] GeographicNoFlyGeometry.PolygonMarginAndMalformedGeometryFailSafely (0 ms)
+[----------] 4 tests from GeographicNoFlyGeometry (0 ms total)
+
+[----------] 1 test from GeographicNoFlyParser
+[ RUN      ] GeographicNoFlyParser.RequiresStrictFiniteWgs84Schema
+[       OK ] GeographicNoFlyParser.RequiresStrictFiniteWgs84Schema (0 ms)
+[----------] 1 test from GeographicNoFlyParser (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 44 tests from 3 test suites ran. (3 ms total)
+[  PASSED  ] 44 tests.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Layer3AcceptanceTests" end time: Dec 05 01:54 UTC
+"Layer3AcceptanceTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/8 Testing: CanonicalCfrIntegrationTests
+3/8 Test: CanonicalCfrIntegrationTests
+Command: "/workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit/cfr_integration_tests"
+Directory: /workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit
+"CanonicalCfrIntegrationTests" start time: Dec 05 01:54 UTC
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from CanonicalCfrIntegration
+[ RUN      ] CanonicalCfrIntegration.FiveGoldenFixturesReachVmp
+[       OK ] CanonicalCfrIntegration.FiveGoldenFixturesReachVmp (0 ms)
+[ RUN      ] CanonicalCfrIntegration.UnknownFieldsAndInvalidCombinationsReject
+[       OK ] CanonicalCfrIntegration.UnknownFieldsAndInvalidCombinationsReject (0 ms)
+[ RUN      ] CanonicalCfrIntegration.CanonicalSerializationRoundTripPreservesSemantics
+[       OK ] CanonicalCfrIntegration.CanonicalSerializationRoundTripPreservesSemantics (0 ms)
+[ RUN      ] CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed
+[       OK ] CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed (747 ms)
+[----------] 4 tests from CanonicalCfrIntegration (748 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (748 ms total)
+[  PASSED  ] 4 tests.
+<end of output>
+Test time =   0.75 sec
+----------------------------------------------------------
+Test Passed.
+"CanonicalCfrIntegrationTests" end time: Dec 05 01:54 UTC
+"CanonicalCfrIntegrationTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/8 Testing: Layer4AdapterTests
+4/8 Test: Layer4AdapterTests
+Command: "/workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit/layer4_adapter_tests"
+Directory: /workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit
+"Layer4AdapterTests" start time: Dec 05 01:54 UTC
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 19 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 19 tests from Layer4AdapterTests
+[ RUN      ] Layer4AdapterTests.ConnectAndDisconnectCycle
+[       OK ] Layer4AdapterTests.ConnectAndDisconnectCycle (0 ms)
+[ RUN      ] Layer4AdapterTests.ConnectionFailureIsExplicit
+[       OK ] Layer4AdapterTests.ConnectionFailureIsExplicit (0 ms)
+[ RUN      ] Layer4AdapterTests.PreparationFailsClosedOnUnsupportedCapability
+[       OK ] Layer4AdapterTests.PreparationFailsClosedOnUnsupportedCapability (0 ms)
+[ RUN      ] Layer4AdapterTests.UnknownCapabilityIsRejected
+[       OK ] Layer4AdapterTests.UnknownCapabilityIsRejected (0 ms)
+[ RUN      ] Layer4AdapterTests.VehicleStateMustBeAcceptable
+[       OK ] Layer4AdapterTests.VehicleStateMustBeAcceptable (0 ms)
+[ RUN      ] Layer4AdapterTests.InvalidTcsIsRejectedBeforeSubmission
+[       OK ] Layer4AdapterTests.InvalidTcsIsRejectedBeforeSubmission (0 ms)
+[ RUN      ] Layer4AdapterTests.PrepareAndExecuteAreDistinct
+[       OK ] Layer4AdapterTests.PrepareAndExecuteAreDistinct (0 ms)
+[ RUN      ] Layer4AdapterTests.AcknowledgementDoesNotImplyCompletion
+[       OK ] Layer4AdapterTests.AcknowledgementDoesNotImplyCompletion (0 ms)
+[ RUN      ] Layer4AdapterTests.CompletionAndFailureReportingAreExplicit
+[       OK ] Layer4AdapterTests.CompletionAndFailureReportingAreExplicit (0 ms)
+[ RUN      ] Layer4AdapterTests.CommunicationLossIsUnknownNotSuccessful
+[       OK ] Layer4AdapterTests.CommunicationLossIsUnknownNotSuccessful (0 ms)
+[ RUN      ] Layer4AdapterTests.DuplicateSubmissionIsIdempotentForSameIdentity
+[       OK ] Layer4AdapterTests.DuplicateSubmissionIsIdempotentForSameIdentity (0 ms)
+[ RUN      ] Layer4AdapterTests.IdentityConflictRejectsChangedPayload
+[       OK ] Layer4AdapterTests.IdentityConflictRejectsChangedPayload (0 ms)
+[ RUN      ] Layer4AdapterTests.CancelActiveExecutionAfterConfirmation
+[       OK ] Layer4AdapterTests.CancelActiveExecutionAfterConfirmation (0 ms)
+[ RUN      ] Layer4AdapterTests.CancelUnsupportedOrUnknownExecutionFailsCleanly
+[       OK ] Layer4AdapterTests.CancelUnsupportedOrUnknownExecutionFailsCleanly (0 ms)
+[ RUN      ] Layer4AdapterTests.StatusQueryForUnknownExecutionReturnsNotFound
+[       OK ] Layer4AdapterTests.StatusQueryForUnknownExecutionReturnsNotFound (0 ms)
+[ RUN      ] Layer4AdapterTests.InvalidStateTransitionsAreRejected
+[       OK ] Layer4AdapterTests.InvalidStateTransitionsAreRejected (0 ms)
+[ RUN      ] Layer4AdapterTests.ExecutionRevalidationRejectsExpiredTrajectory
+[       OK ] Layer4AdapterTests.ExecutionRevalidationRejectsExpiredTrajectory (0 ms)
+[ RUN      ] Layer4AdapterTests.SupportForConnectionStatusAndCancellationIsExplicit
+[       OK ] Layer4AdapterTests.SupportForConnectionStatusAndCancellationIsExplicit (0 ms)
+[ RUN      ] Layer4AdapterTests.MockCanFailExecutionAndTimeoutAcknowledgement
+[       OK ] Layer4AdapterTests.MockCanFailExecutionAndTimeoutAcknowledgement (0 ms)
+[----------] 19 tests from Layer4AdapterTests (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 19 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 19 tests.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Layer4AdapterTests" end time: Dec 05 01:54 UTC
+"Layer4AdapterTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/8 Testing: ArduPilotAdapterTests
+5/8 Test: ArduPilotAdapterTests
+Command: "/workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit/ardupilot_adapter_tests"
+Directory: /workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit
+"ArduPilotAdapterTests" start time: Dec 05 01:54 UTC
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 124 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 123 tests from ArduPilotAdapterTests
+[ RUN      ] ArduPilotAdapterTests.ConnectAndDisconnectCycle
+[       OK ] ArduPilotAdapterTests.ConnectAndDisconnectCycle (0 ms)
+[ RUN      ] ArduPilotAdapterTests.InvalidTcsIsRejectedBeforeSubmission
+[       OK ] ArduPilotAdapterTests.InvalidTcsIsRejectedBeforeSubmission (0 ms)
+[ RUN      ] ArduPilotAdapterTests.UnsupportedIntentIsRejected
+[       OK ] ArduPilotAdapterTests.UnsupportedIntentIsRejected (0 ms)
+[ RUN      ] ArduPilotAdapterTests.ContractValidationPrecedesDisconnectedState
+[       OK ] ArduPilotAdapterTests.ContractValidationPrecedesDisconnectedState (0 ms)
+[ RUN      ] ArduPilotAdapterTests.SemanticValidationPrecedesExpiryAndExpiredTcsIsPreconditionFailure
+[       OK ] ArduPilotAdapterTests.SemanticValidationPrecedesExpiryAndExpiredTcsIsPreconditionFailure (0 ms)
+[ RUN      ] ArduPilotAdapterTests.UnsupportedIntentPrecedesUnavailableTelemetry
+[       OK ] ArduPilotAdapterTests.UnsupportedIntentPrecedesUnavailableTelemetry (100 ms)
+[ RUN      ] ArduPilotAdapterTests.ChangedConstraintsConflictForTheSameIdentity
+[       OK ] ArduPilotAdapterTests.ChangedConstraintsConflictForTheSameIdentity (0 ms)
+[ RUN      ] ArduPilotAdapterTests.ExpiryBetweenPreparationAndExecutionRejectsWithoutSubmission
+[       OK ] ArduPilotAdapterTests.ExpiryBetweenPreparationAndExecutionRejectsWithoutSubmission (0 ms)
+[ RUN      ] ArduPilotAdapterTests.PrepareAndExecuteFlowCreatesExecutionRecord
+[       OK ] ArduPilotAdapterTests.PrepareAndExecuteFlowCreatesExecutionRecord (0 ms)
+[ RUN      ] ArduPilotAdapterTests.AcknowledgementDoesNotImplyCompletion
+[       OK ] ArduPilotAdapterTests.AcknowledgementDoesNotImplyCompletion (0 ms)
+[ RUN      ] ArduPilotAdapterTests.SubmissionAloneCannotBeMarkedCompleted
+[       OK ] ArduPilotAdapterTests.SubmissionAloneCannotBeMarkedCompleted (0 ms)
+[ RUN      ] ArduPilotAdapterTests.CompletionAndCancellationFollowTheControllerContract
+[       OK ] ArduPilotAdapterTests.CompletionAndCancellationFollowTheControllerContract (0 ms)
+[ RUN      ] ArduPilotAdapterTests.SequenceIdIsScopedByCommandId
+[       OK ] ArduPilotAdapterTests.SequenceIdIsScopedByCommandId (0 ms)
+[ RUN      ] ArduPilotAdapterTests.RepeatedCommandWithNewSequenceUsesCompoundIdentity
+[       OK ] ArduPilotAdapterTests.RepeatedCommandWithNewSequenceUsesCompoundIdentity (0 ms)
+[ RUN      ] ArduPilotAdapterTests.PreparedPayloadSnapshotRejectsCallerMutationAndExecutesSnapshot
+[       OK ] ArduPilotAdapterTests.PreparedPayloadSnapshotRejectsCallerMutationAndExecutesSnapshot (0 ms)
+[ RUN      ] ArduPilotAdapterTests.IdentityConflictsPrecedeTransientReadinessFailures
+[       OK ] ArduPilotAdapterTests.IdentityConflictsPrecedeTransientReadinessFailures (0 ms)
+[ RUN      ] ArduPilotAdapterTests.OlderTimeCannotReviveExpiredPreparedTrajectory
+[       OK ] ArduPilotAdapterTests.OlderTimeCannotReviveExpiredPreparedTrajectory (0 ms)
+[ RUN      ] ArduPilotAdapterTests.VehicleStateQueryCanRaceWithDisconnect
+[       OK ] ArduPilotAdapterTests.VehicleStateQueryCanRaceWithDisconnect (0 ms)
+[ RUN      ] ArduPilotAdapterTests.ConcurrentPrepareAndExecuteRemainConsistent
+[       OK ] ArduPilotAdapterTests.ConcurrentPrepareAndExecuteRemainConsistent (0 ms)
+[ RUN      ] ArduPilotAdapterTests.ConcurrentCancelAndCompletionEstablishOneTerminalOutcome
+[       OK ] ArduPilotAdapterTests.ConcurrentCancelAndCompletionEstablishOneTerminalOutcome (0 ms)
+[ RUN      ] ArduPilotAdapterTests.DisconnectMarksActiveUnknownAndInvalidatesPreparedPlans
+[       OK ] ArduPilotAdapterTests.DisconnectMarksActiveUnknownAndInvalidatesPreparedPlans (0 ms)
+[ RUN      ] ArduPilotAdapterTests.TransportLossProjectsActiveStatusAsUnknown
+[       OK ] ArduPilotAdapterTests.TransportLossProjectsActiveStatusAsUnknown (0 ms)
+[ RUN      ] ArduPilotAdapterTests.DisconnectPreservesEstablishedTerminalOutcome
+[       OK ] ArduPilotAdapterTests.DisconnectPreservesEstablishedTerminalOutcome (0 ms)
+[ RUN      ] ArduPilotAdapterTests.RealMavlinkTransportUsesExplicitSupportedSubset
+[       OK ] ArduPilotAdapterTests.RealMavlinkTransportUsesExplicitSupportedSubset (0 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyAcceptsLoopbackSocketsAndEmptyRouteTables
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyAcceptsLoopbackSocketsAndEmptyRouteTables (1 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyAcceptsKernelIpv4RouteHeaderSpacing
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyAcceptsKernelIpv4RouteHeaderSpacing (1 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyAcceptsReviewedLoopbackRoutes
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyAcceptsReviewedLoopbackRoutes (3 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyAcceptsOnlyTheExactKernelIpv6RejectRoutePair
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyAcceptsOnlyTheExactKernelIpv6RejectRoutePair (2 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsNearMissIpv6RejectDefaultRoutes
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsNearMissIpv6RejectDefaultRoutes (3 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsUnreadableIpv6RouteEvidence
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsUnreadableIpv6RouteEvidence (1 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyValidatesFreshNamespaceProcEvidence
+/workspaces/FYP/CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp:1775: Skipped
+Set PRD24_REAL_NAMESPACE_CHECK only in the bounded namespace check
+
+[  SKIPPED ] ArduPilotAdapterTests.SitlNetworkSafetyValidatesFreshNamespaceProcEvidence (0 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsDefaultRoutes
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsDefaultRoutes (4 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsExternalRoutes
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsExternalRoutes (1 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsMalformedAndMissingRouteEvidence
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsMalformedAndMissingRouteEvidence (4 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsWildcardTcpAndUdpBindings
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsWildcardTcpAndUdpBindings (3 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsMissingSocketEvidence
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsMissingSocketEvidence (0 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsExternalInterface
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsExternalInterface (0 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsNonLoopbackSocketBinding
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsNonLoopbackSocketBinding (0 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRequiresRunnerAndSitlToShareNamespace
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRequiresRunnerAndSitlToShareNamespace (0 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsWrongProcessAndMissingIdentity
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsWrongProcessAndMissingIdentity (0 ms)
+[ RUN      ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsIncompleteProcEvidence
+[       OK ] ArduPilotAdapterTests.SitlNetworkSafetyRejectsIncompleteProcEvidence (0 ms)
+[ RUN      ] ArduPilotAdapterTests.RealMavlinkTransportRejectsInvalidEndpointConfiguration
+[       OK ] ArduPilotAdapterTests.RealMavlinkTransportRejectsInvalidEndpointConfiguration (0 ms)
+[ RUN      ] ArduPilotAdapterTests.MissingHeartbeatDoesNotImplyVehicleIdentityOrReadiness
+[       OK ] ArduPilotAdapterTests.MissingHeartbeatDoesNotImplyVehicleIdentityOrReadiness (0 ms)
+[ RUN      ] ArduPilotAdapterTests.ValidHeartbeatDecodesIdentityModeAndArmedState
+[       OK ] ArduPilotAdapterTests.ValidHeartbeatDecodesIdentityModeAndArmedState (100 ms)
+[ RUN      ] ArduPilotAdapterTests.UnexpectedHeartbeatIdentitiesAndAutopilotsAreRejected
+[       OK ] ArduPilotAdapterTests.UnexpectedHeartbeatIdentitiesAndAutopilotsAreRejected (100 ms)
+[ RUN      ] ArduPilotAdapterTests.ValidPositionAndAltitudeDecodeWithIndependentReceiptTimes
+[       OK ] ArduPilotAdapterTests.ValidPositionAndAltitudeDecodeWithIndependentReceiptTimes (102 ms)
+[ RUN      ] ArduPilotAdapterTests.DecodesOnlyExplicitlySupportedCanonicalTelemetrySources
+[       OK ] ArduPilotAdapterTests.DecodesOnlyExplicitlySupportedCanonicalTelemetrySources (102 ms)
+[ RUN      ] ArduPilotAdapterTests.EarthReferencedGpsYawIsSeparateFromCompassHeading
+[       OK ] ArduPilotAdapterTests.EarthReferencedGpsYawIsSeparateFromCompassHeading (169 ms)
+[ RUN      ] ArduPilotAdapterTests.GpsPrimaryInvalidYawFallsBackToSecondarySource
+[       OK ] ArduPilotAdapterTests.GpsPrimaryInvalidYawFallsBackToSecondarySource (134 ms)
+[ RUN      ] ArduPilotAdapterTests.GpsPrimaryRegainsPriorityWhenItBecomesEligibleAgain
+[       OK ] ArduPilotAdapterTests.GpsPrimaryRegainsPriorityWhenItBecomesEligibleAgain (104 ms)
+[ RUN      ] ArduPilotAdapterTests.GpsPrimaryExpiryWithoutFurtherPacketsSelectsEligibleSecondarySource
+[       OK ] ArduPilotAdapterTests.GpsPrimaryExpiryWithoutFurtherPacketsSelectsEligibleSecondarySource (224 ms)
+[ RUN      ] ArduPilotAdapterTests.GpsSecondaryExpiryWithoutFurtherPacketsFailsClosed
+[       OK ] ArduPilotAdapterTests.GpsSecondaryExpiryWithoutFurtherPacketsFailsClosed (102 ms)
+[ RUN      ] ArduPilotAdapterTests.InvalidGpsPacketsDoNotRefreshStoredHeadingTimestamps
+[       OK ] ArduPilotAdapterTests.InvalidGpsPacketsDoNotRefreshStoredHeadingTimestamps (131 ms)
+[ RUN      ] ArduPilotAdapterTests.IsTelemetryFreshTracksSelectedTrueHeadingFreshness
+[       OK ] ArduPilotAdapterTests.IsTelemetryFreshTracksSelectedTrueHeadingFreshness (102 ms)
+[ RUN      ] ArduPilotAdapterTests.SecondGpsMovingBaselineYawIsTrueNorthWithSourceIdentity
+[       OK ] ArduPilotAdapterTests.SecondGpsMovingBaselineYawIsTrueNorthWithSourceIdentity (102 ms)
+[ RUN      ] ArduPilotAdapterTests.MissingOrInvalidCanonicalTelemetryRemainsUnavailable
+[       OK ] ArduPilotAdapterTests.MissingOrInvalidCanonicalTelemetryRemainsUnavailable (102 ms)
+[ RUN      ] ArduPilotAdapterTests.GlobalPositionIntegerAltitudesAreConvertedWithoutInventedSentinels
+[       OK ] ArduPilotAdapterTests.GlobalPositionIntegerAltitudesAreConvertedWithoutInventedSentinels (102 ms)
+[ RUN      ] ArduPilotAdapterTests.GlobalPositionUnknownHeadingRemainsUnavailable
+[       OK ] ArduPilotAdapterTests.GlobalPositionUnknownHeadingRemainsUnavailable (102 ms)
+[ RUN      ] ArduPilotAdapterTests.MissingPositionOrAltitudeFailsReadinessClosed
+[       OK ] ArduPilotAdapterTests.MissingPositionOrAltitudeFailsReadinessClosed (100 ms)
+[ RUN      ] ArduPilotAdapterTests.HeartbeatCanRemainFreshWhilePositionBecomesStale
+[       OK ] ArduPilotAdapterTests.HeartbeatCanRemainFreshWhilePositionBecomesStale (132 ms)
+[ RUN      ] ArduPilotAdapterTests.MissingAndStaleAltitudeRemainDistinctFromHeartbeatFreshness
+[       OK ] ArduPilotAdapterTests.MissingAndStaleAltitudeRemainDistinctFromHeartbeatFreshness (144 ms)
+[ RUN      ] ArduPilotAdapterTests.HeartbeatLossMarksVehicleUnavailableWithoutClosingTransport
+[       OK ] ArduPilotAdapterTests.HeartbeatLossMarksVehicleUnavailableWithoutClosingTransport (100 ms)
+[ RUN      ] ArduPilotAdapterTests.ActiveExecutionBecomesUnknownWhenRequiredTelemetryGoesStale
+[       OK ] ArduPilotAdapterTests.ActiveExecutionBecomesUnknownWhenRequiredTelemetryGoesStale (0 ms)
+[ RUN      ] ArduPilotAdapterTests.TerminalOutcomeRemainsTerminalAfterTelemetryStaleness
+[       OK ] ArduPilotAdapterTests.TerminalOutcomeRemainsTerminalAfterTelemetryStaleness (0 ms)
+[ RUN      ] ArduPilotAdapterTests.ReconnectDoesNotResolveUncertainExecution
+[       OK ] ArduPilotAdapterTests.ReconnectDoesNotResolveUncertainExecution (0 ms)
+[ RUN      ] ArduPilotAdapterTests.ConcurrentDisconnectAndStatusQueryRemainStable
+[       OK ] ArduPilotAdapterTests.ConcurrentDisconnectAndStatusQueryRemainStable (0 ms)
+[ RUN      ] ArduPilotAdapterTests.ConcurrentDuplicateExecuteCallsAreDeduplicated
+[       OK ] ArduPilotAdapterTests.ConcurrentDuplicateExecuteCallsAreDeduplicated (0 ms)
+[ RUN      ] ArduPilotAdapterTests.PlaneModeUsesPlaneCustomModeNumbers
+[       OK ] ArduPilotAdapterTests.PlaneModeUsesPlaneCustomModeNumbers (100 ms)
+[ RUN      ] ArduPilotAdapterTests.UnsupportedModeCanBeFreshButRemainsUnknown
+[       OK ] ArduPilotAdapterTests.UnsupportedModeCanBeFreshButRemainsUnknown (100 ms)
+[ RUN      ] ArduPilotAdapterTests.UnexpectedComponentTelemetryAndMalformedPacketsAreIgnored
+[       OK ] ArduPilotAdapterTests.UnexpectedComponentTelemetryAndMalformedPacketsAreIgnored (132 ms)
+[ RUN      ] ArduPilotAdapterTests.ReconnectionStartsWithUnavailableTelemetry
+[       OK ] ArduPilotAdapterTests.ReconnectionStartsWithUnavailableTelemetry (200 ms)
+[ RUN      ] ArduPilotAdapterTests.ConcurrentTelemetryReadsAndReceiveShutdownAreSafe
+[       OK ] ArduPilotAdapterTests.ConcurrentTelemetryReadsAndReceiveShutdownAreSafe (102 ms)
+[ RUN      ] ArduPilotAdapterTests.LoopbackMissionUploadRequiresAckAndMatchingReadback
+[       OK ] ArduPilotAdapterTests.LoopbackMissionUploadRequiresAckAndMatchingReadback (131 ms)
+[ RUN      ] ArduPilotAdapterTests.ArduPilotEkfStatusPassesHealthGateAndIntervalAckIsVerified
+[       OK ] ArduPilotAdapterTests.ArduPilotEkfStatusPassesHealthGateAndIntervalAckIsVerified (134 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyTelemetryReadinessUsesProductionTransportAndCaptureObserver
+[       OK ] ArduPilotAdapterTests.ReadOnlyTelemetryReadinessUsesProductionTransportAndCaptureObserver (50 ms)
+[ RUN      ] ArduPilotAdapterTests.AcceptedHomeRequestAckWithoutTelemetryDoesNotPassReadiness
+[       OK ] ArduPilotAdapterTests.AcceptedHomeRequestAckWithoutTelemetryDoesNotPassReadiness (301 ms)
+[ RUN      ] ArduPilotAdapterTests.ValidHomeTelemetryPassesDespiteRejectedHomeRequest
+[       OK ] ArduPilotAdapterTests.ValidHomeTelemetryPassesDespiteRejectedHomeRequest (50 ms)
+[ RUN      ] ArduPilotAdapterTests.CommonEstimatorStatusRemainsSupported
+[       OK ] ArduPilotAdapterTests.CommonEstimatorStatusRemainsSupported (111 ms)
+[ RUN      ] ArduPilotAdapterTests.DeniedEstimatorIntervalRequestIsNotReportedAsSuccessful
+[       OK ] ArduPilotAdapterTests.DeniedEstimatorIntervalRequestIsNotReportedAsSuccessful (200 ms)
+[ RUN      ] ArduPilotAdapterTests.WrongSourceAndMalformedEkfStatusFailClosed
+[       OK ] ArduPilotAdapterTests.WrongSourceAndMalformedEkfStatusFailClosed (402 ms)
+[ RUN      ] ArduPilotAdapterTests.UnhealthyEkfFlagsAndEstimatorFaultResetReadiness
+[       OK ] ArduPilotAdapterTests.UnhealthyEkfFlagsAndEstimatorFaultResetReadiness (452 ms)
+[ RUN      ] ArduPilotAdapterTests.StaleEkfStatusFailsWhileOtherTelemetryRemainsFresh
+[       OK ] ArduPilotAdapterTests.StaleEkfStatusFailsWhileOtherTelemetryRemainsFresh (704 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadFailsClosedOnUnreadyTelemetry
+[       OK ] ArduPilotAdapterTests.MissionUploadFailsClosedOnUnreadyTelemetry (2213 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRejectsStaleRequiredTelemetry
+[       OK ] ArduPilotAdapterTests.MissionUploadRejectsStaleRequiredTelemetry (201 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRequiresTelemetryToRemainReadyForWindow
+[       OK ] ArduPilotAdapterTests.MissionUploadRequiresTelemetryToRemainReadyForWindow (154 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadHonorsFiveSecondReadinessWindow
+[       OK ] ArduPilotAdapterTests.MissionUploadHonorsFiveSecondReadinessWindow (5053 ms)
+[ RUN      ] ArduPilotAdapterTests.BriefValidTelemetryCannotSatisfyReadinessWindow
+[       OK ] ArduPilotAdapterTests.BriefValidTelemetryCannotSatisfyReadinessWindow (351 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRejectsUnexpectedRequestAndAckMissionTypes
+[       OK ] ArduPilotAdapterTests.MissionUploadRejectsUnexpectedRequestAndAckMissionTypes (407 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRejectsDuplicateAndOutOfRangeRequests
+[       OK ] ArduPilotAdapterTests.MissionUploadRejectsDuplicateAndOutOfRangeRequests (266 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRejectsUnexpectedReadbackCountAndItemTypes
+[       OK ] ArduPilotAdapterTests.MissionUploadRejectsUnexpectedReadbackCountAndItemTypes (266 ms)
+[ RUN      ] ArduPilotAdapterTests.ArduPilotHomeSequenceZeroIsSeparateFromTcsWaypoints
+[       OK ] ArduPilotAdapterTests.ArduPilotHomeSequenceZeroIsSeparateFromTcsWaypoints (133 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRemainsUnknownWhenReadbackTimesOutAfterAck
+[       OK ] ArduPilotAdapterTests.MissionUploadRemainsUnknownWhenReadbackTimesOutAfterAck (133 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRevalidatesIsolationBeforeReadback
+[       OK ] ArduPilotAdapterTests.MissionUploadRevalidatesIsolationBeforeReadback (133 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadReportsControllerAckRejectionAsFailure
+[       OK ] ArduPilotAdapterTests.MissionUploadReportsControllerAckRejectionAsFailure (133 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRequiresExplicitReachableLoopbackEndpoint
+[       OK ] ArduPilotAdapterTests.MissionUploadRequiresExplicitReachableLoopbackEndpoint (100 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRejectsArmedVehicleBeforeSending
+[       OK ] ArduPilotAdapterTests.MissionUploadRejectsArmedVehicleBeforeSending (100 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRejectsAutoModeBeforeSending
+[       OK ] ArduPilotAdapterTests.MissionUploadRejectsAutoModeBeforeSending (101 ms)
+[ RUN      ] ArduPilotAdapterTests.AdapterUploadEvidenceDoesNotCreateExecutionStatus
+[       OK ] ArduPilotAdapterTests.AdapterUploadEvidenceDoesNotCreateExecutionStatus (133 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionReadinessAcceptsFreshHeartbeatWithoutStateTelemetry
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionReadinessAcceptsFreshHeartbeatWithoutStateTelemetry (100 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionReadinessRejectsMissingAndStaleHeartbeats
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionReadinessRejectsMissingAndStaleHeartbeats (126 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionReadinessRejectsUnexpectedIdentityAndEndpoint
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionReadinessRejectsUnexpectedIdentityAndEndpoint (301 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionReadinessRejectsUnsupportedMissionReadCapability
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionReadinessRejectsUnsupportedMissionReadCapability (0 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationDoesNotRequireCanonicalPositionTelemetry
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationDoesNotRequireCanonicalPositionTelemetry (103 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationMatchesTcsAndHomeWithinTolerance
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationMatchesTcsAndHomeWithinTolerance (103 ms)
+[ RUN      ] ArduPilotAdapterTests.HomeReferenceUnavailableWhenMissingStaleInvalidOrWrongIdentity
+[       OK ] ArduPilotAdapterTests.HomeReferenceUnavailableWhenMissingStaleInvalidOrWrongIdentity (455 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsHomeReferenceMismatch
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsHomeReferenceMismatch (102 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationAcceptsDocumentedArduPilotNormalization
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationAcceptsDocumentedArduPilotNormalization (102 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationReportsCoordinateAltitudeAndHeadingMismatches
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationReportsCoordinateAltitudeAndHeadingMismatches (308 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsWrongTypeOrOutOfOrderItems
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsWrongTypeOrOutOfOrderItems (308 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationDiscardsQueuedPreRequestItems
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationDiscardsQueuedPreRequestItems (113 ms)
+[ RUN      ] ArduPilotAdapterTests.DelayedIdenticalResponseAfterTimeoutCannotVerifyCurrentMission
+[       OK ] ArduPilotAdapterTests.DelayedIdenticalResponseAfterTimeoutCannotVerifyCurrentMission (183 ms)
+[ RUN      ] ArduPilotAdapterTests.DelayedIdenticalResponseAcrossSocketRecreationRemainsUnknown
+[       OK ] ArduPilotAdapterTests.DelayedIdenticalResponseAcrossSocketRecreationRemainsUnknown (205 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsUnexpectedCountType
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsUnexpectedCountType (102 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsUnexpectedAckType
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsUnexpectedAckType (102 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationDropsWrongSourceIdentity
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationDropsWrongSourceIdentity (102 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsMissingOrAdditionalItems
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationRejectsMissingOrAdditionalItems (205 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationReportsReadbackFailureAndUnknownTimeout
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationReportsReadbackFailureAndUnknownTimeout (228 ms)
+[ RUN      ] ArduPilotAdapterTests.ReadOnlyMissionVerificationFailsClosedOnEndpointOrIdentityMismatch
+[       OK ] ArduPilotAdapterTests.ReadOnlyMissionVerificationFailsClosedOnEndpointOrIdentityMismatch (226 ms)
+[ RUN      ] ArduPilotAdapterTests.UnknownUploadOutcomeCannotBeAutomaticallyResubmitted
+[       OK ] ArduPilotAdapterTests.UnknownUploadOutcomeCannotBeAutomaticallyResubmitted (133 ms)
+[ RUN      ] ArduPilotAdapterTests.InterruptedMissionUploadReturnsUnknownWithoutRetry
+[       OK ] ArduPilotAdapterTests.InterruptedMissionUploadReturnsUnknownWithoutRetry (208 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRejectsReadbackMismatch
+[       OK ] ArduPilotAdapterTests.MissionUploadRejectsReadbackMismatch (133 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRejectsUnsafeEndpointVehicleAndIntent
+[       OK ] ArduPilotAdapterTests.MissionUploadRejectsUnsafeEndpointVehicleAndIntent (827 ms)
+[ RUN      ] ArduPilotAdapterTests.MissionUploadRequiresAmSlTrajectoryBeforeDispatch
+[       OK ] ArduPilotAdapterTests.MissionUploadRequiresAmSlTrajectoryBeforeDispatch (100 ms)
+[----------] 123 tests from ArduPilotAdapterTests (20356 ms total)
+
+[----------] 1 test from FakeTelemetryFreshnessRegression
+[ RUN      ] FakeTelemetryFreshnessRegression.ConnectionAndConfiguredFreshnessAreRequired
+[       OK ] FakeTelemetryFreshnessRegression.ConnectionAndConfiguredFreshnessAreRequired (0 ms)
+[----------] 1 test from FakeTelemetryFreshnessRegression (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 124 tests from 2 test suites ran. (20356 ms total)
+[  PASSED  ] 123 tests.
+[  SKIPPED ] 1 test, listed below:
+[  SKIPPED ] ArduPilotAdapterTests.SitlNetworkSafetyValidatesFreshNamespaceProcEvidence
+<end of output>
+Test time =  20.36 sec
+----------------------------------------------------------
+Test Passed.
+"ArduPilotAdapterTests" end time: Dec 05 01:54 UTC
+"ArduPilotAdapterTests" time elapsed: 00:00:20
+----------------------------------------------------------
+
+6/8 Testing: webots_adapter_tests
+6/8 Test: webots_adapter_tests
+Command: "/workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit/webots_adapter_tests"
+Directory: /workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit
+"webots_adapter_tests" start time: Dec 05 01:54 UTC
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 15 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 15 tests from WebotsAdapterTests
+[ RUN      ] WebotsAdapterTests.ValidMoveCompletesOnlyAfterAckAndStableArrivalStates
+[       OK ] WebotsAdapterTests.ValidMoveCompletesOnlyAfterAckAndStableArrivalStates (0 ms)
+[ RUN      ] WebotsAdapterTests.CapabilitiesMatchFrozenBridgeIntents
+[       OK ] WebotsAdapterTests.CapabilitiesMatchFrozenBridgeIntents (0 ms)
+[ RUN      ] WebotsAdapterTests.HoldLoiterSendsHoldAndCompletesFromStableState
+[       OK ] WebotsAdapterTests.HoldLoiterSendsHoldAndCompletesFromStableState (0 ms)
+[ RUN      ] WebotsAdapterTests.RejectsHardConstraintViolation
+[       OK ] WebotsAdapterTests.RejectsHardConstraintViolation (0 ms)
+[ RUN      ] WebotsAdapterTests.RejectsExpiredTcs
+[       OK ] WebotsAdapterTests.RejectsExpiredTcs (0 ms)
+[ RUN      ] WebotsAdapterTests.LastObservedTcsTimeCannotMoveBackward
+[       OK ] WebotsAdapterTests.LastObservedTcsTimeCannotMoveBackward (0 ms)
+[ RUN      ] WebotsAdapterTests.ReportsBridgeDown
+[       OK ] WebotsAdapterTests.ReportsBridgeDown (0 ms)
+[ RUN      ] WebotsAdapterTests.UnsupportedIntentIsRejected
+[       OK ] WebotsAdapterTests.UnsupportedIntentIsRejected (0 ms)
+[ RUN      ] WebotsAdapterTests.StaleHeartbeatMakesUnknownPersistentAndIgnoresDuplicateCounter
+[       OK ] WebotsAdapterTests.StaleHeartbeatMakesUnknownPersistentAndIgnoresDuplicateCounter (0 ms)
+[ RUN      ] WebotsAdapterTests.IdenticalIdentityReturnsExistingExecutionAndChangedPayloadConflicts
+[       OK ] WebotsAdapterTests.IdenticalIdentityReturnsExistingExecutionAndChangedPayloadConflicts (0 ms)
+[ RUN      ] WebotsAdapterTests.AckAloneDoesNotCompleteExecution
+[       OK ] WebotsAdapterTests.AckAloneDoesNotCompleteExecution (0 ms)
+[ RUN      ] WebotsAdapterTests.RejectedBridgeAckRejectsExecution
+[       OK ] WebotsAdapterTests.RejectedBridgeAckRejectsExecution (0 ms)
+[ RUN      ] WebotsAdapterTests.DisconnectMarksActiveExecutionUnknown
+[       OK ] WebotsAdapterTests.DisconnectMarksActiveExecutionUnknown (0 ms)
+[ RUN      ] WebotsAdapterTests.MixedAltitudeReferencesAreRejected
+[       OK ] WebotsAdapterTests.MixedAltitudeReferencesAreRejected (0 ms)
+[ RUN      ] WebotsAdapterTests.UdpTransportSendsGotoAndReceivesAckAndStateJson
+[       OK ] WebotsAdapterTests.UdpTransportSendsGotoAndReceivesAckAndStateJson (0 ms)
+[----------] 15 tests from WebotsAdapterTests (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 15 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 15 tests.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"webots_adapter_tests" end time: Dec 05 01:54 UTC
+"webots_adapter_tests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/8 Testing: Layer5FaultRecoveryTests
+7/8 Test: Layer5FaultRecoveryTests
+Command: "/workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit/layer5_fault_recovery_tests"
+Directory: /workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit
+"Layer5FaultRecoveryTests" start time: Dec 05 01:54 UTC
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 25 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 25 tests from Layer5FaultRecovery
+[ RUN      ] Layer5FaultRecovery.EmptyInputCannotAppearHealthy
+[       OK ] Layer5FaultRecovery.EmptyInputCannotAppearHealthy (0 ms)
+[ RUN      ] Layer5FaultRecovery.RegistryActivatesAllApprovedCriticalityMappings
+[       OK ] Layer5FaultRecovery.RegistryActivatesAllApprovedCriticalityMappings (0 ms)
+[ RUN      ] Layer5FaultRecovery.ScalarAllocationRemainsDeterministicAndSimulationOnly
+[       OK ] Layer5FaultRecovery.ScalarAllocationRemainsDeterministicAndSimulationOnly (0 ms)
+[ RUN      ] Layer5FaultRecovery.MissingRegisteredRequiredSignalIsReported
+[       OK ] Layer5FaultRecovery.MissingRegisteredRequiredSignalIsReported (0 ms)
+[ RUN      ] Layer5FaultRecovery.EveryCriticalSignalMustBePresent
+[       OK ] Layer5FaultRecovery.EveryCriticalSignalMustBePresent (0 ms)
+[ RUN      ] Layer5FaultRecovery.EveryCriticalSignalMustBeFresh
+[       OK ] Layer5FaultRecovery.EveryCriticalSignalMustBeFresh (0 ms)
+[ RUN      ] Layer5FaultRecovery.EveryCriticalSignalMustBeValid
+[       OK ] Layer5FaultRecovery.EveryCriticalSignalMustBeValid (0 ms)
+[ RUN      ] Layer5FaultRecovery.EveryCriticalSignalPreservesUnavailableStatus
+[       OK ] Layer5FaultRecovery.EveryCriticalSignalPreservesUnavailableStatus (0 ms)
+[ RUN      ] Layer5FaultRecovery.MissingOptionalWarningSignalsRemainWarnings
+[       OK ] Layer5FaultRecovery.MissingOptionalWarningSignalsRemainWarnings (0 ms)
+[ RUN      ] Layer5FaultRecovery.OptionalWarningEvidenceQualityRemainsWarningLevel
+[       OK ] Layer5FaultRecovery.OptionalWarningEvidenceQualityRemainsWarningLevel (0 ms)
+[ RUN      ] Layer5FaultRecovery.CriticalRecoveryRequiresNewCurrentEvidence
+[       OK ] Layer5FaultRecovery.CriticalRecoveryRequiresNewCurrentEvidence (0 ms)
+[ RUN      ] Layer5FaultRecovery.NewCriticalEvidenceOverridesPreviouslyNormalAssessment
+[       OK ] Layer5FaultRecovery.NewCriticalEvidenceOverridesPreviouslyNormalAssessment (0 ms)
+[ RUN      ] Layer5FaultRecovery.StaleEvidenceCannotEstablishCurrentRecovery
+[       OK ] Layer5FaultRecovery.StaleEvidenceCannotEstablishCurrentRecovery (0 ms)
+[ RUN      ] Layer5FaultRecovery.InvalidEvidenceIsRecordedWithReason
+[       OK ] Layer5FaultRecovery.InvalidEvidenceIsRecordedWithReason (0 ms)
+[ RUN      ] Layer5FaultRecovery.UnknownValidityRemainsDistinctFromInvalidMeasurement
+[       OK ] Layer5FaultRecovery.UnknownValidityRemainsDistinctFromInvalidMeasurement (0 ms)
+[ RUN      ] Layer5FaultRecovery.OutOfRangeEvidenceIsRejected
+[       OK ] Layer5FaultRecovery.OutOfRangeEvidenceIsRejected (0 ms)
+[ RUN      ] Layer5FaultRecovery.MixedQualityEvidenceRetainsPerSignalStatuses
+[       OK ] Layer5FaultRecovery.MixedQualityEvidenceRetainsPerSignalStatuses (0 ms)
+[ RUN      ] Layer5FaultRecovery.UnregisteredSignalIsNotSilentlyHealthy
+[       OK ] Layer5FaultRecovery.UnregisteredSignalIsNotSilentlyHealthy (0 ms)
+[ RUN      ] Layer5FaultRecovery.SingleActuatorDegradationIsReportedAsWarning
+[       OK ] Layer5FaultRecovery.SingleActuatorDegradationIsReportedAsWarning (0 ms)
+[ RUN      ] Layer5FaultRecovery.CompleteActuatorFailureIsCriticalAndNotUsed
+[       OK ] Layer5FaultRecovery.CompleteActuatorFailureIsCriticalAndNotUsed (0 ms)
+[ RUN      ] Layer5FaultRecovery.DegradedActuatorEffortIsRedistributed
+[       OK ] Layer5FaultRecovery.DegradedActuatorEffortIsRedistributed (0 ms)
+[ RUN      ] Layer5FaultRecovery.AllocationLimitsReportInfeasibility
+[       OK ] Layer5FaultRecovery.AllocationLimitsReportInfeasibility (0 ms)
+[ RUN      ] Layer5FaultRecovery.UnavailableActuatorFeedbackIsNotInvented
+[       OK ] Layer5FaultRecovery.UnavailableActuatorFeedbackIsNotInvented (0 ms)
+[ RUN      ] Layer5FaultRecovery.FaultResolutionAndRecoveryTransitionAreRecorded
+[       OK ] Layer5FaultRecovery.FaultResolutionAndRecoveryTransitionAreRecorded (0 ms)
+[ RUN      ] Layer5FaultRecovery.MonitorHistoryIsBoundedAndReportsLoss
+[       OK ] Layer5FaultRecovery.MonitorHistoryIsBoundedAndReportsLoss (1 ms)
+[----------] 25 tests from Layer5FaultRecovery (2 ms total)
+
+[----------] Global test environment tear-down
+[==========] 25 tests from 1 test suite ran. (2 ms total)
+[  PASSED  ] 25 tests.
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"Layer5FaultRecoveryTests" end time: Dec 05 01:54 UTC
+"Layer5FaultRecoveryTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/8 Testing: Layer5AircraftStateIntegrationTests
+8/8 Test: Layer5AircraftStateIntegrationTests
+Command: "/workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit/layer5_aircraft_state_integration_tests"
+Directory: /workspaces/FYP/CFR-Validator-main/build/level1_native/tests/unit
+"Layer5AircraftStateIntegrationTests" start time: Dec 05 01:54 UTC
+Output:
+----------------------------------------------------------
+Running main() from ./googletest/src/gtest_main.cc
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from Layer5AircraftStateIntegration
+[ RUN      ] Layer5AircraftStateIntegration.LegacyAircraftStateCannotBePromotedToNormal
+[       OK ] Layer5AircraftStateIntegration.LegacyAircraftStateCannotBePromotedToNormal (0 ms)
+[ RUN      ] Layer5AircraftStateIntegration.RegistryCoversEveryCanonicalAndLegacyConsumedSignal
+[       OK ] Layer5AircraftStateIntegration.RegistryCoversEveryCanonicalAndLegacyConsumedSignal (0 ms)
+[ RUN      ] Layer5AircraftStateIntegration.PreservesCanonicalIdentityAndFieldProvenance
+[       OK ] Layer5AircraftStateIntegration.PreservesCanonicalIdentityAndFieldProvenance (0 ms)
+[ RUN      ] Layer5AircraftStateIntegration.AdvisoryErrorsAreContainedAndSurfaced
+[       OK ] Layer5AircraftStateIntegration.AdvisoryErrorsAreContainedAndSurfaced (0 ms)
+[ RUN      ] Layer5AircraftStateIntegration.HistoryOrderingAndEmptySemanticsAreExplicit
+[       OK ] Layer5AircraftStateIntegration.HistoryOrderingAndEmptySemanticsAreExplicit (1 ms)
+[ RUN      ] Layer5AircraftStateIntegration.RejectsEnvelopeThatDisagreesWithValidatedState
+[       OK ] Layer5AircraftStateIntegration.RejectsEnvelopeThatDisagreesWithValidatedState (0 ms)
+[ RUN      ] Layer5AircraftStateIntegration.MalformedEnvelopeIsReportedWithoutThrowing
+[       OK ] Layer5AircraftStateIntegration.MalformedEnvelopeIsReportedWithoutThrowing (0 ms)
+[ RUN      ] Layer5AircraftStateIntegration.CanonicalFreshnessLimitCannotBeRelaxed
+[       OK ] Layer5AircraftStateIntegration.CanonicalFreshnessLimitCannotBeRelaxed (0 ms)
+[ RUN      ] Layer5AircraftStateIntegration.RequiredFieldSnapshotSkewIsEnforced
+[       OK ] Layer5AircraftStateIntegration.RequiredFieldSnapshotSkewIsEnforced (0 ms)
+[ RUN      ] Layer5AircraftStateIntegration.CanonicalEvidenceAgedAfterValidationBecomesStale
+[       OK ] Layer5AircraftStateIntegration.CanonicalEvidenceAgedAfterValidationBecomesStale (0 ms)
+[ RUN      ] Layer5AircraftStateIntegration.BoundedAuditHistoryReportsDroppedRecords
+[       OK ] Layer5AircraftStateIntegration.BoundedAuditHistoryReportsDroppedRecords (0 ms)
+[----------] 11 tests from Layer5AircraftStateIntegration (3 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (4 ms total)
+[  PASSED  ] 11 tests.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Layer5AircraftStateIntegrationTests" end time: Dec 05 01:54 UTC
+"Layer5AircraftStateIntegrationTests" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 05 01:54 UTC

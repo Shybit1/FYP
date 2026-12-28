@@ -1,0 +1,30 @@
+{
+  "altitude_above_home_m": -0.018,
+  "altitude_agl_available": false,
+  "altitude_amsl_m": 584.07,
+  "armed": false,
+  "attitude_representation": "ATTITUDE Euler roll/pitch radians converted to degrees; yaw not part of canonical state",
+  "canonical_rejection_reason": "canonical state requires a fresh TRUE_NORTH GPS heading",
+  "canonical_state_ready": false,
+  "capture_input_records": 15703,
+  "capture_records": 15702,
+  "commands_issued": false,
+  "compass_heading_available": true,
+  "estimator_flags": 831,
+  "estimator_values_valid": true,
+  "gps_fix_type": 6,
+  "gps_fix_valid": true,
+  "gps_true_heading_valid": false,
+  "gps_yaw_raw": 0,
+  "last_observation_age_at_capture_end_ms": {
+    "ATTITUDE": 2,
+    "EKF_STATUS_REPORT": 0,
+    "GLOBAL_POSITION_INT": 2,
+    "GPS_RAW_INT": 1
+  },
+  "malformed_records_rejected": 1,
+  "ned_velocity_available": true,
+  "position_available": true,
+  "replay_clock": "capture-relative monotonic values rebased to this process; original capture samples were taken before blocking recv_match",
+  "source_endpoint": "127.0.0.1:5760 (configured TCP observer endpoint; not a per-record source address)"
+}

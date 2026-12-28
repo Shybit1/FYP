@@ -1,0 +1,46 @@
+{
+  "capture_monotonic_seconds": 65.93852196599983,
+  "capture_wall_seconds": 65.93852162361145,
+  "consecutive_duplicate_payload_counts": {
+    "BAD_DATA": 1,
+    "HEARTBEAT": 66
+  },
+  "identities": {
+    "(0, 0, 'BAD_DATA')": 24,
+    "(1, 1, 'GPS_GLOBAL_ORIGIN')": 1,
+    "(1, 1, 'HEARTBEAT')": 68,
+    "(1, 1, 'HOME_POSITION')": 1,
+    "(1, 1, 'TIMESYNC')": 6
+  },
+  "inter_arrival_seconds": {
+    "BAD_DATA": {
+      "count": 23,
+      "frequency_hz": 10.948527065639617,
+      "max": 0.9567415420001453,
+      "mean": 0.09133648700000539,
+      "min": 6.354800007102313e-05
+    },
+    "HEARTBEAT": {
+      "count": 67,
+      "frequency_hz": 1.0317616903392879,
+      "max": 2.0000145359999806,
+      "mean": 0.9692160596417926,
+      "min": 0.0015608809999321238
+    },
+    "TIMESYNC": {
+      "count": 5,
+      "frequency_hz": 0.0999770377558577,
+      "max": 10.00811759499993,
+      "mean": 10.002296751799985,
+      "min": 9.997643898000206
+    }
+  },
+  "message_counts": {
+    "BAD_DATA": 24,
+    "GPS_GLOBAL_ORIGIN": 1,
+    "HEARTBEAT": 68,
+    "HOME_POSITION": 1,
+    "TIMESYNC": 6
+  },
+  "unrecognized_or_rejected": "Not observable through pymavlink recv_match; parser discards invalid/unrecognized frames"
+}

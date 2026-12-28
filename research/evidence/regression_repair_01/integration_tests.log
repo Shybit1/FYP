@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /home/codespace/.python/current/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspaces/FYP
+plugins: platformdirs-4.14.0, anyio-4.15.1
+collecting ... collected 5 items
+
+demo/tests/test_five_layer_functional_integration.py::FiveLayerFunctionalIntegrationTests::test_complete_pipeline_quality_recovery_and_non_interference PASSED [ 20%]
+demo/tests/test_five_layer_functional_integration.py::FiveLayerFunctionalIntegrationTests::test_scenario_laboratory_constraint_rejection_and_trajectory_adaptation PASSED [ 40%]
+demo/tests/test_layer1_to_layer4.py::Layer1ToLayer4IntegrationTests::test_production_runner_canonical_layer5_is_advisory_and_exception_isolated PASSED [ 60%]
+demo/tests/test_layer1_to_layer4.py::Layer1ToLayer4IntegrationTests::test_real_layer1_to_layer3_and_generic_layer4_mock_lifecycle PASSED [ 80%]
+demo/tests/test_layer1_to_layer4.py::Layer1ToLayer4IntegrationTests::test_software_pipeline_mode_is_disabled_without_test_hooks PASSED [100%]
+
+============================== 5 passed in 48.13s ==============================

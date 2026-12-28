@@ -1,0 +1,43 @@
+diff --git a/CFR-Validator-main/tests/integration/CMakeLists.txt b/CFR-Validator-main/tests/integration/CMakeLists.txt
+index f7e617e..5a2470c 100644
+--- a/CFR-Validator-main/tests/integration/CMakeLists.txt
++++ b/CFR-Validator-main/tests/integration/CMakeLists.txt
+@@ -1,3 +1,19 @@
+ add_executable(ardupilot_sitl_probe ardupilot_sitl_probe.cpp)
+ target_link_libraries(ardupilot_sitl_probe PRIVATE cfr_canonical_state_handoff)
+ target_compile_features(ardupilot_sitl_probe PRIVATE cxx_std_20)
++
++add_executable(recorded_canonical_state_replay
++	"${CMAKE_CURRENT_SOURCE_DIR}/../../../research/evidence/level3_packageC/recorded_canonical_state_replay.cpp"
++)
++target_link_libraries(recorded_canonical_state_replay PRIVATE cfr_canonical_state_handoff)
++target_compile_features(recorded_canonical_state_replay PRIVATE cxx_std_20)
++add_test(NAME RecordedCanonicalStateReplay
++	COMMAND recorded_canonical_state_replay
++		"${CMAKE_CURRENT_SOURCE_DIR}/../../../research/evidence/level3_packageB/raw/passive_requested_mavlink.jsonl"
++)
++
++add_executable(health_assessment_fixture_report
++	"${CMAKE_CURRENT_SOURCE_DIR}/../../../research/evidence/level3_packageC/health_assessment_fixture_report.cpp"
++)
++target_link_libraries(health_assessment_fixture_report PRIVATE cfr_layer5)
++target_compile_features(health_assessment_fixture_report PRIVATE cxx_std_20)
+diff --git a/CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp b/CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp
+index ddf524a..eb7842b 100644
+--- a/CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp
++++ b/CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp
+@@ -455,9 +455,11 @@ mavlink_message_t sys_status_packet(
+     std::int8_t battery_remaining = 73
+ ) {
+     mavlink_message_t message{};
+-    mavlink_msg_sys_status_pack(system_id, component_id, &message, 0, 0, 0,
+-                                0, 12000, 100, battery_remaining, 0, 0,
+-                                0, 0, 0, 0, 0, 0, 0);
++    mavlink_sys_status_t status{};
++    status.voltage_battery = 12000;
++    status.current_battery = 100;
++    status.battery_remaining = battery_remaining;
++    mavlink_msg_sys_status_encode(system_id, component_id, &message, &status);
+     return message;
+ }
+ 

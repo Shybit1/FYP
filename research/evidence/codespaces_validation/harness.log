@@ -1,0 +1,168 @@
+Offline five-layer demo: PASS (20261204T185931Z-5cdeb238)
+Evidence: /workspaces/FYP/demo/results/offline_demo_runs/20261204T185931Z-5cdeb238
+- normal_processing: SUCCESS; L1=SUCCESS L2=VALIDATED L3=GENERATED L4=COMPLETED L5=ASSESSED
+- invalid_input: EXPECTED_REJECTION; L1=SUCCESS L2=REJECTED L3=NOT_EXECUTED L4=CANONICAL_READY_EXECUTION_NOT_SUBMITTED L5=NOT_ASSESSED
+- degraded_telemetry: SUCCESS; L1=SUCCESS L2=VALIDATED L3=GENERATED L4=COMPLETED L5=ASSESSED
+- layer5_non_interference: SUCCESS; L1=SUCCESS L2=VALIDATED L3=GENERATED L4=COMPLETED L5=ASSESSED
+- external transport: REJECTED_BEFORE_ADAPTER_CONSTRUCTION
+- repeatability: PASS (stable authoritative summary matched)
+- physical outputs: none
+- observability: 17 correlated layer events
+
+[normal_processing]
+  L1 input=WAYPOINT_NAVIGATION command_id=cmd-cc9f061352034f43be0f6053ed2e69d4 status=SUCCESS constraints=0
+  L2 status=VALIDATED reason=n/a command_id=cmd-cc9f061352034f43be0f6053ed2e69d4 vmp_id=vmp-1796410773264 constraint_results=0
+  L3 status=GENERATED intent=WAYPOINT_NAVIGATION command_id=cmd-cc9f061352034f43be0f6053ed2e69d4 TCS=2.0 sequence_id=tcs-cmd-cc9f061352034f43be0f6053ed2e69d4-1796410773264 points=30
+    WP1 t=0s lat=37.0000000 lon=-122.0000000 alt=200.00m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP2 t=1s lat=37.0000034 lon=-121.9999966 alt=195.03m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP3 t=2s lat=37.0000069 lon=-121.9999931 alt=190.07m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP4 t=3s lat=37.0000103 lon=-121.9999897 alt=185.10m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP5 t=4s lat=37.0000138 lon=-121.9999862 alt=180.14m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP6 t=5s lat=37.0000172 lon=-121.9999828 alt=175.17m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP7 t=6s lat=37.0000207 lon=-121.9999793 alt=170.21m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP8 t=7s lat=37.0000241 lon=-121.9999759 alt=165.24m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+  L4 status=COMPLETED adapter=ArduPilotAdapter transport=in-memory fake; no sockets execution_id=ardupilot-exec-1 canonical=canonical_aircraft_state.v2 fields=13
+    sampled_at_epoch_ms=1796410773264 source_identity={'autopilot_id': 3, 'component_id': 1, 'source_host': '127.0.0.1', 'source_port': 14550, 'system_id': 1, 'vehicle_type': 2}
+    airspeed_mps=20.0 m/s status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'airspeed_mps', 'message': 'VFR_HUD', 'protocol': 'MAVLink'}
+    altitude_agl_m=200.0 m status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'altitude_agl_m', 'message': 'ALTITUDE', 'protocol': 'MAVLink'}
+    altitude_amsl_m=300.0 m status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'altitude_amsl_m', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    energy_state=0.9 ratio status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'energy_state', 'message': 'SYS_STATUS', 'protocol': 'MAVLink'}
+    fuel_remaining_percent=80.0 % status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'fuel_remaining_percent', 'message': 'BATTERY_STATUS', 'protocol': 'MAVLink'}
+    heading_deg_true_north=90.0 deg status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'yaw', 'message': 'GPS_RAW_INT', 'protocol': 'MAVLink'}
+    latitude_deg=37.0 deg status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'latitude_deg', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    longitude_deg=-122.0 deg status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'longitude_deg', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    pitch_deg=0.0 deg status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'pitch_deg', 'message': 'ATTITUDE', 'protocol': 'MAVLink'}
+    roll_deg=0.0 deg status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'roll_deg', 'message': 'ATTITUDE', 'protocol': 'MAVLink'}
+    velocity_down_mps=0.0 m/s status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_down_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    velocity_east_mps=0.0 m/s status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_east_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    velocity_north_mps=0.0 m/s status=AVAILABLE observed=1796410773264 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_north_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+  L5 status=ASSESSED state=DEGRADED recovery=True mode=ADVISORY_ONLY
+    heading_deg=None status=MISSING criticality=WARNING required=False
+    airspeed_mps=20.0 status=OBSERVED criticality=WARNING required=False
+    altitude_agl_m=200.0 status=OBSERVED criticality=WARNING required=False
+    altitude_amsl_m=300.0 status=HEALTHY criticality=CRITICAL required=True
+    energy_state=0.9 status=OBSERVED criticality=WARNING required=False
+    fuel_remaining_percent=80.0 status=OBSERVED criticality=WARNING required=False
+    heading_deg_true_north=90.0 status=HEALTHY criticality=CRITICAL required=True
+    latitude_deg=37.0 status=HEALTHY criticality=CRITICAL required=True
+    longitude_deg=-122.0 status=HEALTHY criticality=CRITICAL required=True
+    pitch_deg=0.0 status=OBSERVED criticality=WARNING required=False
+    roll_deg=0.0 status=OBSERVED criticality=WARNING required=False
+    velocity_down_mps=0.0 status=HEALTHY criticality=CRITICAL required=True
+    velocity_east_mps=0.0 status=HEALTHY criticality=CRITICAL required=True
+    velocity_north_mps=0.0 status=HEALTHY criticality=CRITICAL required=True
+    FAULT SENSOR_MISSING severity=WARNING status=ACTIVE reason=Optional warning sensor signal is missing
+  Non-interference: full_outputs_unchanged=True no_physical_outputs=True
+
+[invalid_input]
+  L1 input=WAYPOINT_NAVIGATION command_id=cmd-cc9f061352034f43be0f6053ed2e69d4 status=SUCCESS constraints=0
+  L2 status=REJECTED reason=CONSTRAINT_VIOLATION command_id=n/a vmp_id=n/a constraint_results=1
+    offline-demo-impossible-min-speed: actual=20.0 limit=1000.0 margin=-980.0 status=FAIL
+  L3 status=NOT_EXECUTED intent=n/a command_id=n/a TCS=n/a sequence_id=n/a points=0
+  L4 status=CANONICAL_READY_EXECUTION_NOT_SUBMITTED adapter=ArduPilotAdapter transport=n/a execution_id=n/a canonical=canonical_aircraft_state.v2 fields=13
+    sampled_at_epoch_ms=1796410773286 source_identity={'autopilot_id': 3, 'component_id': 1, 'source_host': '127.0.0.1', 'source_port': 14550, 'system_id': 1, 'vehicle_type': 2}
+    airspeed_mps=20.0 m/s status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'airspeed_mps', 'message': 'VFR_HUD', 'protocol': 'MAVLink'}
+    altitude_agl_m=200.0 m status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'altitude_agl_m', 'message': 'ALTITUDE', 'protocol': 'MAVLink'}
+    altitude_amsl_m=300.0 m status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'altitude_amsl_m', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    energy_state=0.9 ratio status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'energy_state', 'message': 'SYS_STATUS', 'protocol': 'MAVLink'}
+    fuel_remaining_percent=80.0 % status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'fuel_remaining_percent', 'message': 'BATTERY_STATUS', 'protocol': 'MAVLink'}
+    heading_deg_true_north=90.0 deg status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'yaw', 'message': 'GPS_RAW_INT', 'protocol': 'MAVLink'}
+    latitude_deg=37.0 deg status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'latitude_deg', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    longitude_deg=-122.0 deg status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'longitude_deg', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    pitch_deg=0.0 deg status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'pitch_deg', 'message': 'ATTITUDE', 'protocol': 'MAVLink'}
+    roll_deg=0.0 deg status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'roll_deg', 'message': 'ATTITUDE', 'protocol': 'MAVLink'}
+    velocity_down_mps=0.0 m/s status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_down_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    velocity_east_mps=0.0 m/s status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_east_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    velocity_north_mps=0.0 m/s status=AVAILABLE observed=1796410773286 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_north_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+  L5 status=NOT_ASSESSED state=n/a recovery=n/a mode=ADVISORY_ONLY
+
+[degraded_telemetry]
+  L1 input=WAYPOINT_NAVIGATION command_id=cmd-cc9f061352034f43be0f6053ed2e69d4 status=SUCCESS constraints=0
+  L2 status=VALIDATED reason=n/a command_id=cmd-cc9f061352034f43be0f6053ed2e69d4 vmp_id=vmp-1796410773288 constraint_results=0
+  L3 status=GENERATED intent=WAYPOINT_NAVIGATION command_id=cmd-cc9f061352034f43be0f6053ed2e69d4 TCS=2.0 sequence_id=tcs-cmd-cc9f061352034f43be0f6053ed2e69d4-1796410773288 points=30
+    WP1 t=0s lat=37.0000000 lon=-122.0000000 alt=200.00m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP2 t=1s lat=37.0000034 lon=-121.9999966 alt=195.03m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP3 t=2s lat=37.0000069 lon=-121.9999931 alt=190.07m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP4 t=3s lat=37.0000103 lon=-121.9999897 alt=185.10m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP5 t=4s lat=37.0000138 lon=-121.9999862 alt=180.14m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP6 t=5s lat=37.0000172 lon=-121.9999828 alt=175.17m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP7 t=6s lat=37.0000207 lon=-121.9999793 alt=170.21m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP8 t=7s lat=37.0000241 lon=-121.9999759 alt=165.24m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+  L4 status=COMPLETED adapter=ArduPilotAdapter transport=in-memory fake; no sockets execution_id=ardupilot-exec-1 canonical=canonical_aircraft_state.v2 fields=13
+    sampled_at_epoch_ms=1796410773288 source_identity={'autopilot_id': 3, 'component_id': 1, 'source_host': '127.0.0.1', 'source_port': 14550, 'system_id': 1, 'vehicle_type': 2}
+    airspeed_mps=20.0 m/s status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'airspeed_mps', 'message': 'VFR_HUD', 'protocol': 'MAVLink'}
+    altitude_agl_m=200.0 m status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'altitude_agl_m', 'message': 'ALTITUDE', 'protocol': 'MAVLink'}
+    altitude_amsl_m=300.0 m status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'altitude_amsl_m', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    energy_state=0.9 ratio status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'energy_state', 'message': 'SYS_STATUS', 'protocol': 'MAVLink'}
+    fuel_remaining_percent=80.0 % status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'fuel_remaining_percent', 'message': 'BATTERY_STATUS', 'protocol': 'MAVLink'}
+    heading_deg_true_north=90.0 deg status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'yaw', 'message': 'GPS_RAW_INT', 'protocol': 'MAVLink'}
+    latitude_deg=37.0 deg status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'latitude_deg', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    longitude_deg=-122.0 deg status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'longitude_deg', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    pitch_deg=0.0 deg status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'pitch_deg', 'message': 'ATTITUDE', 'protocol': 'MAVLink'}
+    roll_deg=0.0 deg status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'roll_deg', 'message': 'ATTITUDE', 'protocol': 'MAVLink'}
+    velocity_down_mps=0.0 m/s status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_down_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    velocity_east_mps=0.0 m/s status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_east_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    velocity_north_mps=0.0 m/s status=AVAILABLE observed=1796410773288 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_north_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+  L5 status=ASSESSED state=CRITICAL recovery=False mode=ADVISORY_ONLY
+    latitude_deg=None status=MISSING criticality=CRITICAL required=True
+    heading_deg=None status=MISSING criticality=WARNING required=False
+    airspeed_mps=20.0 status=OBSERVED criticality=WARNING required=False
+    altitude_agl_m=200.0 status=OBSERVED criticality=WARNING required=False
+    altitude_amsl_m=300.0 status=HEALTHY criticality=CRITICAL required=True
+    energy_state=0.9 status=OBSERVED criticality=WARNING required=False
+    fuel_remaining_percent=80.0 status=OBSERVED criticality=WARNING required=False
+    heading_deg_true_north=90.0 status=HEALTHY criticality=CRITICAL required=True
+    longitude_deg=-122.0 status=HEALTHY criticality=CRITICAL required=True
+    pitch_deg=0.0 status=OBSERVED criticality=WARNING required=False
+    roll_deg=0.0 status=OBSERVED criticality=WARNING required=False
+    velocity_down_mps=0.0 status=HEALTHY criticality=CRITICAL required=True
+    velocity_east_mps=0.0 status=HEALTHY criticality=CRITICAL required=True
+    velocity_north_mps=0.0 status=HEALTHY criticality=CRITICAL required=True
+    FAULT SENSOR_MISSING severity=WARNING status=ACTIVE reason=Optional warning sensor signal is missing
+    FAULT SENSOR_MISSING severity=CRITICAL status=ACTIVE reason=Required sensor signal is missing
+  Non-interference: full_outputs_unchanged=True no_physical_outputs=True
+
+[layer5_non_interference]
+  L1 input=WAYPOINT_NAVIGATION command_id=cmd-cc9f061352034f43be0f6053ed2e69d4 status=SUCCESS constraints=0
+  L2 status=VALIDATED reason=n/a command_id=cmd-cc9f061352034f43be0f6053ed2e69d4 vmp_id=vmp-1796410773298 constraint_results=0
+  L3 status=GENERATED intent=WAYPOINT_NAVIGATION command_id=cmd-cc9f061352034f43be0f6053ed2e69d4 TCS=2.0 sequence_id=tcs-cmd-cc9f061352034f43be0f6053ed2e69d4-1796410773298 points=30
+    WP1 t=0s lat=37.0000000 lon=-122.0000000 alt=200.00m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP2 t=1s lat=37.0000034 lon=-121.9999966 alt=195.03m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP3 t=2s lat=37.0000069 lon=-121.9999931 alt=190.07m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP4 t=3s lat=37.0000103 lon=-121.9999897 alt=185.10m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP5 t=4s lat=37.0000138 lon=-121.9999862 alt=180.14m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP6 t=5s lat=37.0000172 lon=-121.9999828 alt=175.17m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP7 t=6s lat=37.0000207 lon=-121.9999793 alt=170.21m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+    WP8 t=7s lat=37.0000241 lon=-121.9999759 alt=165.24m AGL velocity ENDown=(0.31,0.38,4.97)m/s
+  L4 status=COMPLETED adapter=ArduPilotAdapter transport=in-memory fake; no sockets execution_id=ardupilot-exec-1 canonical=canonical_aircraft_state.v2 fields=13
+    sampled_at_epoch_ms=1796410773298 source_identity={'autopilot_id': 3, 'component_id': 1, 'source_host': '127.0.0.1', 'source_port': 14550, 'system_id': 1, 'vehicle_type': 2}
+    airspeed_mps=20.0 m/s status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'airspeed_mps', 'message': 'VFR_HUD', 'protocol': 'MAVLink'}
+    altitude_agl_m=200.0 m status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'altitude_agl_m', 'message': 'ALTITUDE', 'protocol': 'MAVLink'}
+    altitude_amsl_m=300.0 m status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'altitude_amsl_m', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    energy_state=0.9 ratio status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'energy_state', 'message': 'SYS_STATUS', 'protocol': 'MAVLink'}
+    fuel_remaining_percent=80.0 % status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'fuel_remaining_percent', 'message': 'BATTERY_STATUS', 'protocol': 'MAVLink'}
+    heading_deg_true_north=90.0 deg status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'yaw', 'message': 'GPS_RAW_INT', 'protocol': 'MAVLink'}
+    latitude_deg=37.0 deg status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'latitude_deg', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    longitude_deg=-122.0 deg status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'longitude_deg', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    pitch_deg=0.0 deg status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'pitch_deg', 'message': 'ATTITUDE', 'protocol': 'MAVLink'}
+    roll_deg=0.0 deg status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'roll_deg', 'message': 'ATTITUDE', 'protocol': 'MAVLink'}
+    velocity_down_mps=0.0 m/s status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_down_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    velocity_east_mps=0.0 m/s status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_east_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+    velocity_north_mps=0.0 m/s status=AVAILABLE observed=1796410773298 age_ms=0 freshness_limit_ms=3000 source=1:1 provenance={'field': 'velocity_north_mps', 'message': 'GLOBAL_POSITION_INT', 'protocol': 'MAVLink'}
+  L5 status=ASSESSED state=DEGRADED recovery=True mode=ADVISORY_ONLY
+    heading_deg=None status=MISSING criticality=WARNING required=False
+    airspeed_mps=20.0 status=OBSERVED criticality=WARNING required=False
+    altitude_agl_m=200.0 status=OBSERVED criticality=WARNING required=False
+    altitude_amsl_m=300.0 status=HEALTHY criticality=CRITICAL required=True
+    energy_state=0.9 status=OBSERVED criticality=WARNING required=False
+    fuel_remaining_percent=80.0 status=OBSERVED criticality=WARNING required=False
+    heading_deg_true_north=90.0 status=HEALTHY criticality=CRITICAL required=True
+    latitude_deg=37.0 status=HEALTHY criticality=CRITICAL required=True
+    longitude_deg=-122.0 status=HEALTHY criticality=CRITICAL required=True
+    pitch_deg=0.0 status=OBSERVED criticality=WARNING required=False
+    roll_deg=0.0 status=OBSERVED criticality=WARNING required=False
+    velocity_down_mps=0.0 status=HEALTHY criticality=CRITICAL required=True
+    velocity_east_mps=0.0 status=HEALTHY criticality=CRITICAL required=True
+    velocity_north_mps=0.0 status=HEALTHY criticality=CRITICAL required=True
+    FAULT SENSOR_MISSING severity=WARNING status=ACTIVE reason=Optional warning sensor signal is missing
+  Non-interference: full_outputs_unchanged=True no_physical_outputs=True

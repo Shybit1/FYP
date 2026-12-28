@@ -1,0 +1,37 @@
+{
+  "firmware_tag": "Copter-4.6.3",
+  "firmware_commit": "92b0cd788ec29406f26c6f9c31d5ceedbd1cc538",
+  "board": "sitl",
+  "target": "bin/arducopter",
+  "build": {
+    "configure_seconds": 4.260,
+    "explicit_target_wall_seconds": 21.89,
+    "explicit_target_user_seconds": 61.41,
+    "explicit_target_system_seconds": 9.95,
+    "explicit_target_aggregate_cpu_percent": 325,
+    "explicit_target_max_rss_kib": 244144,
+    "binary_size_bytes": 5451776,
+    "checkout_size_gib_approx": 1.2,
+    "venv_size_mib_approx": 139,
+    "result": "PASS"
+  },
+  "runtime": {
+    "primary_elapsed_seconds_at_sample": 29,
+    "cpu_percent_at_sample": 3.7,
+    "rss_kib_at_sample": 8108,
+    "vsz_kib_at_sample": 85304,
+    "heartbeat_observed": true,
+    "timesync_observed": true,
+    "heartbeat_autopilot": 3,
+    "heartbeat_vehicle_type": 2,
+    "heartbeat_base_mode": 81,
+    "heartbeat_custom_mode": 0,
+    "heartbeat_system_status": 3,
+    "bounded_second_startup": "PASS",
+    "shutdown": "terminated by terminal cleanup",
+    "arming_issued": false,
+    "flight_commands_issued": false,
+    "simulation_time_mode": "synthetic-clock -S",
+    "speedup": 1
+  }
+}

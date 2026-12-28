@@ -1,0 +1,10 @@
+Offline five-layer demo: PASS (20261205T014817Z-fd81495a)
+Evidence: /workspaces/FYP/demo/results/offline_demo_runs/20261205T014817Z-fd81495a
+- normal_processing: SUCCESS; L1=SUCCESS L2=VALIDATED L3=GENERATED L4=COMPLETED L5=ASSESSED
+- invalid_input: EXPECTED_REJECTION; L1=SUCCESS L2=REJECTED L3=NOT_EXECUTED L4=CANONICAL_READY_EXECUTION_NOT_SUBMITTED L5=NOT_ASSESSED
+- degraded_telemetry: SUCCESS; L1=SUCCESS L2=VALIDATED L3=GENERATED L4=COMPLETED L5=ASSESSED
+- layer5_non_interference: SUCCESS; L1=SUCCESS L2=VALIDATED L3=GENERATED L4=COMPLETED L5=ASSESSED
+- external transport: REJECTED_BEFORE_ADAPTER_CONSTRUCTION
+- repeatability: PASS (stable authoritative summary matched)
+- physical outputs: none
+- observability: 17 correlated layer events

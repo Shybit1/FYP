@@ -1,0 +1,9 @@
+CFRValidatorUnitTests 1 0.00440129
+Layer3AcceptanceTests 1 0.005771
+CanonicalCfrIntegrationTests 1 0.751281
+Layer4AdapterTests 1 0.00370066
+ArduPilotAdapterTests 1 20.3597
+webots_adapter_tests 1 0.00378791
+Layer5FaultRecoveryTests 1 0.00490726
+Layer5AircraftStateIntegrationTests 1 0.00638553
+---

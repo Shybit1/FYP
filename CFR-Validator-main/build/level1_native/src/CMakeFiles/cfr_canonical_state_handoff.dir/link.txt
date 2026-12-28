@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcfr_canonical_state_handoff.a CMakeFiles/cfr_canonical_state_handoff.dir/ardupilot/canonical_state_handoff.cpp.o
+/usr/bin/ranlib libcfr_canonical_state_handoff.a

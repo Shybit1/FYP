@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcfr_webots_adapter.a CMakeFiles/cfr_webots_adapter.dir/webots/webots_adapter.cpp.o
+/usr/bin/ranlib libcfr_webots_adapter.a

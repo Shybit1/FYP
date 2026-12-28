@@ -1,0 +1,170 @@
+diff --git a/CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp b/CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp
+index 4a6fbd4..89544d9 100644
+--- a/CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp
++++ b/CFR-Validator-main/src/ardupilot/ardupilot_adapter.cpp
+@@ -989,7 +989,11 @@ bool FakeArduPilotTransport::supports_cancellation() const {
+ bool FakeArduPilotTransport::is_telemetry_fresh(std::uint64_t current_time_ms) const {
+     if (!config_.telemetry_fresh) return false;
+     const auto snapshot = get_telemetry();
+-    return snapshot.connected && snapshot.observed_at_ms == 0 || (current_time_ms - snapshot.observed_at_ms) <= config_.telemetry_max_age_ms;
++    // The deterministic fake uses zero as its synthetic timestamp sentinel.
++    if (!snapshot.connected) return false;
++    if (snapshot.observed_at_ms == 0) return true;
++    if (snapshot.observed_at_ms > current_time_ms) return false;
++    return (current_time_ms - snapshot.observed_at_ms) <= config_.telemetry_max_age_ms;
+ }
+ 
+ bool FakeArduPilotTransport::send_command(
+diff --git a/CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp b/CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp
+index 70b0490..ddf524a 100644
+--- a/CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp
++++ b/CFR-Validator-main/tests/unit/test_ardupilot_adapter.cpp
+@@ -4724,3 +4724,20 @@ TEST(ArduPilotAdapterTests, MissionUploadRequiresAmSlTrajectoryBeforeDispatch) {
+     EXPECT_EQ(sitl.mission_count_messages(), 0u);
+     transport.disconnect();
+ }
++
++// Offline fake transport only; no real transport or network connection.
++TEST(FakeTelemetryFreshnessRegression, ConnectionAndConfiguredFreshnessAreRequired) {
++    auto config = ArduPilotAdapterConfig::deterministic_default();
++    FakeArduPilotTransport transport(config);
++    EXPECT_FALSE(transport.is_telemetry_fresh(0));
++    EXPECT_FALSE(transport.is_telemetry_fresh(1));
++    ASSERT_TRUE(transport.connect());
++    EXPECT_TRUE(transport.is_telemetry_fresh(0));
++    EXPECT_TRUE(transport.is_telemetry_fresh(100000));
++    transport.disconnect();
++    EXPECT_FALSE(transport.is_telemetry_fresh(1));
++    config.telemetry_fresh = false;
++    FakeArduPilotTransport stale(config);
++    ASSERT_TRUE(stale.connect());
++    EXPECT_FALSE(stale.is_telemetry_fresh(0));
++}
+diff --git a/demo/backend/mission_runner b/demo/backend/mission_runner
+index ca15377..49a0004 100755
+Binary files a/demo/backend/mission_runner and b/demo/backend/mission_runner differ
+diff --git a/demo/backend/server.py b/demo/backend/server.py
+index 47a4139..7bd3e4a 100644
+--- a/demo/backend/server.py
++++ b/demo/backend/server.py
+@@ -64,7 +64,7 @@ ADAPTER_MODES[OFFLINE_IN_MEMORY_MODE] = (
+ )
+ FIVE_LAYER_HARNESS = Path(os.environ.get(
+     "MISSION_CONSOLE_FIVE_LAYER_HARNESS",
+-    "/tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness",
++    str(ROOT / "CFR-Validator-main" / "build" / "harness_offline" / "tests" / "unit" / "five_layer_functional_harness"),
+ ))
+ if TEST_HOOKS_ENABLED:
+     ADAPTER_MODES[IN_MEMORY_ACCEPTANCE_MODE] = (
+diff --git a/demo/results/component_harness_acceptance.json b/demo/results/component_harness_acceptance.json
+index b21c3ce..8ad0ab4 100644
+--- a/demo/results/component_harness_acceptance.json
++++ b/demo/results/component_harness_acceptance.json
+@@ -1,10 +1,10 @@
+ {
+   "ardupilot": {
+-    "duration_s": 2.067,
++    "duration_s": 1.993,
+     "exit_code": 0,
+     "status": "PASS",
+     "stderr_tail": "",
+-    "stdout_tail": "s.MissingPositionOrAltitudeFailsReadinessClosed:ArduPilotAdapterTests.UnhealthyEkfFlagsAndEstimatorFaultResetReadiness:ArduPilotAdapterTests.StaleEkfStatusFailsWhileOtherTelemetryRemainsFresh:ArduPilotAdapterTests.MissionUploadRemainsUnknownWhenReadbackTimesOutAfterAck:ArduPilotAdapterTests.MissionUploadRejectsArmedVehicleBeforeSending\n[==========] Running 12 tests from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 12 tests from ArduPilotAdapterTests\n[ RUN      ] ArduPilotAdapterTests.ConnectAndDisconnectCycle\n[       OK ] ArduPilotAdapterTests.ConnectAndDisconnectCycle (0 ms)\n[ RUN      ] ArduPilotAdapterTests.PrepareAndExecuteFlowCreatesExecutionRecord\n[       OK ] ArduPilotAdapterTests.PrepareAndExecuteFlowCreatesExecutionRecord (1 ms)\n[ RUN      ] ArduPilotAdapterTests.CompletionAndCancellationFollowTheControllerContract\n[       OK ] ArduPilotAdapterTests.CompletionAndCancellationFollowTheControllerContract (1 ms)\n[ RUN      ] ArduPilotAdapterTests.ValidPositionAndAltitudeDecodeWithIndependentReceiptTimes\n[       OK ] ArduPilotAdapterTests.ValidPositionAndAltitudeDecodeWithIndependentReceiptTimes (102 ms)\n[ RUN      ] ArduPilotAdapterTests.EarthReferencedGpsYawIsSeparateFromCompassHeading\n[       OK ] ArduPilotAdapterTests.EarthReferencedGpsYawIsSeparateFromCompassHeading (170 ms)\n[ RUN      ] ArduPilotAdapterTests.MissingPositionOrAltitudeFailsReadinessClosed\n[       OK ] ArduPilotAdapterTests.MissingPositionOrAltitudeFailsReadinessClosed (100 ms)\n[ RUN      ] ArduPilotAdapterTests.LoopbackMissionUploadRequiresAckAndMatchingReadback\n[       OK ] ArduPilotAdapterTests.LoopbackMissionUploadRequiresAckAndMatchingReadback (160 ms)\n[ RUN      ] ArduPilotAdapterTests.ArduPilotEkfStatusPassesHealthGateAndIntervalAckIsVerified\n[       OK ] ArduPilotAdapterTests.ArduPilotEkfStatusPassesHealthGateAndIntervalAckIsVerified (135 ms)\n[ RUN      ] ArduPilotAdapterTests.UnhealthyEkfFlagsAndEstimatorFaultResetReadiness\n[       OK ] ArduPilotAdapterTests.UnhealthyEkfFlagsAndEstimatorFaultResetReadiness (452 ms)\n[ RUN      ] ArduPilotAdapterTests.StaleEkfStatusFailsWhileOtherTelemetryRemainsFresh\n[       OK ] ArduPilotAdapterTests.StaleEkfStatusFailsWhileOtherTelemetryRemainsFresh (707 ms)\n[ RUN      ] ArduPilotAdapterTests.MissionUploadRemainsUnknownWhenReadbackTimesOutAfterAck\n[       OK ] ArduPilotAdapterTests.MissionUploadRemainsUnknownWhenReadbackTimesOutAfterAck (134 ms)\n[ RUN      ] ArduPilotAdapterTests.MissionUploadRejectsArmedVehicleBeforeSending\n[       OK ] ArduPilotAdapterTests.MissionUploadRejectsArmedVehicleBeforeSending (101 ms)\n[----------] 12 tests from ArduPilotAdapterTests (2064 ms total)\n\n[----------] Global test environment tear-down\n[==========] 12 tests from 1 test suite ran. (2064 ms total)\n[  PASSED  ] 12 tests.\n"
++    "stdout_tail": "ts.MissingPositionOrAltitudeFailsReadinessClosed:ArduPilotAdapterTests.UnhealthyEkfFlagsAndEstimatorFaultResetReadiness:ArduPilotAdapterTests.StaleEkfStatusFailsWhileOtherTelemetryRemainsFresh:ArduPilotAdapterTests.MissionUploadRemainsUnknownWhenReadbackTimesOutAfterAck:ArduPilotAdapterTests.MissionUploadRejectsArmedVehicleBeforeSending\n[==========] Running 12 tests from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 12 tests from ArduPilotAdapterTests\n[ RUN      ] ArduPilotAdapterTests.ConnectAndDisconnectCycle\n[       OK ] ArduPilotAdapterTests.ConnectAndDisconnectCycle (0 ms)\n[ RUN      ] ArduPilotAdapterTests.PrepareAndExecuteFlowCreatesExecutionRecord\n[       OK ] ArduPilotAdapterTests.PrepareAndExecuteFlowCreatesExecutionRecord (1 ms)\n[ RUN      ] ArduPilotAdapterTests.CompletionAndCancellationFollowTheControllerContract\n[       OK ] ArduPilotAdapterTests.CompletionAndCancellationFollowTheControllerContract (1 ms)\n[ RUN      ] ArduPilotAdapterTests.ValidPositionAndAltitudeDecodeWithIndependentReceiptTimes\n[       OK ] ArduPilotAdapterTests.ValidPositionAndAltitudeDecodeWithIndependentReceiptTimes (103 ms)\n[ RUN      ] ArduPilotAdapterTests.EarthReferencedGpsYawIsSeparateFromCompassHeading\n[       OK ] ArduPilotAdapterTests.EarthReferencedGpsYawIsSeparateFromCompassHeading (169 ms)\n[ RUN      ] ArduPilotAdapterTests.MissingPositionOrAltitudeFailsReadinessClosed\n[       OK ] ArduPilotAdapterTests.MissingPositionOrAltitudeFailsReadinessClosed (101 ms)\n[ RUN      ] ArduPilotAdapterTests.LoopbackMissionUploadRequiresAckAndMatchingReadback\n[       OK ] ArduPilotAdapterTests.LoopbackMissionUploadRequiresAckAndMatchingReadback (160 ms)\n[ RUN      ] ArduPilotAdapterTests.ArduPilotEkfStatusPassesHealthGateAndIntervalAckIsVerified\n[       OK ] ArduPilotAdapterTests.ArduPilotEkfStatusPassesHealthGateAndIntervalAckIsVerified (136 ms)\n[ RUN      ] ArduPilotAdapterTests.UnhealthyEkfFlagsAndEstimatorFaultResetReadiness\n[       OK ] ArduPilotAdapterTests.UnhealthyEkfFlagsAndEstimatorFaultResetReadiness (452 ms)\n[ RUN      ] ArduPilotAdapterTests.StaleEkfStatusFailsWhileOtherTelemetryRemainsFresh\n[       OK ] ArduPilotAdapterTests.StaleEkfStatusFailsWhileOtherTelemetryRemainsFresh (707 ms)\n[ RUN      ] ArduPilotAdapterTests.MissionUploadRemainsUnknownWhenReadbackTimesOutAfterAck\n[       OK ] ArduPilotAdapterTests.MissionUploadRemainsUnknownWhenReadbackTimesOutAfterAck (135 ms)\n[ RUN      ] ArduPilotAdapterTests.MissionUploadRejectsArmedVehicleBeforeSending\n[       OK ] ArduPilotAdapterTests.MissionUploadRejectsArmedVehicleBeforeSending (25 ms)\n[----------] 12 tests from ArduPilotAdapterTests (1990 ms total)\n\n[----------] Global test environment tear-down\n[==========] 12 tests from 1 test suite ran. (1990 ms total)\n[  PASSED  ] 12 tests.\n"
+   },
+   "binaries_sha256": {
+     "CFR-Validator-main/build/tests/unit/ardupilot_adapter_tests": "236823e95043786a86ffe54b0e2c1988e5265bc910c5855af99e35af250babb6",
+@@ -13,27 +13,27 @@
+     "demo/backend/mission_runner": "1695901970cc1e86a62560140698c3af81ef0778f64b354e02b995c5211be4d5"
+   },
+   "canonical": {
+-    "duration_s": 0.759,
++    "duration_s": 0.76,
+     "exit_code": 0,
+     "fixture_relocation": "temporary copy, string-only relocation, archived source unchanged",
+     "status": "PASS",
+     "stderr_tail": "",
+-    "stdout_tail": "Running main() from /home/shreevidya-n/ardupilot/modules/gtest/googletest/src/gtest_main.cc\n[==========] Running 4 tests from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 4 tests from CanonicalCfrIntegration\n[ RUN      ] CanonicalCfrIntegration.FiveGoldenFixturesReachVmp\n[       OK ] CanonicalCfrIntegration.FiveGoldenFixturesReachVmp (0 ms)\n[ RUN      ] CanonicalCfrIntegration.UnknownFieldsAndInvalidCombinationsReject\n[       OK ] CanonicalCfrIntegration.UnknownFieldsAndInvalidCombinationsReject (0 ms)\n[ RUN      ] CanonicalCfrIntegration.CanonicalSerializationRoundTripPreservesSemantics\n[       OK ] CanonicalCfrIntegration.CanonicalSerializationRoundTripPreservesSemantics (0 ms)\n[ RUN      ] CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed\n[       OK ] CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed (755 ms)\n[----------] 4 tests from CanonicalCfrIntegration (756 ms total)\n\n[----------] Global test environment tear-down\n[==========] 4 tests from 1 test suite ran. (756 ms total)\n[  PASSED  ] 4 tests.\n"
++    "stdout_tail": "Running main() from /home/shreevidya-n/ardupilot/modules/gtest/googletest/src/gtest_main.cc\n[==========] Running 4 tests from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 4 tests from CanonicalCfrIntegration\n[ RUN      ] CanonicalCfrIntegration.FiveGoldenFixturesReachVmp\n[       OK ] CanonicalCfrIntegration.FiveGoldenFixturesReachVmp (1 ms)\n[ RUN      ] CanonicalCfrIntegration.UnknownFieldsAndInvalidCombinationsReject\n[       OK ] CanonicalCfrIntegration.UnknownFieldsAndInvalidCombinationsReject (0 ms)\n[ RUN      ] CanonicalCfrIntegration.CanonicalSerializationRoundTripPreservesSemantics\n[       OK ] CanonicalCfrIntegration.CanonicalSerializationRoundTripPreservesSemantics (1 ms)\n[ RUN      ] CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed\n[       OK ] CanonicalCfrIntegration.ArduPilotTelemetrySerializedHandoffPreservesGpsHeadingAndFailsClosed (756 ms)\n[----------] 4 tests from CanonicalCfrIntegration (758 ms total)\n\n[----------] Global test environment tear-down\n[==========] 4 tests from 1 test suite ran. (758 ms total)\n[  PASSED  ] 4 tests.\n"
+   },
+   "flight_authorization": false,
+   "guide_mock": {
+-    "duration_s": 1.979,
++    "duration_s": 1.544,
+     "exit_code": 0,
+     "status": "PASS",
+     "stderr_tail": "",
+     "stdout_tail": "{\n  \"status\": \"SUCCESS\",\n  \"layers\": [\n    [\n      1,\n      \"SUCCESS\"\n    ],\n    [\n      2,\n      \"SUCCESS\"\n    ],\n    [\n      3,\n      \"SUCCESS\"\n    ],\n    [\n      4,\n      \"SUCCESS\"\n    ],\n    [\n      5,\n      \"ASSESSED\"\n    ]\n  ],\n  \"runner_status\": \"SUCCESS\",\n  \"layer5_state\": \"DEGRADED\"\n}\n"
+   },
+   "layer5": {
+-    "duration_s": 0.013,
++    "duration_s": 0.015,
+     "exit_code": 0,
+     "status": "PASS",
+     "stderr_tail": "",
+-    "stdout_tail": "Running main() from /home/shreevidya-n/ardupilot/modules/gtest/googletest/src/gtest_main.cc\n[==========] Running 8 tests from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 8 tests from Layer5AircraftStateIntegration\n[ RUN      ] Layer5AircraftStateIntegration.LegacyAircraftStateCannotBePromotedToNormal\n[       OK ] Layer5AircraftStateIntegration.LegacyAircraftStateCannotBePromotedToNormal (1 ms)\n[ RUN      ] Layer5AircraftStateIntegration.PreservesCanonicalIdentityAndFieldProvenance\n[       OK ] Layer5AircraftStateIntegration.PreservesCanonicalIdentityAndFieldProvenance (3 ms)\n[ RUN      ] Layer5AircraftStateIntegration.RejectsEnvelopeThatDisagreesWithValidatedState\n[       OK ] Layer5AircraftStateIntegration.RejectsEnvelopeThatDisagreesWithValidatedState (1 ms)\n[ RUN      ] Layer5AircraftStateIntegration.MalformedEnvelopeIsReportedWithoutThrowing\n[       OK ] Layer5AircraftStateIntegration.MalformedEnvelopeIsReportedWithoutThrowing (1 ms)\n[ RUN      ] Layer5AircraftStateIntegration.CanonicalFreshnessLimitCannotBeRelaxed\n[       OK ] Layer5AircraftStateIntegration.CanonicalFreshnessLimitCannotBeRelaxed (1 ms)\n[ RUN      ] Layer5AircraftStateIntegration.RequiredFieldSnapshotSkewIsEnforced\n[       OK ] Layer5AircraftStateIntegration.RequiredFieldSnapshotSkewIsEnforced (1 ms)\n[ RUN      ] Layer5AircraftStateIntegration.CanonicalEvidenceAgedAfterValidationBecomesStale\n[       OK ] Layer5AircraftStateIntegration.CanonicalEvidenceAgedAfterValidationBecomesStale (2 ms)\n[ RUN      ] Layer5AircraftStateIntegration.BoundedAuditHistoryReportsDroppedRecords\n[       OK ] Layer5AircraftStateIntegration.BoundedAuditHistoryReportsDroppedRecords (1 ms)\n[----------] 8 tests from Layer5AircraftStateIntegration (11 ms total)\n\n[----------] Global test environment tear-down\n[==========] 8 tests from 1 test suite ran. (11 ms total)\n[  PASSED  ] 8 tests.\n"
++    "stdout_tail": "Running main() from /home/shreevidya-n/ardupilot/modules/gtest/googletest/src/gtest_main.cc\n[==========] Running 8 tests from 1 test suite.\n[----------] Global test environment set-up.\n[----------] 8 tests from Layer5AircraftStateIntegration\n[ RUN      ] Layer5AircraftStateIntegration.LegacyAircraftStateCannotBePromotedToNormal\n[       OK ] Layer5AircraftStateIntegration.LegacyAircraftStateCannotBePromotedToNormal (1 ms)\n[ RUN      ] Layer5AircraftStateIntegration.PreservesCanonicalIdentityAndFieldProvenance\n[       OK ] Layer5AircraftStateIntegration.PreservesCanonicalIdentityAndFieldProvenance (3 ms)\n[ RUN      ] Layer5AircraftStateIntegration.RejectsEnvelopeThatDisagreesWithValidatedState\n[       OK ] Layer5AircraftStateIntegration.RejectsEnvelopeThatDisagreesWithValidatedState (2 ms)\n[ RUN      ] Layer5AircraftStateIntegration.MalformedEnvelopeIsReportedWithoutThrowing\n[       OK ] Layer5AircraftStateIntegration.MalformedEnvelopeIsReportedWithoutThrowing (0 ms)\n[ RUN      ] Layer5AircraftStateIntegration.CanonicalFreshnessLimitCannotBeRelaxed\n[       OK ] Layer5AircraftStateIntegration.CanonicalFreshnessLimitCannotBeRelaxed (2 ms)\n[ RUN      ] Layer5AircraftStateIntegration.RequiredFieldSnapshotSkewIsEnforced\n[       OK ] Layer5AircraftStateIntegration.RequiredFieldSnapshotSkewIsEnforced (1 ms)\n[ RUN      ] Layer5AircraftStateIntegration.CanonicalEvidenceAgedAfterValidationBecomesStale\n[       OK ] Layer5AircraftStateIntegration.CanonicalEvidenceAgedAfterValidationBecomesStale (3 ms)\n[ RUN      ] Layer5AircraftStateIntegration.BoundedAuditHistoryReportsDroppedRecords\n[       OK ] Layer5AircraftStateIntegration.BoundedAuditHistoryReportsDroppedRecords (1 ms)\n[----------] 8 tests from Layer5AircraftStateIntegration (13 ms total)\n\n[----------] Global test environment tear-down\n[==========] 8 tests from 1 test suite ran. (13 ms total)\n[  PASSED  ] 8 tests.\n"
+   },
+   "not_real_five_layer_functional_harness": true,
+   "schema": "fyp.archived_component_acceptance.v1",
+diff --git a/demo/tests/test_frontend.js b/demo/tests/test_frontend.js
+index 935a9bc..7acab4b 100644
+--- a/demo/tests/test_frontend.js
++++ b/demo/tests/test_frontend.js
+@@ -213,7 +213,7 @@ function makeDashboard(resultOverride, dashboardOptions = {}) {
+         body: requestOptions.body ? JSON.parse(requestOptions.body) : {},
+       };
+       const bridged = spawnSync(
+-        path.join(__dirname, '../../.venv/bin/python'),
++        process.env.FYP_DEMO_PYTHON || (fs.existsSync(path.join(__dirname, '../../.venv/bin/python')) ? path.join(__dirname, '../../.venv/bin/python') : 'python3'),
+         [path.join(__dirname, 'interactive_memory_bridge.py')],
+         {
+           input: JSON.stringify(request),
+@@ -223,7 +223,7 @@ function makeDashboard(resultOverride, dashboardOptions = {}) {
+             PYTHONDONTWRITEBYTECODE: '1',
+             MISSION_CONSOLE_FIVE_LAYER_HARNESS:
+               process.env.MISSION_CONSOLE_FIVE_LAYER_HARNESS
+-              || '/tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness',
++              || path.resolve(__dirname, '../../CFR-Validator-main/build/harness_offline/tests/unit/five_layer_functional_harness'),
+           },
+           timeout: 20000,
+         },
+diff --git a/demo/tests/test_webots_diagnostic.py b/demo/tests/test_webots_diagnostic.py
+index 609f4ee..e36284f 100644
+--- a/demo/tests/test_webots_diagnostic.py
++++ b/demo/tests/test_webots_diagnostic.py
+@@ -25,7 +25,7 @@ from diagnostic_protocol import (
+ )
+ 
+ 
+-def test_config(port=9102):
++def make_diagnostic_config(port=9102):
+     return DiagnosticConfig(
+         port=port,
+         deployment_id="deployment-test",
+@@ -188,7 +188,7 @@ class FramedTransportTests(unittest.TestCase):
+ 
+ class ProviderValidationTests(unittest.TestCase):
+     def setUp(self):
+-        self.config = test_config()
++        self.config = make_diagnostic_config()
+         self.provider = DiagnosticProviderClient(self.config)
+         self.session = {
+             "provider_session_id": "provider-session",
+@@ -281,7 +281,7 @@ class ProviderValidationTests(unittest.TestCase):
+         listener.bind(("127.0.0.1", 0))
+         listener.listen(1)
+         listener.settimeout(3)
+-        config = test_config(listener.getsockname()[1])
++        config = make_diagnostic_config(listener.getsockname()[1])
+         provider = DiagnosticProviderClient(config)
+         errors = []
+ 
+@@ -325,7 +325,7 @@ class ProviderValidationTests(unittest.TestCase):
+         listener.bind(("127.0.0.1", 0))
+         listener.listen(2)
+         listener.settimeout(3)
+-        config = test_config(listener.getsockname()[1])
++        config = make_diagnostic_config(listener.getsockname()[1])
+         provider = DiagnosticProviderClient(config)
+         first_session_closed = threading.Event()
+         allow_second_session = threading.Event()

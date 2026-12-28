@@ -1,0 +1,61 @@
+Waf: Entering directory `/tmp/level3_packageA/ardupilot/build/sitl'
+Embedding file locations.txt:Tools/autotest/locations.txt
+Embedding file models/Callisto.json:Tools/autotest/models/Callisto.json
+Embedding file models/freestyle.json:Tools/autotest/models/freestyle.json
+Embedding file models/plane-3d.parm:Tools/autotest/models/plane-3d.parm
+Embedding file models/plane.parm:Tools/autotest/models/plane.parm
+Embedding file models/xplane_heli.json:Tools/autotest/models/xplane_heli.json
+Embedding file models/xplane_plane.json:Tools/autotest/models/xplane_plane.json
+Generating compile_commands.json
+Build commands will be stored in build/sitl/compile_commands.json
+Generating compile_commands.json
+Build commands will be stored in build/sitl/compile_commands.json
+[1277/1349] Compiling ArduCopter/mode_brake.cpp
+[1278/1349] Compiling ArduCopter/mode_guided.cpp
+[1279/1349] Compiling ArduCopter/mode_sport.cpp
+[1284/1349] Compiling ArduCopter/sensors.cpp
+[1314/1349] Compiling ArduCopter/crash_check.cpp
+[1315/1349] Compiling ArduCopter/takeoff.cpp
+[1316/1349] Compiling ArduCopter/mode_stabilize_heli.cpp
+[1317/1349] Compiling ArduCopter/precision_landing.cpp
+[1318/1349] Compiling ArduCopter/standby.cpp
+[1319/1349] Compiling ArduCopter/mode_smart_rtl.cpp
+[1320/1349] Compiling ArduCopter/mode_avoid_adsb.cpp
+[1321/1349] Compiling ArduCopter/motor_test.cpp
+[1322/1349] Compiling ArduCopter/UserCode.cpp
+[1323/1349] Compiling ArduCopter/compassmot.cpp
+[1324/1349] Compiling ArduCopter/navigation.cpp
+[1325/1349] Compiling ArduCopter/mode_throw.cpp
+[1326/1349] Compiling ArduCopter/commands.cpp
+[1327/1349] Compiling ArduCopter/AP_State.cpp
+[1328/1349] Compiling ArduCopter/RC_Channel.cpp
+[1329/1349] Compiling ArduCopter/mode_autotune.cpp
+[1331/1349] Compiling ArduCopter/mode_flowhold.cpp
+[1332/1349] Compiling ArduCopter/mode_poshold.cpp
+[1333/1349] Compiling ArduCopter/toy_mode.cpp
+[1334/1349] Compiling ArduCopter/Log.cpp
+[1335/1349] Compiling ArduCopter/GCS_Mavlink.cpp
+[1336/1349] Compiling ArduCopter/landing_gear.cpp
+[1337/1349] Compiling ArduCopter/GCS_Copter.cpp
+[1338/1349] Compiling ArduCopter/mode_autorotate.cpp
+[1339/1349] Compiling ArduCopter/mode_zigzag.cpp
+[1340/1349] Compiling ArduCopter/mode_rtl.cpp
+[1341/1349] Compiling ArduCopter/terrain.cpp
+[1342/1349] Compiling ArduCopter/land_detector.cpp
+[1343/1349] Compiling ArduCopter/AP_Arming.cpp
+[1344/1349] Compiling ArduCopter/baro_ground_effect.cpp
+[1345/1349] Compiling ArduCopter/mode_land.cpp
+[1346/1349] Compiling ArduCopter/mode_auto.cpp
+[1347/1349] Compiling ArduCopter/ekf_check.cpp
+[1348/1349] Linking build/sitl/bin/arducopter
+[1349/1349] checking symbols build/sitl/bin/arducopter
+Waf: Leaving directory `/tmp/level3_packageA/ardupilot/build/sitl'
+
+BUILD SUMMARY
+Build directory: /tmp/level3_packageA/ardupilot/build/sitl
+Target          Text (B)  Data (B)  BSS (B)  Total Flash Used (B)  Free Flash (B)  External Flash Used (B)
+----------------------------------------------------------------------------------------------------------
+bin/arducopter   4161833    193925   224448               4355758  Not Applicable  Not Applicable         
+bin/arducopter   4161833    193925   224448               4355758  Not Applicable  Not Applicable         
+
+'copter' finished successfully (21.641s)

@@ -1,7 +1,7 @@
 # Guide Demo Acceptance
 
 - Passed: **38/38** constructed offline trials.
-- Median elapsed: **162.25 ms** on this host (wall time, not flight latency).
+- Median elapsed: **165.05 ms** on this host (wall time, not flight latency).
 - Path: Layer 1 source → archived C++ Layers 2/3 → mock Layer 4 → archived Layer 5 on replayed canonical fixture.
 - No full production readiness, flight-controller authority, fresh source build, SITL or real telemetry.
 

@@ -1,0 +1,43 @@
+✔ startup and refresh are inert until explicit form submission (269.964912ms)
+✔ unavailable or stale telemetry is never reported fresh and blocks execution (263.296072ms)
+✔ readiness indicators remain independent (131.153948ms)
+✔ unknown outcomes are not rendered or summarized as success (262.509028ms)
+✔ unavailable execution status terminates polling without success (150.959035ms)
+✔ polling retries an unknown execution ID while the command request is registering (151.85612ms)
+✔ a non-JSON 404 still reports the unavailable execution record (150.629601ms)
+✔ a non-JSON 500 response becomes a visible terminal polling error (151.702181ms)
+✔ status server errors and network failures stop at an operator-visible terminal error (304.05436ms)
+✔ a status response for another execution ID is rejected (151.968019ms)
+✔ a status response with no execution ID is rejected (152.069763ms)
+✔ a delayed response from an older submission cannot overwrite active status (152.772176ms)
+✔ an older submission error cannot overwrite a newer execution error display (152.494351ms)
+✔ a stalled status request is aborted at its request timeout (163.114275ms)
+✔ a stalled status body is covered by the same request timeout (162.412671ms)
+✔ the overall status polling deadline bounds stalled requests (162.274022ms)
+✔ acknowledgment is not presented as completion or success (152.446298ms)
+✔ status polling reaches its configured attempt bound (152.406307ms)
+✔ backend command errors remain visible to the operator (262.341298ms)
+✔ initial load and refresh perform health and preset reads without posting commands (16.137329ms)
+✔ selecting a preset populates the input without executing it (1.857744ms)
+✔ synthetic demo mode is explicit and uses the selected mode in its command payload (248.105213ms)
+✔ one form submission posts one existing command payload and renders results (123.088988ms)
+✔ interactive result renders actual Layer 4 telemetry and Layer 5 advisory evidence (122.933461ms)
+✔ interactive frontend uses the real backend handler and production in-memory pipeline (7971.039502ms)
+✔ ordinary offline mode sends actual backend results to the console and labels post-canonical fault scenarios (3967.529656ms)
+✔ scenario lab runs a real Layer 2 constraint rejection and Layer 3 trajectory adaptation (4012.078844ms)
+✔ execution history preserves run identity and exports JSON and Markdown with in-memory limits (3489.397065ms)
+✔ required telemetry faults enter the production Layer 4 input and fail closed before Layer 5 (41395.439406ms)
+✔ optional warning faults enter Layer 4 and preserve canonical evidence through Layer 5 and the UI (41738.777051ms)
+✔ Layer 5 renders missing, stale, and invalid evidence without upgrading quality (122.736984ms)
+✔ malformed Layer 4 and Layer 5 details render as unknown without crashing (123.96831ms)
+✔ the command input remains a native form submission path for Enter (0.506154ms)
+✔ initial page visibly states synthetic-state and non-live-telemetry boundaries (0.314867ms)
+✔ offline console styles do not load remote assets (0.161791ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103449.6105
