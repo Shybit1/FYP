@@ -1,0 +1,9 @@
+# Consolidated offline research evidence
+
+This additive package preserves the supplied Round 2 and Round 3 files byte-for-byte in `controller_archive/`. The earlier PID/INDI study, Layer 5 model and baseline pilot remain in their existing locations. It does not modify authoritative mission processing or couple the independent simulations.
+
+From repository root, run `python3 research/level2/consolidated_research.py --output-dir /tmp/fyp-research-$(date +%s)` and open the resulting index.html. The page is an offline browser of archived means, standard deviations and divergence counts, not a live simulator. The JSON export also includes earlier PID/INDI, original and retrained health results and the baseline pilot. Original comparison PNGs are in the archive folders.
+
+The original scripts expect `pid_vs_indi.py` on PYTHONPATH. To reproduce archived experiments, work on a separate copy of the relevant round directory; the original evaluation/training commands may overwrite results and weights. Round 2 additionally expects the earlier `research/layer4/results.json` copied into that working directory. The archived READMEs document their protocols. No retraining is required to view results. No full evaluation rerun was performed for this consolidation. The reported 30 seeds per scenario are source-reported, not verified against raw per-seed traces, which were not supplied.
+
+Limitations: single-axis simulation, unequal controller measurement access and effort, different PPO training budget and partial overlap with evaluation conditions, H-infinity state feedback with shared estimator. Source sim2 substitutes zero for nonfinite commands and aggregate statistics exclude diverged runs; reported divergence counts therefore are not sufficient proof of numerical health. The Layer 5 classifier remains an independent advisory experiment with elevated false alarms under shift. No common plant, physical validation or deployment readiness is established.

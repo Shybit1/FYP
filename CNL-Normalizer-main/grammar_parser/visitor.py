@@ -236,6 +236,13 @@ class CommandVisitor:
                 errors=["Navigation command missing target identifier"],
             )
 
+        # An altitude phrase ("GO TO HEIGHT OF 185 METERS") is not a waypoint
+        if target in ('height', 'altitude'):
+            return ParseResult(
+                success=False,
+                errors=[f"'{raw_target}' is not a waypoint. Use CLIMB TO or DESCEND TO with AGL or AMSL."],
+            )
+
         # Dynamic validation
         _load_entities()
         if target not in _VALID_WAYPOINTS:

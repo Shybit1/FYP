@@ -1,0 +1,72 @@
+{
+ "pid": {
+  "mean_IAE_7_scen": 9.10448884357423,
+  "worst_overshoot_pct": 9.400609007444075,
+  "gust_big_peak_deg": 0.7223553590863119,
+  "loe40_settle2_s": 0.6945333333333336,
+  "r2_mean_IAE": 9.209200348738108
+ },
+ "indi_act": {
+  "mean_IAE_7_scen": 9.389059186247637,
+  "worst_overshoot_pct": 19.664045192648466,
+  "gust_big_peak_deg": 0.38369299406471313,
+  "loe40_settle2_s": 0.7245333333333335,
+  "r2_mean_IAE": 9.384074895754368
+ },
+ "lqg": {
+  "mean_IAE_7_scen": 10.93235673160191,
+  "worst_overshoot_pct": 3.7420175664379585,
+  "gust_big_peak_deg": 5.775224221788736,
+  "loe40_settle2_s": 0.8962666666666667,
+  "r2_mean_IAE": 11.450100128782713
+ },
+ "hinf": {
+  "mean_IAE_7_scen": 10.640086007166499,
+  "worst_overshoot_pct": 4.987044962602994,
+  "gust_big_peak_deg": 5.696071338145575,
+  "loe40_settle2_s": 0.8783333333333334,
+  "r2_mean_IAE": 10.99404384736607
+ },
+ "smc": {
+  "mean_IAE_7_scen": 11.616728208704282,
+  "worst_overshoot_pct": 0.27554705591430656,
+  "gust_big_peak_deg": 1.9172387279760783,
+  "loe40_settle2_s": 0.5264,
+  "r2_mean_IAE": 11.820210074742286
+ },
+ "l1": {
+  "mean_IAE_7_scen": 12.149876905761284,
+  "worst_overshoot_pct": 1.0110519929958781,
+  "gust_big_peak_deg": 4.415520964942898,
+  "loe40_settle2_s": 0.8794000000000002,
+  "r2_mean_IAE": 13.03104428639155
+ },
+ "mrac": {
+  "mean_IAE_7_scen": 11.27990832412128,
+  "worst_overshoot_pct": 0.208214370684747,
+  "gust_big_peak_deg": 4.526377494239281,
+  "loe40_settle2_s": 0.49293333333333345,
+  "r2_mean_IAE": 11.838354626064923
+ },
+ "fuzzy": {
+  "mean_IAE_7_scen": 10.606788345490738,
+  "worst_overshoot_pct": 0.24153482161159004,
+  "gust_big_peak_deg": 3.2954443367439987,
+  "loe40_settle2_s": 0.46040000000000014,
+  "r2_mean_IAE": 11.881341728144614
+ },
+ "ppo": {
+  "mean_IAE_7_scen": 10.369795118478084,
+  "worst_overshoot_pct": 1.8707039122182614,
+  "gust_big_peak_deg": 1.3469052003647513,
+  "loe40_settle2_s": 0.4692000000000001,
+  "r2_mean_IAE": 11.110470074378497
+ },
+ "mpc": {
+  "mean_IAE_7_scen": 11.34329702003487,
+  "worst_overshoot_pct": 1.8843616961387337,
+  "gust_big_peak_deg": 5.890601688707525,
+  "loe40_settle2_s": 0.8886,
+  "r2_mean_IAE": 11.277327782300931
+ }
+}

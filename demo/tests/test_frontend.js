@@ -213,7 +213,7 @@ function makeDashboard(resultOverride, dashboardOptions = {}) {
         body: requestOptions.body ? JSON.parse(requestOptions.body) : {},
       };
       const bridged = spawnSync(
-        path.join(__dirname, '../../.venv/bin/python'),
+        process.env.FYP_DEMO_PYTHON || (fs.existsSync(path.join(__dirname, '../../.venv/bin/python')) ? path.join(__dirname, '../../.venv/bin/python') : 'python3'),
         [path.join(__dirname, 'interactive_memory_bridge.py')],
         {
           input: JSON.stringify(request),
@@ -223,7 +223,7 @@ function makeDashboard(resultOverride, dashboardOptions = {}) {
             PYTHONDONTWRITEBYTECODE: '1',
             MISSION_CONSOLE_FIVE_LAYER_HARNESS:
               process.env.MISSION_CONSOLE_FIVE_LAYER_HARNESS
-              || '/tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness',
+              || path.resolve(__dirname, '../../CFR-Validator-main/build/harness_offline/tests/unit/five_layer_functional_harness'),
           },
           timeout: 20000,
         },

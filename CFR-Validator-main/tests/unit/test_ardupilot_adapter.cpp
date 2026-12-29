@@ -4724,3 +4724,20 @@ TEST(ArduPilotAdapterTests, MissionUploadRequiresAmSlTrajectoryBeforeDispatch) {
     EXPECT_EQ(sitl.mission_count_messages(), 0u);
     transport.disconnect();
 }
+
+// Offline fake transport only; no real transport or network connection.
+TEST(FakeTelemetryFreshnessRegression, ConnectionAndConfiguredFreshnessAreRequired) {
+    auto config = ArduPilotAdapterConfig::deterministic_default();
+    FakeArduPilotTransport transport(config);
+    EXPECT_FALSE(transport.is_telemetry_fresh(0));
+    EXPECT_FALSE(transport.is_telemetry_fresh(1));
+    ASSERT_TRUE(transport.connect());
+    EXPECT_TRUE(transport.is_telemetry_fresh(0));
+    EXPECT_TRUE(transport.is_telemetry_fresh(100000));
+    transport.disconnect();
+    EXPECT_FALSE(transport.is_telemetry_fresh(1));
+    config.telemetry_fresh = false;
+    FakeArduPilotTransport stale(config);
+    ASSERT_TRUE(stale.connect());
+    EXPECT_FALSE(stale.is_telemetry_fresh(0));
+}

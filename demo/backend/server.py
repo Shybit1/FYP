@@ -64,7 +64,7 @@ ADAPTER_MODES[OFFLINE_IN_MEMORY_MODE] = (
 )
 FIVE_LAYER_HARNESS = Path(os.environ.get(
     "MISSION_CONSOLE_FIVE_LAYER_HARNESS",
-    "/tmp/l5-hardening-build-20261112/tests/unit/five_layer_functional_harness",
+    str(ROOT / "CFR-Validator-main" / "build" / "harness_offline" / "tests" / "unit" / "five_layer_functional_harness"),
 ))
 if TEST_HOOKS_ENABLED:
     ADAPTER_MODES[IN_MEMORY_ACCEPTANCE_MODE] = (
