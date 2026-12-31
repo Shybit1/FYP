@@ -23,6 +23,13 @@ _TARGET_KINDS = {"WAYPOINT", "SECTOR", "ZONE", "POINT", "HOME", "BASE", "RALLY",
 _SPEED_UNITS = {"KMH", "MPH", "MPS", "KNOTS"}
 _ALTITUDE_UNITS = {"METERS", "FEET"}
 _DURATION_UNITS = {"SECONDS", "MINUTES", "HOURS"}
+_FILLER = {"NOW", "IMMEDIATELY"}
+# Leftover words that are safe or handled below; any other leftover rejects the command
+_ALLOWED_EXTRA = {
+    "ALTITUDE_CHANGE": _FILLER | {"AGL", "AMSL"},
+    "HOLD_LOITER": _FILLER | {"AGL", "AMSL"},
+    "ABORT_RTL": _FILLER | {"HOME", "MISSION"},
+}
 
 
 def _command_id() -> str:
@@ -83,6 +90,9 @@ def build_cfr(parse_result: ParseResult, constraint_result: ConstraintResult) ->
     intent = str(parse_result.intent)
     slots = parse_result.slots or {}
     parameters = {}
+    unused = [str(w) for w in slots.get("extra", []) if str(w).upper() not in _ALLOWED_EXTRA.get(intent, _FILLER)]
+    if unused:
+        raise CFRBuildError("SYNTAX_ERROR", f"Unsupported words in command: {' '.join(unused)}")
     if intent == "ALTITUDE_CHANGE":
         extra = slots.get("extra", [])
         frames = [str(item).upper() for item in extra if str(item).upper() in {"AGL", "AMSL"}]

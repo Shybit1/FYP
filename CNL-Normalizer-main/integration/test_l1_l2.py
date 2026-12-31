@@ -12,7 +12,7 @@ from cfr_builder import CFRBuildError, build_cfr_from_command, serialize_cfr
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "integration" / "fixtures" / "cfr"
 SCHEMA = json.loads((ROOT / "schemas" / "cfr.schema.json").read_text())
-CLI = Path(os.environ.get("CFR_VALIDATE_CLI", "/home/shreevidya-n/fyp/CFR-Validator-main/build/cfr_validate_cli"))
+CLI = Path(os.environ.get("CFR_VALIDATE_CLI", ROOT.parent / "CFR-Validator-main" / "build" / "cfr_validate_cli"))
 
 COMMANDS = {
     "altitude_change.json": "CLIMB TO 100 METERS AGL",

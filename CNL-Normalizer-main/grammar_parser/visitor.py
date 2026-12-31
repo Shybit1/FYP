@@ -276,6 +276,7 @@ class CommandVisitor:
 
         # Find the formation name
         formation_name = None
+        rest = []
         for i in range(1, len(tokens)):
             candidate = tokens[i]
             if candidate == 'FORMATION':
@@ -283,6 +284,7 @@ class CommandVisitor:
             if candidate == 'IN':
                 continue
             formation_name = candidate
+            rest = [t for t in tokens[i + 1:] if t not in ('FORMATION', 'IN')]
             break
 
         if formation_name is None:
@@ -300,6 +302,8 @@ class CommandVisitor:
         slots = {
             "formation": formation_lower,
         }
+        if rest:
+            slots["extra"] = rest
 
         return ParseResult(
             success=True,
@@ -323,47 +327,56 @@ class CommandVisitor:
         if verb == 'HOLD' and i < len(tokens) and tokens[i] == 'POSITION':
             i += 1
 
-        # Optional: AT NUMBER UNIT
-        if i + 1 < len(tokens) and tokens[i] == 'AT':
-            try:
-                alt_val = int(tokens[i + 1])
-                slots["target_altitude"] = alt_val
-                if i + 2 < len(tokens) and tokens[i + 2] in ('METERS', 'FEET'):
-                    slots["unit"] = tokens[i + 2].lower()
-                    i += 3
-                else:
-                    i += 2
-            except (ValueError, IndexError):
-                return ParseResult(
-                    success=False,
-                    errors=[f"Invalid altitude in loiter: '{tokens[i + 1] if i + 1 < len(tokens) else '?'}'"],
-                )
-        # Optional: FOR NUMBER UNIT
-        if i + 1 < len(tokens) and tokens[i] == 'FOR':
-            try:
-                duration = int(tokens[i + 1])
-                slots["duration"] = duration
-                if i + 2 < len(tokens):
-                    time_unit = tokens[i + 2]
-                    if time_unit in ('SECONDS', 'MINUTES', 'HOURS'):
-                        slots["duration_unit"] = time_unit.lower()
+        # AT <altitude> [AGL|AMSL] and FOR <duration> may come in either order
+        frames = []
+        while i < len(tokens):
+            start = i
+            # Optional: AT NUMBER UNIT
+            if i + 1 < len(tokens) and tokens[i] == 'AT':
+                try:
+                    alt_val = int(tokens[i + 1])
+                    slots["target_altitude"] = alt_val
+                    if i + 2 < len(tokens) and tokens[i + 2] in ('METERS', 'FEET'):
+                        slots["unit"] = tokens[i + 2].lower()
                         i += 3
                     else:
-                        return ParseResult(
-                            success=False,
-                            errors=[f"Invalid duration unit: '{time_unit}'. Expected SECONDS, MINUTES, or HOURS."],
-                        )
-                else:
-                    i += 2
-            except (ValueError, IndexError):
-                return ParseResult(
-                    success=False,
-                    errors=[f"Invalid duration in loiter: '{tokens[i + 1] if i + 1 < len(tokens) else '?'}'"],
-                )
+                        i += 2
+                except (ValueError, IndexError):
+                    return ParseResult(
+                        success=False,
+                        errors=[f"Invalid altitude in loiter: '{tokens[i + 1] if i + 1 < len(tokens) else '?'}'"],
+                    )
+            if i > start and i < len(tokens) and tokens[i] in ('AGL', 'AMSL'):
+                frames.append(tokens[i])
+                i += 1
+            # Optional: FOR NUMBER UNIT
+            if i + 1 < len(tokens) and tokens[i] == 'FOR':
+                try:
+                    duration = int(tokens[i + 1])
+                    slots["duration"] = duration
+                    if i + 2 < len(tokens):
+                        time_unit = tokens[i + 2]
+                        if time_unit in ('SECONDS', 'MINUTES', 'HOURS'):
+                            slots["duration_unit"] = time_unit.lower()
+                            i += 3
+                        else:
+                            return ParseResult(
+                                success=False,
+                                errors=[f"Invalid duration unit: '{time_unit}'. Expected SECONDS, MINUTES, or HOURS."],
+                            )
+                    else:
+                        i += 2
+                except (ValueError, IndexError):
+                    return ParseResult(
+                        success=False,
+                        errors=[f"Invalid duration in loiter: '{tokens[i + 1] if i + 1 < len(tokens) else '?'}'"],
+                    )
+            if i == start:
+                break
 
         # Extra tokens
-        if i < len(tokens):
-            slots["extra"] = tokens[i:]
+        if frames or i < len(tokens):
+            slots["extra"] = frames + tokens[i:]
 
         return ParseResult(
             success=True,
@@ -393,9 +406,10 @@ class CommandVisitor:
         elif verb == 'ABORT':
             slots["action"] = "abort"
 
-        # Extra tokens (RTL and ABORT shouldn't have extras)
-        if verb in ('RTL', 'ABORT') and len(tokens) > 1:
-            slots["extra"] = tokens[1:]
+        # Record leftover words (after RETURN HOME, RTL or ABORT)
+        rest = tokens[2:] if verb == 'RETURN' else tokens[1:]
+        if rest:
+            slots["extra"] = rest
 
         return ParseResult(
             success=True,
